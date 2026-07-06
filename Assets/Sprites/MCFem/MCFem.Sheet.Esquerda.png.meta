@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 29b2e74a79b9faa4f872adfa92972eef
+guid: a92bc095a654cb24c9d5fa92f9107ee9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7236164480400111569
-    second: frame_2_delay-0.2s_0
+      213: 3557151092209282489
+    second: MCFem.Sheet.Esquerda_0
+  - first:
+      213: -5588819868222734472
+    second: MCFem.Sheet.Esquerda_1
+  - first:
+      213: -112422933145379563
+    second: MCFem.Sheet.Esquerda_2
+  - first:
+      213: -3208639354219026887
+    second: MCFem.Sheet.Esquerda_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 34
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -75,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,13 +122,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: frame_2_delay-0.2s_0
+      name: MCFem.Sheet.Esquerda_0
       rect:
         serializedVersion: 2
-        x: 19
-        y: 29
-        width: 202
-        height: 342
+        x: 3
+        y: 2
+        width: 22
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +137,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1d73c8e81450c6460800000000000000
-      internalID: 7236164480400111569
+      spriteID: 9bde68f521a8d5130800000000000000
+      internalID: 3557151092209282489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MCFem.Sheet.Esquerda_1
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 4
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f30f0d0f58072b0800000000000000
+      internalID: -5588819868222734472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MCFem.Sheet.Esquerda_2
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 2
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d134d10f7907ef0800000000000000
+      internalID: -112422933145379563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MCFem.Sheet.Esquerda_3
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 4
+        width: 21
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 936af67e18f9873d0800000000000000
+      internalID: -3208639354219026887
       vertices: []
       indices: 
       edges: []
@@ -148,7 +223,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      frame_2_delay-0.2s_0: 7236164480400111569
+      MCFem.Sheet.Esquerda_0: 3557151092209282489
+      MCFem.Sheet.Esquerda_1: -5588819868222734472
+      MCFem.Sheet.Esquerda_2: -112422933145379563
+      MCFem.Sheet.Esquerda_3: -3208639354219026887
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

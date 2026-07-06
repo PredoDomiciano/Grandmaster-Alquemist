@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 0376964dbb7fcf34eb3af08f2df65aaa
+guid: b1c786b387ed02c4595aaa3dffcf163a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7872552496893706343
-    second: frame_2_delay-0.25s_0
+      213: -1842037319915929490
+    second: MCFem.Sheet.Cima_0
+  - first:
+      213: -1981946927006856892
+    second: MCFem.Sheet.Cima_1
+  - first:
+      213: 1481147939335367223
+    second: MCFem.Sheet.Cima_2
+  - first:
+      213: 2311626014912942549
+    second: MCFem.Sheet.Cima_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 34
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -75,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,13 +122,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: frame_2_delay-0.25s_0
+      name: MCFem.Sheet.Cima_0
       rect:
         serializedVersion: 2
-        x: 19
-        y: 29
-        width: 202
-        height: 342
+        x: 1
+        y: 2
+        width: 22
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +137,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 760c6fc09cce04d60800000000000000
-      internalID: 7872552496893706343
+      spriteID: e60066b21d4cf66e0800000000000000
+      internalID: -1842037319915929490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MCFem.Sheet.Cima_1
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 3
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449441c45c5be74e0800000000000000
+      internalID: -1981946927006856892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MCFem.Sheet.Cima_2
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 2
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ae2ef04381e8410800000000000000
+      internalID: 1481147939335367223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MCFem.Sheet.Cima_3
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 3
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d11070fc9b841020800000000000000
+      internalID: 2311626014912942549
       vertices: []
       indices: 
       edges: []
@@ -148,7 +223,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      frame_2_delay-0.25s_0: 7872552496893706343
+      MCFem.Sheet.Cima_0: -1842037319915929490
+      MCFem.Sheet.Cima_1: -1981946927006856892
+      MCFem.Sheet.Cima_2: 1481147939335367223
+      MCFem.Sheet.Cima_3: 2311626014912942549
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
