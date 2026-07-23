@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Damaged Up
+  m_Name: Attacking
   serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
@@ -21,11 +21,17 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 8413982534101337667, guid: bde693f44af04ce4d941846708f98296, type: 3}
-    - time: 0.033333335
-      value: {fileID: 180263400094157151, guid: bde693f44af04ce4d941846708f98296, type: 3}
-    - time: 0.06666667
-      value: {fileID: 8413982534101337667, guid: bde693f44af04ce4d941846708f98296, type: 3}
+      value: {fileID: 6518549159241422166, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - time: 0.1
+      value: {fileID: 3399826122486677739, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - time: 0.2
+      value: {fileID: -4319748108898153991, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - time: 0.3
+      value: {fileID: 1300920864997395689, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - time: 0.4
+      value: {fileID: -3820125973498701157, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - time: 0.5
+      value: {fileID: 919217671829294483, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -49,15 +55,18 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
-    - {fileID: 8413982534101337667, guid: bde693f44af04ce4d941846708f98296, type: 3}
-    - {fileID: 180263400094157151, guid: bde693f44af04ce4d941846708f98296, type: 3}
-    - {fileID: 8413982534101337667, guid: bde693f44af04ce4d941846708f98296, type: 3}
+    - {fileID: 6518549159241422166, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - {fileID: 3399826122486677739, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - {fileID: -4319748108898153991, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - {fileID: 1300920864997395689, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - {fileID: -3820125973498701157, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
+    - {fileID: 919217671829294483, guid: 302c10782e2c62746a683767c2d39fdd, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.083333336
+    m_StopTime: 0.51666665
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -76,4 +85,11 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0.25
+    functionName: Attack
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
