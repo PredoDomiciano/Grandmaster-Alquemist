@@ -5,6 +5,9 @@ public class PlayerHealth : MonoBehaviour
     public Animator animator;
     public int maxHealth = 100;
     private int currentHealth;
+    
+    // O "cadeado" para impedir que morra duas vezes
+    private bool isDead = false; 
 
     private void Start()
     {
@@ -13,6 +16,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        GetComponent<Player>().isAttacking = false;
+        if (isDead) return;
+
         currentHealth -= damage;
         Debug.Log("Player tomou dano! Vida restante: " + currentHealth);
 
@@ -28,10 +34,20 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
+        isDead = true; // Tranca o cadeado! A partir de agora, ela não toma mais dano.
+        
         Debug.Log("Player morreu!");
         animator.SetTrigger("Death");
+        
         // Desativa os controles para ela não andar morta
-        GetComponent<Player>().enabled = false;
-        GetComponent<Rigidbody2D>().simulated = false;
+        if (GetComponent<Player>() != null)
+            GetComponent<Player>().enabled = false;
+            
+        // Desativa a física e o colisor para o inimigo parar de enxergar ela e parar de bater
+        if (GetComponent<Rigidbody2D>() != null)
+            GetComponent<Rigidbody2D>().simulated = false;
+            
+        if (GetComponent<Collider2D>() != null)
+            GetComponent<Collider2D>().enabled = false;
     }
 }
