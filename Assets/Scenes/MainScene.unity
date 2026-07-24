@@ -146,7 +146,7 @@ Transform:
   m_GameObject: {fileID: 12887987}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -259.811, y: 161.2659, z: 0}
+  m_LocalPosition: {x: -264, y: 162.8, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -188,7 +188,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &12887990
 SpriteRenderer:
   serializedVersion: 3
@@ -412,6 +412,7 @@ GameObject:
   m_Component:
   - component: {fileID: 14463262}
   - component: {fileID: 14463263}
+  - component: {fileID: 14463264}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (10)
   m_TagString: Untagged
@@ -494,6 +495,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &14463264
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14463261}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046899553, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &35259160
 GameObject:
   m_ObjectHideFlags: 0
@@ -696,7 +734,7 @@ Transform:
   m_GameObject: {fileID: 61944654}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -225.0948, y: 124.121, z: 0}
+  m_LocalPosition: {x: -224.84, y: 124.8, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -956,7 +994,7 @@ Transform:
   m_GameObject: {fileID: 69599246}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -190.5857, y: 187.7515, z: 0}
+  m_LocalPosition: {x: -191.5535, y: 193.2886, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1068,6 +1106,7 @@ GameObject:
   m_Component:
   - component: {fileID: 74093407}
   - component: {fileID: 74093408}
+  - component: {fileID: 74093409}
   m_Layer: 0
   m_Name: Tree_Emerald_4_0 (3)
   m_TagString: Untagged
@@ -1150,6 +1189,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &74093409
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 74093406}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.09254169, y: 1.8412881}
+  m_Size: {x: 2.9999998, y: 5.8125}
+  m_Direction: 0
 --- !u!1 &88430514
 GameObject:
   m_ObjectHideFlags: 0
@@ -1160,6 +1236,7 @@ GameObject:
   m_Component:
   - component: {fileID: 88430515}
   - component: {fileID: 88430516}
+  - component: {fileID: 88430517}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (13)
   m_TagString: Untagged
@@ -1242,6 +1319,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &88430517
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88430514}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598495}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &102350310
 GameObject:
   m_ObjectHideFlags: 0
@@ -1269,7 +1383,7 @@ Transform:
   m_GameObject: {fileID: 102350310}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -185.7886, y: 186.4401, z: 0}
+  m_LocalPosition: {x: -186.75641, y: 191.9772, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1381,6 +1495,7 @@ GameObject:
   m_Component:
   - component: {fileID: 110504048}
   - component: {fileID: 110504049}
+  - component: {fileID: 110504050}
   m_Layer: 0
   m_Name: Tree_Emerald_3_0 (5)
   m_TagString: Untagged
@@ -1463,6 +1578,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &110504050
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110504047}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.15563403, y: 2.0411491}
+  m_Size: {x: 3.2499998, y: 5.75}
+  m_Direction: 0
 --- !u!1 &114458716
 GameObject:
   m_ObjectHideFlags: 0
@@ -1473,6 +1625,7 @@ GameObject:
   m_Component:
   - component: {fileID: 114458717}
   - component: {fileID: 114458718}
+  - component: {fileID: 114458719}
   m_Layer: 0
   m_Name: Tree_Emerald_3_0 (2)
   m_TagString: Untagged
@@ -1555,6 +1708,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &114458719
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114458716}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.15561877, y: 2.0411644}
+  m_Size: {x: 3.2499998, y: 5.75}
+  m_Direction: 0
 --- !u!1 &124163580
 GameObject:
   m_ObjectHideFlags: 0
@@ -1763,7 +1953,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &125992590
 SpriteRenderer:
   serializedVersion: 3
@@ -1834,6 +2024,7 @@ GameObject:
   m_Component:
   - component: {fileID: 141489844}
   - component: {fileID: 141489845}
+  - component: {fileID: 141489846}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (6)
   m_TagString: Untagged
@@ -1916,6 +2107,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &141489846
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141489843}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000015377998, y: 1.2598495}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &145257455
 GameObject:
   m_ObjectHideFlags: 0
@@ -1943,7 +2171,7 @@ Transform:
   m_GameObject: {fileID: 145257455}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -192.3831, y: 182.4771, z: 0}
+  m_LocalPosition: {x: -193.3509, y: 188.0142, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2055,6 +2283,7 @@ GameObject:
   m_Component:
   - component: {fileID: 149607966}
   - component: {fileID: 149607967}
+  - component: {fileID: 149607968}
   m_Layer: 0
   m_Name: Tree_Emerald_4_0 (2)
   m_TagString: Untagged
@@ -2137,6 +2366,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &149607968
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149607965}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.092556946, y: 1.8412881}
+  m_Size: {x: 2.9999998, y: 5.8125}
+  m_Direction: 0
 --- !u!1 &167266506
 GameObject:
   m_ObjectHideFlags: 0
@@ -2164,7 +2430,7 @@ Transform:
   m_GameObject: {fileID: 167266506}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -191.4395, y: 181.2139, z: 0}
+  m_LocalPosition: {x: -192.4073, y: 186.751, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2293,7 +2559,7 @@ Transform:
   m_GameObject: {fileID: 178473845}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -185.7529, y: 185.0567, z: 0}
+  m_LocalPosition: {x: -186.7207, y: 190.59381, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2464,7 +2730,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &178836458
 SpriteRenderer:
   serializedVersion: 3
@@ -2644,7 +2910,7 @@ Transform:
   m_GameObject: {fileID: 193185238}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.4203, y: 182.6384, z: 0}
+  m_LocalPosition: {x: -198.3881, y: 188.1755, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2756,6 +3022,7 @@ GameObject:
   m_Component:
   - component: {fileID: 205398682}
   - component: {fileID: 205398683}
+  - component: {fileID: 205398684}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (7)
   m_TagString: Untagged
@@ -2838,6 +3105,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &205398684
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205398681}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046899553, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &206546272
 GameObject:
   m_ObjectHideFlags: 0
@@ -2865,7 +3169,7 @@ Transform:
   m_GameObject: {fileID: 206546272}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -225.9956, y: 166.8061, z: 0}
+  m_LocalPosition: {x: -228.71, y: 170.72, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3004,7 +3308,7 @@ Transform:
   m_GameObject: {fileID: 212552187}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -258.5528, y: 156.8623, z: 0}
+  m_LocalPosition: {x: -262.7418, y: 158.39642, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3117,6 +3421,7 @@ GameObject:
   m_Component:
   - component: {fileID: 215019504}
   - component: {fileID: 215019505}
+  - component: {fileID: 215019506}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (9)
   m_TagString: Untagged
@@ -3199,6 +3504,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &215019506
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 215019503}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598495}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &215993721
 GameObject:
   m_ObjectHideFlags: 0
@@ -3226,7 +3568,7 @@ Transform:
   m_GameObject: {fileID: 215993721}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -184.8633, y: 190.3623, z: 0}
+  m_LocalPosition: {x: -185.8311, y: 195.89941, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3459,7 +3801,7 @@ Transform:
   m_GameObject: {fileID: 221133486}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -213.4201, y: 159.4002, z: 0}
+  m_LocalPosition: {x: -215.53, y: 163.26, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4041,7 +4383,7 @@ Transform:
   m_GameObject: {fileID: 238543062}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -191.511, y: 186.4883, z: 0}
+  m_LocalPosition: {x: -192.4788, y: 192.0254, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4283,6 +4625,7 @@ GameObject:
   m_Component:
   - component: {fileID: 258869051}
   - component: {fileID: 258869052}
+  - component: {fileID: 258869053}
   m_Layer: 0
   m_Name: Tree_Emerald_3_0 (6)
   m_TagString: Untagged
@@ -4365,6 +4708,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &258869053
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258869050}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.15563403, y: 2.0411491}
+  m_Size: {x: 3.2499998, y: 5.75}
+  m_Direction: 0
 --- !u!1 &267038349
 GameObject:
   m_ObjectHideFlags: 0
@@ -4392,7 +4772,7 @@ Transform:
   m_GameObject: {fileID: 267038349}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.4918, y: 190.5717, z: 0}
+  m_LocalPosition: {x: -198.45961, y: 196.10881, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4504,6 +4884,7 @@ GameObject:
   m_Component:
   - component: {fileID: 269933889}
   - component: {fileID: 269933890}
+  - component: {fileID: 269933891}
   m_Layer: 0
   m_Name: Tree_Emerald_4_0 (6)
   m_TagString: Untagged
@@ -4586,6 +4967,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &269933891
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 269933888}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.09254169, y: 1.8412881}
+  m_Size: {x: 2.9999998, y: 5.8125}
+  m_Direction: 0
 --- !u!1 &273204704
 GameObject:
   m_ObjectHideFlags: 0
@@ -4614,7 +5032,7 @@ Transform:
   m_GameObject: {fileID: 273204704}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -232.3511, y: 159.0703, z: 0}
+  m_LocalPosition: {x: -235.5, y: 162.36, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4937,7 +5355,7 @@ Transform:
   m_GameObject: {fileID: 376024148}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -185.7487, y: 183.7935, z: 0}
+  m_LocalPosition: {x: -186.7165, y: 189.33061, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5157,7 +5575,7 @@ Transform:
   m_GameObject: {fileID: 384216194}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -186.7322, y: 186.4041, z: 0}
+  m_LocalPosition: {x: -187.7, y: 191.94121, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5287,7 +5705,7 @@ Transform:
   m_GameObject: {fileID: 391986790}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -192.3831, y: 181.1777, z: 0}
+  m_LocalPosition: {x: -193.3509, y: 186.71481, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5582,7 +6000,7 @@ Transform:
   m_GameObject: {fileID: 435965881}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -185.7212, y: 182.429, z: 0}
+  m_LocalPosition: {x: -186.68901, y: 187.96611, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5711,7 +6129,7 @@ Transform:
   m_GameObject: {fileID: 445125633}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -185.7927, y: 190.3623, z: 0}
+  m_LocalPosition: {x: -186.7605, y: 195.89941, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6100,7 +6518,7 @@ Transform:
   m_GameObject: {fileID: 494941919}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -257.1947, y: 161.2962, z: 0}
+  m_LocalPosition: {x: -261.3837, y: 162.83032, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6343,6 +6761,7 @@ GameObject:
   m_Component:
   - component: {fileID: 502855380}
   - component: {fileID: 502855381}
+  - component: {fileID: 502855382}
   m_Layer: 0
   m_Name: Tree_Emerald_4_0 (1)
   m_TagString: Untagged
@@ -6425,6 +6844,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &502855382
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502855379}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.09254169, y: 1.8412728}
+  m_Size: {x: 2.9999998, y: 5.8125}
+  m_Direction: 0
 --- !u!1 &508782344
 GameObject:
   m_ObjectHideFlags: 0
@@ -6452,7 +6908,7 @@ Transform:
   m_GameObject: {fileID: 508782344}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -192.4547, y: 189.1112, z: 0}
+  m_LocalPosition: {x: -193.4225, y: 194.64832, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6581,7 +7037,7 @@ Transform:
   m_GameObject: {fileID: 515034664}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -256.7012, y: 153.8128, z: 0}
+  m_LocalPosition: {x: -260.8902, y: 155.34692, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6711,7 +7167,7 @@ Transform:
   m_GameObject: {fileID: 519371029}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -261.8632, y: 164.5204, z: 0}
+  m_LocalPosition: {x: -266.0522, y: 166.05452, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6841,7 +7297,7 @@ Transform:
   m_GameObject: {fileID: 520902587}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -184.7948, y: 181.262, z: 0}
+  m_LocalPosition: {x: -185.7626, y: 186.7991, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6953,6 +7409,7 @@ GameObject:
   m_Component:
   - component: {fileID: 542837829}
   - component: {fileID: 542837830}
+  - component: {fileID: 542837831}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (12)
   m_TagString: Untagged
@@ -7035,6 +7492,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &542837831
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542837828}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598648}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &546567412
 GameObject:
   m_ObjectHideFlags: 0
@@ -7331,7 +7825,7 @@ Transform:
   m_GameObject: {fileID: 559676331}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -184.8265, y: 183.8896, z: 0}
+  m_LocalPosition: {x: -185.79431, y: 189.42671, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7443,6 +7937,7 @@ GameObject:
   m_Component:
   - component: {fileID: 567212296}
   - component: {fileID: 567212297}
+  - component: {fileID: 567212298}
   m_Layer: 0
   m_Name: Tree_Emerald_3_0 (7)
   m_TagString: Untagged
@@ -7525,6 +8020,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &567212298
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567212295}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.15563403, y: 2.0411491}
+  m_Size: {x: 3.2499998, y: 5.75}
+  m_Direction: 0
 --- !u!1 &593187136
 GameObject:
   m_ObjectHideFlags: 0
@@ -7665,6 +8197,7 @@ GameObject:
   m_Component:
   - component: {fileID: 595397518}
   - component: {fileID: 595397519}
+  - component: {fileID: 595397520}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (3)
   m_TagString: Untagged
@@ -7747,6 +8280,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &595397520
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595397517}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598648}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &599700291
 GameObject:
   m_ObjectHideFlags: 0
@@ -8188,7 +8758,7 @@ Transform:
   m_GameObject: {fileID: 613145446}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -221.6375, y: 153.2765, z: 0}
+  m_LocalPosition: {x: -230.96, y: 152.08, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8228,8 +8798,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 3.5, y: 4.6875}
+  m_Offset: {x: 0, y: -0.052488893}
+  m_Size: {x: 3.5, y: 3.6725988}
   m_Direction: 0
 --- !u!1 &614390990
 GameObject:
@@ -8241,6 +8811,7 @@ GameObject:
   m_Component:
   - component: {fileID: 614390991}
   - component: {fileID: 614390992}
+  - component: {fileID: 614390993}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (8)
   m_TagString: Untagged
@@ -8323,6 +8894,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &614390993
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614390990}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &622718136
 GameObject:
   m_ObjectHideFlags: 0
@@ -8480,7 +9088,7 @@ Transform:
   m_GameObject: {fileID: 626851486}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.5624, y: 187.9129, z: 0}
+  m_LocalPosition: {x: -197.5302, y: 193.45001, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8592,6 +9200,7 @@ GameObject:
   m_Component:
   - component: {fileID: 633962698}
   - component: {fileID: 633962699}
+  - component: {fileID: 633962700}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (6)
   m_TagString: Untagged
@@ -8674,6 +9283,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &633962700
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633962697}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046899553, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &646151167
 GameObject:
   m_ObjectHideFlags: 0
@@ -8701,7 +9347,7 @@ Transform:
   m_GameObject: {fileID: 646151167}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -191.4711, y: 183.8416, z: 0}
+  m_LocalPosition: {x: -192.4389, y: 189.37871, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8831,7 +9477,7 @@ Transform:
   m_GameObject: {fileID: 653426510}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -186.6607, y: 181.1296, z: 0}
+  m_LocalPosition: {x: -187.62851, y: 186.6667, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9395,7 +10041,7 @@ Transform:
   m_GameObject: {fileID: 690372444}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.452, y: 185.2662, z: 0}
+  m_LocalPosition: {x: -198.4198, y: 190.80331, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11431,7 +12077,7 @@ Transform:
   m_GameObject: {fileID: 709427375}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -186.6924, y: 183.7573, z: 0}
+  m_LocalPosition: {x: -187.6602, y: 189.2944, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11602,7 +12248,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &720357878
 SpriteRenderer:
   serializedVersion: 3
@@ -11690,7 +12336,7 @@ Transform:
   m_GameObject: {fileID: 750541369}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.4877, y: 189.3085, z: 0}
+  m_LocalPosition: {x: -198.4555, y: 194.84561, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11802,6 +12448,7 @@ GameObject:
   m_Component:
   - component: {fileID: 761371621}
   - component: {fileID: 761371622}
+  - component: {fileID: 761371623}
   m_Layer: 0
   m_Name: Tree_Emerald_4_0 (5)
   m_TagString: Untagged
@@ -11884,6 +12531,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &761371623
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761371620}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.09254169, y: 1.8412728}
+  m_Size: {x: 2.9999998, y: 5.8125}
+  m_Direction: 0
 --- !u!1 &774497990
 GameObject:
   m_ObjectHideFlags: 0
@@ -12137,7 +12821,7 @@ Transform:
   m_GameObject: {fileID: 794100071}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -214.1023, y: 154.8887, z: 0}
+  m_LocalPosition: {x: -216.74, y: 158.53, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12177,7 +12861,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.32413477}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -12187,7 +12871,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.75, y: 2.625}
+  m_Size: {x: 2.75, y: 1.9767305}
   m_EdgeRadius: 0
 --- !u!212 &794100074
 SpriteRenderer:
@@ -12259,6 +12943,7 @@ GameObject:
   m_Component:
   - component: {fileID: 796907600}
   - component: {fileID: 796907601}
+  - component: {fileID: 796907602}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (11)
   m_TagString: Untagged
@@ -12341,6 +13026,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &796907602
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796907599}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598648}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &808545849
 GameObject:
   m_ObjectHideFlags: 0
@@ -12368,7 +13090,7 @@ Transform:
   m_GameObject: {fileID: 808545849}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -186.7322, y: 189.0629, z: 0}
+  m_LocalPosition: {x: -187.7, y: 194.6, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12497,7 +13219,7 @@ Transform:
   m_GameObject: {fileID: 816429177}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.4162, y: 181.3754, z: 0}
+  m_LocalPosition: {x: -198.384, y: 186.9125, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12792,7 +13514,7 @@ Transform:
   m_GameObject: {fileID: 874086709}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -190.5172, y: 181.3101, z: 0}
+  m_LocalPosition: {x: -191.485, y: 186.84721, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13051,7 +13773,7 @@ Transform:
   m_GameObject: {fileID: 880426570}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -191.5151, y: 187.7515, z: 0}
+  m_LocalPosition: {x: -192.48291, y: 193.2886, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13440,7 +14162,7 @@ Transform:
   m_GameObject: {fileID: 894177504}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -190.5887, y: 186.5846, z: 0}
+  m_LocalPosition: {x: -191.5565, y: 192.1217, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14134,7 +14856,7 @@ Transform:
   m_GameObject: {fileID: 936995231}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.5256, y: 184.0992, z: 0}
+  m_LocalPosition: {x: -197.49341, y: 189.6363, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14263,7 +14985,7 @@ Transform:
   m_GameObject: {fileID: 954986440}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -228.555, y: 124.6447, z: 0}
+  m_LocalPosition: {x: -229.66, y: 124.22, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14574,7 +15296,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &961605307
 SpriteRenderer:
   serializedVersion: 3
@@ -14792,7 +15514,7 @@ Transform:
   m_GameObject: {fileID: 966264979}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -263.6716, y: 161.1997, z: 0}
+  m_LocalPosition: {x: -267.8606, y: 162.73383, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14905,6 +15627,7 @@ GameObject:
   m_Component:
   - component: {fileID: 991848343}
   - component: {fileID: 991848344}
+  - component: {fileID: 991848345}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (11)
   m_TagString: Untagged
@@ -14987,6 +15710,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &991848345
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 991848342}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046899553, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1001775916
 GameObject:
   m_ObjectHideFlags: 0
@@ -15014,7 +15774,7 @@ Transform:
   m_GameObject: {fileID: 1001775916}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -190.5142, y: 182.4771, z: 0}
+  m_LocalPosition: {x: -191.48201, y: 188.0142, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15143,7 +15903,7 @@ Transform:
   m_GameObject: {fileID: 1023268246}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -226.9321, y: 155.8099, z: 0}
+  m_LocalPosition: {x: -230.08, y: 159.67, z: 0}
   m_LocalScale: {x: 0.9036477, y: 1.6120569, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15183,7 +15943,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.01577811, y: -0.12990004}
+  m_Offset: {x: -0.01577811, y: 0.16602142}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.2500792}
@@ -15193,7 +15953,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.46231505, y: 1.7807473}
+  m_Size: {x: 0.46231505, y: 1.1889044}
   m_EdgeRadius: 0
 --- !u!212 &1023268249
 SpriteRenderer:
@@ -15412,7 +16172,7 @@ Transform:
   m_GameObject: {fileID: 1033435574}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.4918, y: 187.9129, z: 0}
+  m_LocalPosition: {x: -198.45961, y: 193.45001, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15541,7 +16301,7 @@ Transform:
   m_GameObject: {fileID: 1046457326}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -261.8201, y: 158.1502, z: 0}
+  m_LocalPosition: {x: -266.0091, y: 159.68433, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15671,7 +16431,7 @@ Transform:
   m_GameObject: {fileID: 1053369201}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.4939, y: 181.4714, z: 0}
+  m_LocalPosition: {x: -197.4617, y: 187.00851, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15801,7 +16561,7 @@ Transform:
   m_GameObject: {fileID: 1060903459}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -198.3598, y: 181.3392, z: 0}
+  m_LocalPosition: {x: -199.3276, y: 186.87631, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15966,7 +16726,7 @@ Transform:
   m_GameObject: {fileID: 1067338695}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -186.6607, y: 182.429, z: 0}
+  m_LocalPosition: {x: -187.62851, y: 187.96611, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16095,7 +16855,7 @@ Transform:
   m_GameObject: {fileID: 1091351715}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.4877, y: 186.6498, z: 0}
+  m_LocalPosition: {x: -198.4555, y: 192.1869, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16224,7 +16984,7 @@ Transform:
   m_GameObject: {fileID: 1095323867}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -198.4313, y: 190.5717, z: 0}
+  m_LocalPosition: {x: -199.39911, y: 196.10881, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16353,7 +17113,7 @@ Transform:
   m_GameObject: {fileID: 1117641514}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -190.5458, y: 185.1048, z: 0}
+  m_LocalPosition: {x: -191.51361, y: 190.6419, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16482,7 +17242,7 @@ Transform:
   m_GameObject: {fileID: 1117794091}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.5226, y: 185.2662, z: 0}
+  m_LocalPosition: {x: -197.4904, y: 190.80331, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16741,7 +17501,7 @@ Transform:
   m_GameObject: {fileID: 1127215009}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -186.7322, y: 187.7035, z: 0}
+  m_LocalPosition: {x: -187.7, y: 193.24062, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16870,7 +17630,7 @@ Transform:
   m_GameObject: {fileID: 1138613574}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -191.4436, y: 182.4771, z: 0}
+  m_LocalPosition: {x: -192.4114, y: 188.0142, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16982,6 +17742,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1143391087}
   - component: {fileID: 1143391088}
+  - component: {fileID: 1143391089}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (2)
   m_TagString: Untagged
@@ -17064,6 +17825,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1143391089
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143391086}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.9187324}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1151797573
 GameObject:
   m_ObjectHideFlags: 0
@@ -17074,6 +17872,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1151797574}
   - component: {fileID: 1151797575}
+  - component: {fileID: 1151797576}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (4)
   m_TagString: Untagged
@@ -17156,6 +17955,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1151797576
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151797573}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1153059455
 GameObject:
   m_ObjectHideFlags: 0
@@ -17313,7 +18149,7 @@ Transform:
   m_GameObject: {fileID: 1155289858}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -185.7172, y: 181.1657, z: 0}
+  m_LocalPosition: {x: -186.685, y: 186.7028, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17442,7 +18278,7 @@ Transform:
   m_GameObject: {fileID: 1158800637}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -219.4397, y: 166.854, z: 0}
+  m_LocalPosition: {x: -221.78, y: 170.72, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17623,7 +18459,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1214274432
 SpriteRenderer:
   serializedVersion: 3
@@ -17785,7 +18621,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1238365731
 SpriteRenderer:
   serializedVersion: 3
@@ -17995,6 +18831,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1241703614}
   - component: {fileID: 1241703615}
+  - component: {fileID: 1241703616}
   m_Layer: 0
   m_Name: Tree_Emerald_4_0 (7)
   m_TagString: Untagged
@@ -18011,7 +18848,7 @@ Transform:
   m_GameObject: {fileID: 1241703613}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -243.7183, y: 143.7432, z: 0}
+  m_LocalPosition: {x: -198.58, y: 150.64, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18077,6 +18914,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1241703616
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241703613}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.092541754, y: 1.6238323}
+  m_Size: {x: 2.9999993, y: 4.270678}
+  m_Direction: 0
 --- !u!1 &1242671467
 GameObject:
   m_ObjectHideFlags: 0
@@ -18104,7 +18978,7 @@ Transform:
   m_GameObject: {fileID: 1242671467}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -230.1349, y: 117.6124, z: 0}
+  m_LocalPosition: {x: -227.33, y: 117.6124, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18146,7 +19020,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1242671470
 SpriteRenderer:
   serializedVersion: 3
@@ -18234,7 +19108,7 @@ Transform:
   m_GameObject: {fileID: 1248404433}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -258.9674, y: 154.3724, z: 0}
+  m_LocalPosition: {x: -263.1564, y: 155.90652, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18276,7 +19150,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1248404436
 SpriteRenderer:
   serializedVersion: 3
@@ -18364,7 +19238,7 @@ Transform:
   m_GameObject: {fileID: 1258495233}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -185.7927, y: 187.7035, z: 0}
+  m_LocalPosition: {x: -186.7605, y: 193.24062, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18476,6 +19350,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1259412520}
   - component: {fileID: 1259412521}
+  - component: {fileID: 1259412522}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (15)
   m_TagString: Untagged
@@ -18558,6 +19433,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1259412522
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1259412519}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046899553, y: 0.9187019}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1266044314
 GameObject:
   m_ObjectHideFlags: 0
@@ -18715,7 +19627,7 @@ Transform:
   m_GameObject: {fileID: 1273279154}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -190.5857, y: 190.4103, z: 0}
+  m_LocalPosition: {x: -191.5535, y: 195.9474, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18827,6 +19739,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1295565417}
   - component: {fileID: 1295565418}
+  - component: {fileID: 1295565419}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (2)
   m_TagString: Untagged
@@ -18909,6 +19822,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1295565419
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1295565416}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598495}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1297989467
 GameObject:
   m_ObjectHideFlags: 0
@@ -19049,6 +19999,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1298873776}
   - component: {fileID: 1298873777}
+  - component: {fileID: 1298873778}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (16)
   m_TagString: Untagged
@@ -19131,6 +20082,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1298873778
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298873775}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046899553, y: 0.9187324}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1328291778
 GameObject:
   m_ObjectHideFlags: 0
@@ -19288,7 +20276,7 @@ Transform:
   m_GameObject: {fileID: 1328337360}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -190.5887, y: 189.2433, z: 0}
+  m_LocalPosition: {x: -191.5565, y: 194.78041, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19417,7 +20405,7 @@ Transform:
   m_GameObject: {fileID: 1339696401}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -192.4547, y: 186.4523, z: 0}
+  m_LocalPosition: {x: -193.4225, y: 191.98941, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19659,6 +20647,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1354676905}
   - component: {fileID: 1354676906}
+  - component: {fileID: 1354676907}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (2)
   m_TagString: Untagged
@@ -19741,6 +20730,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1354676907
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354676904}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046899553, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1355218811
 GameObject:
   m_ObjectHideFlags: 0
@@ -19751,6 +20777,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1355218812}
   - component: {fileID: 1355218813}
+  - component: {fileID: 1355218814}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (5)
   m_TagString: Untagged
@@ -19833,6 +20860,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1355218814
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355218811}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598648}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1362885299
 GameObject:
   m_ObjectHideFlags: 0
@@ -19860,7 +20924,7 @@ Transform:
   m_GameObject: {fileID: 1362885299}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.4477, y: 184.0029, z: 0}
+  m_LocalPosition: {x: -198.4155, y: 189.54001, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19989,7 +21053,7 @@ Transform:
   m_GameObject: {fileID: 1371571284}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -192.4547, y: 187.7515, z: 0}
+  m_LocalPosition: {x: -193.4225, y: 193.2886, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20160,7 +21224,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1377513382
 SpriteRenderer:
   serializedVersion: 3
@@ -20231,6 +21295,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1390054679}
   - component: {fileID: 1390054680}
+  - component: {fileID: 1390054681}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (5)
   m_TagString: Untagged
@@ -20313,6 +21378,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1390054681
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390054678}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.9187324}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1411153030
 GameObject:
   m_ObjectHideFlags: 0
@@ -20609,7 +21711,7 @@ Transform:
   m_GameObject: {fileID: 1416034537}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -221.9634, y: 159.744, z: 0}
+  m_LocalPosition: {x: -224.63, y: 163.66, z: 0}
   m_LocalScale: {x: 0.90364766, y: 1.6120567, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20649,7 +21751,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0037038475, y: -0.14066386}
+  m_Offset: {x: 0.0037038326, y: 0.18403022}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.2500792}
@@ -20659,7 +21761,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.5727329, y: 1.8022747}
+  m_Size: {x: 0.5727329, y: 1.1528865}
   m_EdgeRadius: 0
 --- !u!212 &1416034540
 SpriteRenderer:
@@ -21008,7 +22110,7 @@ Transform:
   m_GameObject: {fileID: 1444102993}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -198.4313, y: 189.2724, z: 0}
+  m_LocalPosition: {x: -199.39911, y: 194.80951, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21120,6 +22222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1449425879}
   - component: {fileID: 1449425880}
+  - component: {fileID: 1449425881}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (1)
   m_TagString: Untagged
@@ -21202,6 +22305,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1449425881
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449425878}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.9187324}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1450049610
 GameObject:
   m_ObjectHideFlags: 0
@@ -21229,7 +22369,7 @@ Transform:
   m_GameObject: {fileID: 1450049610}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.5624, y: 190.5717, z: 0}
+  m_LocalPosition: {x: -197.5302, y: 196.10881, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21341,6 +22481,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1468657059}
   - component: {fileID: 1468657060}
+  - component: {fileID: 1468657061}
   m_Layer: 0
   m_Name: Tree_Emerald_3_0 (1)
   m_TagString: Untagged
@@ -21423,6 +22564,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1468657061
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1468657058}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.15561877, y: 2.0411491}
+  m_Size: {x: 3.2499998, y: 5.75}
+  m_Direction: 0
 --- !u!1 &1485603348
 GameObject:
   m_ObjectHideFlags: 0
@@ -21450,7 +22628,7 @@ Transform:
   m_GameObject: {fileID: 1485603348}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -184.8663, y: 186.5364, z: 0}
+  m_LocalPosition: {x: -185.8341, y: 192.07352, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21579,7 +22757,7 @@ Transform:
   m_GameObject: {fileID: 1486747522}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.5654, y: 186.746, z: 0}
+  m_LocalPosition: {x: -197.5332, y: 192.28311, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21750,7 +22928,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1500769376
 SpriteRenderer:
   serializedVersion: 3
@@ -21821,6 +22999,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1502656611}
   - component: {fileID: 1502656612}
+  - component: {fileID: 1502656613}
   m_Layer: 0
   m_Name: Tree_Emerald_3_0 (3)
   m_TagString: Untagged
@@ -21903,6 +23082,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1502656613
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502656610}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.15561877, y: 2.0411491}
+  m_Size: {x: 3.2499998, y: 5.75}
+  m_Direction: 0
 --- !u!1 &1537398065
 GameObject:
   m_ObjectHideFlags: 0
@@ -22060,7 +23276,7 @@ Transform:
   m_GameObject: {fileID: 1542135274}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -184.8633, y: 187.7035, z: 0}
+  m_LocalPosition: {x: -185.8311, y: 193.24062, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22189,7 +23405,7 @@ Transform:
   m_GameObject: {fileID: 1563898366}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -259.854, y: 167.6362, z: 0}
+  m_LocalPosition: {x: -264.043, y: 169.17032, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22231,7 +23447,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1563898369
 SpriteRenderer:
   serializedVersion: 3
@@ -22302,6 +23518,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1564788977}
   - component: {fileID: 1564788978}
+  - component: {fileID: 1564788979}
   m_Layer: 0
   m_Name: Tree_Emerald_4_0
   m_TagString: Untagged
@@ -22384,6 +23601,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1564788979
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1564788976}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.092556946, y: 1.8412728}
+  m_Size: {x: 2.9999998, y: 5.8125}
+  m_Direction: 0
 --- !u!1 &1567737174
 GameObject:
   m_ObjectHideFlags: 0
@@ -22412,7 +23666,7 @@ Transform:
   m_GameObject: {fileID: 1567737174}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -258.8746, y: 181.3873, z: 0}
+  m_LocalPosition: {x: -263.38, y: 187.2, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22596,7 +23850,7 @@ Transform:
   m_GameObject: {fileID: 1573157396}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -259.0462, y: 164.3457, z: 0}
+  m_LocalPosition: {x: -263.2352, y: 165.87982, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23078,7 +24332,7 @@ Transform:
   m_GameObject: {fileID: 1616241539}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -198.3915, y: 185.2662, z: 0}
+  m_LocalPosition: {x: -199.3593, y: 190.80331, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23207,7 +24461,7 @@ Transform:
   m_GameObject: {fileID: 1619970554}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -184.8663, y: 189.1952, z: 0}
+  m_LocalPosition: {x: -185.8341, y: 194.73232, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23466,7 +24720,7 @@ Transform:
   m_GameObject: {fileID: 1643413133}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -184.8235, y: 185.0567, z: 0}
+  m_LocalPosition: {x: -185.7913, y: 190.59381, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -120012,6 +121266,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1648107166}
   - component: {fileID: 1648107167}
+  - component: {fileID: 1648107168}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (14)
   m_TagString: Untagged
@@ -120094,6 +121349,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1648107168
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648107165}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.00000011920928, y: 1.2598648}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1648423922
 GameObject:
   m_ObjectHideFlags: 0
@@ -120121,7 +121413,7 @@ Transform:
   m_GameObject: {fileID: 1648423922}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -192.4147, y: 185.1048, z: 0}
+  m_LocalPosition: {x: -193.3825, y: 190.6419, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -120250,7 +121542,7 @@ Transform:
   m_GameObject: {fileID: 1651464271}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -191.5151, y: 190.4103, z: 0}
+  m_LocalPosition: {x: -192.48291, y: 195.9474, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -120421,7 +121713,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1652575093
 SpriteRenderer:
   serializedVersion: 3
@@ -120509,7 +121801,7 @@ Transform:
   m_GameObject: {fileID: 1661574220}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -185.7886, y: 189.099, z: 0}
+  m_LocalPosition: {x: -186.75641, y: 194.63611, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -120680,7 +121972,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1668165380
 SpriteRenderer:
   serializedVersion: 3
@@ -120949,7 +122241,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1680596818
 SpriteRenderer:
   serializedVersion: 3
@@ -121037,7 +122329,7 @@ Transform:
   m_GameObject: {fileID: 1680899339}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -184.7918, y: 182.429, z: 0}
+  m_LocalPosition: {x: -185.7596, y: 187.96611, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -121166,7 +122458,7 @@ Transform:
   m_GameObject: {fileID: 1690377160}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -255.1856, y: 164.412, z: 0}
+  m_LocalPosition: {x: -259.37457, y: 165.94612, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -121208,7 +122500,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1690377163
 SpriteRenderer:
   serializedVersion: 3
@@ -121338,7 +122630,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1692418352
 SpriteRenderer:
   serializedVersion: 3
@@ -121556,7 +122848,7 @@ Transform:
   m_GameObject: {fileID: 1722627825}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -198.3915, y: 183.9669, z: 0}
+  m_LocalPosition: {x: -199.3593, y: 189.50401, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -121727,7 +123019,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1729801136
 SpriteRenderer:
   serializedVersion: 3
@@ -121945,7 +123237,7 @@ Transform:
   m_GameObject: {fileID: 1757585157}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -186.7322, y: 190.3623, z: 0}
+  m_LocalPosition: {x: -187.7, y: 195.89941, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -122057,6 +123349,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1783295201}
   - component: {fileID: 1783295202}
+  - component: {fileID: 1783295203}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (14)
   m_TagString: Untagged
@@ -122139,6 +123432,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1783295203
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783295200}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1811371738
 GameObject:
   m_ObjectHideFlags: 0
@@ -122296,7 +123626,7 @@ Transform:
   m_GameObject: {fileID: 1838987023}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -186.6924, y: 185.0567, z: 0}
+  m_LocalPosition: {x: -187.6602, y: 190.59381, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -122425,7 +123755,7 @@ Transform:
   m_GameObject: {fileID: 1840045727}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -192.4547, y: 190.4103, z: 0}
+  m_LocalPosition: {x: -193.4225, y: 195.9474, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -122554,7 +123884,7 @@ Transform:
   m_GameObject: {fileID: 1859576179}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.5654, y: 189.4049, z: 0}
+  m_LocalPosition: {x: -197.5332, y: 194.94202, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -122666,6 +123996,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1867278343}
   - component: {fileID: 1867278344}
+  - component: {fileID: 1867278345}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (1)
   m_TagString: Untagged
@@ -122748,6 +124079,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1867278345
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1867278342}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598495}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1874823158
 GameObject:
   m_ObjectHideFlags: 0
@@ -123027,6 +124395,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1884123231}
   - component: {fileID: 1884123232}
+  - component: {fileID: 1884123233}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (13)
   m_TagString: Untagged
@@ -123109,6 +124478,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1884123233
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884123230}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.9187324}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1887278253
 GameObject:
   m_ObjectHideFlags: 0
@@ -210959,6 +212365,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1903062532}
   - component: {fileID: 1903062533}
+  - component: {fileID: 1903062534}
   m_Layer: 0
   m_Name: Tree_Emerald_3_0 (4)
   m_TagString: Untagged
@@ -211041,6 +212448,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1903062534
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903062531}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.15561877, y: 2.0411491}
+  m_Size: {x: 3.2499998, y: 5.75}
+  m_Direction: 0
 --- !u!1 &1922976893
 GameObject:
   m_ObjectHideFlags: 0
@@ -211068,7 +212512,7 @@ Transform:
   m_GameObject: {fileID: 1922976893}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -198.4313, y: 187.9129, z: 0}
+  m_LocalPosition: {x: -199.39911, y: 193.45001, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -211197,7 +212641,7 @@ Transform:
   m_GameObject: {fileID: 1925286253}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -254.6921, y: 156.9287, z: 0}
+  m_LocalPosition: {x: -258.8811, y: 158.46281, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -211239,7 +212683,7 @@ CapsuleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 1}
-  m_Direction: 0
+  m_Direction: 1
 --- !u!212 &1925286256
 SpriteRenderer:
   serializedVersion: 3
@@ -211310,6 +212754,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1933939219}
   - component: {fileID: 1933939220}
+  - component: {fileID: 1933939221}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (4)
   m_TagString: Untagged
@@ -211392,6 +212837,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1933939221
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933939218}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598495}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1939258374
 GameObject:
   m_ObjectHideFlags: 0
@@ -211402,6 +212884,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1939258375}
   - component: {fileID: 1939258376}
+  - component: {fileID: 1939258377}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0
   m_TagString: Untagged
@@ -211484,6 +212967,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &1939258377
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939258374}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598343}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &1939715295
 GameObject:
   m_ObjectHideFlags: 0
@@ -211511,7 +213031,7 @@ Transform:
   m_GameObject: {fileID: 1939715295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -192.4147, y: 183.8056, z: 0}
+  m_LocalPosition: {x: -193.3825, y: 189.34271, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -211671,7 +213191,7 @@ Transform:
   m_GameObject: {fileID: 1963852909}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -262.828, y: 154.3061, z: 0}
+  m_LocalPosition: {x: -267.017, y: 155.84023, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -211940,7 +213460,7 @@ Transform:
   m_GameObject: {fileID: 1978476330}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -198.4313, y: 186.6136, z: 0}
+  m_LocalPosition: {x: -199.39911, y: 192.15071, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -212069,7 +213589,7 @@ Transform:
   m_GameObject: {fileID: 1987625618}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -191.4753, y: 185.1048, z: 0}
+  m_LocalPosition: {x: -192.4431, y: 190.6419, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -212198,7 +213718,7 @@ Transform:
   m_GameObject: {fileID: 1989467823}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -198.3598, y: 182.6384, z: 0}
+  m_LocalPosition: {x: -199.3276, y: 188.1755, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -212310,6 +213830,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2004818575}
   - component: {fileID: 2004818576}
+  - component: {fileID: 2004818577}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (10)
   m_TagString: Untagged
@@ -212392,6 +213913,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &2004818577
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2004818574}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598648}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &2016351110
 GameObject:
   m_ObjectHideFlags: 0
@@ -212623,7 +214181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   animator: {fileID: 2016351115}
-  maxHealth: 100
+  maxHealth: 2
 --- !u!1 &2017395347
 GameObject:
   m_ObjectHideFlags: 0
@@ -212685,7 +214243,7 @@ Transform:
   m_GameObject: {fileID: 2020342996}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -263.7147, y: 167.5699, z: 0}
+  m_LocalPosition: {x: -267.9037, y: 169.10402, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -212815,7 +214373,7 @@ Transform:
   m_GameObject: {fileID: 2023536812}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -260.9765, y: 151.2566, z: 0}
+  m_LocalPosition: {x: -265.1655, y: 152.79073, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -212928,6 +214486,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2059621217}
   - component: {fileID: 2059621218}
+  - component: {fileID: 2059621219}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (3)
   m_TagString: Untagged
@@ -213010,6 +214569,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &2059621219
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2059621216}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.9187324}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &2067697227
 GameObject:
   m_ObjectHideFlags: 0
@@ -213037,7 +214633,7 @@ Transform:
   m_GameObject: {fileID: 2067697227}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -191.511, y: 189.1472, z: 0}
+  m_LocalPosition: {x: -192.4788, y: 194.68431, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -213149,6 +214745,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2074877738}
   - component: {fileID: 2074877739}
+  - component: {fileID: 2074877740}
   m_Layer: 0
   m_Name: Tree_Emerald_2_0 (8)
   m_TagString: Untagged
@@ -213231,6 +214828,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &2074877740
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2074877737}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.000030636787, y: 1.2598648}
+  m_Size: {x: 2.8749998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &2081558840
 GameObject:
   m_ObjectHideFlags: 0
@@ -213388,7 +215022,7 @@ Transform:
   m_GameObject: {fileID: 2087796844}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -190.5488, y: 183.9378, z: 0}
+  m_LocalPosition: {x: -191.5166, y: 189.47491, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -213517,7 +215151,7 @@ Transform:
   m_GameObject: {fileID: 2091295640}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.4909, y: 182.6384, z: 0}
+  m_LocalPosition: {x: -197.45871, y: 188.1755, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -213629,6 +215263,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2094738458}
   - component: {fileID: 2094738459}
+  - component: {fileID: 2094738460}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0 (12)
   m_TagString: Untagged
@@ -213711,6 +215346,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &2094738460
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094738457}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046899553, y: 0.9187324}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &2099353610
 GameObject:
   m_ObjectHideFlags: 0
@@ -213721,6 +215393,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2099353611}
   - component: {fileID: 2099353612}
+  - component: {fileID: 2099353613}
   m_Layer: 0
   m_Name: Tree_Emerald_3_0
   m_TagString: Untagged
@@ -213803,6 +215476,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &2099353613
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099353610}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.15561877, y: 2.0411644}
+  m_Size: {x: 3.2499998, y: 5.75}
+  m_Direction: 0
 --- !u!1 &2100169436
 GameObject:
   m_ObjectHideFlags: 0
@@ -213813,6 +215523,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2100169437}
   - component: {fileID: 2100169438}
+  - component: {fileID: 2100169439}
   m_Layer: 0
   m_Name: Tree_Emerald_1_0
   m_TagString: Untagged
@@ -213895,6 +215606,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &2100169439
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100169436}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046914812, y: 0.91871715}
+  m_Size: {x: 3.9999998, y: 3.9375}
+  m_Direction: 0
 --- !u!1 &2101692266
 GameObject:
   m_ObjectHideFlags: 0
@@ -214606,6 +216354,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2135589582}
   - component: {fileID: 2135589583}
+  - component: {fileID: 2135589584}
   m_Layer: 0
   m_Name: Tree_Emerald_4_0 (4)
   m_TagString: Untagged
@@ -214688,6 +216437,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &2135589584
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2135589581}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.09254169, y: 1.8412728}
+  m_Size: {x: 2.9999998, y: 5.8125}
+  m_Direction: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
