@@ -3,7 +3,7 @@ using UnityEngine;
 public class EnemyPathFinder : MonoBehaviour
 {
    [SerializeField] private float moveSpeed = 2f;
-   private Animator myAnimator;
+   [SerializeField] private Animator myAnimator;
    private SpriteRenderer mySpriteRenderer;
    private Rigidbody2D rb;
    private Vector2 moveDir;
@@ -11,7 +11,7 @@ public class EnemyPathFinder : MonoBehaviour
    private void Awake()
    {
        rb = GetComponent<Rigidbody2D>();
-       myAnimator = GetComponent<Animator>();
+     //  myAnimator = GetComponentInChildren<Animator>();
        mySpriteRenderer = GetComponent<SpriteRenderer>();
    }
 

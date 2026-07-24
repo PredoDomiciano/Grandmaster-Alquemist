@@ -3,11 +3,17 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private float speed = 1f;
-    [SerializeField] private Transform attackPoint; // Arraste o seu AttackPoint aqui no Inspector
+    
+    // Mudamos para PUBLIC para que as ferramentas consigam enxergar esse ponto!
+    public Transform attackPoint; 
+
+    // Variáveis de controle de estado (Travas)
+    public bool isDead = false;
+    public bool isAttacking = false;
 
     private PlayerControls playerControls;
     private Vector2 movement;
-    private Vector2 lastMotionVector; // Guarda a última direção que ela olhou
+    private Vector2 lastFacingVector = new Vector2(0, -1);
     private Rigidbody2D rb;
     private Animator myAnimator;
 
@@ -23,18 +29,25 @@ public class Player : MonoBehaviour
         playerControls.Enable();
     }
 
+    private void OnDisable()
+    {
+        playerControls.Disable();
+    }
+
     private void Update()
     {
+        if (isDead) return;
         PlayerInput();
     }
 
     private void FixedUpdate()
     {
+        if (isDead) return;
         Move();
         AdjustPlayerFacingDirection();
     }
 
-   private void PlayerInput()
+    private void PlayerInput()
     {
         movement = playerControls.Player.Move.ReadValue<Vector2>();
 
@@ -42,11 +55,12 @@ public class Player : MonoBehaviour
         myAnimator.SetFloat("moveY", movement.y);
         myAnimator.SetFloat("Speed", movement.sqrMagnitude);
 
-        // SE ela estiver se movendo, salva a direção como a "última direção"
         if (movement.sqrMagnitude > 0.1f)
         {
             myAnimator.SetFloat("lastMoveX", movement.x);
             myAnimator.SetFloat("lastMoveY", movement.y);
+            
+            lastFacingVector = movement.normalized; 
         }
     }
 
@@ -57,26 +71,34 @@ public class Player : MonoBehaviour
 
     private void AdjustPlayerFacingDirection()
     {
-        // Se ela estiver se movendo, ajusta a posição do AttackPoint baseado na direção
-        if (movement.x > 0.1f)
+        if (lastFacingVector.x > 0.1f) 
         {
             transform.localScale = new Vector3(1, 1, 1);
-            if (attackPoint != null) attackPoint.localPosition = new Vector3(0.5f, 0, 0); // Direita
         }
-        else if (movement.x < -0.1f)
+        else if (lastFacingVector.x < -0.1f) 
         {
             transform.localScale = new Vector3(-1, 1, 1);
-            if (attackPoint != null) attackPoint.localPosition = new Vector3(0.5f, 0, 0); // Esquerda (como o scale é -1, ele inverte)
         }
-        
-        // Para cima e para baixo
-        if (movement.y > 0.1f)
+
+        if (attackPoint != null)
         {
-            if (attackPoint != null) attackPoint.localPosition = new Vector3(0, 0.5f, 0); // Cima
+            if (Mathf.Abs(lastFacingVector.x) > Mathf.Abs(lastFacingVector.y))
+            {
+                attackPoint.localPosition = new Vector3(0.5f, 0, 0); 
+            }
+            else 
+            {
+                if (lastFacingVector.y > 0)
+                    attackPoint.localPosition = new Vector3(0, 0.5f, 0); 
+                else
+                    attackPoint.localPosition = new Vector3(0, -0.5f, 0); 
+            }
         }
-        else if (movement.y < -0.1f)
-        {
-            if (attackPoint != null) attackPoint.localPosition = new Vector3(0, -0.5f, 0); // Baixo
-        }
+    }
+
+    // Deixamos isso aqui porque vai servir para destravar espada, picareta, machado, etc.
+    public void ResetAttackState()
+    {
+        isAttacking = false; 
     }
 }

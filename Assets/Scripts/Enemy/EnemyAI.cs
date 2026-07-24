@@ -8,6 +8,8 @@ public class EnemyAI : MonoBehaviour
     
     [SerializeField] private float attackRange = 1.2f;
     private Transform playerTransform;
+    private Collider2D myCollider;
+    private Collider2D playerCollider;
     private Animator myAnimator;
     private EnemyPathFinder enemyPathFinding;
     private bool isAttacking = false;
@@ -16,13 +18,15 @@ public class EnemyAI : MonoBehaviour
     {
         enemyPathFinding = GetComponent<EnemyPathFinder>();
         myAnimator = GetComponent<Animator>();
+        myCollider = GetComponent<Collider2D>(); // Pega o colisor do inimigo
         state = State.Roaming;
         
-        // Procura a Player
+        // Acha a Player e o colisor dela
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
         {
             playerTransform = playerObj.transform;
+            playerCollider = playerObj.GetComponent<Collider2D>();
         }
     }
 
@@ -33,10 +37,11 @@ public class EnemyAI : MonoBehaviour
 
     private void Update()
     {
-        // Se não achou a player, não faz nada no Update
-        if (playerTransform == null) return;
+        // Trava de segurança caso falte alguma referência
+        if (playerTransform == null || playerCollider == null || myCollider == null) return;
 
-        float distanceToPlayer = Vector2.Distance(transform.position, playerTransform.position);
+        // Calcula a distância usando o centro geométrico dos colisores (a "barriga")
+        float distanceToPlayer = Vector2.Distance(myCollider.bounds.center, playerCollider.bounds.center);
 
         // Se chegou perto e não está atacando, muda para o estado de ataque
         if (distanceToPlayer <= attackRange && !isAttacking)
@@ -67,14 +72,19 @@ public class EnemyAI : MonoBehaviour
         
         myAnimator.SetTrigger("Attack");
 
-        yield return new WaitForSeconds(0.4f); // Tempo até o dano acertar a player
+        yield return new WaitForSeconds(0.4f); // Tempo até a animação de ataque atingir o alvo
 
-        if (playerTransform != null && Vector2.Distance(transform.position, playerTransform.position) <= attackRange + 0.2f)
+        // Verifica a distância novamente na hora de dar o dano (usando o centro)
+        if (playerTransform != null && myCollider != null && playerCollider != null)
         {
-            PlayerHealth playerHealth = playerTransform.GetComponent<PlayerHealth>();
-            if (playerHealth != null)
+            float checkDistance = Vector2.Distance(myCollider.bounds.center, playerCollider.bounds.center);
+            if (checkDistance <= attackRange + 0.2f)
             {
-                playerHealth.TakeDamage(10);
+                PlayerHealth playerHealth = playerTransform.GetComponent<PlayerHealth>();
+                if (playerHealth != null)
+                {
+                    playerHealth.TakeDamage(10);
+                }
             }
         }
 
