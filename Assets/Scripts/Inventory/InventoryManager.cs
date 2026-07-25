@@ -1,41 +1,46 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System; // Necessário para usar Actions (Eventos)
+using System;
 
 public class InventoryManager : MonoBehaviour
 {
     [Header("Configurações")]
-    public int maxSlots = 20; // Tamanho máximo da mochila
+    public int maxSlots = 9;
 
     [Header("Dados do Inventário")]
     public List<InventorySlot> slots = new List<InventorySlot>();
 
-    // --- A LINHA MÁGICA PARA O SEU AMIGO ---
-    // Esse evento dispara sozinho sempre que um item entra ou sai.
-    // O código de UI do seu amigo vai se "inscrever" aqui.
     public event Action OnInventoryChanged;
+
+    void Start()
+    {
+        // Garante que a lista cria os 9 espaços vazios logo na abertura
+        if (slots.Count == 0)
+        {
+            for (int i = 0; i < maxSlots; i++)
+            {
+                slots.Add(new InventorySlot(null, 0));
+            }
+        }
+    }
 
     public bool AddItem(ItemData itemToAdd, int amountToAdd)
     {
-        // 1. Se o item empilha, procura um slot que já tenha ele e não esteja cheio
         if (itemToAdd.isStackable)
         {
             foreach (InventorySlot slot in slots)
             {
                 if (slot.item == itemToAdd && slot.amount < itemToAdd.maxStack)
                 {
-                    // Calcula quanto espaço sobra neste slot
                     int spaceLeft = itemToAdd.maxStack - slot.amount;
-
                     if (amountToAdd <= spaceLeft)
                     {
                         slot.AddAmount(amountToAdd);
-                        OnInventoryChanged?.Invoke(); // Grita: "UI, atualize a tela!"
+                        OnInventoryChanged?.Invoke();
                         return true;
                     }
                     else
                     {
-                        // Enche o slot atual e continua procurando espaço para o resto
                         slot.AddAmount(spaceLeft);
                         amountToAdd -= spaceLeft;
                     }
@@ -43,16 +48,18 @@ public class InventoryManager : MonoBehaviour
             }
         }
 
-        // 2. Se sobrou item (ou não empilha), cria um NOVO slot se tiver espaço na mochila
-        if (slots.Count < maxSlots && amountToAdd > 0)
+        foreach (InventorySlot slot in slots)
         {
-            slots.Add(new InventorySlot(itemToAdd, amountToAdd));
-            OnInventoryChanged?.Invoke(); // Grita: "UI, atualize a tela!"
-            return true;
+            if (slot.item == null && amountToAdd > 0)
+            {
+                slot.item = itemToAdd;
+                slot.amount = amountToAdd;
+                OnInventoryChanged?.Invoke();
+                return true;
+            }
         }
 
-        // Inventário cheio
-        Debug.Log("Inventário cheio! Não foi possível pegar o item.");
+        Debug.Log("Inventário cheio!");
         return false;
     }
 }
