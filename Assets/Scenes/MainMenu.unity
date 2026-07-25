@@ -1698,7 +1698,7 @@ MonoBehaviour:
   sliderMusica: {fileID: 1582129976}
   sliderAmbiente: {fileID: 1005319557}
   imagemBackground: {fileID: 286016266}
-  arteMenuPrincipal: {fileID: 3268768941151584653, guid: ae29ecec3673bb94a9ca5c7830702f0b, type: 3}
+  arteMenuPrincipal: {fileID: 5924203526870291887, guid: 65f3597fb923b3a48a967c08d43d2f4d, type: 3}
   arteMenuOpcoes: {fileID: 6853256870327422139, guid: fe317a83586aedd4abc349ddb7ac12bb, type: 3}
   arteMenuCreditos: {fileID: 6853256870327422139, guid: fe317a83586aedd4abc349ddb7ac12bb, type: 3}
   manchaSelect: {fileID: 263685071}
