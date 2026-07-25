@@ -3,13 +3,15 @@ using System.Collections.Generic;
 
 public class PlayerPickaxe : MonoBehaviour
 {
-    private Player player; // Referência ao script principal para acessar as travas e o attackPoint
+    private Player player; 
     private Animator myAnimator;
     private PlayerControls playerControls;
 
+    [Header("Configurações da Picareta")]
+    public Vector2 boxSize = new Vector2(0.8f, 1.2f); // Tamanho base (Retângulo em pé)
+
     private void Awake()
     {
-        // Pega os componentes que já estão no mesmo objeto da Player
         player = GetComponent<Player>();
         myAnimator = GetComponent<Animator>();
         playerControls = new PlayerControls();
@@ -29,22 +31,37 @@ public class PlayerPickaxe : MonoBehaviour
 
     private void MineInput(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
-        // Verifica as travas LÁ NO SCRIPT PRINCIPAL
         if (player.isDead || player.isAttacking) 
         {
             return; 
         }
 
-        player.isAttacking = true; // Tranca o cadeado no script principal
+        player.isAttacking = true; 
         myAnimator.SetTrigger("UsePickaxe");
     }
 
-    // A Animação no Unity vai continuar chamando essa função normalmente, 
-    // pois o script está no mesmo objeto do Animator!
+    // --- LÓGICA DO RETÂNGULO ---
+    // Essa função vira o retângulo dependendo de onde o attackPoint está
+    private Vector2 GetAdjustedBoxSize()
+    {
+        // Se o attackPoint está nos lados (posição X não é zero)
+        if (Mathf.Abs(player.attackPoint.localPosition.x) > 0.1f)
+        {
+            // Inverte os valores: a altura vira largura, deitando a caixa para frente!
+            return new Vector2(boxSize.y, boxSize.x);
+        }
+        
+        // Se estiver olhando para cima ou para baixo, mantém em pé
+        return boxSize;
+    }
+
     public void UsePickaxeHit()
     {
-        // Puxa a posição do attackPoint lá do script principal
-        Collider2D[] hitObjects = Physics2D.OverlapCircleAll(player.attackPoint.position, 1f);
+        // Pega o tamanho já girado corretamente
+        Vector2 finalBoxSize = GetAdjustedBoxSize();
+
+        // Usa o tamanho ajustado para bater
+        Collider2D[] hitObjects = Physics2D.OverlapBoxAll(player.attackPoint.position, finalBoxSize, 0f);
         
         List<Stone> pedrasAcertadas = new List<Stone>();
 
@@ -61,5 +78,26 @@ public class PlayerPickaxe : MonoBehaviour
                 }
             }
         }
+    }
+
+    // --- DESENHO DO HITBOX ---
+    private void OnDrawGizmosSelected()
+    {
+        // Garante que o editor ache o script do Player mesmo com o jogo parado
+        Player p = player;
+        if (p == null) p = GetComponent<Player>();
+        
+        if (p == null || p.attackPoint == null) return;
+
+        Gizmos.color = Color.cyan;
+
+        // Desenha a caixa usando a mesma lógica para virar de lado no Editor!
+        Vector2 drawBoxSize = boxSize;
+        if (Mathf.Abs(p.attackPoint.localPosition.x) > 0.1f)
+        {
+            drawBoxSize = new Vector2(boxSize.y, boxSize.x);
+        }
+
+        Gizmos.DrawWireCube(p.attackPoint.position, drawBoxSize);
     }
 }
