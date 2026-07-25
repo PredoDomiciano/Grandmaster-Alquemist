@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class TreeObject : MonoBehaviour
 {
-    // O SerializeField deixa você digitar a vida da árvore lá no Inspector!
     [SerializeField] private int durability = 5; 
+    
+    // 1. Variável para guardar o Prefab da madeira
+    [SerializeField] private GameObject dropItemPrefab; 
 
     public void TakeHit(int damage)
     {
         durability -= damage;
         Debug.Log("Árvore atingida! Durabilidade: " + durability);
-
-        // Se você tiver uma animação da árvore tremendo ou folhas caindo, o gatilho iria aqui!
 
         if (durability <= 0)
         {
@@ -22,8 +22,12 @@ public class TreeObject : MonoBehaviour
     {
         Debug.Log("Árvore destruída!");
         
-        // No futuro, aqui vai o código para spawnar o item de madeira no chão
+        // 2. A LINHA MÁGICA: Cria o item na exata posição em que a árvore está, sem rotação
+        if (dropItemPrefab != null)
+        {
+            Instantiate(dropItemPrefab, transform.position, Quaternion.identity);
+        }
         
-        Destroy(gameObject); // Destrói a árvore da cena
+        Destroy(gameObject); 
     }
 }

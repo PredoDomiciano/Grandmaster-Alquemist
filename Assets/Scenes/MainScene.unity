@@ -296,6 +296,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &19876650
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -708,6 +709,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &65520362
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -851,6 +853,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &69717101
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -994,6 +997,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &74950305
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1397,6 +1401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &95573373
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1930,6 +1935,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &109840591
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2073,6 +2079,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &129772007
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2346,6 +2353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &129892232
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2619,6 +2627,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &142550370
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3282,6 +3291,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &174840979
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3457,6 +3467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &194063778
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3860,6 +3871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &223811363
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4402,6 +4414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &265090039
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -5074,6 +5087,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &346986799
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -5477,6 +5491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &380051341
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -5620,6 +5635,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &404808205
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -6682,6 +6698,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &452396062
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -7085,6 +7102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &463344034
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -7358,6 +7376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &501406345
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -7501,6 +7520,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeObject
   durability: 5
+  dropItemPrefab: {fileID: 3372771521378777012, guid: 0b3353552e3791c41a2da76fffeffd32, type: 3}
 --- !u!70 &521871195
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -8188,6 +8208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeObject
   durability: 5
+  dropItemPrefab: {fileID: 3372771521378777012, guid: 0b3353552e3791c41a2da76fffeffd32, type: 3}
 --- !u!70 &585526048
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -8471,6 +8492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &599835047
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -8614,6 +8636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &600683972
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -9017,6 +9040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &645654601
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -9680,6 +9704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &693060396
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -9823,6 +9848,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &702487327
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -10451,6 +10477,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &726489202
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -10594,6 +10621,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &736640145
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -10997,6 +11025,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &764151978
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -11140,6 +11169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &778980822
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -11283,6 +11313,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &797198316
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -11523,11 +11554,13 @@ GameObject:
   - component: {fileID: 801659781}
   - component: {fileID: 801659780}
   - component: {fileID: 801659779}
-  - component: {fileID: 801659778}
   - component: {fileID: 801659777}
   - component: {fileID: 801659784}
   - component: {fileID: 801659785}
   - component: {fileID: 801659786}
+  - component: {fileID: 801659787}
+  - component: {fileID: 801659788}
+  - component: {fileID: 801659789}
   m_Layer: 0
   m_Name: MCFem
   m_TagString: Player
@@ -11544,7 +11577,7 @@ Transform:
   m_GameObject: {fileID: 801659775}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 153.21, y: 266.23, z: 0}
+  m_LocalPosition: {x: 153.21, y: 242.29, z: 0}
   m_LocalScale: {x: 0.67357105, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11565,25 +11598,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   animator: {fileID: 801659782}
   maxHealth: 100
---- !u!114 &801659778
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 801659775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8bbff4f15810402499634ac4b0056f45, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
-  animator: {fileID: 801659782}
-  attackPoint: {fileID: 1580982515}
-  attackRange: 0.7
-  enemyLayers:
-    serializedVersion: 2
-    m_Bits: 1024
-  attackDamage: 40
 --- !u!70 &801659779
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -11758,6 +11772,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f967ef225ce7134eb66ca2d5cebc568, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPickaxe
+  boxSize: {x: 0.4, y: 1.5}
 --- !u!114 &801659785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11805,6 +11820,68 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7087c6a105243143a405edd0e6a6505, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAxe
+--- !u!114 &801659787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801659775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bbff4f15810402499634ac4b0056f45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
+  animator: {fileID: 801659782}
+  attackPoint: {fileID: 1580982515}
+  attackRange: 0.5
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  attackDamage: 40
+--- !u!114 &801659788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801659775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd383f74666fc844bb76be8d13d3321c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWateringCan
+  groundTilemap: {fileID: 2016680842}
+  dirtTiles:
+  - {fileID: 11400000, guid: 8da910e1e36331648ac4415ca9bbb39f, type: 2}
+  - {fileID: 11400000, guid: f3a00d2f86e8dd44798f1c287e001a33, type: 2}
+  - {fileID: 11400000, guid: 152c435e86164aa4eae20ff12d763bfe, type: 2}
+  - {fileID: 11400000, guid: 4ad03e16acb6ea04c8f9a7e6a01b7506, type: 2}
+  - {fileID: 11400000, guid: 0192fb3c20ab59c46a746c85ccbe6423, type: 2}
+  - {fileID: 11400000, guid: b71cc4dbc5e5b15498ea6cef69e63ebd, type: 2}
+  - {fileID: 11400000, guid: 16b6fc342fecd5941935089613be6fc3, type: 2}
+  wateredDirtTiles:
+  - {fileID: 11400000, guid: 31e8bdfe6782afe4fae33b40ea6e86c5, type: 2}
+  - {fileID: 11400000, guid: 1024d55fc1842114288ebd4d163c8c71, type: 2}
+  - {fileID: 11400000, guid: 4a33b0ff4d38ddd42a52f12797f4383d, type: 2}
+  - {fileID: 11400000, guid: f470260f0faf9dd4b86ca8433412baf8, type: 2}
+  - {fileID: 11400000, guid: 19c46d2e70a330d46860f99216edc23c, type: 2}
+  - {fileID: 11400000, guid: 817f009d6897c7c45b0c0ce1da81f195, type: 2}
+  - {fileID: 11400000, guid: 63d63f3b5de0bbd4abc76c8980fff17f, type: 2}
+--- !u!114 &801659789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801659775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e51f6c2aee5e6484b981c64971bf5a59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
+  maxSlots: 20
+  slots: []
 --- !u!1 &807510749
 GameObject:
   m_ObjectHideFlags: 0
@@ -11852,6 +11929,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeObject
   durability: 5
+  dropItemPrefab: {fileID: 3372771521378777012, guid: 0b3353552e3791c41a2da76fffeffd32, type: 3}
 --- !u!70 &807510752
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -11996,6 +12074,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &816576274
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -12269,6 +12348,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &825066724
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -12542,6 +12622,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &827892838
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -12815,6 +12896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &833380138
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -13088,6 +13170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &860823838
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -13361,6 +13444,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &871085720
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -14033,6 +14117,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &892752141
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -14406,6 +14491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &907014661
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -14688,6 +14774,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &919990296
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -14831,6 +14918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &926830136
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -14974,6 +15062,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &927179552
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -15377,6 +15466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &930531580
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -15780,6 +15870,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &960579909
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -16767,6 +16858,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &996578560
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -17049,6 +17141,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1026996504
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -17943,6 +18036,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1084958465
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -18745,6 +18839,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1165522785
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -19018,6 +19113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1172671814
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -19161,6 +19257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1187559989
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -19304,6 +19401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1195564148
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -19586,6 +19684,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1222487900
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -19729,6 +19828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1229422840
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -20141,6 +20241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1245233287
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -20640,6 +20741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1275629991
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -20922,6 +21024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1277794781
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -21195,6 +21298,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1296996792
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -21468,6 +21572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1325649103
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -22482,6 +22587,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1387089903
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -22625,6 +22731,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1391065514
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -22768,6 +22875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1391139812
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -23171,6 +23279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1432572462
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -23574,6 +23683,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1456424392
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -23717,6 +23827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1459698856
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -23990,6 +24101,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1471707180
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -24133,6 +24245,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1488890017
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -24276,6 +24389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1491452836
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -24419,6 +24533,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1495889843
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -24607,6 +24722,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1499935657
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -24750,6 +24866,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1508806914
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -25120,6 +25237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeObject
   durability: 5
+  dropItemPrefab: {fileID: 3372771521378777012, guid: 0b3353552e3791c41a2da76fffeffd32, type: 3}
 --- !u!1 &1520227522
 GameObject:
   m_ObjectHideFlags: 0
@@ -25167,6 +25285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1520227525
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -25532,6 +25651,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1535684285
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -25986,6 +26106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1576174451
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -26107,7 +26228,7 @@ Transform:
   m_GameObject: {fileID: 1580982514}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.74, y: -0.5, z: 0}
+  m_LocalPosition: {x: 0.74, y: -0.1, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26160,6 +26281,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1603788419
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -26303,6 +26425,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1620648669
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -26576,6 +26699,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1634567267
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -26719,6 +26843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1636365383
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -26862,6 +26987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1643071213
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -27780,6 +27906,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1701387655
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -28192,6 +28319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1709994715
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -28465,6 +28593,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1730611911
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -28747,6 +28876,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1745885404
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -29020,6 +29150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1762937768
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -29553,6 +29684,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1796547557
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -29696,6 +29828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1814856078
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -29969,6 +30102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1816547771
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -31597,6 +31731,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &1980502934
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -128469,6 +128604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeObject
   durability: 5
+  dropItemPrefab: {fileID: 3372771521378777012, guid: 0b3353552e3791c41a2da76fffeffd32, type: 3}
 --- !u!70 &2029870506
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -131300,6 +131436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &2054784105
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -131703,6 +131840,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &2073792520
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -131976,6 +132114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &2088921660
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -132379,6 +132518,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &2116181803
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -132652,6 +132792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
   durability: 3
+  dropItemPrefab: {fileID: 3515778967546991906, guid: 71ca3131a146bf24f845c455e5cda087, type: 3}
 --- !u!58 &2131910050
 CircleCollider2D:
   m_ObjectHideFlags: 0
