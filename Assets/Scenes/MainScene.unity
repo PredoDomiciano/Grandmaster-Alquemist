@@ -9977,10 +9977,11 @@ Transform:
   m_GameObject: {fileID: 706217856}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.27, y: 29.34, z: 0}
+  m_LocalPosition: {x: -7.27, y: 29.489, z: 0}
   m_LocalScale: {x: 0.7149678, y: 1.2029377, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 815204718}
   m_Father: {fileID: 183347810}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &706217858
@@ -10023,7 +10024,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 640f1c42860cfe24aa50674f88e3086a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  attackRange: 2
+  attackBoxSize: {x: 0.8, y: 1.2}
+  attackPoint: {fileID: 815204718}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 2048
 --- !u!70 &706217861
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -10058,8 +10063,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.014352445, y: -0.02975174}
-  m_Size: {x: 1.2350785, y: 2.021558}
+  m_Offset: {x: 0.014352445, y: 0.00022832288}
+  m_Size: {x: 1.2350785, y: 1.5333657}
   m_Direction: 0
 --- !u!50 &706217862
 Rigidbody2D:
@@ -11561,7 +11566,7 @@ GameObject:
   - component: {fileID: 801659787}
   - component: {fileID: 801659788}
   - component: {fileID: 801659789}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: MCFem
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -11578,7 +11583,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 153.21, y: 242.29, z: 0}
-  m_LocalScale: {x: 0.67357105, y: 1.2029377, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1580982515}
@@ -11837,7 +11842,7 @@ MonoBehaviour:
   attackRange: 0.5
   enemyLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   attackDamage: 40
 --- !u!114 &801659788
 MonoBehaviour:
@@ -12027,6 +12032,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &815204717
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 815204718}
+  m_Layer: 0
+  m_Name: AttackPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &815204718
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815204717}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.003, y: -0.561, z: 0}
+  m_LocalScale: {x: 1.3986644, y: 0.83129823, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 706217857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &816576271
 GameObject:
   m_ObjectHideFlags: 0
@@ -26212,7 +26248,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1580982515}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: AttackPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -21,6 +21,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void ComecarAtaque()
     {
+        Debug.Log("Ataque iniciado!");
         animator.SetTrigger("Attack");
     }
 
