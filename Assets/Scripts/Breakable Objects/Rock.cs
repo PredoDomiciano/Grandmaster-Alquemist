@@ -2,14 +2,15 @@ using UnityEngine;
 
 public class Stone : MonoBehaviour
 {
-    [SerializeField] private int durability = 3; // Quantos hits a pedra aguenta
+    [SerializeField] private int durability = 3; 
+    
+    // 1. Variável para guardar o Prefab do minério/pedra quebrada
+    [SerializeField] private GameObject dropItemPrefab; 
 
     public void TakeHit(int damage)
     {
         durability -= damage;
         Debug.Log("Pedra atingida! Durabilidade: " + durability);
-
-        // Se você tiver uma animação da pedra tremendo ou soltando faísca, o gatilho iria aqui!
 
         if (durability <= 0)
         {
@@ -21,8 +22,12 @@ public class Stone : MonoBehaviour
     {
         Debug.Log("Pedra destruída!");
         
-        // No futuro, aqui vai o código para spawnar o item de pedra/minério no chão
+        // 2. A LINHA MÁGICA: Cria o item na exata posição em que a pedra está
+        if (dropItemPrefab != null)
+        {
+            Instantiate(dropItemPrefab, transform.position, Quaternion.identity);
+        }
         
-        Destroy(gameObject); // Destrói a pedra da cena
+        Destroy(gameObject); 
     }
 }
