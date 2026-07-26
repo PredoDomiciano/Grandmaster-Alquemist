@@ -10,6 +10,7 @@ public class MenuController : MonoBehaviour
 {
     [Header("Configuração de Cena")]
     [SerializeField] private string nomeCenaJogo = "NomeDaSenaDoSeuJogo";
+    [SerializeField] private string nomeCenaMenuPrincipal = "MainMenu"; // Nome exato da cena do Menu Principal
 
     [Header("Telas do Menu")]
     [SerializeField] private GameObject painelPrincipal;
@@ -38,20 +39,22 @@ public class MenuController : MonoBehaviour
     [SerializeField] private GameObject botaoJogar;
     [SerializeField] private GameObject botaoAudio; 
     [SerializeField] private GameObject botaoVoltarCreditos; 
+    [SerializeField] private GameObject botaoVoltarOpcoes; 
     [SerializeField] private Vector3 ajusteMancha = new Vector3(0f, 0f, 0f);
 
     [Header("Elementos de Seleção (Seta das Opções)")]
-    [SerializeField] private RectTransform setaSelect; // NOVO: A sua Seta
-    [SerializeField] private Vector3 ajusteSeta = new Vector3(-100f, 0f, 0f); // Ajuste para a seta ficar à esquerda do texto
+    [SerializeField] private RectTransform setaSelect; 
+    [SerializeField] private Vector3 ajusteSeta = new Vector3(-100f, 0f, 0f); 
 
     [Header("Cores dos Textos")]
     [SerializeField] private Color corTextoNormal = Color.black;
     [SerializeField] private Color corTextoSelecionado = Color.white;
-    [SerializeField] private Color corTextoSetaSelecionado = new Color(0.6f, 0.2f, 0.2f); // Cor avermelhada da sua print
+    [SerializeField] private Color corTextoSetaSelecionado = new Color(0.6f, 0.2f, 0.2f); 
 
     private GameObject ultimoBotaoSelecionado;
-    private GameObject ultimoSliderSelecionado; // NOVO: Controla qual slider estava selecionado
+    private GameObject ultimoSliderSelecionado; 
     private Vector2 ultimaPosicaoMouse; 
+    private bool estaEmJogo = false;
 
     // Botões que usam a MANCHA
     private List<string> botoesComMancha = new List<string> 
@@ -68,19 +71,46 @@ public class MenuController : MonoBehaviour
 
     private void Start()
     {
-        if (painelPrincipal != null) painelPrincipal.SetActive(true);
-        if (painelOpcoes != null) painelOpcoes.SetActive(false);
-        if (painelCreditos != null) painelCreditos.SetActive(false);
-        DesligarTodasAsAbas();
-        
-        if (imagemBackground != null && arteMenuPrincipal != null)
+        // Se houver mais de uma cena aberta OU se não houver PainelPrincipal (estamos no gameplay)
+        if (SceneManager.sceneCount > 1 || painelPrincipal == null)
         {
-            imagemBackground.sprite = arteMenuPrincipal;
-        }
+            estaEmJogo = true;
+            
+            if (painelPrincipal != null) painelPrincipal.SetActive(false);
+            if (painelOpcoes != null) painelOpcoes.SetActive(true);
+            if (painelCreditos != null) painelCreditos.SetActive(false);
+            
+            if (botaoVoltarOpcoes != null)
+            {
+                TextMeshProUGUI textoBotao = botaoVoltarOpcoes.GetComponentInChildren<TextMeshProUGUI>();
+                if (textoBotao != null) textoBotao.text = "Sair";
+            }
 
-        if (EventSystem.current != null && botaoJogar != null)
+            if (imagemBackground != null && arteMenuOpcoes != null)
+            {
+                imagemBackground.sprite = arteMenuOpcoes;
+            }
+
+            SelecionouAudio(); 
+        }
+        else
         {
-            EventSystem.current.SetSelectedGameObject(botaoJogar);
+            estaEmJogo = false;
+            
+            if (painelPrincipal != null) painelPrincipal.SetActive(true);
+            if (painelOpcoes != null) painelOpcoes.SetActive(false);
+            if (painelCreditos != null) painelCreditos.SetActive(false);
+            DesligarTodasAsAbas();
+            
+            if (imagemBackground != null && arteMenuPrincipal != null)
+            {
+                imagemBackground.sprite = arteMenuPrincipal;
+            }
+
+            if (EventSystem.current != null && botaoJogar != null)
+            {
+                EventSystem.current.SetSelectedGameObject(botaoJogar);
+            }
         }
     }
 
@@ -90,7 +120,6 @@ public class MenuController : MonoBehaviour
 
         Vector2 posicaoMouseAtual = Mouse.current.position.ReadValue();
         
-        // Lógica para detectar se o mouse se moveu sobre algo
         if (posicaoMouseAtual != ultimaPosicaoMouse)
         {
             var pointerData = new PointerEventData(EventSystem.current) { position = posicaoMouseAtual };
@@ -101,7 +130,6 @@ public class MenuController : MonoBehaviour
             {
                 GameObject objetoEncontrado = null;
                 
-                // Verifica se é botão ou slider
                 if (res.gameObject.GetComponent<Selectable>() != null)
                 {
                     objetoEncontrado = res.gameObject;
@@ -122,7 +150,7 @@ public class MenuController : MonoBehaviour
 
         GameObject objetoSelecionado = EventSystem.current.currentSelectedGameObject;
 
-        // 1. LÓGICA DA MANCHA (Menu Principal e Lateral)
+        // 1. LÓGICA DA MANCHA
         if (objetoSelecionado != null && botoesComMancha.Contains(objetoSelecionado.name))
         {
             if (manchaSelect != null && !manchaSelect.gameObject.activeSelf) manchaSelect.gameObject.SetActive(true);
@@ -145,7 +173,7 @@ public class MenuController : MonoBehaviour
             }
         }
 
-        // 2. LÓGICA DA SETA E NEGRITO (Barras de Opções)
+        // 2. LÓGICA DA SETA E NEGRITO
         if (objetoSelecionado != null && itensComSeta.Contains(objetoSelecionado.name))
         {
             if (setaSelect != null && !setaSelect.gameObject.activeSelf) setaSelect.gameObject.SetActive(true);
@@ -154,7 +182,7 @@ public class MenuController : MonoBehaviour
             if (ultimoSliderSelecionado != objetoSelecionado)
             {
                 if (ultimoSliderSelecionado != null) DestacarTexto(ultimoSliderSelecionado, false);
-                DestacarTexto(objetoSelecionado, true); // Liga o negrito e a cor avermelhada
+                DestacarTexto(objetoSelecionado, true);
                 ultimoSliderSelecionado = objetoSelecionado;
             }
         }
@@ -163,7 +191,7 @@ public class MenuController : MonoBehaviour
             if (setaSelect != null && setaSelect.gameObject.activeSelf) setaSelect.gameObject.SetActive(false);
             if (ultimoSliderSelecionado != null)
             {
-                DestacarTexto(ultimoSliderSelecionado, false); // Desliga o negrito
+                DestacarTexto(ultimoSliderSelecionado, false);
                 ultimoSliderSelecionado = null;
             }
         }
@@ -175,7 +203,6 @@ public class MenuController : MonoBehaviour
         if (texto != null) texto.color = cor;
     }
 
-    // NOVO: Função para deixar o texto do Slider em negrito
     private void DestacarTexto(GameObject objeto, bool destacar)
     {
         TextMeshProUGUI texto = objeto.GetComponentInChildren<TextMeshProUGUI>();
@@ -184,17 +211,42 @@ public class MenuController : MonoBehaviour
             if (destacar)
             {
                 texto.fontStyle = FontStyles.Bold;
-                texto.color = corTextoSetaSelecionado; // Usa a cor avermelhada que você mostrou na print
+                texto.color = corTextoSetaSelecionado;
             }
             else
             {
                 texto.fontStyle = FontStyles.Normal;
-                texto.color = corTextoNormal; // Volta para a cor padrão
+                texto.color = corTextoNormal;
             }
         }
     }
 
-    // --- FUNÇÕES DO MENU PRINCIPAL ---
+    // --- FUNÇÕES DE NAVEGAÇÃO ---
+
+    public void FecharOpcoes()
+    {
+        if (estaEmJogo)
+        {
+            Time.timeScale = 1f; // Descongela o tempo do jogo
+            SceneManager.LoadScene(nomeCenaMenuPrincipal); // Volta para a tela inicial
+        }
+        else
+        {
+            painelOpcoes.SetActive(false);
+            painelPrincipal.SetActive(true);
+            DesligarTodasAsAbas();
+
+            if (imagemBackground != null && arteMenuPrincipal != null)
+            {
+                imagemBackground.sprite = arteMenuPrincipal;
+            }
+
+            if (EventSystem.current != null && botaoJogar != null)
+            {
+                EventSystem.current.SetSelectedGameObject(botaoJogar);
+            }
+        }
+    }
 
     public void SelecionouJogar()
     {
@@ -216,23 +268,6 @@ public class MenuController : MonoBehaviour
         if (EventSystem.current != null && botaoAudio != null)
         {
             EventSystem.current.SetSelectedGameObject(botaoAudio);
-        }
-    }
-
-    public void FecharOpcoes()
-    {
-        painelOpcoes.SetActive(false);
-        painelPrincipal.SetActive(true);
-        DesligarTodasAsAbas();
-
-        if (imagemBackground != null && arteMenuPrincipal != null)
-        {
-            imagemBackground.sprite = arteMenuPrincipal;
-        }
-
-        if (EventSystem.current != null && botaoJogar != null)
-        {
-            EventSystem.current.SetSelectedGameObject(botaoJogar);
         }
     }
 
@@ -270,7 +305,7 @@ public class MenuController : MonoBehaviour
 
     public void SelecionouSair()
     {
-        Debug.Log("Fechando o jogo...");
+        Debug.Log("Fechando a aplicação...");
         Application.Quit();
     }
 
