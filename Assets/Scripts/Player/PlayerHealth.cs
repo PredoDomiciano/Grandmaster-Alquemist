@@ -3,17 +3,25 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     public Animator animator;
+
+    [Header("Configurações de Vida")]
     public int maxHealth = 100;
     private int currentHealth;
     
     // O "cadeado" para impedir que morra duas vezes
     private bool isDead = false; 
 
+    [Header("Configurações de Estamina (Energia)")]
+    public int maxStamina = 270; // 270 é o valor inicial do Stardew Valley!
+    public int currentStamina;
+
     private void Start()
     {
         currentHealth = maxHealth;
+        currentStamina = maxStamina;
     }
 
+    // Função para tomar dano de monstros
     public void TakeDamage(int damage)
     {
         GetComponent<Player>().isAttacking = false;
@@ -32,18 +40,53 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    // --------------------------------------------------------
+    // SISTEMA DE ESTAMINA (TIPO STARDEW VALLEY)
+    // --------------------------------------------------------
+
+    /// <summary>
+    /// Gasta estamina ao usar ferramentas. Retorna TRUE se conseguiu usar, FALSE se está exausto.
+    /// </summary>
+    public bool UseToolStamina(int amount)
+    {
+        if (currentStamina >= amount)
+        {
+            currentStamina -= amount;
+            Debug.Log($"Ferramenta usada. Gastou {amount} de energia. Energia restante: {currentStamina}");
+            return true; 
+        }
+        else
+        {
+            Debug.Log("Personagem está exausto! Vá dormir ou coma algo.");
+            // Aqui você pode tocar a animação do personagem suando/cansado
+            return false; 
+        }
+    }
+
+    /// <summary>
+    /// Chama essa função quando o personagem for dormir na cama para passar o dia.
+    /// </summary>
+    public void SleepAndStartNewDay()
+    {
+        currentStamina = maxStamina;
+        // Se quiser que a vida recupere ao dormir também, descomente a linha abaixo:
+        // currentHealth = maxHealth; 
+
+        Debug.Log("Um novo dia começou! Energia totalmente restaurada.");
+    }
+
+    // --------------------------------------------------------
+    
     private void Die()
     {
-        isDead = true; // Tranca o cadeado! A partir de agora, ela não toma mais dano.
+        isDead = true; 
         
         Debug.Log("Player morreu!");
         animator.SetTrigger("Death");
         
-        // Desativa os controles para ela não andar morta
         if (GetComponent<Player>() != null)
             GetComponent<Player>().enabled = false;
             
-        // Desativa a física e o colisor para o inimigo parar de enxergar ela e parar de bater
         if (GetComponent<Rigidbody2D>() != null)
             GetComponent<Rigidbody2D>().simulated = false;
             
