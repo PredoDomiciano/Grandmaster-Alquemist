@@ -6,6 +6,7 @@ public class PauseMenuController : MonoBehaviour
     [Header("Painel de Pause/Opções")]
     [SerializeField] private GameObject painelOpcoes; // Arraste o PainelOpcoes aqui
 
+    public bool IsPauseOpen => isPauseOpen;
     private bool isPauseOpen = false;
 
     void Update()
@@ -29,10 +30,30 @@ public class PauseMenuController : MonoBehaviour
         if (isPauseOpen)
         {
             Time.timeScale = 0f; // Congela o jogo
+            
+            // Desativa os controles de movimento do jogador
+            Player player = FindFirstObjectByType<Player>();
+            if (player != null) player.DesativarControles();
         }
         else
         {
-            Time.timeScale = 1f; // Retoma o jogo
+            FecharPause();
         }
+    }
+
+    public void FecharPause()
+    {
+        isPauseOpen = false;
+
+        if (painelOpcoes != null)
+        {
+            painelOpcoes.SetActive(false);
+        }
+
+        Time.timeScale = 1f; // Retoma o jogo
+
+        // Reativa os controles do jogador
+        Player player = FindFirstObjectByType<Player>();
+        if (player != null) player.AtivarControles();
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System; // Necessário para a Action (Eventos da HUD)
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -7,28 +8,40 @@ public class PlayerHealth : MonoBehaviour
     [Header("Configurações de Vida")]
     public int maxHealth = 100;
     private int currentHealth;
-    
-    // O "cadeado" para impedir que morra duas vezes
     private bool isDead = false; 
 
     [Header("Configurações de Estamina (Energia)")]
-    public int maxStamina = 270; // 270 é o valor inicial do Stardew Valley!
+    public int maxStamina = 270; 
     public int currentStamina;
+
+    // EVENTO: Avisa o script da HUD para atualizar as barras sempre que os valores mudarem
+    public event Action OnHealthOrStaminaChanged;
 
     private void Start()
     {
         currentHealth = maxHealth;
         currentStamina = maxStamina;
+        
+        // Atualiza a HUD assim que o jogo começa
+        OnHealthOrStaminaChanged?.Invoke();
     }
 
-    // Função para tomar dano de monstros
+    // --- SISTEMA DE VIDA ---
+
     public void TakeDamage(int damage)
     {
-        GetComponent<Player>().isAttacking = false;
         if (isDead) return;
 
+        if (GetComponent<Player>() != null)
+            GetComponent<Player>().isAttacking = false;
+
         currentHealth -= damage;
+        if (currentHealth < 0) currentHealth = 0;
+
         Debug.Log("Player tomou dano! Vida restante: " + currentHealth);
+
+        // AVISADOR DA HUD: manda atualizar a barra de vida
+        OnHealthOrStaminaChanged?.Invoke();
 
         if (currentHealth <= 0)
         {
@@ -36,53 +49,84 @@ public class PlayerHealth : MonoBehaviour
         }
         else
         {
-            animator.SetTrigger("Hurt");
+            if (animator != null) animator.SetTrigger("Hurt");
         }
     }
 
-    // --------------------------------------------------------
-    // SISTEMA DE ESTAMINA (TIPO STARDEW VALLEY)
-    // --------------------------------------------------------
+    public void Heal(int amount)
+    {
+        if (isDead) return;
 
-    /// <summary>
-    /// Gasta estamina ao usar ferramentas. Retorna TRUE se conseguiu usar, FALSE se está exausto.
-    /// </summary>
+        currentHealth += amount;
+        if (currentHealth > maxHealth) currentHealth = maxHealth;
+
+        // AVISADOR DA HUD: manda atualizar a barra de vida ao curar
+        OnHealthOrStaminaChanged?.Invoke();
+    }
+
+    // --- SISTEMA DE ESTAMINA ---
+
     public bool UseToolStamina(int amount)
     {
         if (currentStamina >= amount)
         {
             currentStamina -= amount;
-            Debug.Log($"Ferramenta usada. Gastou {amount} de energia. Energia restante: {currentStamina}");
+            
+            // AVISADOR DA HUD: manda atualizar a barra de estamina ao gastar
+            OnHealthOrStaminaChanged?.Invoke();
+            
             return true; 
         }
         else
         {
-            Debug.Log("Personagem está exausto! Vá dormir ou coma algo.");
-            // Aqui você pode tocar a animação do personagem suando/cansado
+            Debug.Log("Personagem está exausto!");
             return false; 
         }
     }
 
-    /// <summary>
-    /// Chama essa função quando o personagem for dormir na cama para passar o dia.
-    /// </summary>
+    public void RestoreStamina(int amount)
+    {
+        currentStamina += amount;
+        if (currentStamina > maxStamina) currentStamina = maxStamina;
+
+        // AVISADOR DA HUD: manda atualizar a barra de estamina ao comer/descansar
+        OnHealthOrStaminaChanged?.Invoke();
+    }
+
     public void SleepAndStartNewDay()
     {
         currentStamina = maxStamina;
-        // Se quiser que a vida recupere ao dormir também, descomente a linha abaixo:
-        // currentHealth = maxHealth; 
+        currentHealth = maxHealth;
 
-        Debug.Log("Um novo dia começou! Energia totalmente restaurada.");
+        // AVISADOR DA HUD
+        OnHealthOrStaminaChanged?.Invoke();
+
+        Debug.Log("Novo dia! Energia e vida restauradas.");
     }
 
-    // --------------------------------------------------------
-    
+    // --- FUNÇÕES QUE A HUD USA PARA LER AS PORCENTAGENS DA BARRA ---
+
+    public float GetHealthNormalized()
+    {
+        return (float)currentHealth / maxHealth;
+    }
+
+    public float GetStaminaNormalized()
+    {
+        return (float)currentStamina / maxStamina;
+    }
+
+    public int GetCurrentHealth() => currentHealth;
+    public int GetCurrentStamina() => currentStamina;
+
+    // --- MORTE ---
+
     private void Die()
     {
         isDead = true; 
         
         Debug.Log("Player morreu!");
-        animator.SetTrigger("Death");
+        if (animator != null) animator.SetTrigger("Death");
         
         if (GetComponent<Player>() != null)
             GetComponent<Player>().enabled = false;

@@ -1,5 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem; // <-- Precisamos importar a biblioteca do Novo Input System
+using UnityEngine.InputSystem; // Importa a biblioteca do Novo Input System
+using UnityEngine.EventSystems; // Necessário para detectar se o mouse está sobre a UI
 
 public class PlayerCombat : MonoBehaviour
 {
@@ -12,7 +13,13 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
-        // Verifica se o mouse está conectado e se o botão esquerdo foi clicado neste frame
+        // 1. Se o tempo estiver congelado (Menu de Pause aberto), NÃO ataca
+        if (Time.timeScale == 0f) return;
+
+        // 2. Se o mouse estiver em cima de QUALQUER elemento de UI (Botoes/Inventário), NÃO ataca
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+
+        // 3. Verifica o clique do mouse no jogo
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             ComecarAtaque();
@@ -39,6 +46,7 @@ public class PlayerCombat : MonoBehaviour
             }
         }
     }
+
     private void OnDrawGizmosSelected()
     {
         if (attackPoint == null) return;
