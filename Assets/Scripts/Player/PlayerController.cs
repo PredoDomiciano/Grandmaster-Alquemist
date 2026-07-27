@@ -4,7 +4,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private float speed = 1f;
     
-    // Mudamos para PUBLIC para que as ferramentas consigam enxergar esse ponto!
+    // Ponto onde as ferramentas/ataques saem
     public Transform attackPoint; 
 
     // Variáveis de controle de estado (Travas)
@@ -96,9 +96,20 @@ public class Player : MonoBehaviour
         }
     }
 
-    // Deixamos isso aqui porque vai servir para destravar espada, picareta, machado, etc.
     public void ResetAttackState()
     {
         isAttacking = false; 
+    }
+
+    // --- MÉTODOS PARA MENUS E PAUSE USAREM ---
+
+    public void DesativarControles()
+    {
+        playerControls.Disable();
+    }
+
+    public void AtivarControles()
+    {
+        playerControls.Enable();
     }
 }

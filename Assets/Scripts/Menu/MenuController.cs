@@ -60,7 +60,7 @@ public class MenuController : MonoBehaviour
     private List<string> botoesComMancha = new List<string> 
     { 
         "Jogar", "Opcoes", "Creditos", "Sair", 
-        "Audio", "Video", "Controles", "Linguagem", "Voltar" 
+        "Audio", "Video", "Controles", "Linguagem", "Voltar", "TelaInicial" 
     };
 
     // Sliders que usam a SETA e o NEGRITO
@@ -79,12 +79,6 @@ public class MenuController : MonoBehaviour
             if (painelPrincipal != null) painelPrincipal.SetActive(false);
             if (painelOpcoes != null) painelOpcoes.SetActive(true);
             if (painelCreditos != null) painelCreditos.SetActive(false);
-            
-            if (botaoVoltarOpcoes != null)
-            {
-                TextMeshProUGUI textoBotao = botaoVoltarOpcoes.GetComponentInChildren<TextMeshProUGUI>();
-                if (textoBotao != null) textoBotao.text = "Sair";
-            }
 
             if (imagemBackground != null && arteMenuOpcoes != null)
             {
@@ -223,17 +217,19 @@ public class MenuController : MonoBehaviour
 
     // --- FUNÇÕES DE NAVEGAÇÃO ---
 
+    // Ação do Botão "Voltar" (Fecha o pause e volta para o jogo)
     public void FecharOpcoes()
     {
-        if (estaEmJogo)
+        PauseMenuController pauseController = FindFirstObjectByType<PauseMenuController>();
+        if (pauseController != null)
         {
-            Time.timeScale = 1f; // Descongela o tempo do jogo
-            SceneManager.LoadScene(nomeCenaMenuPrincipal); // Volta para a tela inicial
+            pauseController.FecharPause();
         }
         else
         {
-            painelOpcoes.SetActive(false);
-            painelPrincipal.SetActive(true);
+            // Se estiver no Menu Principal
+            if (painelOpcoes != null) painelOpcoes.SetActive(false);
+            if (painelPrincipal != null) painelPrincipal.SetActive(true);
             DesligarTodasAsAbas();
 
             if (imagemBackground != null && arteMenuPrincipal != null)
@@ -248,6 +244,13 @@ public class MenuController : MonoBehaviour
         }
     }
 
+    // Ação do Botão "TelaInicial" (Volta para o Menu Principal)
+    public void VoltarParaTelaInicial()
+    {
+        Time.timeScale = 1f; // Descongela o tempo ao mudar de cena
+        SceneManager.LoadScene(nomeCenaMenuPrincipal);
+    }
+
     public void SelecionouJogar()
     {
         SceneManager.LoadScene(nomeCenaJogo);
@@ -255,8 +258,8 @@ public class MenuController : MonoBehaviour
 
     public void SelecionouOpcoes()
     {
-        painelPrincipal.SetActive(false);
-        painelOpcoes.SetActive(true);
+        if (painelPrincipal != null) painelPrincipal.SetActive(false);
+        if (painelOpcoes != null) painelOpcoes.SetActive(true);
 
         if (imagemBackground != null && arteMenuOpcoes != null)
         {
@@ -273,8 +276,8 @@ public class MenuController : MonoBehaviour
 
     public void SelecionouCreditos()
     {
-        painelPrincipal.SetActive(false);
-        painelCreditos.SetActive(true);
+        if (painelPrincipal != null) painelPrincipal.SetActive(false);
+        if (painelCreditos != null) painelCreditos.SetActive(true);
 
         if (imagemBackground != null && arteMenuCreditos != null)
         {
@@ -289,8 +292,8 @@ public class MenuController : MonoBehaviour
 
     public void FecharCreditos()
     {
-        painelCreditos.SetActive(false);
-        painelPrincipal.SetActive(true);
+        if (painelCreditos != null) painelCreditos.SetActive(false);
+        if (painelPrincipal != null) painelPrincipal.SetActive(true);
 
         if (imagemBackground != null && arteMenuPrincipal != null)
         {
