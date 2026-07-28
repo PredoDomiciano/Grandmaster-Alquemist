@@ -143,12 +143,12 @@ TextureImporter:
       name: MCF Die Down_0
       rect:
         serializedVersion: 2
-        x: 17
-        y: 2
-        width: 22
-        height: 36
+        x: 0
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -165,12 +165,12 @@ TextureImporter:
       name: MCF Die Down_1
       rect:
         serializedVersion: 2
-        x: 73
-        y: 3
-        width: 22
-        height: 36
+        x: 56
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -187,12 +187,12 @@ TextureImporter:
       name: MCF Die Down_2
       rect:
         serializedVersion: 2
-        x: 129
-        y: 3
-        width: 22
-        height: 36
+        x: 112
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -209,12 +209,12 @@ TextureImporter:
       name: MCF Die Down_3
       rect:
         serializedVersion: 2
-        x: 185
-        y: 3
-        width: 22
-        height: 36
+        x: 168
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -231,12 +231,12 @@ TextureImporter:
       name: MCF Die Down_4
       rect:
         serializedVersion: 2
-        x: 241
-        y: 3
-        width: 22
-        height: 36
+        x: 224
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -253,12 +253,12 @@ TextureImporter:
       name: MCF Die Down_5
       rect:
         serializedVersion: 2
-        x: 297
-        y: 2
-        width: 22
-        height: 34
+        x: 280
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -275,12 +275,12 @@ TextureImporter:
       name: MCF Die Down_6
       rect:
         serializedVersion: 2
-        x: 353
-        y: 2
-        width: 22
-        height: 30
+        x: 336
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -297,12 +297,12 @@ TextureImporter:
       name: MCF Die Down_7
       rect:
         serializedVersion: 2
-        x: 408
-        y: 2
-        width: 24
-        height: 26
+        x: 392
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -319,12 +319,12 @@ TextureImporter:
       name: MCF Die Down_8
       rect:
         serializedVersion: 2
-        x: 464
-        y: 2
-        width: 24
-        height: 23
+        x: 448
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -341,12 +341,12 @@ TextureImporter:
       name: MCF Die Down_9
       rect:
         serializedVersion: 2
-        x: 520
-        y: 1
-        width: 24
-        height: 20
+        x: 504
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -363,7 +363,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: cc58964ceb9659d4a81792234b256e01
     internalID: 0
     vertices: []
     indices: 
@@ -371,7 +371,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":10.0,"y":1.0},"gridSpriteSize":{"x":56.0,"y":46.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       MCF Die Down_0: -8190991146977730025
       MCF Die Down_1: 1905764348610593070

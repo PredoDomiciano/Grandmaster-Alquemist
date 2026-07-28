@@ -143,12 +143,12 @@ TextureImporter:
       name: MCF Die Left_0
       rect:
         serializedVersion: 2
-        x: 19
-        y: 2
-        width: 22
-        height: 36
+        x: 0
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -165,12 +165,12 @@ TextureImporter:
       name: MCF Die Left_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 3
-        width: 23
-        height: 36
+        x: 56
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -187,12 +187,12 @@ TextureImporter:
       name: MCF Die Left_2
       rect:
         serializedVersion: 2
-        x: 132
-        y: 3
-        width: 23
-        height: 36
+        x: 112
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -209,12 +209,12 @@ TextureImporter:
       name: MCF Die Left_3
       rect:
         serializedVersion: 2
-        x: 188
-        y: 3
-        width: 23
-        height: 36
+        x: 168
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -231,12 +231,12 @@ TextureImporter:
       name: MCF Die Left_4
       rect:
         serializedVersion: 2
-        x: 244
-        y: 3
-        width: 23
-        height: 36
+        x: 224
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -253,12 +253,12 @@ TextureImporter:
       name: MCF Die Left_5
       rect:
         serializedVersion: 2
-        x: 297
-        y: 2
-        width: 23
-        height: 35
+        x: 280
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -275,12 +275,12 @@ TextureImporter:
       name: MCF Die Left_6
       rect:
         serializedVersion: 2
-        x: 347
-        y: 2
-        width: 26
-        height: 32
+        x: 336
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -297,12 +297,12 @@ TextureImporter:
       name: MCF Die Left_7
       rect:
         serializedVersion: 2
-        x: 399
-        y: 2
-        width: 29
-        height: 29
+        x: 392
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -319,12 +319,12 @@ TextureImporter:
       name: MCF Die Left_8
       rect:
         serializedVersion: 2
-        x: 452
-        y: 2
-        width: 32
-        height: 22
+        x: 448
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -341,12 +341,12 @@ TextureImporter:
       name: MCF Die Left_9
       rect:
         serializedVersion: 2
-        x: 507
-        y: 2
-        width: 35
-        height: 17
+        x: 504
+        y: 0
+        width: 56
+        height: 46
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -363,7 +363,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c12e1c48f5c0f7247b7bda48ec481013
     internalID: 0
     vertices: []
     indices: 
@@ -371,7 +371,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":10.0,"y":1.0},"gridSpriteSize":{"x":56.0,"y":46.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       MCF Die Left_0: -6446011757932836440
       MCF Die Left_1: 786233146123160592
