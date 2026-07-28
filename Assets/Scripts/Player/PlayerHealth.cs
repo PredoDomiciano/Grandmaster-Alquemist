@@ -1,5 +1,7 @@
 using UnityEngine;
 using System; // Necessário para a Action (Eventos da HUD)
+using System.Collections;
+using UnityEngine.SceneManagement; // Necessário para carregar a cena da fazenda
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -13,6 +15,11 @@ public class PlayerHealth : MonoBehaviour
     [Header("Configurações de Estamina (Energia)")]
     public int maxStamina = 270; 
     public int currentStamina;
+
+    [Header("Configurações de Morte / Desmaio")]
+    [SerializeField] private GameObject painelDesmaio; // Arraste o PainelDesmaio da HUD aqui!
+    [SerializeField] private string nomeCenaFazenda = "FazendaPrincipal"; // Nome EXATO da sua cena principal
+    [SerializeField] private float tempoEsperaDesmaio = 3f; // Tempo do texto na tela em segundos
 
     // EVENTO: Avisa o script da HUD para atualizar as barras sempre que os valores mudarem
     public event Action OnHealthOrStaminaChanged;
@@ -119,22 +126,49 @@ public class PlayerHealth : MonoBehaviour
     public int GetCurrentHealth() => currentHealth;
     public int GetCurrentStamina() => currentStamina;
 
-    // --- MORTE ---
+    // --- MORTE / DESMAIO ---
 
     private void Die()
     {
+        if (isDead) return;
         isDead = true; 
         
-        Debug.Log("Player morreu!");
-        if (animator != null) animator.SetTrigger("Death");
+        Debug.Log("Player desmaiou!");
         
+        // Desativa ações e físicas do Player
         if (GetComponent<Player>() != null)
-            GetComponent<Player>().enabled = false;
+        {
+            GetComponent<Player>().isDead = true; // Seta a trava de movimento do seu script Player
+            GetComponent<Player>().DesativarControles(); // Desativa o Input System
+        }
             
         if (GetComponent<Rigidbody2D>() != null)
-            GetComponent<Rigidbody2D>().simulated = false;
+            GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero; // Para o movimento imediatamente
             
-        if (GetComponent<Collider2D>() != null)
-            GetComponent<Collider2D>().enabled = false;
+        if (animator != null) animator.SetTrigger("Death");
+
+        // Inicia a sequência de desmaio e troca de cena
+        StartCoroutine(RotinaRenascer());
+    }
+
+    private IEnumerator RotinaRenascer()
+    {
+        // 1. Liga o texto de desmaio na tela
+        if (painelDesmaio != null)
+        {
+            painelDesmaio.SetActive(true);
+        }
+
+        // 2. Espera os segundos configurados (ex: 3s)
+        yield return new WaitForSeconds(tempoEsperaDesmaio);
+
+        // 3. Avanca o relogio para 06:00 do dia seguinte no TimeManager
+        if (TimeManager.Instance != null)
+        {
+            TimeManager.Instance.PassarParaProximoDia();
+        }
+
+        // 4. Carrega a cena da fazenda principal
+        SceneManager.LoadScene(nomeCenaFazenda);
     }
 }

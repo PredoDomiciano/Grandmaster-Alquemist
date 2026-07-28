@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal; // Necessário para controlar a Light 2D
 using System;
 
 public class TimeManager : MonoBehaviour
@@ -6,17 +7,22 @@ public class TimeManager : MonoBehaviour
     // O Singleton: Permite que qualquer outro script ache o relógio facilmente!
     public static TimeManager Instance; 
 
+    [Header("Configurações de Luz 2D")]
+    [SerializeField] private Light2D luzGlobal;
+    [SerializeField] private Gradient corDoDia; // Gradiente de cores de 00:00 a 23:59
+
     [Header("Configurações de Tempo")]
-    public float realSecondsPerGameMinute = 1f; // 1 segundo real = 1 minuto no jogo
+    [Tooltip("Quanto tempo em segundos da vida real leva para passar 1 MINUTO no jogo")]
+    public float realSecondsPerGameMinute = 0.5f; // Ex: 0.5s = 1 min no jogo (dia dura 12 min reais)
 
     [Header("Relógio Atual")]
     public int minute = 0;
-    public int hour = 6; // O jogo geralmente começa às 6 da manhã
+    public int hour = 6; // O jogo começa às 06:00 da manhã
     public int day = 1;
 
     private float timer = 0f;
 
-    // --- OS EVENTOS (Gritos) ---
+    // --- OS EVENTOS (Avisos) ---
     public event Action OnMinuteChanged;
     public event Action OnHourChanged;
     public event Action OnDayChanged;
@@ -27,7 +33,7 @@ public class TimeManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            // DontDestroyOnLoad(gameObject); // Descomente isso no futuro se quiser que o relógio não morra ao trocar de cena
+            // DontDestroyOnLoad(gameObject); // Descomente se for usar troca de cenas
         }
         else
         {
@@ -35,17 +41,21 @@ public class TimeManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        // Atualiza a cor da luz assim que o jogo inicia
+        AtualizarLuz();
+    }
+
     private void Update()
     {
-        // O Time.deltaTime conta os segundos reais que se passaram
         timer += Time.deltaTime;
 
-        // Quando o timer bater o nosso limite (1 segundo)...
         if (timer >= realSecondsPerGameMinute)
         {
-            timer -= realSecondsPerGameMinute; // Reseta o timer, descontando o tempo usado
-            minute++; // Aumenta 1 minuto no jogo
-            OnMinuteChanged?.Invoke(); // Avisa a quem estiver ouvindo (ex: a UI do relógio)
+            timer -= realSecondsPerGameMinute;
+            minute++;
+            OnMinuteChanged?.Invoke();
 
             // Lógica de virada de hora
             if (minute >= 60)
@@ -62,6 +72,40 @@ public class TimeManager : MonoBehaviour
                     OnDayChanged?.Invoke();
                 }
             }
+
+            // Atualiza a iluminação a cada minuto que passa
+            AtualizarLuz();
         }
+    }
+
+    /// <summary>
+    /// Transiciona suavemente a cor da iluminação global com base na hora e minuto atuais
+    /// </summary>
+    private void AtualizarLuz()
+    {
+        if (luzGlobal == null || corDoDia == null) return;
+
+        // Converte a hora e minuto em uma porcentagem de 0 a 1 (00:00 = 0.0, 12:00 = 0.5, 23:59 = 1.0)
+        float tempoTotalEmMinutos = (hour * 60f) + minute;
+        float porcentagemDoDia = tempoTotalEmMinutos / 1440f; // 1440 é o total de minutos em 24h (24 * 60)
+
+        // Aplica a cor do gradiente na luz 2D
+        luzGlobal.color = corDoDia.Evaluate(porcentagemDoDia);
+    }
+
+    /// <summary>
+    /// Chama esta função quando o jogador dorme para avançar para as 06:00 do dia seguinte
+    /// </summary>
+    public void PassarParaProximoDia()
+    {
+        day++;
+        hour = 6;
+        minute = 0;
+        timer = 0f;
+
+        AtualizarLuz();
+
+        OnHourChanged?.Invoke();
+        OnDayChanged?.Invoke();
     }
 }

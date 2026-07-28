@@ -12260,6 +12260,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5640183774630150941, guid: 75c04a8d3997a0e4ca7bb4a1a127ee4d, type: 3}
   m_PrefabInstance: {fileID: 550071832}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &560960756 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 895833849992653845, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+  m_PrefabInstance: {fileID: 5447633653586170062}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &565652290
 GameObject:
   m_ObjectHideFlags: 0
@@ -63275,6 +63280,14 @@ PrefabInstance:
     - target: {fileID: 3707540745061182603, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: m_Name
       value: MCFem
+      objectReference: {fileID: 0}
+    - target: {fileID: 9025603174514166172, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+      propertyPath: painelDesmaio
+      value: 
+      objectReference: {fileID: 560960756}
+    - target: {fileID: 9025603174514166172, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+      propertyPath: nomeCenaFazenda
+      value: MainFarm
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
