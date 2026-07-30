@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a7fdf571461d62479352981c6fa3684, type: 3}
+  m_Name: Crop_Ginseng
+  m_EditorClassIdentifier: Assembly-CSharp::CropData
+  cropName: Nova Planta
+  seedItem: {fileID: 11400000, guid: a6b12595e3e2e224bbd0feca454c02f3, type: 2}
+  harvestedItem: {fileID: 11400000, guid: 5e063fe6cdd4ad1469d3dfa1bb70ca2c, type: 2}
+  seedSprite: {fileID: -7253174434215253356, guid: 238a4e0b37e6e774198611bed437b1e7, type: 3}
+  youngSprite: {fileID: -651786330387247143, guid: 238a4e0b37e6e774198611bed437b1e7, type: 3}
+  matureSprite: {fileID: 6888318573142411696, guid: 238a4e0b37e6e774198611bed437b1e7, type: 3}
+  wateredDaysToYoung: 1
+  wateredDaysToMature: 3
+  minimumHarvestAmount: 1
+  maximumHarvestAmount: 2

@@ -234,6 +234,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: MCF Hoe Down_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 480
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e6d05410806b00459635a6ef7469ba7
+      internalID: 1625013646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -255,6 +277,7 @@ TextureImporter:
       MCF Hoe Down_2: 3028067576766667330
       MCF Hoe Down_3: -6279228115389856137
       MCF Hoe Down_4: 9182608970933747918
+      MCF Hoe Down_5: 1625013646
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

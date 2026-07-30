@@ -1,64 +1,62 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class PlayerPickaxe : MonoBehaviour
 {
-    private Player player; 
+    [Header("Área compartilhada")]
+    [SerializeField] private PlayerActionArea actionArea;
 
-    [Header("Configurações da Picareta")]
-    public Vector2 boxSize = new Vector2(0.8f, 1.2f); 
+    [Header("Alvos")]
+    [SerializeField] private LayerMask stoneLayers;
 
     private void Awake()
     {
-        player = GetComponent<Player>();
+        ResolveReferences();
     }
 
-    private Vector2 GetAdjustedBoxSize()
-    {
-        if (Mathf.Abs(player.attackPoint.localPosition.x) > 0.1f)
-        {
-            return new Vector2(boxSize.y, boxSize.x);
-        }
-        return boxSize;
-    }
-
+    // Animation Event no frame exato do impacto.
     public void UsePickaxeHit()
     {
-        Vector2 finalBoxSize = GetAdjustedBoxSize();
-        Collider2D[] hitObjects = Physics2D.OverlapBoxAll(player.attackPoint.position, finalBoxSize, 0f);
-        
-        List<Stone> pedrasAcertadas = new List<Stone>();
-
-        foreach (Collider2D obj in hitObjects)
+        if (!ResolveReferences())
         {
-            if (obj.CompareTag("Stone"))
+            return;
+        }
+
+        Collider2D[] hits =
+            actionArea.GetToolHits(stoneLayers);
+
+        HashSet<Stone> damagedStones =
+            new HashSet<Stone>();
+
+        foreach (Collider2D hit in hits)
+        {
+            Stone stone =
+                hit.GetComponentInParent<Stone>();
+
+            if (stone != null && damagedStones.Add(stone))
             {
-                Stone stone = obj.GetComponent<Stone>();
-                
-                if (stone != null && !pedrasAcertadas.Contains(stone))
-                {
-                    stone.TakeHit(1); 
-                    pedrasAcertadas.Add(stone); 
-                }
+                stone.TakeHit(1);
             }
         }
     }
 
-    private void OnDrawGizmosSelected()
+    private bool ResolveReferences()
     {
-        Player p = player;
-        if (p == null) p = GetComponent<Player>();
-        
-        if (p == null || p.attackPoint == null) return;
-
-        Gizmos.color = Color.cyan;
-        Vector2 drawBoxSize = boxSize;
-        
-        if (Mathf.Abs(p.attackPoint.localPosition.x) > 0.1f)
+        if (actionArea == null)
         {
-            drawBoxSize = new Vector2(boxSize.y, boxSize.x);
+            actionArea = GetComponent<PlayerActionArea>();
         }
 
-        Gizmos.DrawWireCube(p.attackPoint.position, drawBoxSize);
+        if (actionArea != null)
+        {
+            return true;
+        }
+
+        Debug.LogWarning(
+            "PlayerPickaxe: PlayerActionArea não configurado.",
+            gameObject
+        );
+
+        return false;
     }
 }

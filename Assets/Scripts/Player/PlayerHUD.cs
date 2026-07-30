@@ -1,79 +1,110 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class PlayerHUD : MonoBehaviour
 {
-    [Header("Referência do Jogador")]
+    [Header("Jogador")]
     [SerializeField] private PlayerHealth playerHealth;
 
-    [Header("Barras da HUD (UI Slider)")]
-    [SerializeField] private Slider sliderVida;
-    [SerializeField] private Slider sliderEstamina;
+    [Header("Barras")]
+    [SerializeField] private Slider healthSlider;
+    [SerializeField] private Slider staminaSlider;
+    [SerializeField] private Slider qiSlider;
+    [SerializeField] private Slider toxicitySlider;
 
-    [Header("Textos Opcionais (TMPro)")]
-    [SerializeField] private TextMeshProUGUI textoVida;
-    [SerializeField] private TextMeshProUGUI textoEstamina;
+    [Header("Textos opcionais")]
+    [SerializeField] private TextMeshProUGUI healthText;
+    [SerializeField] private TextMeshProUGUI staminaText;
+    [SerializeField] private TextMeshProUGUI qiText;
+    [SerializeField] private TextMeshProUGUI toxicityText;
 
-    private void OnEnable()
-    {
-        IncreverEvento();
-    }
-
-    private void OnDisable()
-    {
-        if (playerHealth != null)
-        {
-            playerHealth.OnHealthOrStaminaChanged -= AtualizarHUD;
-        }
-    }
-
-    private void Start()
+    private void Awake()
     {
         if (playerHealth == null)
         {
             playerHealth = FindFirstObjectByType<PlayerHealth>();
-            IncreverEvento();
         }
-
-        AtualizarHUD();
     }
 
-    private void IncreverEvento()
+    private void OnEnable()
+    {
+        Subscribe();
+        UpdateHUD();
+    }
+
+    private void OnDisable()
+    {
+        Unsubscribe();
+    }
+
+    private void Subscribe()
+    {
+        if (playerHealth == null)
+        {
+            return;
+        }
+
+        playerHealth.OnVitalsChanged -= UpdateHUD;
+        playerHealth.OnVitalsChanged += UpdateHUD;
+    }
+
+    private void Unsubscribe()
     {
         if (playerHealth != null)
         {
-            // Remove antes de adicionar para evitar duplicar a chamada do evento
-            playerHealth.OnHealthOrStaminaChanged -= AtualizarHUD;
-            playerHealth.OnHealthOrStaminaChanged += AtualizarHUD;
+            playerHealth.OnVitalsChanged -= UpdateHUD;
         }
     }
 
-    public void AtualizarHUD()
+    public void UpdateHUD()
     {
-        if (playerHealth == null) return;
-
-        // Atualiza a barra de Vida (valor entre 0 e 1)
-        if (sliderVida != null)
+        if (playerHealth == null)
         {
-            sliderVida.value = playerHealth.GetHealthNormalized();
+            return;
         }
 
-        // Atualiza a barra de Estamina (valor entre 0 e 1)
-        if (sliderEstamina != null)
+        if (healthSlider != null)
         {
-            sliderEstamina.value = playerHealth.GetStaminaNormalized();
+            healthSlider.value = playerHealth.GetHealthNormalized();
         }
 
-        // Atualiza os textos numerados (caso existam no Inspector)
-        if (textoVida != null)
+        if (staminaSlider != null)
         {
-            textoVida.text = $"{playerHealth.GetCurrentHealth()} / {playerHealth.maxHealth}";
+            staminaSlider.value = playerHealth.GetStaminaNormalized();
         }
 
-        if (textoEstamina != null)
+        if (qiSlider != null)
         {
-            textoEstamina.text = $"{playerHealth.GetCurrentStamina()} / {playerHealth.maxStamina}";
+            qiSlider.value = playerHealth.GetQiNormalized();
+        }
+
+        if (toxicitySlider != null)
+        {
+            toxicitySlider.value = playerHealth.Toxicity / 100f;
+        }
+
+        if (healthText != null)
+        {
+            healthText.text =
+                $"{playerHealth.CurrentHealth} / {playerHealth.MaxHealth}";
+        }
+
+        if (staminaText != null)
+        {
+            staminaText.text =
+                $"{playerHealth.CurrentStamina} / {playerHealth.MaxStamina}";
+        }
+
+        if (qiText != null)
+        {
+            qiText.text =
+                $"{playerHealth.CurrentQi} / {playerHealth.MaxQi}";
+        }
+
+        if (toxicityText != null)
+        {
+            toxicityText.text = $"{playerHealth.Toxicity:0}%";
         }
     }
 }

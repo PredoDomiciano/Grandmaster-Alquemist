@@ -1,174 +1,297 @@
-using UnityEngine;
-using System; // Necessário para a Action (Eventos da HUD)
+using System;
 using System.Collections;
-using UnityEngine.SceneManagement; // Necessário para carregar a cena da fazenda
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(Player))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerHealth : MonoBehaviour
 {
-    public Animator animator;
+    [Header("Referências")]
+    [SerializeField] private Animator animator;
 
-    [Header("Configurações de Vida")]
-    public int maxHealth = 100;
-    private int currentHealth;
-    private bool isDead = false; 
+    [Header("Vida")]
+    [Min(1)]
+    [SerializeField] private int maxHealth = 100;
+    [SerializeField] private int currentHealth;
 
-    [Header("Configurações de Estamina (Energia)")]
-    public int maxStamina = 270; 
-    public int currentStamina;
+    [Header("Estamina Física")]
+    [Min(1)]
+    [SerializeField] private int maxStamina = 270;
+    [SerializeField] private int currentStamina;
 
-    [Header("Configurações de Morte / Desmaio")]
-    [SerializeField] private GameObject painelDesmaio; // Arraste o PainelDesmaio da HUD aqui!
-    [SerializeField] private string nomeCenaFazenda = "FazendaPrincipal"; // Nome EXATO da sua cena principal
-    [SerializeField] private float tempoEsperaDesmaio = 3f; // Tempo do texto na tela em segundos
+    [Header("Qi")]
+    [Min(1)]
+    [SerializeField] private int maxQi = 100;
+    [SerializeField] private int currentQi;
 
-    // EVENTO: Avisa o script da HUD para atualizar as barras sempre que os valores mudarem
+    [Header("Toxicidade")]
+    [Range(0, 100)]
+    [SerializeField] private float toxicity;
+
+    [Header("Desmaio")]
+    [SerializeField] private GameObject blackoutPanel;
+    [SerializeField] private string farmSceneName = "FazendaPrincipal";
+    [Min(0f)]
+    [SerializeField] private float blackoutDuration = 3f;
+
+    private Player player;
+    private Rigidbody2D rb;
+
+    public event Action OnVitalsChanged;
+
+    // Compatibilidade com a HUD antiga.
     public event Action OnHealthOrStaminaChanged;
+
+    public bool IsDead { get; private set; }
+    public int MaxHealth => maxHealth;
+    public int CurrentHealth => currentHealth;
+    public int MaxStamina => maxStamina;
+    public int CurrentStamina => currentStamina;
+    public int MaxQi => maxQi;
+    public int CurrentQi => currentQi;
+    public float Toxicity => toxicity;
+
+    private void Awake()
+    {
+        player = GetComponent<Player>();
+        rb = GetComponent<Rigidbody2D>();
+
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+    }
 
     private void Start()
     {
-        currentHealth = maxHealth;
-        currentStamina = maxStamina;
-        
-        // Atualiza a HUD assim que o jogo começa
-        OnHealthOrStaminaChanged?.Invoke();
+        if (currentHealth <= 0)
+        {
+            currentHealth = maxHealth;
+        }
+
+        if (currentStamina <= 0)
+        {
+            currentStamina = maxStamina;
+        }
+
+        if (currentQi <= 0)
+        {
+            currentQi = maxQi;
+        }
+
+        ClampValues();
+        NotifyVitalsChanged();
     }
 
-    // --- SISTEMA DE VIDA ---
+    private void OnValidate()
+    {
+        maxHealth = Mathf.Max(1, maxHealth);
+        maxStamina = Mathf.Max(1, maxStamina);
+        maxQi = Mathf.Max(1, maxQi);
+        blackoutDuration = Mathf.Max(0f, blackoutDuration);
+        ClampValues();
+    }
 
     public void TakeDamage(int damage)
     {
-        if (isDead) return;
+        if (IsDead || damage <= 0)
+        {
+            return;
+        }
 
-        if (GetComponent<Player>() != null)
-            GetComponent<Player>().isAttacking = false;
-
-        currentHealth -= damage;
-        if (currentHealth < 0) currentHealth = 0;
-
-        Debug.Log("Player tomou dano! Vida restante: " + currentHealth);
-
-        // AVISADOR DA HUD: manda atualizar a barra de vida
-        OnHealthOrStaminaChanged?.Invoke();
+        player.EndAction();
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+        NotifyVitalsChanged();
 
         if (currentHealth <= 0)
         {
             Die();
+            return;
         }
-        else
+
+        if (animator != null)
         {
-            if (animator != null) animator.SetTrigger("Hurt");
+            animator.SetTrigger("Hurt");
         }
     }
 
     public void Heal(int amount)
     {
-        if (isDead) return;
+        if (IsDead || amount <= 0)
+        {
+            return;
+        }
 
-        currentHealth += amount;
-        if (currentHealth > maxHealth) currentHealth = maxHealth;
-
-        // AVISADOR DA HUD: manda atualizar a barra de vida ao curar
-        OnHealthOrStaminaChanged?.Invoke();
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        NotifyVitalsChanged();
     }
-
-    // --- SISTEMA DE ESTAMINA ---
 
     public bool UseToolStamina(int amount)
     {
-        if (currentStamina >= amount)
+        if (IsDead || amount <= 0 || currentStamina < amount)
         {
-            currentStamina -= amount;
-            
-            // AVISADOR DA HUD: manda atualizar a barra de estamina ao gastar
-            OnHealthOrStaminaChanged?.Invoke();
-            
-            return true; 
+            return false;
         }
-        else
+
+        currentStamina -= amount;
+        NotifyVitalsChanged();
+        return true;
+    }
+
+    public bool UseQi(int amount)
+    {
+        if (IsDead || amount <= 0 || currentQi < amount)
         {
-            Debug.Log("Personagem está exausto!");
-            return false; 
+            return false;
         }
+
+        currentQi -= amount;
+        NotifyVitalsChanged();
+        return true;
     }
 
     public void RestoreStamina(int amount)
     {
-        currentStamina += amount;
-        if (currentStamina > maxStamina) currentStamina = maxStamina;
+        if (amount <= 0)
+        {
+            return;
+        }
 
-        // AVISADOR DA HUD: manda atualizar a barra de estamina ao comer/descansar
-        OnHealthOrStaminaChanged?.Invoke();
+        currentStamina = Mathf.Min(maxStamina, currentStamina + amount);
+        NotifyVitalsChanged();
+    }
+
+    public void RestoreQi(int amount)
+    {
+        if (amount <= 0)
+        {
+            return;
+        }
+
+        currentQi = Mathf.Min(maxQi, currentQi + amount);
+        NotifyVitalsChanged();
+    }
+
+    public void AddToxicity(float amount)
+    {
+        if (amount <= 0f)
+        {
+            return;
+        }
+
+        toxicity = Mathf.Clamp(toxicity + amount, 0f, 100f);
+        NotifyVitalsChanged();
+    }
+
+    public void ReduceToxicity(float amount)
+    {
+        if (amount <= 0f)
+        {
+            return;
+        }
+
+        toxicity = Mathf.Clamp(toxicity - amount, 0f, 100f);
+        NotifyVitalsChanged();
     }
 
     public void SleepAndStartNewDay()
     {
-        currentStamina = maxStamina;
+        IsDead = false;
         currentHealth = maxHealth;
+        currentStamina = maxStamina;
+        currentQi = maxQi;
 
-        // AVISADOR DA HUD
-        OnHealthOrStaminaChanged?.Invoke();
+        // Ajuste este valor quando o sistema de toxicidade estiver balanceado.
+        toxicity = Mathf.Max(0f, toxicity - 25f);
 
-        Debug.Log("Novo dia! Energia e vida restauradas.");
+        player.SetDead(false);
+        NotifyVitalsChanged();
+
+        if (TimeManager.Instance != null)
+        {
+            TimeManager.Instance.PassarParaProximoDia();
+        }
     }
-
-    // --- FUNÇÕES QUE A HUD USA PARA LER AS PORCENTAGENS DA BARRA ---
 
     public float GetHealthNormalized()
     {
-        return (float)currentHealth / maxHealth;
+        return maxHealth <= 0 ? 0f : (float)currentHealth / maxHealth;
     }
 
     public float GetStaminaNormalized()
     {
-        return (float)currentStamina / maxStamina;
+        return maxStamina <= 0 ? 0f : (float)currentStamina / maxStamina;
+    }
+
+    public float GetQiNormalized()
+    {
+        return maxQi <= 0 ? 0f : (float)currentQi / maxQi;
     }
 
     public int GetCurrentHealth() => currentHealth;
     public int GetCurrentStamina() => currentStamina;
-
-    // --- MORTE / DESMAIO ---
+    public int GetCurrentQi() => currentQi;
 
     private void Die()
     {
-        if (isDead) return;
-        isDead = true; 
-        
-        Debug.Log("Player desmaiou!");
-        
-        // Desativa ações e físicas do Player
-        if (GetComponent<Player>() != null)
+        if (IsDead)
         {
-            GetComponent<Player>().isDead = true; // Seta a trava de movimento do seu script Player
-            GetComponent<Player>().DesativarControles(); // Desativa o Input System
+            return;
         }
-            
-        if (GetComponent<Rigidbody2D>() != null)
-            GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero; // Para o movimento imediatamente
-            
-        if (animator != null) animator.SetTrigger("Death");
 
-        // Inicia a sequência de desmaio e troca de cena
-        StartCoroutine(RotinaRenascer());
+        IsDead = true;
+        player.SetDead(true);
+        rb.linearVelocity = Vector2.zero;
+
+        if (animator != null)
+        {
+            animator.SetTrigger("Death");
+        }
+
+        StartCoroutine(RespawnRoutine());
     }
 
-    private IEnumerator RotinaRenascer()
+    private IEnumerator RespawnRoutine()
     {
-        // 1. Liga o texto de desmaio na tela
-        if (painelDesmaio != null)
+        if (blackoutPanel != null)
         {
-            painelDesmaio.SetActive(true);
+            blackoutPanel.SetActive(true);
         }
 
-        // 2. Espera os segundos configurados (ex: 3s)
-        yield return new WaitForSeconds(tempoEsperaDesmaio);
+        yield return new WaitForSecondsRealtime(blackoutDuration);
 
-        // 3. Avanca o relogio para 06:00 do dia seguinte no TimeManager
+        if (GamePauseManager.Instance != null)
+        {
+            GamePauseManager.Instance.ClearAllPauses();
+        }
+        else
+        {
+            Time.timeScale = 1f;
+        }
+
         if (TimeManager.Instance != null)
         {
             TimeManager.Instance.PassarParaProximoDia();
         }
 
-        // 4. Carrega a cena da fazenda principal
-        SceneManager.LoadScene(nomeCenaFazenda);
+        if (!string.IsNullOrWhiteSpace(farmSceneName))
+        {
+            SceneManager.LoadScene(farmSceneName);
+        }
+    }
+
+    private void ClampValues()
+    {
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
+        currentQi = Mathf.Clamp(currentQi, 0, maxQi);
+        toxicity = Mathf.Clamp(toxicity, 0f, 100f);
+    }
+
+    private void NotifyVitalsChanged()
+    {
+        OnVitalsChanged?.Invoke();
+        OnHealthOrStaminaChanged?.Invoke();
     }
 }

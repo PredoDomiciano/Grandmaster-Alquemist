@@ -234,6 +234,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: MCF Hoe Right_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 480
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51e7d3e8494f85749a13f03aca07802e
+      internalID: 113471972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -255,6 +277,7 @@ TextureImporter:
       MCF Hoe Right_2: 911956717792908597
       MCF Hoe Right_3: -8504742187157783761
       MCF Hoe Right_4: -8132537270984195206
+      MCF Hoe Right_5: 113471972
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

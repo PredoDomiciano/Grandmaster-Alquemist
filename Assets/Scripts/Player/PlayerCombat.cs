@@ -1,56 +1,94 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem; // Importa a biblioteca do Novo Input System
-using UnityEngine.EventSystems; // Necessário para detectar se o mouse está sobre a UI
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class PlayerCombat : MonoBehaviour
 {
-    public Animator animator;
-    
-    public Transform attackPoint;
-    public float attackRange = 0.5f;
-    public LayerMask enemyLayers;
-    public int attackDamage = 40;
+    [Header("Referências")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private PlayerActionArea actionArea;
+
+    [Header("Combate")]
+    [SerializeField] private LayerMask enemyLayers;
+
+    [Min(1)]
+    [SerializeField] private int attackDamage = 40;
+
+    private void Awake()
+    {
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+
+        ResolveReferences();
+    }
 
     private void Update()
     {
-        // 1. Se o tempo estiver congelado (Menu de Pause aberto), NÃO ataca
-        if (Time.timeScale == 0f) return;
-
-        // 2. Se o mouse estiver em cima de QUALQUER elemento de UI (Botoes/Inventário), NÃO ataca
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
-
-        // 3. Verifica o clique do mouse no jogo
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (Time.timeScale == 0f)
         {
-            ComecarAtaque();
+            return;
+        }
+
+        if (EventSystem.current != null &&
+            EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
+        if (Mouse.current != null &&
+            Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            animator.SetTrigger("Attack");
         }
     }
 
-    private void ComecarAtaque()
-    {
-        Debug.Log("Ataque iniciado!");
-        animator.SetTrigger("Attack");
-    }
-
+    // Animation Event no frame exato do golpe.
     public void Attack()
     {
-        Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayers);
-
-        foreach(Collider2D enemy in hitEnemies)
+        if (!ResolveReferences())
         {
-            Debug.Log("Acertamos o " + enemy.name);
-            EnemyHealth enemyHealth = enemy.GetComponent<EnemyHealth>();
-            if (enemyHealth != null)
+            return;
+        }
+
+        Collider2D[] hits =
+            actionArea.GetCombatHits(enemyLayers);
+
+        HashSet<EnemyHealth> damagedEnemies =
+            new HashSet<EnemyHealth>();
+
+        foreach (Collider2D hit in hits)
+        {
+            EnemyHealth enemy =
+                hit.GetComponentInParent<EnemyHealth>();
+
+            if (enemy != null &&
+                damagedEnemies.Add(enemy))
             {
-                enemyHealth.TakeDamage(attackDamage);
+                enemy.TakeDamage(attackDamage);
             }
         }
     }
 
-    private void OnDrawGizmosSelected()
+    private bool ResolveReferences()
     {
-        if (attackPoint == null) return;
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(attackPoint.position, attackRange);
+        if (actionArea == null)
+        {
+            actionArea = GetComponent<PlayerActionArea>();
+        }
+
+        if (actionArea != null)
+        {
+            return true;
+        }
+
+        Debug.LogWarning(
+            "PlayerCombat: PlayerActionArea não configurado.",
+            gameObject
+        );
+
+        return false;
     }
 }

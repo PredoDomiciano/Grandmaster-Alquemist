@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 8192142597719877364}
   - component: {fileID: 1407989906674036819}
   - component: {fileID: 5284177363146355528}
-  - component: {fileID: 7371715653724543590}
   - component: {fileID: 2098590785130964011}
+  - component: {fileID: 460535350633494848}
   m_Layer: 10
   m_Name: Mole
   m_TagString: Enemy
@@ -144,7 +144,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -197,25 +197,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 640f1c42860cfe24aa50674f88e3086a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  attackBoxSize: {x: 0.8, y: 1.2}
+  detectionRadius: 5
+  loseTargetRadius: 7
+  changeDirectionInterval: 2
   attackPoint: {fileID: 5984776128153601688}
+  attackBoxSize: {x: 0.8, y: 1.2}
   playerLayer:
     serializedVersion: 2
     m_Bits: 2048
---- !u!114 &7371715653724543590
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2219167188096280212}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81d61ebc0fdd8ef4292ada707dc3589b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyPathFinder
-  moveSpeed: 2
-  myAnimator: {fileID: 3340118091652672244}
+  attackDamage: 10
+  attackCooldown: 1
 --- !u!114 &2098590785130964011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,8 +219,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d4c5cabfb1d29646b508acacde8ba7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  animator: {fileID: 3340118091652672244}
   maxHealth: 100
+  currentHealth: 100
+  animator: {fileID: 3340118091652672244}
+--- !u!114 &460535350633494848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2219167188096280212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3267a0de57babd744bf3814bd266fbbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPathFinder
+  moveSpeed: 2
+  animator: {fileID: 3340118091652672244}
+  spriteRenderer: {fileID: 3098046527727219178}
 --- !u!1 &5631218980136459099
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,8 +262,8 @@ Transform:
   m_GameObject: {fileID: 5631218980136459099}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.003, y: -0.561, z: 0}
-  m_LocalScale: {x: 1.3986644, y: 0.83129823, z: 1}
+  m_LocalPosition: {x: 0, y: -0.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2172357860175534274}
