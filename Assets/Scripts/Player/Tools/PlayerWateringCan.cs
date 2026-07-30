@@ -3,45 +3,88 @@ using UnityEngine.Tilemaps;
 
 public class PlayerWateringCan : MonoBehaviour
 {
-    private Player player; 
+    [Header("Área compartilhada")]
+    [SerializeField] private PlayerActionArea actionArea;
 
-    [Header("Configurações do Tilemap")]
+    [Header("Tilemap")]
     [SerializeField] private Tilemap groundTilemap;
-    [SerializeField] private TileBase[] dirtTiles; 
-    [SerializeField] private TileBase[] wateredDirtTiles;  
+    [SerializeField] private TileBase[] dirtTiles;
+    [SerializeField] private TileBase[] wateredDirtTiles;
 
     private void Awake()
     {
-        player = GetComponent<Player>();
+        ResolveReferences();
     }
 
+    // Animation Event no frame exato do impacto.
     public void UseWateringCanHit()
     {
-        if (groundTilemap == null) return;
-
-        Vector3Int cellPosition = groundTilemap.WorldToCell(player.attackPoint.position);
-        cellPosition.z = 0; 
-
-        TileBase clickedTile = groundTilemap.GetTile(cellPosition);
-
-        if (clickedTile != null && IsDirtTile(clickedTile))
+        if (!ResolveReferences() ||
+            groundTilemap == null ||
+            dirtTiles == null ||
+            dirtTiles.Length == 0 ||
+            wateredDirtTiles == null ||
+            wateredDirtTiles.Length == 0)
         {
-            int randomIndex = Random.Range(0, wateredDirtTiles.Length);
-            TileBase chosenWateredDirt = wateredDirtTiles[randomIndex];
-            
-            groundTilemap.SetTile(cellPosition, chosenWateredDirt);
+            return;
         }
+
+        Vector3Int cell =
+            actionArea.GetTargetCell(groundTilemap);
+
+        TileBase currentTile =
+            groundTilemap.GetTile(cell);
+
+        if (!ContainsTile(dirtTiles, currentTile))
+        {
+            return;
+        }
+
+        TileBase wateredTile =
+            wateredDirtTiles[
+                Random.Range(0, wateredDirtTiles.Length)
+            ];
+
+        groundTilemap.SetTile(cell, wateredTile);
     }
 
-    private bool IsDirtTile(TileBase tileToCheck)
+    private bool ResolveReferences()
     {
-        foreach (TileBase dirt in dirtTiles)
+        if (actionArea == null)
         {
-            if (tileToCheck == dirt)
+            actionArea = GetComponent<PlayerActionArea>();
+        }
+
+        if (actionArea != null)
+        {
+            return true;
+        }
+
+        Debug.LogWarning(
+            "PlayerWateringCan: PlayerActionArea não configurado.",
+            gameObject
+        );
+
+        return false;
+    }
+
+    private static bool ContainsTile(
+        TileBase[] tiles,
+        TileBase target)
+    {
+        if (target == null)
+        {
+            return false;
+        }
+
+        foreach (TileBase tile in tiles)
+        {
+            if (tile == target)
             {
-                return true; 
+                return true;
             }
         }
-        return false; 
+
+        return false;
     }
 }

@@ -1,35 +1,41 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Player))]
+[RequireComponent(typeof(PlayerHealth))]
+[RequireComponent(typeof(Animator))]
 public class ToolManager : MonoBehaviour
 {
-    private Player player; 
-    private Animator myAnimator;
-    private PlayerHealth playerHealth;
-    private PlayerControls playerControls;
+    [Header("Custos de Estamina")]
+    [Min(0)]
+    [SerializeField] private int axeCost = 2;
+    [Min(0)]
+    [SerializeField] private int hoeCost = 2;
+    [Min(0)]
+    [SerializeField] private int pickaxeCost = 2;
+    [Min(0)]
+    [SerializeField] private int wateringCanCost = 2;
 
-    [Header("Custos de Energia")]
-    public int axeCost = 2;
-    public int hoeCost = 2;
-    public int pickaxeCost = 2;
-    public int wateringCanCost = 2;
+    private Player player;
+    private PlayerHealth playerHealth;
+    private Animator animator;
+    private PlayerControls playerControls;
 
     private void Awake()
     {
         player = GetComponent<Player>();
-        myAnimator = GetComponent<Animator>();
         playerHealth = GetComponent<PlayerHealth>();
+        animator = GetComponent<Animator>();
         playerControls = new PlayerControls();
     }
 
     private void OnEnable()
     {
-        playerControls.Enable();
-        // Conecta cada botão a uma função que diz qual ferramenta usar
         playerControls.Player.Axe.started += OnAxe;
         playerControls.Player.Hoe.started += OnHoe;
         playerControls.Player.Mine.started += OnMine;
         playerControls.Player.Water.started += OnWater;
+        playerControls.Enable();
     }
 
     private void OnDisable()
@@ -41,23 +47,51 @@ public class ToolManager : MonoBehaviour
         playerControls.Disable();
     }
 
-    // --- FUNÇÕES DOS BOTÕES ---
-    private void OnAxe(InputAction.CallbackContext context) { TryUseTool(axeCost, "UseAxe"); }
-    private void OnHoe(InputAction.CallbackContext context) { TryUseTool(hoeCost, "UseHoe"); }
-    private void OnMine(InputAction.CallbackContext context) { TryUseTool(pickaxeCost, "UsePickaxe"); }
-    private void OnWater(InputAction.CallbackContext context) { TryUseTool(wateringCanCost, "UseWateringCan"); }
+    private void OnDestroy()
+    {
+        playerControls?.Dispose();
+    }
 
-    // --- O CÉREBRO DO GERENCIADOR ---
-    // Essa função serve para TODAS as ferramentas. Ela recebe o custo e o nome da animação.
+    private void OnAxe(InputAction.CallbackContext context)
+    {
+        TryUseTool(axeCost, "UseAxe");
+    }
+
+    private void OnHoe(InputAction.CallbackContext context)
+    {
+        TryUseTool(hoeCost, "UseHoe");
+    }
+
+    private void OnMine(InputAction.CallbackContext context)
+    {
+        TryUseTool(pickaxeCost, "UsePickaxe");
+    }
+
+    private void OnWater(InputAction.CallbackContext context)
+    {
+        TryUseTool(wateringCanCost, "UseWateringCan");
+    }
+
     private void TryUseTool(int staminaCost, string animationTrigger)
     {
-        if (player.isDead || player.isAttacking) return; 
-
-        // Tenta gastar a estamina centralizada
-        if (playerHealth.UseToolStamina(staminaCost))
+        if (GamePauseManager.Instance != null &&
+            GamePauseManager.Instance.IsPaused)
         {
-            player.isAttacking = true; 
-            myAnimator.SetTrigger(animationTrigger); 
+            return;
         }
+
+        if (!player.TryBeginAction())
+        {
+            return;
+        }
+
+        if (!playerHealth.UseToolStamina(staminaCost))
+        {
+            player.EndAction();
+            Debug.Log("Estamina insuficiente.");
+            return;
+        }
+
+        animator.SetTrigger(animationTrigger);
     }
 }

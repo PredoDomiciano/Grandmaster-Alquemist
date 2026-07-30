@@ -3,45 +3,86 @@ using UnityEngine.Tilemaps;
 
 public class PlayerHoe : MonoBehaviour
 {
-    private Player player; 
+    [Header("Área compartilhada")]
+    [SerializeField] private PlayerActionArea actionArea;
 
-    [Header("Configurações do Tilemap")]
+    [Header("Tilemap")]
     [SerializeField] private Tilemap groundTilemap;
-    [SerializeField] private TileBase[] grassTiles; 
-    [SerializeField] private TileBase[] dirtTiles;  
+    [SerializeField] private TileBase[] grassTiles;
+    [SerializeField] private TileBase[] dirtTiles;
 
     private void Awake()
     {
-        player = GetComponent<Player>();
+        ResolveReferences();
     }
 
+    // Animation Event no frame exato do impacto.
     public void UseHoeHit()
     {
-        if (groundTilemap == null) return;
-
-        Vector3Int cellPosition = groundTilemap.WorldToCell(player.attackPoint.position);
-        cellPosition.z = 0; 
-
-        TileBase clickedTile = groundTilemap.GetTile(cellPosition);
-
-        if (clickedTile != null && IsGrassTile(clickedTile))
+        if (!ResolveReferences() ||
+            groundTilemap == null ||
+            grassTiles == null ||
+            grassTiles.Length == 0 ||
+            dirtTiles == null ||
+            dirtTiles.Length == 0)
         {
-            int randomIndex = Random.Range(0, dirtTiles.Length);
-            TileBase chosenDirt = dirtTiles[randomIndex];
-            
-            groundTilemap.SetTile(cellPosition, chosenDirt);
+            return;
         }
+
+        Vector3Int cell =
+            actionArea.GetTargetCell(groundTilemap);
+
+        TileBase currentTile =
+            groundTilemap.GetTile(cell);
+
+        if (!ContainsTile(grassTiles, currentTile))
+        {
+            return;
+        }
+
+        TileBase dirtTile =
+            dirtTiles[Random.Range(0, dirtTiles.Length)];
+
+        groundTilemap.SetTile(cell, dirtTile);
     }
 
-    private bool IsGrassTile(TileBase tileToCheck)
+    private bool ResolveReferences()
     {
-        foreach (TileBase grass in grassTiles)
+        if (actionArea == null)
         {
-            if (tileToCheck == grass)
+            actionArea = GetComponent<PlayerActionArea>();
+        }
+
+        if (actionArea != null)
+        {
+            return true;
+        }
+
+        Debug.LogWarning(
+            "PlayerHoe: PlayerActionArea não configurado.",
+            gameObject
+        );
+
+        return false;
+    }
+
+    private static bool ContainsTile(
+        TileBase[] tiles,
+        TileBase target)
+    {
+        if (target == null)
+        {
+            return false;
+        }
+
+        foreach (TileBase tile in tiles)
+        {
+            if (tile == target)
             {
-                return true; 
+                return true;
             }
         }
-        return false; 
+
+        return false;
     }
 }

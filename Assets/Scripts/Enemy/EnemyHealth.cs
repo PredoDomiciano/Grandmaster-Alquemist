@@ -1,10 +1,39 @@
 using UnityEngine;
 
+[RequireComponent(typeof(EnemyAI))]
+[RequireComponent(typeof(EnemyPathFinder))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class EnemyHealth : MonoBehaviour
 {
-    public Animator animator; // Arraste o Animator do Inimigo para cá no Inspector
-    public int maxHealth = 100;
-    private int currentHealth;
+    [Header("Vida")]
+    [Min(1)]
+    [SerializeField] private int maxHealth = 100;
+    [SerializeField] private int currentHealth;
+
+    [Header("Referências")]
+    [SerializeField] private Animator animator;
+
+    private EnemyAI enemyAI;
+    private EnemyPathFinder movement;
+    private Rigidbody2D rb;
+    private Collider2D[] allColliders;
+
+    public bool IsDead { get; private set; }
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
+
+    private void Awake()
+    {
+        enemyAI = GetComponent<EnemyAI>();
+        movement = GetComponent<EnemyPathFinder>();
+        rb = GetComponent<Rigidbody2D>();
+        allColliders = GetComponentsInChildren<Collider2D>();
+
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+    }
 
     private void Start()
     {
@@ -13,48 +42,83 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        currentHealth -= damage;
-        Debug.Log(gameObject.name + " tomou dano! Vida: " + currentHealth);
+        if (IsDead || damage <= 0)
+        {
+            return;
+        }
+
+        currentHealth = Mathf.Max(
+            0,
+            currentHealth - damage
+        );
 
         if (currentHealth <= 0)
         {
             Die();
+            return;
         }
-        else
+
+        if (animator != null)
         {
-            // O inimigo sobreviveu ao golpe, então toca a animação de dor!
             animator.SetTrigger("Hurt");
         }
     }
 
     private void Die()
     {
-        Debug.Log(gameObject.name + " morreu!");
+        if (IsDead)
+        {
+            return;
+        }
 
-        animator.SetTrigger("Death");
+        IsDead = true;
+        enemyAI.SetDead();
+        movement.Stop();
+        movement.enabled = false;
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;
 
-        GetComponent<EnemyPathFinder>().enabled = false;
-        GetComponent<EnemyAI>().enabled = false;
+        foreach (Collider2D currentCollider in allColliders)
+        {
+            if (currentCollider != null)
+            {
+                currentCollider.enabled = false;
+            }
+        }
 
-        // Desliga a simulação física! Isso impede a gravidade de puxar o corpo
-        // e já desativa as colisões automaticamente.
-        GetComponent<Rigidbody2D>().simulated = false;
-
-        // Podemos manter esta linha por segurança, garantindo que o player não bata nele
-        GetComponent<Collider2D>().enabled = false;
-
-        this.enabled = false;
+        if (animator != null)
+        {
+            animator.SetTrigger("Death");
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
-    // Chame esta função no PRIMEIRO frame da animação Hurt usando um Animation Event
+    // Chame no primeiro frame da animação Hurt.
     public void StunEnemy()
     {
-        GetComponent<EnemyPathFinder>().enabled = false;
+        if (!IsDead)
+        {
+            enemyAI.SetStunned(true);
+            movement.enabled = false;
+        }
     }
 
-    // Chame esta função no ÚLTIMO frame da animação Hurt usando outro Animation Event
+    // Chame no último frame da animação Hurt.
     public void RecoverEnemy()
     {
-        GetComponent<EnemyPathFinder>().enabled = true;
+        if (!IsDead)
+        {
+            movement.enabled = true;
+            enemyAI.SetStunned(false);
+        }
+    }
+
+    // Chame no último frame da animação Death.
+    public void DestroyAfterDeath()
+    {
+        Destroy(gameObject);
     }
 }
