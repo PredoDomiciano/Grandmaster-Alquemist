@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &32713132 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 918426827673330667, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+  m_PrefabInstance: {fileID: 1513814770}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!60 &140211919 stripped
 PolygonCollider2D:
   m_CorrespondingSourceObject: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
@@ -180,17 +191,43 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActionArea
   playerAnimator: {fileID: 343936265}
+  player: {fileID: 343936291}
   attackPointVisual: {fileID: 1260048660}
-  feetOffset: {x: 0, y: -0.35}
-  forwardDistance: 1
+  feetOffset: {x: 0, y: -0.65}
+  cellSize: 0.8
+  horizontalGridDistance: 1
+  upGridDistance: 0
+  downGridDistance: -1
   lastMoveXParameter: lastMoveX
   lastMoveYParameter: lastMoveY
   moveXParameter: moveX
   moveYParameter: moveY
   startingDirection: {x: 0, y: -1}
-  toolBoxSizeFacingVertical: {x: 0.7, y: 0.4}
+  toolBoxSizeFacingVertical: {x: 0.5, y: 0.5}
   combatRadius: 0.5
   previewMode: 0
+--- !u!114 &343936284 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8525256955463085274, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+  m_PrefabInstance: {fileID: 558451045}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343936254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d625995f28b861a42be11af6883711d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+--- !u!114 &343936291 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 351847255935078483, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+  m_PrefabInstance: {fileID: 558451045}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343936254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa8ad4509f411049a409973f9b88724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
 --- !u!1 &503812670
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,6 +310,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Main Camera (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2394523142471707941, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7531396364384062510, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: target
       value: 
@@ -333,6 +374,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 13140304498895970, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 13140304498895970, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 351847255935078483, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -109839,7 +109888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
   ShowDebugText: 0
-  ShowCameraFrustum: 1
+  ShowCameraFrustum: 0
   IgnoreTimeScale: 0
   WorldUpOverride: {fileID: 0}
   ChannelMask: -1
@@ -211797,6 +211846,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: healthSlider
+      value: 
+      objectReference: {fileID: 32713132}
+    - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: playerHealth
+      value: 
+      objectReference: {fileID: 343936284}
+    - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: staminaSlider
+      value: 
+      objectReference: {fileID: 1601137633}
     - target: {fileID: 6874565435594070101, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: m_Name
       value: HudsGameplay
@@ -211808,7 +211869,7 @@ PrefabInstance:
     - target: {fileID: 8800263032020720903, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: playerInventory
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 343936272}
     - target: {fileID: 8868821602948437850, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -211833,11 +211894,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9131849602473030440, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1197.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9131849602473030440, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -606.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+--- !u!114 &1601137633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5834034776495865767, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+  m_PrefabInstance: {fileID: 1513814770}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &1764288304
 PrefabInstance:
   m_ObjectHideFlags: 0

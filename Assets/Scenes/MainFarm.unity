@@ -14915,6 +14915,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1996635677273941544, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -4.9999695
+      objectReference: {fileID: 0}
     - target: {fileID: 3589827906058626657, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -14996,9 +15000,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: healthSlider
+      value: 
+      objectReference: {fileID: 1233588659}
+    - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: playerHealth
       value: 
-      objectReference: {fileID: 6677656279440921655}
+      objectReference: {fileID: 6677656279440921662}
+    - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: staminaSlider
+      value: 
+      objectReference: {fileID: 1166272098}
     - target: {fileID: 6874565435594070101, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: m_Name
       value: HudsGameplay
@@ -15010,7 +15022,7 @@ PrefabInstance:
     - target: {fileID: 8800263032020720903, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: playerInventory
       value: 
-      objectReference: {fileID: 4144834034447186428}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22454,6 +22466,17 @@ Sprite:
   m_Bones: []
   m_ScriptableObjects: []
   m_SpriteID: 
+--- !u!114 &1166272098 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5834034776495865767, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+  m_PrefabInstance: {fileID: 644486862}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1177636005
 GameObject:
   m_ObjectHideFlags: 0
@@ -23396,6 +23419,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8583796574476023193, guid: 83c3a6cfc8c3aee4b8710c0213e791e0, type: 3}
   m_PrefabInstance: {fileID: 1224060898}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1233588659 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 918426827673330667, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+  m_PrefabInstance: {fileID: 644486862}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &1235090037
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27051,7 +27085,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2357925435988789959, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: orthographic size
-      value: 5
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2394523142471707941, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_Name
@@ -27071,11 +27105,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -40.975018
+      value: -37.120014
       objectReference: {fileID: 0}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.7994684
+      value: 1.7987362
       objectReference: {fileID: 0}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.z
@@ -239014,25 +239048,14 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
---- !u!114 &4144834034447186428 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4008573555017034548, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-  m_PrefabInstance: {fileID: 2429646326440777137}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e51f6c2aee5e6484b981c64971bf5a59, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
 --- !u!4 &6677656279440921654 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1455735726542715012, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
   m_PrefabInstance: {fileID: 2429646326440777137}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6677656279440921655 stripped
+--- !u!114 &6677656279440921662 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9025603174514166172, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+  m_CorrespondingSourceObject: {fileID: 8525256955463085274, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
   m_PrefabInstance: {fileID: 2429646326440777137}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -239097,6 +239120,14 @@ PrefabInstance:
       propertyPath: BoundingShape2D
       value: 
       objectReference: {fileID: 54966802}
+    - target: {fileID: 7027094903670970425, guid: 27c42f6ef01ec3f4da5a2226a5e4c4ea, type: 3}
+      propertyPath: CameraDistance
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7363049175765672759, guid: 27c42f6ef01ec3f4da5a2226a5e4c4ea, type: 3}
+      propertyPath: Lens.OrthographicSize
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7363049175765672759, guid: 27c42f6ef01ec3f4da5a2226a5e4c4ea, type: 3}
       propertyPath: Target.TrackingTarget
       value: 

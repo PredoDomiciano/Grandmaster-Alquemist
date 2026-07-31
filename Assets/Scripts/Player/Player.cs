@@ -138,27 +138,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (attackPoint == null)
-        {
-            return;
-        }
-
-        if (Mathf.Abs(lastFacingVector.x) > Mathf.Abs(lastFacingVector.y))
-        {
-            attackPoint.localPosition = new Vector3(
-                lastFacingVector.x > 0f ? 0.5f : -0.5f,
-                0f,
-                0f
-            );
-        }
-        else
-        {
-            attackPoint.localPosition = new Vector3(
-                0f,
-                lastFacingVector.y > 0f ? 0.5f : -0.5f,
-                0f
-            );
-        }
+        // O controle da posição do AttackPoint agora é feito 100% pelo PlayerActionArea.
     }
 
     public bool TryBeginAction()
@@ -181,7 +161,6 @@ public class Player : MonoBehaviour
         }
     }
 
-    // Use este método em Animation Events no final das animações.
     public void ResetAttackState()
     {
         EndAction();
