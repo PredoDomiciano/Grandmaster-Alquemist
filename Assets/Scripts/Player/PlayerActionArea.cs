@@ -4,7 +4,7 @@ using UnityEngine.Tilemaps;
 /// <summary>
 /// Fonte única da direção e da área de ação do jogador.
 /// Deve ficar no GameObject principal do Player.
-/// Nenhuma ferramenta calcula posição por conta própria.
+/// Nenhuma ferramenta calcula posição por conta própria[cite: 3].
 /// </summary>
 [DefaultExecutionOrder(1000)]
 public class PlayerActionArea : MonoBehaviour
@@ -17,40 +17,48 @@ public class PlayerActionArea : MonoBehaviour
 
     [Header("Referências")]
     [SerializeField] private Animator playerAnimator;
+    [SerializeField] private Player player;
 
-    [Tooltip("Filho vazio usado somente para mostrar visualmente o centro da área.")]
+    [Tooltip("Filho vazio usado somente para mostrar visualmente o centro da área[cite: 3].")]
     [SerializeField] private Transform attackPointVisual;
 
-    [Header("Origem nos pés")]
-    [Tooltip("Deslocamento mundial do pivô do Player até os pés.")]
-    [SerializeField] private Vector2 feetOffset =
-        new Vector2(0f, -0.35f);
+    [Header("Origem nos pés e Grade")]
+    [Tooltip("Deslocamento mundial do pivô do Player até a sola das botas (Ex: X = 0, Y = -0.45).")]
+    [SerializeField] private Vector2 feetOffset = new Vector2(0f, -0.45f);
 
-    [Tooltip("Distância dos pés até o centro da área à frente.")]
-    [Min(0.05f)]
-    [SerializeField] private float forwardDistance = 0.45f;
+    [Tooltip("Tamanho do bloco da grade no seu jogo (Padrão da Unity é 1x1).")]
+    [Min(0.1f)]
+    [SerializeField] private float cellSize = 1f;
 
-    [Header("Direção pelo Animator")]
+    [Header("Ajuste Fino por Direção (Grid)")]
+    [Tooltip("Quantos blocos avançar ao olhar para a ESQUERDA ou DIREITA.")]
+    [SerializeField] private int horizontalGridDistance = 1;
+
+    [Tooltip("Quantos blocos avançar ao olhar para CIMA. Use 1 para arar no pé/atrás ou 2 para arar acima da cabeça.")]
+    [SerializeField] private int upGridDistance = 1;
+
+    [Tooltip("Quantos blocos avançar ao olhar para BAIXO. Use -1 como padrão ou 0 se estiver pulando muito longe.")]
+    [SerializeField] private int downGridDistance = -1;
+
+    [Header("Direção pelo Animator (Fallback)")]
     [SerializeField] private string lastMoveXParameter = "lastMoveX";
     [SerializeField] private string lastMoveYParameter = "lastMoveY";
     [SerializeField] private string moveXParameter = "moveX";
     [SerializeField] private string moveYParameter = "moveY";
 
-    [Tooltip("Direção usada antes do primeiro movimento.")]
+    [Tooltip("Direção usada antes do primeiro movimento[cite: 3].")]
     [SerializeField] private Vector2 startingDirection = Vector2.down;
 
     [Header("Retângulo das ferramentas")]
-    [Tooltip("Tamanho olhando para cima/baixo. Esquerda/direita troca os eixos.")]
-    [SerializeField] private Vector2 toolBoxSizeFacingVertical =
-        new Vector2(0.70f, 0.40f);
+    [Tooltip("Tamanho olhando para cima/baixo. Esquerda/direita troca os eixos[cite: 3].")]
+    [SerializeField] private Vector2 toolBoxSizeFacingVertical = new Vector2(0.80f, 0.80f);
 
     [Header("Círculo do combate")]
     [Min(0.05f)]
     [SerializeField] private float combatRadius = 0.50f;
 
     [Header("Gizmo")]
-    [SerializeField] private PreviewMode previewMode =
-        PreviewMode.ToolRectangle;
+    [SerializeField] private PreviewMode previewMode = PreviewMode.ToolRectangle;
 
     private Vector2 facingDirection = Vector2.down;
 
@@ -95,6 +103,11 @@ public class PlayerActionArea : MonoBehaviour
             playerAnimator = GetComponent<Animator>();
         }
 
+        if (player == null)
+        {
+            player = GetComponent<Player>();
+        }
+
         facingDirection = ToCardinal(startingDirection);
         CacheAnimatorParameters();
         SynchronizeVisualPoint();
@@ -106,7 +119,7 @@ public class PlayerActionArea : MonoBehaviour
     }
 
     /// <summary>
-    /// Retângulo compartilhado por machado e picareta.
+    /// Retângulo compartilhado por machado e picareta[cite: 3].
     /// </summary>
     public Collider2D[] GetToolHits(LayerMask layerMask)
     {
@@ -126,7 +139,7 @@ public class PlayerActionArea : MonoBehaviour
     }
 
     /// <summary>
-    /// Círculo compartilhado pelo combate.
+    /// Círculo compartilhado pelo combate[cite: 3].
     /// </summary>
     public Collider2D[] GetCombatHits(LayerMask layerMask)
     {
@@ -143,22 +156,44 @@ public class PlayerActionArea : MonoBehaviour
     }
 
     /// <summary>
-    /// Célula única à frente usada por enxada e regador.
+    /// Célula única à frente usada por enxada e regador (Com compensação independente para Cima/Baixo/Lados).
     /// </summary>
     public Vector3Int GetTargetCell(Tilemap tilemap)
     {
         previewMode = PreviewMode.ToolRectangle;
 
-        Vector3 center = ActionCenter;
-        SynchronizeVisualPoint(center);
+        Vector3 feetPosition = transform.position + (Vector3)feetOffset;
+        Vector3Int playerCell = tilemap.WorldToCell(feetPosition);
 
-        Vector3Int cell = tilemap.WorldToCell(center);
-        cell.z = 0;
-        return cell;
+        int offsetX = 0;
+        int offsetY = 0;
+
+        if (Mathf.Abs(FacingDirection.x) > Mathf.Abs(FacingDirection.y))
+        {
+            offsetX = FacingDirection.x > 0 ? horizontalGridDistance : -horizontalGridDistance;
+        }
+        else
+        {
+            if (FacingDirection.y > 0)
+            {
+                offsetY = upGridDistance;
+            }
+            else
+            {
+                offsetY = downGridDistance;
+            }
+        }
+
+        Vector3Int targetCell = playerCell + new Vector3Int(offsetX, offsetY, 0);
+
+        Vector3 cellCenterWorld = tilemap.GetCellCenterWorld(targetCell);
+        SynchronizeVisualPoint(cellCenterWorld);
+
+        return targetCell;
     }
 
     /// <summary>
-    /// Posição usada por plantio e colheita.
+    /// Posição usada por plantio e colheita[cite: 3].
     /// </summary>
     public Vector3 GetTargetWorldPosition()
     {
@@ -181,18 +216,20 @@ public class PlayerActionArea : MonoBehaviour
 
     private void RefreshFacingDirection()
     {
+        if (player != null && player.LastFacingVector.sqrMagnitude > 0.01f)
+        {
+            facingDirection = ToCardinal(player.LastFacingVector);
+            return;
+        }
+
         if (playerAnimator == null)
         {
             return;
         }
 
         Vector2 lastDirection = new Vector2(
-            hasLastMoveX
-                ? playerAnimator.GetFloat(lastMoveXParameter)
-                : 0f,
-            hasLastMoveY
-                ? playerAnimator.GetFloat(lastMoveYParameter)
-                : 0f
+            hasLastMoveX ? playerAnimator.GetFloat(lastMoveXParameter) : 0f,
+            hasLastMoveY ? playerAnimator.GetFloat(lastMoveYParameter) : 0f
         );
 
         if (lastDirection.sqrMagnitude > 0.01f)
@@ -202,12 +239,8 @@ public class PlayerActionArea : MonoBehaviour
         }
 
         Vector2 movementDirection = new Vector2(
-            hasMoveX
-                ? playerAnimator.GetFloat(moveXParameter)
-                : 0f,
-            hasMoveY
-                ? playerAnimator.GetFloat(moveYParameter)
-                : 0f
+            hasMoveX ? playerAnimator.GetFloat(moveXParameter) : 0f,
+            hasMoveY ? playerAnimator.GetFloat(moveYParameter) : 0f
         );
 
         if (movementDirection.sqrMagnitude > 0.01f)
@@ -218,22 +251,37 @@ public class PlayerActionArea : MonoBehaviour
 
     private Vector3 CalculateActionCenter()
     {
-        Vector2 offset =
-            feetOffset + facingDirection * forwardDistance;
+        Vector2 baseFeetPosition = new Vector2(transform.position.x, transform.position.y) + feetOffset;
+        
+        float offsetX = 0f;
+        float offsetY = 0f;
 
-        // Soma mundial: não é afetada por Scale X negativo do Player.
+        if (Mathf.Abs(FacingDirection.x) > Mathf.Abs(FacingDirection.y))
+        {
+            offsetX = (FacingDirection.x > 0 ? horizontalGridDistance : -horizontalGridDistance) * cellSize;
+        }
+        else
+        {
+            if (FacingDirection.y > 0)
+            {
+                offsetY = upGridDistance * cellSize;
+            }
+            else
+            {
+                offsetY = downGridDistance * cellSize;
+            }
+        }
+
         return new Vector3(
-            transform.position.x + offset.x,
-            transform.position.y + offset.y,
+            baseFeetPosition.x + offsetX,
+            baseFeetPosition.y + offsetY,
             transform.position.z
         );
     }
 
     private Vector2 CalculateToolBoxSize()
     {
-        bool horizontal =
-            Mathf.Abs(facingDirection.x) >
-            Mathf.Abs(facingDirection.y);
+        bool horizontal = Mathf.Abs(facingDirection.x) > Mathf.Abs(facingDirection.y);
 
         if (horizontal)
         {
@@ -274,12 +322,9 @@ public class PlayerActionArea : MonoBehaviour
             return;
         }
 
-        foreach (
-            AnimatorControllerParameter parameter
-            in playerAnimator.parameters)
+        foreach (AnimatorControllerParameter parameter in playerAnimator.parameters)
         {
-            if (parameter.type !=
-                AnimatorControllerParameterType.Float)
+            if (parameter.type != AnimatorControllerParameterType.Float)
             {
                 continue;
             }
@@ -301,16 +346,6 @@ public class PlayerActionArea : MonoBehaviour
                 hasMoveY = true;
             }
         }
-
-        if ((!hasLastMoveX || !hasLastMoveY) &&
-            (!hasMoveX || !hasMoveY))
-        {
-            Debug.LogWarning(
-                "PlayerActionArea: não encontrei pares válidos de direção no Animator. " +
-                "Confira lastMoveX/lastMoveY ou moveX/moveY.",
-                gameObject
-            );
-        }
     }
 
     private static Vector2 ToCardinal(Vector2 direction)
@@ -320,29 +355,21 @@ public class PlayerActionArea : MonoBehaviour
             return Vector2.down;
         }
 
-        if (Mathf.Abs(direction.x) >
-            Mathf.Abs(direction.y))
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
         {
-            return direction.x >= 0f
-                ? Vector2.right
-                : Vector2.left;
+            return direction.x >= 0f ? Vector2.right : Vector2.left;
         }
 
-        return direction.y >= 0f
-            ? Vector2.up
-            : Vector2.down;
+        return direction.y >= 0f ? Vector2.up : Vector2.down;
     }
 
     private void OnValidate()
     {
-        forwardDistance = Mathf.Max(0.05f, forwardDistance);
+        cellSize = Mathf.Max(0.1f, cellSize);
         combatRadius = Mathf.Max(0.05f, combatRadius);
 
-        toolBoxSizeFacingVertical.x =
-            Mathf.Max(0.05f, toolBoxSizeFacingVertical.x);
-
-        toolBoxSizeFacingVertical.y =
-            Mathf.Max(0.05f, toolBoxSizeFacingVertical.y);
+        toolBoxSizeFacingVertical.x = Mathf.Max(0.05f, toolBoxSizeFacingVertical.x);
+        toolBoxSizeFacingVertical.y = Mathf.Max(0.05f, toolBoxSizeFacingVertical.y);
     }
 
     private void OnDrawGizmosSelected()
@@ -350,10 +377,8 @@ public class PlayerActionArea : MonoBehaviour
         Vector3 center = Application.isPlaying
             ? ActionCenter
             : new Vector3(
-                transform.position.x + feetOffset.x +
-                    ToCardinal(startingDirection).x * forwardDistance,
-                transform.position.y + feetOffset.y +
-                    ToCardinal(startingDirection).y * forwardDistance,
+                transform.position.x + feetOffset.x + ToCardinal(startingDirection).x * cellSize,
+                transform.position.y + feetOffset.y + ToCardinal(startingDirection).y * cellSize,
                 transform.position.z
             );
 
@@ -370,15 +395,10 @@ public class PlayerActionArea : MonoBehaviour
             ? FacingDirection
             : ToCardinal(startingDirection);
 
-        bool horizontal =
-            Mathf.Abs(direction.x) >
-            Mathf.Abs(direction.y);
+        bool horizontal = Mathf.Abs(direction.x) > Mathf.Abs(direction.y);
 
         Vector2 size = horizontal
-            ? new Vector2(
-                toolBoxSizeFacingVertical.y,
-                toolBoxSizeFacingVertical.x
-            )
+            ? new Vector2(toolBoxSizeFacingVertical.y, toolBoxSizeFacingVertical.x)
             : toolBoxSizeFacingVertical;
 
         Gizmos.DrawWireCube(center, size);
