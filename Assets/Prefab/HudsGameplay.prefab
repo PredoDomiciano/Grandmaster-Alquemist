@@ -6269,10 +6269,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHUD
   playerHealth: {fileID: 0}
-  sliderVida: {fileID: 918426827673330667}
-  sliderEstamina: {fileID: 5834034776495865767}
-  textoVida: {fileID: 0}
-  textoEstamina: {fileID: 0}
+  healthSlider: {fileID: 918426827673330667}
+  staminaSlider: {fileID: 5834034776495865767}
+  qiSlider: {fileID: 0}
+  toxicitySlider: {fileID: 0}
+  healthText: {fileID: 0}
+  staminaText: {fileID: 0}
+  qiText: {fileID: 0}
+  toxicityText: {fileID: 0}
 --- !u!1 &2256516399812695107
 GameObject:
   m_ObjectHideFlags: 0
@@ -24827,7 +24831,7 @@ Transform:
   m_GameObject: {fileID: 8852946022095835675}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -950.9106, y: -614.64825, z: 0}
+  m_LocalPosition: {x: -1197.5, y: -606.4, z: 0}
   m_LocalScale: {x: 1.8373207, y: 1.8373207, z: 1.8373207}
   m_ConstrainProportionsScale: 0
   m_Children: []
