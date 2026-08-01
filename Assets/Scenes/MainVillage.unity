@@ -101998,11 +101998,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2172357860175534274, guid: c2e8f93007e67e74b9fd5c24b97f42ec, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.6654495
+      value: -3.457
       objectReference: {fileID: 0}
     - target: {fileID: 2172357860175534274, guid: c2e8f93007e67e74b9fd5c24b97f42ec, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.6528354
+      value: 1.338
       objectReference: {fileID: 0}
     - target: {fileID: 2172357860175534274, guid: c2e8f93007e67e74b9fd5c24b97f42ec, type: 3}
       propertyPath: m_LocalPosition.z
@@ -211502,6 +211502,10 @@ PrefabInstance:
     - target: {fileID: 531538524549996642, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780295260040535560, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -6.6000977
       objectReference: {fileID: 0}
     - target: {fileID: 3589827906058626657, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: m_Pivot.x
