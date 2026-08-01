@@ -26,7 +26,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1455735726542715012}
@@ -53,6 +53,8 @@ GameObject:
   - component: {fileID: 3236853450443159655}
   - component: {fileID: 2078100239332297409}
   - component: {fileID: 4466829131133968629}
+  - component: {fileID: 4496581475107458705}
+  - component: {fileID: 6795278432268770545}
   m_Layer: 11
   m_Name: MCFem
   m_TagString: Player
@@ -68,7 +70,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3707540745061182603}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -45.3, y: 1.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -220,7 +222,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0.01473999, y: -0.620128}
-  m_Size: {x: 0.6858597, y: 0.90698135}
+  m_Size: {x: 1, y: 1}
   m_Direction: 0
 --- !u!114 &351847255935078483
 MonoBehaviour:
@@ -234,7 +236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa8ad4509f411049a409973f9b88724, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  speed: 3
+  speed: 22
   attackPoint: {fileID: 1113684326064830895}
   spriteRenderer: {fileID: 2204279777174820714}
 --- !u!114 &8525256955463085274
@@ -249,7 +251,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d625995f28b861a42be11af6883711d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  animator: {fileID: 0}
+  animator: {fileID: 6508807815240029615}
   maxHealth: 100
   currentHealth: 100
   maxStamina: 270
@@ -272,8 +274,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bbff4f15810402499634ac4b0056f45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
-  attackPoint: {fileID: 1113684326064830895}
-  attackRange: 0.5
+  animator: {fileID: 6508807815240029615}
+  actionArea: {fileID: 0}
   enemyLayers:
     serializedVersion: 2
     m_Bits: 1024
@@ -320,7 +322,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7087c6a105243143a405edd0e6a6505, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAxe
-  hitRadius: 1
+  actionArea: {fileID: 6795278432268770545}
   treeLayers:
     serializedVersion: 2
     m_Bits: 64
@@ -336,6 +338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469a1037e183a7f4dbfb5c5554ac8458, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHoe
+  actionArea: {fileID: 6795278432268770545}
   groundTilemap: {fileID: 0}
   grassTiles:
   - {fileID: 11400000, guid: b259804d4a3369f47801d55568d23675, type: 2}
@@ -379,7 +382,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f967ef225ce7134eb66ca2d5cebc568, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPickaxe
-  boxSize: {x: 0.8, y: 1.2}
+  actionArea: {fileID: 6795278432268770545}
   stoneLayers:
     serializedVersion: 2
     m_Bits: 128
@@ -395,6 +398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd383f74666fc844bb76be8d13d3321c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWateringCan
+  actionArea: {fileID: 6795278432268770545}
   groundTilemap: {fileID: 0}
   dirtTiles:
   - {fileID: 11400000, guid: 8da910e1e36331648ac4415ca9bbb39f, type: 2}
@@ -412,3 +416,48 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 19c46d2e70a330d46860f99216edc23c, type: 2}
   - {fileID: 11400000, guid: 817f009d6897c7c45b0c0ce1da81f195, type: 2}
   - {fileID: 11400000, guid: 63d63f3b5de0bbd4abc76c8980fff17f, type: 2}
+--- !u!114 &4496581475107458705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3707540745061182603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5782beaa527b0d4cad732f0378f7079, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFarmingController
+  farmManager: {fileID: 0}
+  inventory: {fileID: 6934863267898944519}
+  actionArea: {fileID: 6795278432268770545}
+  selectedCrop: {fileID: 11400000, guid: 2ab34d9de5daaa9478cd09ce53adaade, type: 2}
+  harvestBeforePlanting: 1
+--- !u!114 &6795278432268770545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3707540745061182603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25f5b45794d7a94419e63e6ecd1a8db0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerActionArea
+  playerAnimator: {fileID: 6508807815240029615}
+  player: {fileID: 351847255935078483}
+  attackPointVisual: {fileID: 1113684326064830895}
+  feetOffset: {x: 0, y: -0.65}
+  cellSize: 0.8
+  horizontalGridDistance: 1
+  upGridDistance: 0
+  downGridDistance: -1
+  lastMoveXParameter: lastMoveX
+  lastMoveYParameter: lastMoveY
+  moveXParameter: moveX
+  moveYParameter: moveY
+  startingDirection: {x: 0, y: -1}
+  toolBoxSizeFacingVertical: {x: 0.5, y: 0.5}
+  combatRadius: 0.5
+  previewMode: 0
