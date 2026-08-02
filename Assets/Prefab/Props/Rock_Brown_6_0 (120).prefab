@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1875690142702238372}
   - component: {fileID: 6483484777268072260}
   - component: {fileID: 7765668930217072569}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Rock_Brown_6_0 (120)
   m_TagString: Stone
   m_Icon: {fileID: 0}
@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7740672286908199354}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -192.5, y: 196.30002, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
