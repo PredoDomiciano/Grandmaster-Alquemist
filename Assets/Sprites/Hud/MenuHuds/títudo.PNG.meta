@@ -1,0 +1,1105 @@
+fileFormatVersion: 2
+guid: 9c2fe04c46fa78845981bae4d8a9f951
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2185904017049636973
+    second: "t\xEDtudo_0"
+  - first:
+      213: -146983816527363954
+    second: "t\xEDtudo_1"
+  - first:
+      213: 8075925354803868166
+    second: "t\xEDtudo_2"
+  - first:
+      213: 7898595606317593191
+    second: "t\xEDtudo_3"
+  - first:
+      213: 5528773317106639015
+    second: "t\xEDtudo_4"
+  - first:
+      213: -1081613111648314508
+    second: "t\xEDtudo_5"
+  - first:
+      213: 3465079808271737
+    second: "t\xEDtudo_6"
+  - first:
+      213: -8257057153246001414
+    second: "t\xEDtudo_7"
+  - first:
+      213: 1091667840920254985
+    second: "t\xEDtudo_8"
+  - first:
+      213: 1521820972061996782
+    second: "t\xEDtudo_9"
+  - first:
+      213: -5819202428553143478
+    second: "t\xEDtudo_10"
+  - first:
+      213: 302796326395308920
+    second: "t\xEDtudo_11"
+  - first:
+      213: -8872145853277703858
+    second: "t\xEDtudo_12"
+  - first:
+      213: 8309343904462690540
+    second: "t\xEDtudo_13"
+  - first:
+      213: 6087801005152272211
+    second: "t\xEDtudo_14"
+  - first:
+      213: -6946486260878233480
+    second: "t\xEDtudo_15"
+  - first:
+      213: -7355385971792902955
+    second: "t\xEDtudo_16"
+  - first:
+      213: 6139881158653442623
+    second: "t\xEDtudo_17"
+  - first:
+      213: -1068461727799090736
+    second: "t\xEDtudo_18"
+  - first:
+      213: 2516373084085310337
+    second: "t\xEDtudo_19"
+  - first:
+      213: 8010938505917035982
+    second: "t\xEDtudo_20"
+  - first:
+      213: 7313209180454080483
+    second: "t\xEDtudo_21"
+  - first:
+      213: 4995311752094623474
+    second: "t\xEDtudo_22"
+  - first:
+      213: -5262619576094283518
+    second: "t\xEDtudo_23"
+  - first:
+      213: 4736279972287049234
+    second: "t\xEDtudo_24"
+  - first:
+      213: -2288777949118856018
+    second: "t\xEDtudo_25"
+  - first:
+      213: 3265987989144014434
+    second: "t\xEDtudo_26"
+  - first:
+      213: 6584540261637625516
+    second: "t\xEDtudo_27"
+  - first:
+      213: -1915078136824022799
+    second: "t\xEDtudo_28"
+  - first:
+      213: 764741767406457842
+    second: "t\xEDtudo_29"
+  - first:
+      213: -587624984160137852
+    second: "t\xEDtudo_30"
+  - first:
+      213: 5979860065284349944
+    second: "t\xEDtudo_31"
+  - first:
+      213: -8933909441728794471
+    second: "t\xEDtudo_32"
+  - first:
+      213: 152594460405828063
+    second: "t\xEDtudo_33"
+  - first:
+      213: 7406324954186347479
+    second: "t\xEDtudo_34"
+  - first:
+      213: -8862529856183204899
+    second: "t\xEDtudo_35"
+  - first:
+      213: -6678473203906763680
+    second: "t\xEDtudo_36"
+  - first:
+      213: 1886693197620156965
+    second: "t\xEDtudo_37"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "t\xEDtudo_0"
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 1543
+        width: 264
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f28aeb0eb1aa1e0800000000000000
+      internalID: -2185904017049636973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_1"
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 1524
+        width: 192
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80c7246ffec5fdf0800000000000000
+      internalID: -146983816527363954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_2"
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 1523
+        width: 210
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602b7a57253731070800000000000000
+      internalID: 8075925354803868166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_3"
+      rect:
+        serializedVersion: 2
+        x: 2337
+        y: 1769
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762750bfad27d9d60800000000000000
+      internalID: 7898595606317593191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_4"
+      rect:
+        serializedVersion: 2
+        x: 2659
+        y: 1764
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0acc90a062abc40800000000000000
+      internalID: 5528773317106639015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_5"
+      rect:
+        serializedVersion: 2
+        x: 2674
+        y: 1768
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b1cc70b965df0f0800000000000000
+      internalID: -1081613111648314508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_6"
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 1527
+        width: 207
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9752713c87f4c0000800000000000000
+      internalID: 3465079808271737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_7"
+      rect:
+        serializedVersion: 2
+        x: 2879
+        y: 1778
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af68ca2544a096d80800000000000000
+      internalID: -8257057153246001414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_8"
+      rect:
+        serializedVersion: 2
+        x: 2894
+        y: 1780
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90af4ce0e12662f00800000000000000
+      internalID: 1091667840920254985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_9"
+      rect:
+        serializedVersion: 2
+        x: 3035
+        y: 1549
+        width: 212
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6be737c189e1510800000000000000
+      internalID: 1521820972061996782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_10"
+      rect:
+        serializedVersion: 2
+        x: 3260
+        y: 1505
+        width: 211
+        height: 279
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4bdff1093a0e3fa0800000000000000
+      internalID: -5819202428553143478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_11"
+      rect:
+        serializedVersion: 2
+        x: 3377
+        y: 1774
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87be51297afb33400800000000000000
+      internalID: 302796326395308920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_12"
+      rect:
+        serializedVersion: 2
+        x: 3491
+        y: 1527
+        width: 237
+        height: 279
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e417de36a5ecfd480800000000000000
+      internalID: -8872145853277703858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_13"
+      rect:
+        serializedVersion: 2
+        x: 1837
+        y: 1533
+        width: 204
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce85e0e9148b05370800000000000000
+      internalID: 8309343904462690540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_14"
+      rect:
+        serializedVersion: 2
+        x: 2182
+        y: 1764
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ffd5772c63c7450800000000000000
+      internalID: 6087801005152272211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_15"
+      rect:
+        serializedVersion: 2
+        x: 2317
+        y: 1522
+        width: 251
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 870b83fbc8f199f90800000000000000
+      internalID: -6946486260878233480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_16"
+      rect:
+        serializedVersion: 2
+        x: 2587
+        y: 1528
+        width: 227
+        height: 244
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4846ddd6b6ce990800000000000000
+      internalID: -7355385971792902955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_17"
+      rect:
+        serializedVersion: 2
+        x: 3327
+        y: 1772
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3af6a0226d353550800000000000000
+      internalID: 6139881158653442623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_18"
+      rect:
+        serializedVersion: 2
+        x: 2090
+        y: 1537
+        width: 192
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d16f6238bf0c21f0800000000000000
+      internalID: -1068461727799090736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_19"
+      rect:
+        serializedVersion: 2
+        x: 2273
+        y: 1707
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1835247dcf3fbe220800000000000000
+      internalID: 2516373084085310337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_20"
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 1660
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5feaa90229c2f60800000000000000
+      internalID: 8010938505917035982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_21"
+      rect:
+        serializedVersion: 2
+        x: 3011
+        y: 1602
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ef4719a00dbd7560800000000000000
+      internalID: 7313209180454080483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_22"
+      rect:
+        serializedVersion: 2
+        x: 3016
+        y: 1610
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f62fed7299e25540800000000000000
+      internalID: 4995311752094623474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_23"
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 512
+        width: 743
+        height: 991
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20922eac06b67f6b0800000000000000
+      internalID: -5262619576094283518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_24"
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 784
+        width: 389
+        height: 700
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e67f87a85aab140800000000000000
+      internalID: 4736279972287049234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_25"
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 1478
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4060de490ac30e0800000000000000
+      internalID: -2288777949118856018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_26"
+      rect:
+        serializedVersion: 2
+        x: 1684
+        y: 1476
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e0f9da5ce135d20800000000000000
+      internalID: 3265987989144014434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_27"
+      rect:
+        serializedVersion: 2
+        x: 3172
+        y: 1348
+        width: 125
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca61b284b7cf06b50800000000000000
+      internalID: 6584540261637625516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_28"
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 624
+        width: 309
+        height: 836
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8bc71c4964c65e0800000000000000
+      internalID: -1915078136824022799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_29"
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 779
+        width: 404
+        height: 671
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f39a2fe598ec9a00800000000000000
+      internalID: 764741767406457842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_30"
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 539
+        width: 628
+        height: 916
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d8df5b03658d7f0800000000000000
+      internalID: -587624984160137852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_31"
+      rect:
+        serializedVersion: 2
+        x: 3281
+        y: 1436
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff51d5fb0bbcf250800000000000000
+      internalID: 5979860065284349944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_32"
+      rect:
+        serializedVersion: 2
+        x: 3520
+        y: 812
+        width: 510
+        height: 650
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9903f3652b0640480800000000000000
+      internalID: -8933909441728794471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_33"
+      rect:
+        serializedVersion: 2
+        x: 2223
+        y: 712
+        width: 404
+        height: 718
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd98e2f6adf1e1200800000000000000
+      internalID: 152594460405828063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_34"
+      rect:
+        serializedVersion: 2
+        x: 2649
+        y: 844
+        width: 499
+        height: 578
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d373613e4d88c660800000000000000
+      internalID: 7406324954186347479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_35"
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 671
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd308ee2d08f10580800000000000000
+      internalID: -8862529856183204899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_36"
+      rect:
+        serializedVersion: 2
+        x: 3183
+        y: 563
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0642c2f410c4153a0800000000000000
+      internalID: -6678473203906763680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "t\xEDtudo_37"
+      rect:
+        serializedVersion: 2
+        x: 3190
+        y: 567
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a9b449771ee2a10800000000000000
+      internalID: 1886693197620156965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "t\xEDtudo_0": -2185904017049636973
+      "t\xEDtudo_1": -146983816527363954
+      "t\xEDtudo_10": -5819202428553143478
+      "t\xEDtudo_11": 302796326395308920
+      "t\xEDtudo_12": -8872145853277703858
+      "t\xEDtudo_13": 8309343904462690540
+      "t\xEDtudo_14": 6087801005152272211
+      "t\xEDtudo_15": -6946486260878233480
+      "t\xEDtudo_16": -7355385971792902955
+      "t\xEDtudo_17": 6139881158653442623
+      "t\xEDtudo_18": -1068461727799090736
+      "t\xEDtudo_19": 2516373084085310337
+      "t\xEDtudo_2": 8075925354803868166
+      "t\xEDtudo_20": 8010938505917035982
+      "t\xEDtudo_21": 7313209180454080483
+      "t\xEDtudo_22": 4995311752094623474
+      "t\xEDtudo_23": -5262619576094283518
+      "t\xEDtudo_24": 4736279972287049234
+      "t\xEDtudo_25": -2288777949118856018
+      "t\xEDtudo_26": 3265987989144014434
+      "t\xEDtudo_27": 6584540261637625516
+      "t\xEDtudo_28": -1915078136824022799
+      "t\xEDtudo_29": 764741767406457842
+      "t\xEDtudo_3": 7898595606317593191
+      "t\xEDtudo_30": -587624984160137852
+      "t\xEDtudo_31": 5979860065284349944
+      "t\xEDtudo_32": -8933909441728794471
+      "t\xEDtudo_33": 152594460405828063
+      "t\xEDtudo_34": 7406324954186347479
+      "t\xEDtudo_35": -8862529856183204899
+      "t\xEDtudo_36": -6678473203906763680
+      "t\xEDtudo_37": 1886693197620156965
+      "t\xEDtudo_4": 5528773317106639015
+      "t\xEDtudo_5": -1081613111648314508
+      "t\xEDtudo_6": 3465079808271737
+      "t\xEDtudo_7": -8257057153246001414
+      "t\xEDtudo_8": 1091667840920254985
+      "t\xEDtudo_9": 1521820972061996782
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
