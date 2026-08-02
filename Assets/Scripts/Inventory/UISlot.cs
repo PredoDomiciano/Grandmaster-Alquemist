@@ -31,12 +31,15 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
 
             if (slot.amount > 1)
             {
-                amountText.text = slot.amount.ToString();
-                amountText.gameObject.SetActive(true);
+                if (amountText != null)
+                {
+                    amountText.text = slot.amount.ToString();
+                    amountText.gameObject.SetActive(true);
+                }
             }
             else
             {
-                amountText.gameObject.SetActive(false);
+                if (amountText != null) amountText.gameObject.SetActive(false);
             }
         }
         else
@@ -67,7 +70,7 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (draggedIconObject != null)
+        if (draggedIconObject != null && mainCanvas != null)
         {
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 (RectTransform)mainCanvas.transform,
@@ -96,7 +99,7 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         UIInventory uiInventory = GetComponentInParent<UIInventory>();
         if (uiInventory == null)
         {
-            uiInventory = FindObjectOfType<UIInventory>();
+            uiInventory = FindFirstObjectByType<UIInventory>();
         }
 
         if (uiInventory == null || uiInventory.playerInventory == null) return;
@@ -104,20 +107,32 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         UISlot sourceSlot = draggedFromSlot;
         UISlot targetSlot = this;
 
+        // Encontra os índices dos slots no array da UI
         int sourceIndex = System.Array.IndexOf(uiInventory.allUISlots, sourceSlot);
         int targetIndex = System.Array.IndexOf(uiInventory.allUISlots, targetSlot);
 
-        if (sourceIndex != -1 && targetIndex != -1)
+        var inventoryManager = uiInventory.playerInventory;
+
+        // VERIFICAÇÕES DE SEGURANÇA (Evita o ArgumentOutOfRangeException):
+        // 1. Verifica se os slots existem no array de UI
+        // 2. Verifica se a lista do script ScriptableObject/Inventario não é nula
+        // 3. Garante que os índices estão DENTRO dos limites do tamanho da lista (slots.Count)
+        if (sourceIndex >= 0 && targetIndex >= 0 && inventoryManager.slots != null)
         {
-            var inventoryManager = uiInventory.playerInventory;
+            if (sourceIndex < inventoryManager.slots.Count && targetIndex < inventoryManager.slots.Count)
+            {
+                // Realiza a troca dos itens na lista oficial do inventário com segurança
+                InventorySlot temp = inventoryManager.slots[sourceIndex];
+                inventoryManager.slots[sourceIndex] = inventoryManager.slots[targetIndex];
+                inventoryManager.slots[targetIndex] = temp;
 
-            // Realiza a troca dos itens na lista oficial do inventário
-            InventorySlot temp = inventoryManager.slots[sourceIndex];
-            inventoryManager.slots[sourceIndex] = inventoryManager.slots[targetIndex];
-            inventoryManager.slots[targetIndex] = temp;
-
-            // Atualiza a interface gráfica
-            uiInventory.UpdateUI();
+                // Atualiza a interface gráfica
+                uiInventory.UpdateUI();
+            }
+            else
+            {
+                Debug.LogWarning($"[UISlot] Índice fora de alcance! Origem: {sourceIndex}, Destino: {targetIndex}, Tamanho da Lista: {inventoryManager.slots.Count}");
+            }
         }
     }
 }
