@@ -922,8 +922,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5.0000305, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1044399570346679309
 GameObject:
@@ -1410,7 +1410,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: AlterarVolumeGeral
         m_Mode: 0
@@ -1450,12 +1450,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3920044564431764771}
   - {fileID: 4248352352587746724}
   m_Father: {fileID: 4801717002205923830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 168, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1319559090456519058
@@ -1628,8 +1629,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5.0000305, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1467718685343484366
 GameObject:
@@ -1667,7 +1668,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 732, y: -471}
+  m_AnchoredPosition: {x: 515, y: -494}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7284307915394330209
@@ -1752,7 +1753,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: FecharCreditos
         m_Mode: 1
@@ -1956,6 +1957,81 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &1640261850191454134
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3920044564431764771}
+  - component: {fileID: 1973392818127486565}
+  - component: {fileID: 500838181589286580}
+  m_Layer: 5
+  m_Name: TituloJogo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3920044564431764771
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640261850191454134}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7797392236085543038}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -24, y: -53}
+  m_SizeDelta: {x: 1516.4, y: 850.791}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1973392818127486565
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640261850191454134}
+  m_CullTransparentMesh: 1
+--- !u!114 &500838181589286580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640261850191454134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 9c2fe04c46fa78845981bae4d8a9f951, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2274,7 +2350,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 123, y: -13}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1871013230330410969
@@ -2442,7 +2518,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: AlterarVolumeAmbiente
         m_Mode: 0
@@ -3585,7 +3661,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: SelecionouAudio
         m_Mode: 1
@@ -3930,7 +4006,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: SelecionouCreditos
         m_Mode: 1
@@ -4196,7 +4272,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1465723173236118175
 CanvasRenderer:
@@ -4272,7 +4348,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 682.12805, y: -462.6588}
+  m_AnchoredPosition: {x: 465, y: -479}
   m_SizeDelta: {x: 160, y: 44.1664}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6691526173122980569
@@ -4357,7 +4433,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: FecharOpcoes
         m_Mode: 1
@@ -4571,8 +4647,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MOVIMENTA\xC7\xC3O\nW, A, S, D - Andar\n\nFERRAMENTAS\nQ - Picareta\nZ
-    - Enxada\nX - Machado\nC - Regador\n    - Espada"
+  m_text: "MOVIMENTA\xC7\xC3O\nW, A, S, D - Andar\n\nFERRAMENTAS\nQ - Picareta                                  
+    \tI - Inventario\nZ - Enxada                                   \tESC - Menu\nX
+    - Machado\nC - Regador\n    - Espada"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e9a6f9ee1cef1414dac387f231b10e75, type: 2}
   m_sharedMaterial: {fileID: 9204700673798735254, guid: e9a6f9ee1cef1414dac387f231b10e75, type: 2}
@@ -4840,7 +4917,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: SelecionouJogar
         m_Mode: 1
@@ -6155,7 +6232,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 97, y: -61}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6101166693107079866
@@ -6231,7 +6308,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4655297400005714507
 CanvasRenderer:
@@ -6479,7 +6556,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: SelecionouLinguagem
         m_Mode: 1
@@ -6857,7 +6934,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: SelecionouControles
         m_Mode: 1
@@ -6904,7 +6981,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6194656808073266155
 CanvasRenderer:
@@ -7435,6 +7512,77 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &6335604830522269235
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6130005176807391226}
+  - component: {fileID: 6453395509643295426}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6130005176807391226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6335604830522269235}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 447.47482, y: -86.52198, z: 0}
+  m_LocalScale: {x: 2.0630558, y: 2.0630558, z: 2.0630558}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4801717002205923830}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6453395509643295426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6335604830522269235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d83f023eb9f8d804e8affb10e2ffaee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuController
+  nomeCenaJogo: MainFarm
+  nomeCenaMenuPrincipal: MainMenu
+  painelPrincipal: {fileID: 1289829584336181435}
+  painelOpcoes: {fileID: 1044399570346679309}
+  painelCreditos: {fileID: 4082140157492688898}
+  abaAudio: {fileID: 7276516589015179863}
+  abaVideo: {fileID: 8665955980325020060}
+  abaControles: {fileID: 354454749388646304}
+  abaLinguagems: {fileID: 229012993578491565}
+  sliderSomGeral: {fileID: 137439471598484309}
+  sliderMusica: {fileID: 336606606157839972}
+  sliderAmbiente: {fileID: 7750405724311359003}
+  imagemBackground: {fileID: 7248883789648182803}
+  arteMenuPrincipal: {fileID: 5924203526870291887, guid: 65f3597fb923b3a48a967c08d43d2f4d, type: 3}
+  arteMenuOpcoes: {fileID: 6853256870327422139, guid: fe317a83586aedd4abc349ddb7ac12bb, type: 3}
+  arteMenuCreditos: {fileID: 6853256870327422139, guid: fe317a83586aedd4abc349ddb7ac12bb, type: 3}
+  manchaSelect: {fileID: 8260208932619706787}
+  botaoJogar: {fileID: 4022710938879492447}
+  botaoAudio: {fileID: 3135631704479242215}
+  botaoVoltarCreditos: {fileID: 1467718685343484366}
+  botaoVoltarOpcoes: {fileID: 3795413197579741291}
+  ajusteMancha: {x: 35, y: 0, z: 0}
+  setaSelect: {fileID: 6645010427659222469}
+  ajusteSeta: {x: -345, y: 0, z: 0}
+  corTextoNormal: {r: 0, g: 0, b: 0, a: 1}
+  corTextoSelecionado: {r: 1, g: 1, b: 1, a: 1}
+  corTextoSetaSelecionado: {r: 0.6, g: 0.2, b: 0.2, a: 1}
 --- !u!1 &6606002138580660771
 GameObject:
   m_ObjectHideFlags: 0
@@ -9003,6 +9151,7 @@ RectTransform:
   - {fileID: 7797392236085543038}
   - {fileID: 8344135825780535628}
   - {fileID: 31595837969903736}
+  - {fileID: 6130005176807391226}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9108,7 +9257,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 399, y: -150}
+  m_AnchoredPosition: {x: 350, y: -186}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7380872509680693356
@@ -9407,7 +9556,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: SelecionouVideo
         m_Mode: 1
@@ -9615,7 +9764,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: SelecionouOpcoes
         m_Mode: 1
@@ -9717,7 +9866,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8585146434112824820
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9905,7 +10054,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 6453395509643295426}
         m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
         m_MethodName: AlterarVolumeMusica
         m_Mode: 0
@@ -10184,7 +10333,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -399, y: 416}
+  m_AnchoredPosition: {x: -389, y: 542}
   m_SizeDelta: {x: 430.6648, y: 47.4652}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6126996133342583036
@@ -10320,6 +10469,6 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5.0000305, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

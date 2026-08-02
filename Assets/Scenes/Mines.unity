@@ -218,6 +218,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 89.181
       objectReference: {fileID: 0}
+    - target: {fileID: 7751946368389850488, guid: c7374c2213db59a4b94f9faacf5d22fe, type: 3}
+      propertyPath: sceneToLoad
+      value: MainFarm 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -63308,11 +63312,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1455735726542715012, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1556.8864
+      value: -1555.55
       objectReference: {fileID: 0}
     - target: {fileID: 1455735726542715012, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -244.09303
+      value: -259.63
       objectReference: {fileID: 0}
     - target: {fileID: 1455735726542715012, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: m_LocalPosition.z
