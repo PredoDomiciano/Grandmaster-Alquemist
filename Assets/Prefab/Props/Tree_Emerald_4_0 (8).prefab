@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6919853221069814403}
   - component: {fileID: 8795401125706112796}
   - component: {fileID: 7524504986530969479}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tree_Emerald_4_0 (8)
   m_TagString: Tree
   m_Icon: {fileID: 0}
@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3234771260712216924}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -218.95, y: 145.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

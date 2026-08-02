@@ -236,7 +236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa8ad4509f411049a409973f9b88724, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  speed: 22
+  speed: 5
   attackPoint: {fileID: 1113684326064830895}
   spriteRenderer: {fileID: 2204279777174820714}
 --- !u!114 &8525256955463085274
@@ -309,6 +309,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
   maxSlots: 33
+  sementeInicial: {fileID: 11400000, guid: a6b12595e3e2e224bbd0feca454c02f3, type: 2}
+  quantidadeInicial: 15
   slots: []
 --- !u!114 &4354111174508516694
 MonoBehaviour:

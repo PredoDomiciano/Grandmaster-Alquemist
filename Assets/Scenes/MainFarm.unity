@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (61)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -18.899992
@@ -254,6 +258,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (26)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -382,6 +390,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (129)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.4578085
@@ -474,6 +486,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (156)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -703,6 +719,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (150)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -62.299995
@@ -827,6 +847,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (120)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 17.94219
@@ -888,6 +912,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (48)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1171,6 +1199,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (106)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10.2
@@ -1232,6 +1264,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (58)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1295,6 +1331,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (144)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.699992
@@ -1356,6 +1396,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (140)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1549,6 +1593,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (78)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -67.6558
@@ -1673,6 +1721,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (152)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -50.59999
@@ -1734,6 +1786,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (46)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1859,6 +1915,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (68)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -33.84218
@@ -1920,6 +1980,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (128)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2079,6 +2143,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (148)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -66.39999
@@ -2141,6 +2209,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (131)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -35.15779
@@ -2202,6 +2274,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (137)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2361,6 +2437,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (136)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -42.857803
@@ -2423,6 +2503,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (75)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -26.642183
@@ -2484,6 +2568,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (155)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2673,6 +2761,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (153)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3154,6 +3246,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (49)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -17.799992
@@ -3345,6 +3441,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (70)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3569,6 +3669,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (47)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2
@@ -3662,6 +3766,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (160)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -64.01362
@@ -3754,6 +3862,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (155)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10168,6 +10280,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (79)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -67.6558
@@ -10229,6 +10345,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (144)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10428,11 +10548,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6821951859409881421, guid: c7374c2213db59a4b94f9faacf5d22fe, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.52
+      value: -8.611
       objectReference: {fileID: 0}
     - target: {fileID: 6821951859409881421, guid: c7374c2213db59a4b94f9faacf5d22fe, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 39.23
+      value: 39.555
       objectReference: {fileID: 0}
     - target: {fileID: 6821951859409881421, guid: c7374c2213db59a4b94f9faacf5d22fe, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10553,6 +10673,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (117)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.600008
@@ -10615,6 +10739,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (154)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -27.09999
@@ -10676,6 +10804,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (108)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11312,6 +11444,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (111)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -33.7
@@ -11373,6 +11509,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (151)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11560,6 +11700,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (130)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -35.15779
@@ -11652,6 +11796,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (150)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11808,6 +11956,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (100)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.100006
@@ -11870,6 +12022,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (110)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -33.7
@@ -11931,6 +12087,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (107)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12086,6 +12246,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (157)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12369,6 +12533,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (129)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -21.857817
@@ -12431,6 +12599,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (69)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -50.14218
@@ -12492,6 +12664,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (40)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12682,6 +12858,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (31)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -49.042183
@@ -12774,6 +12954,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (104)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12898,6 +13082,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (138)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13087,6 +13275,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (135)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13410,6 +13602,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (25)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.742191
@@ -13472,6 +13668,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (128)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.4578085
@@ -13533,6 +13733,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (76)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13850,6 +14054,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (137)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -42.857803
@@ -13912,6 +14120,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (124)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.95781
@@ -13973,6 +14185,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (30)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14162,6 +14378,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (118)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14355,6 +14575,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (29)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -33.24219
@@ -14481,6 +14705,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (103)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14636,6 +14864,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (28)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14795,6 +15027,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (138)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -38.75781
@@ -14922,6 +15158,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (122)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.6421833
@@ -14980,108 +15220,8 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 160898847853555731, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 160898847853555731, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 160898847853555731, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 160898847853555731, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 160898847853555731, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 160898847853555731, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 531538524549996642, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1996635677273941544, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -4.9999695
-      objectReference: {fileID: 0}
-    - target: {fileID: 2971303695374671234, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2971303695374671234, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2971303695374671234, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2971303695374671234, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2971303695374671234, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2971303695374671234, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3099027948460999004, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3099027948460999004, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3099027948460999004, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3099027948460999004, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3099027948460999004, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3099027948460999004, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3532985939548818658, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3532985939548818658, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3532985939548818658, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3532985939548818658, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3532985939548818658, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3532985939548818658, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3589827906058626657, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
@@ -15164,114 +15304,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3751687878482681845, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751687878482681845, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751687878482681845, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751687878482681845, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751687878482681845, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751687878482681845, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4029922573535163165, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4029922573535163165, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4029922573535163165, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4029922573535163165, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4029922573535163165, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4029922573535163165, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4582883063463149203, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4582883063463149203, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4582883063463149203, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4582883063463149203, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4582883063463149203, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4582883063463149203, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5693061933673583707, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5693061933673583707, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5693061933673583707, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5693061933673583707, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5693061933673583707, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5693061933673583707, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: healthSlider
-      value: 
-      objectReference: {fileID: 1233588659}
     - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 6677656279440921662}
-    - target: {fileID: 5993933247083051041, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: staminaSlider
-      value: 
-      objectReference: {fileID: 1166272098}
     - target: {fileID: 6874565435594070101, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
       propertyPath: m_Name
       value: HudsGameplay
@@ -15284,40 +15320,11 @@ PrefabInstance:
       propertyPath: playerInventory
       value: 
       objectReference: {fileID: 6677656279440921663}
-    - target: {fileID: 8868821602948437850, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8868821602948437850, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8868821602948437850, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8868821602948437850, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8868821602948437850, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8868821602948437850, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
---- !u!1 &644486863 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 895833849992653845, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-  m_PrefabInstance: {fileID: 644486862}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &648644540
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15674,6 +15681,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (132)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -31.0578
@@ -15766,6 +15777,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (109)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -15860,6 +15875,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (43)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.5
@@ -15922,6 +15941,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (42)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.5
@@ -15983,6 +16006,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (71)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16076,6 +16103,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (106)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16266,6 +16297,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (116)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.842197
@@ -16359,6 +16394,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.742191
@@ -16420,6 +16459,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (149)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16514,6 +16557,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (146)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -23
@@ -16575,6 +16622,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (65)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16734,6 +16785,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (154)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -46.5
@@ -16857,6 +16912,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (63)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17146,6 +17205,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (118)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 17.94219
@@ -17208,6 +17271,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (74)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.342176
@@ -17269,6 +17336,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (133)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17362,6 +17433,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (126)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17543,6 +17618,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5640183774630150941, guid: 75c04a8d3997a0e4ca7bb4a1a127ee4d, type: 3}
   m_PrefabInstance: {fileID: 812077370}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &830456663 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5233030363368538752, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+  m_PrefabInstance: {fileID: 1951236802}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02ee4462bd07fff4d89b61ff21578c7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FarmManager
 --- !u!1001 &833234300
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17554,6 +17640,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (147)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18679,6 +18769,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (32)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -16.942184
@@ -18740,6 +18834,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (107)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19026,6 +19124,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (35)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -49.042183
@@ -19119,6 +19221,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (149)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -30.199993
@@ -19181,6 +19287,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (125)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.95781
@@ -19242,6 +19352,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (62)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19369,6 +19483,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (108)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19534,11 +19652,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6821951859409881421, guid: c7374c2213db59a4b94f9faacf5d22fe, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -49.81219
+      value: -49.311
       objectReference: {fileID: 0}
     - target: {fileID: 6821951859409881421, guid: c7374c2213db59a4b94f9faacf5d22fe, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 15.433451
+      value: 15.114
       objectReference: {fileID: 0}
     - target: {fileID: 6821951859409881421, guid: c7374c2213db59a4b94f9faacf5d22fe, type: 3}
       propertyPath: m_LocalPosition.z
@@ -19596,6 +19714,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (142)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19659,6 +19781,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (110)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13.3
@@ -19720,6 +19846,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (66)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19875,6 +20005,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (104)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20037,6 +20171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (133)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.3578
@@ -20129,6 +20267,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (156)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20285,6 +20427,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (41)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.199993
@@ -20411,6 +20557,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (52)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20951,6 +21101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (67)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -65.94218
@@ -21013,6 +21167,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (141)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.3578
@@ -21074,6 +21232,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (60)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21232,6 +21394,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (158)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21614,6 +21780,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (113)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.600008
@@ -21675,6 +21845,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (158)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21738,6 +21912,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (105)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.999992
@@ -21799,6 +21977,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (77)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21924,6 +22106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (123)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.6421833
@@ -22016,6 +22202,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (139)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22144,6 +22334,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (147)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -34.299988
@@ -22237,6 +22431,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (116)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.600008
@@ -22298,6 +22496,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (126)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22361,6 +22563,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (72)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -33.84218
@@ -22423,6 +22629,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (102)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.2
@@ -22484,6 +22694,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (151)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22755,17 +22969,6 @@ Sprite:
   m_Bones: []
   m_ScriptableObjects: []
   m_SpriteID: 
---- !u!114 &1166272098 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5834034776495865767, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-  m_PrefabInstance: {fileID: 644486862}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1177636005
 GameObject:
   m_ObjectHideFlags: 0
@@ -22871,6 +23074,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (109)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.100008
@@ -22932,6 +23139,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (114)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23122,6 +23333,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (143)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.257809
@@ -23214,6 +23429,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (140)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23406,6 +23625,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (139)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23708,17 +23931,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8583796574476023193, guid: 83c3a6cfc8c3aee4b8710c0213e791e0, type: 3}
   m_PrefabInstance: {fileID: 1224060898}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1233588659 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 918426827673330667, guid: e1ebc522756020045ba6f86118ed0806, type: 3}
-  m_PrefabInstance: {fileID: 644486862}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &1235090037
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23730,6 +23942,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (134)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23792,6 +24008,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (37)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -24429,6 +24649,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (145)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -27.09999
@@ -24490,6 +24714,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (120)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -24553,6 +24781,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (34)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -33.24219
@@ -24614,6 +24846,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (143)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -24739,6 +24975,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (64)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -26.642183
@@ -24800,6 +25040,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (55)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25278,6 +25522,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (153)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -50.59999
@@ -25370,6 +25618,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (51)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25591,6 +25843,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (134)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -26.557795
@@ -25749,6 +26005,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (148)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -30.199993
@@ -25841,6 +26101,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (101)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25966,6 +26230,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (136)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -22.457802
@@ -26027,6 +26295,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26312,6 +26584,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (142)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26802,6 +27078,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (105)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.100008
@@ -26929,6 +27209,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (27)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.542183
@@ -26990,6 +27274,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (135)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -27152,6 +27440,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (132)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.3578
@@ -27213,6 +27505,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (124)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -27309,6 +27605,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (119)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -27521,6 +27821,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (112)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.600008
@@ -27583,6 +27887,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (39)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.5
@@ -27644,6 +27952,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (117)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28308,6 +28620,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (141)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -38.75781
@@ -28432,6 +28748,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (146)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -34.299988
@@ -28493,6 +28813,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (36)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28652,6 +28976,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (121)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.4578085
@@ -28713,6 +29041,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (121)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28840,6 +29172,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -29088,6 +29424,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (115)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -29348,6 +29688,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (53)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -42.399994
@@ -29409,6 +29753,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (131)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -29692,6 +30040,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.742191
@@ -29753,6 +30105,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (56)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -29909,6 +30265,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (45)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -17.799992
@@ -30001,6 +30361,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (119)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -30128,6 +30492,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (115)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -30289,6 +30657,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (57)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -30509,6 +30881,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (112)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -30857,6 +31233,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (111)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -45.4
@@ -30918,6 +31298,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (127)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -32590,6 +32974,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (145)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -38.79999
@@ -32716,6 +33104,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (125)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -33067,6 +33459,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (130)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.6421833
@@ -33315,6 +33711,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (127)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -21.857817
@@ -33396,6 +33796,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1568463007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1951236802
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2545897299670716448, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_Name
+      value: FarmSystem
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -37.25416
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.79874
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3959367885755703488, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5233030363368538752, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
+      propertyPath: groundTilemap
+      value: 
+      objectReference: {fileID: 2016680842}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
 --- !u!1001 &1957061409
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33634,6 +34095,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (157)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -68.11361
@@ -33695,6 +34160,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (159)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -33853,6 +34322,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (38)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -135637,6 +136110,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (152)
       objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -46.5
@@ -135698,6 +136175,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (114)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -135982,6 +136463,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (73)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -42.442177
@@ -136105,6 +136590,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (102)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -237823,6 +238312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (59)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -34.69998
@@ -237884,6 +238377,10 @@ PrefabInstance:
     - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (123)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -238008,6 +238505,10 @@ PrefabInstance:
     - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_1_0 (103)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718620449054724387, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6185165297530877055, guid: a6b90477564d1764c90f6157180f7cb9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -238582,6 +239083,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (113)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -49.499992
@@ -238644,6 +239149,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (50)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.300007
@@ -238705,6 +239214,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (33)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -239121,6 +239634,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_3_0 (122)
       objectReference: {fileID: 0}
+    - target: {fileID: 4381421013264456435, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6196836290320184032, guid: e626e8d4c4aa8c747bd9fb88c73230f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.657803
@@ -239310,6 +239827,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (54)
       objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -42.399994
@@ -239371,6 +239892,10 @@ PrefabInstance:
     - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_Name
       value: Tree_Emerald_2_0 (44)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025658443909664858, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5878072304648302629, guid: 554586c98fd857a41a2d6c5588e5bf4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -239505,6 +240030,58 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[0].x
+      value: -32.939583
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[0].y
+      value: 56.491524
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[1].x
+      value: 7.450289
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[1].y
+      value: 57.419582
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[2].x
+      value: 95.801094
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[2].y
+      value: 56.78299
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[3].x
+      value: 95.71767
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[3].y
+      value: -19.651175
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[4].x
+      value: -33.46623
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[4].y
+      value: -20.602203
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[5].x
+      value: -32.593506
+      objectReference: {fileID: 0}
+    - target: {fileID: 1942402501615410872, guid: ecdb9d70d8bb3b94bb7cfe62e786b460, type: 3}
+      propertyPath: m_Points.Array.data[5].y
+      value: 57.444527
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -239558,54 +240135,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3236853450443159655, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+      propertyPath: groundTilemap
+      value: 
+      objectReference: {fileID: 2016680842}
     - target: {fileID: 3707540745061182603, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: m_Name
       value: MCFem
       objectReference: {fileID: 0}
-    - target: {fileID: 4383774292898010043, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+    - target: {fileID: 4466829131133968629, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: groundTilemap
       value: 
       objectReference: {fileID: 2016680842}
-    - target: {fileID: 6858569088103393455, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: groundTilemap
+    - target: {fileID: 4496581475107458705, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
+      propertyPath: farmManager
       value: 
-      objectReference: {fileID: 2016680842}
-    - target: {fileID: 6934863267898944519, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: slots.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6934863267898944519, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: slots.Array.data[0].item
-      value: 
-      objectReference: {fileID: 11400000, guid: a6b12595e3e2e224bbd0feca454c02f3, type: 2}
-    - target: {fileID: 6934863267898944519, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: slots.Array.data[0].amount
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 8958648857004844689, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: axeCost
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8958648857004844689, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: hoeCost
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8958648857004844689, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: pickaxeCost
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8958648857004844689, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: wateringCanCost
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9025603174514166172, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: painelDesmaio
-      value: 
-      objectReference: {fileID: 644486863}
-    - target: {fileID: 9025603174514166172, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: nomeCenaFazenda
-      value: MainFarm
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 830456663}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -239783,3 +240328,4 @@ SceneRoots:
   - {fileID: 941242800}
   - {fileID: 301145869}
   - {fileID: 644486862}
+  - {fileID: 1951236802}

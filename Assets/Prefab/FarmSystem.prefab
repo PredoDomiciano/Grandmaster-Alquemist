@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2545897299670716448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3959367885755703488}
+  - component: {fileID: 5233030363368538752}
+  m_Layer: 0
+  m_Name: FarmSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3959367885755703488
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2545897299670716448}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.08835, y: 0.72806, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7534512147731105587}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5233030363368538752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2545897299670716448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02ee4462bd07fff4d89b61ff21578c7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FarmManager
+  groundTilemap: {fileID: 0}
+  dryDirtTiles:
+  - {fileID: 11400000, guid: 65bb11739a43b4c4f8b3657ff20499d1, type: 2}
+  - {fileID: 11400000, guid: 8da910e1e36331648ac4415ca9bbb39f, type: 2}
+  - {fileID: 11400000, guid: 152c435e86164aa4eae20ff12d763bfe, type: 2}
+  - {fileID: 11400000, guid: f3a00d2f86e8dd44798f1c287e001a33, type: 2}
+  - {fileID: 11400000, guid: 4ad03e16acb6ea04c8f9a7e6a01b7506, type: 2}
+  - {fileID: 11400000, guid: 0192fb3c20ab59c46a746c85ccbe6423, type: 2}
+  - {fileID: 11400000, guid: 16b6fc342fecd5941935089613be6fc3, type: 2}
+  - {fileID: 11400000, guid: b71cc4dbc5e5b15498ea6cef69e63ebd, type: 2}
+  wateredDirtTiles:
+  - {fileID: 11400000, guid: 1024d55fc1842114288ebd4d163c8c71, type: 2}
+  - {fileID: 11400000, guid: 31e8bdfe6782afe4fae33b40ea6e86c5, type: 2}
+  - {fileID: 11400000, guid: 4a33b0ff4d38ddd42a52f12797f4383d, type: 2}
+  - {fileID: 11400000, guid: f470260f0faf9dd4b86ca8433412baf8, type: 2}
+  - {fileID: 11400000, guid: 19c46d2e70a330d46860f99216edc23c, type: 2}
+  - {fileID: 11400000, guid: 817f009d6897c7c45b0c0ce1da81f195, type: 2}
+  - {fileID: 11400000, guid: 63d63f3b5de0bbd4abc76c8980fff17f, type: 2}
+  cropPrefab: {fileID: 8094994976296335142, guid: 20da558d96aa1b649978f74b723be97d, type: 3}
+  cropsParent: {fileID: 7534512147731105587}
+  cropPositionOffset: {x: 0, y: 0.25, z: 0}
+--- !u!1 &7006123930931471519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7534512147731105587}
+  m_Layer: 0
+  m_Name: Crops
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7534512147731105587
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7006123930931471519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3959367885755703488}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

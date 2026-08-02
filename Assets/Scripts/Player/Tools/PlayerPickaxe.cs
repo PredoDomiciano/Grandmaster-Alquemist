@@ -14,7 +14,7 @@ public class PlayerPickaxe : MonoBehaviour
         ResolveReferences();
     }
 
-    // Animation Event no frame exato do impacto.
+    // Animation Event no frame exato do impacto da animação da picareta.
     public void UsePickaxeHit()
     {
         if (!ResolveReferences())
