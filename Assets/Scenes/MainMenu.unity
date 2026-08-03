@@ -343,6 +343,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1440489267335961800, guid: 5a08019a7c6871e46b8e1a61be35ed97, type: 3}
+      propertyPath: ajusteSeta.x
+      value: -425
+      objectReference: {fileID: 0}
     - target: {fileID: 4877880647568227799, guid: 5a08019a7c6871e46b8e1a61be35ed97, type: 3}
       propertyPath: m_Name
       value: Canvas
