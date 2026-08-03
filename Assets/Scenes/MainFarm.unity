@@ -27694,11 +27694,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -39.553635
+      value: -39.333374
       objectReference: {fileID: 0}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 15.648134
+      value: 15.627643
       objectReference: {fileID: 0}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.z
@@ -240240,6 +240240,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 54966802}
     - target: {fileID: 7027094903670970425, guid: 27c42f6ef01ec3f4da5a2226a5e4c4ea, type: 3}
+      propertyPath: Damping.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7027094903670970425, guid: 27c42f6ef01ec3f4da5a2226a5e4c4ea, type: 3}
+      propertyPath: Damping.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7027094903670970425, guid: 27c42f6ef01ec3f4da5a2226a5e4c4ea, type: 3}
+      propertyPath: Damping.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7027094903670970425, guid: 27c42f6ef01ec3f4da5a2226a5e4c4ea, type: 3}
       propertyPath: CameraDistance
       value: 10
       objectReference: {fileID: 0}
@@ -240264,6 +240276,90 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.size
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[0].x
+      value: 21.436941
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[0].y
+      value: 53.24759
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[1].x
+      value: 32.58228
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[1].y
+      value: 53.039566
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[2].x
+      value: 37.695915
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[2].y
+      value: 53.086147
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[3].x
+      value: 44.880444
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[3].y
+      value: 53.24297
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[4].x
+      value: 49.819466
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[4].y
+      value: 53.10035
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[5].x
+      value: 66.08505
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[5].y
+      value: 52.69042
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[6].x
+      value: 114.64426
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[6].y
+      value: 52.734154
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[7].x
+      value: 115.17485
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[7].y
+      value: -24.17755
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[8].x
+      value: -14.524958
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[8].y
+      value: -23.850554
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[9].x
+      value: -14.175737
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315956945263706208, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[9].y
+      value: 53.019024
+      objectReference: {fileID: 0}
     - target: {fileID: 6987120126590589783, guid: 7b1af235fb6353c4489464eec5e35c37, type: 3}
       propertyPath: m_Name
       value: CamLimit
