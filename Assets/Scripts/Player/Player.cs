@@ -75,23 +75,44 @@ public class Player : MonoBehaviour
 
     private void ReadMovementInput()
     {
-        if (IsDead ||
-            IsBusy ||
-            !controlsEnabled ||
-            (GamePauseManager.Instance != null && GamePauseManager.Instance.IsPaused))
+        if (!CanAct)
         {
             movement = Vector2.zero;
             return;
         }
 
-        movement = Vector2.ClampMagnitude(
-            playerControls.Player.Move.ReadValue<Vector2>(),
-            1f
-        );
+        movement = ReadClampedMoveInput();
 
         if (movement.sqrMagnitude > 0.01f)
         {
             lastFacingVector = movement.normalized;
+        }
+    }
+
+    private Vector2 ReadClampedMoveInput()
+    {
+        return Vector2.ClampMagnitude(
+            playerControls.Player.Move.ReadValue<Vector2>(),
+            1f
+        );
+    }
+
+    // Lê a direção do input agora, no exato momento em que uma ação começa
+    // (ferramenta/ataque), em vez de esperar o próximo Update(). Sem isso,
+    // trocar de direção e acionar a ferramenta no mesmo frame podia usar
+    // a direção de um frame atrás.
+    public void RefreshFacingFromCurrentInput()
+    {
+        if (IsDead || !controlsEnabled)
+        {
+            return;
+        }
+
+        Vector2 currentInput = ReadClampedMoveInput();
+
+        if (currentInput.sqrMagnitude > 0.01f)
+        {
+            lastFacingVector = currentInput.normalized;
         }
     }
 
@@ -110,10 +131,7 @@ public class Player : MonoBehaviour
 
     private void Move()
     {
-        if (IsDead ||
-            IsBusy ||
-            !controlsEnabled ||
-            (GamePauseManager.Instance != null && GamePauseManager.Instance.IsPaused))
+        if (!CanAct)
         {
             rb.linearVelocity = Vector2.zero;
             return;

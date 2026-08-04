@@ -8,6 +8,7 @@ public class PlayerCombat : MonoBehaviour
     [Header("Referências")]
     [SerializeField] private Animator animator;
     [SerializeField] private PlayerActionArea actionArea;
+    [SerializeField] private Player player;
 
     [Header("Combate")]
     [SerializeField] private LayerMask enemyLayers;
@@ -20,6 +21,11 @@ public class PlayerCombat : MonoBehaviour
         if (animator == null)
         {
             animator = GetComponent<Animator>();
+        }
+
+        if (player == null)
+        {
+            player = GetComponent<Player>();
         }
 
         ResolveReferences();
@@ -41,7 +47,21 @@ public class PlayerCombat : MonoBehaviour
         if (Mouse.current != null &&
             Mouse.current.leftButton.wasPressedThisFrame)
         {
-            animator.SetTrigger("Attack");
+            // Só atualiza a direção se o jogador realmente vai atacar agora.
+            // Se ele já estiver ocupado, isso contaminaria a direção da ação em andamento.
+            if (player != null && !player.CanAct)
+            {
+                return;
+            }
+
+            player?.RefreshFacingFromCurrentInput();
+
+            // Só inicia um novo ataque se o Player não estiver ocupado
+            // (evita cancelar a animação em andamento ao clicar em spam).
+            if (player == null || player.TryBeginAction())
+            {
+                animator.SetTrigger("Attack");
+            }
         }
     }
 

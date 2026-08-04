@@ -12,7 +12,8 @@ public class PlayerActionArea : MonoBehaviour
     public enum PreviewMode
     {
         ToolRectangle,
-        CombatCircle
+        CombatCircle,
+        GridCell
     }
 
     [Header("Referências")]
@@ -61,6 +62,7 @@ public class PlayerActionArea : MonoBehaviour
     [SerializeField] private PreviewMode previewMode = PreviewMode.ToolRectangle;
 
     private Vector2 facingDirection = Vector2.down;
+    private Vector3 lastGridCellCenter;
 
     private bool hasLastMoveX;
     private bool hasLastMoveY;
@@ -160,7 +162,7 @@ public class PlayerActionArea : MonoBehaviour
     /// </summary>
     public Vector3Int GetTargetCell(Tilemap tilemap)
     {
-        previewMode = PreviewMode.ToolRectangle;
+        previewMode = PreviewMode.GridCell;
 
         Vector3 feetPosition = transform.position + (Vector3)feetOffset;
         Vector3Int playerCell = tilemap.WorldToCell(feetPosition);
@@ -187,6 +189,7 @@ public class PlayerActionArea : MonoBehaviour
         Vector3Int targetCell = playerCell + new Vector3Int(offsetX, offsetY, 0);
 
         Vector3 cellCenterWorld = tilemap.GetCellCenterWorld(targetCell);
+        lastGridCellCenter = cellCenterWorld;
         SynchronizeVisualPoint(cellCenterWorld);
 
         return targetCell;
@@ -386,6 +389,14 @@ public class PlayerActionArea : MonoBehaviour
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(center, combatRadius);
+            return;
+        }
+
+        if (previewMode == PreviewMode.GridCell)
+        {
+            // Posição real usada pela enxada/regador (a mesma célula do SetTile).
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireCube(lastGridCellCenter, new Vector3(cellSize, cellSize, 0f));
             return;
         }
 

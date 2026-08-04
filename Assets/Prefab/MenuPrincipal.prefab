@@ -7579,7 +7579,7 @@ MonoBehaviour:
   botaoVoltarOpcoes: {fileID: 3795413197579741291}
   ajusteMancha: {x: 35, y: 0, z: 0}
   setaSelect: {fileID: 6645010427659222469}
-  ajusteSeta: {x: -345, y: 0, z: 0}
+  ajusteSeta: {x: 10, y: 0, z: 0}
   corTextoNormal: {r: 0, g: 0, b: 0, a: 1}
   corTextoSelecionado: {r: 1, g: 1, b: 1, a: 1}
   corTextoSetaSelecionado: {r: 0.6, g: 0.2, b: 0.2, a: 1}

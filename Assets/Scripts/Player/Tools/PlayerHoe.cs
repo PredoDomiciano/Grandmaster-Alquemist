@@ -35,7 +35,7 @@ public class PlayerHoe : MonoBehaviour
         TileBase currentTile =
             groundTilemap.GetTile(cell);
 
-        if (!ContainsTile(grassTiles, currentTile))
+        if (!ToolTileUtility.ContainsTile(grassTiles, currentTile))
         {
             return;
         }
@@ -62,26 +62,6 @@ public class PlayerHoe : MonoBehaviour
             "PlayerHoe: PlayerActionArea não configurado.",
             gameObject
         );
-
-        return false;
-    }
-
-    private static bool ContainsTile(
-        TileBase[] tiles,
-        TileBase target)
-    {
-        if (target == null)
-        {
-            return false;
-        }
-
-        foreach (TileBase tile in tiles)
-        {
-            if (tile == target)
-            {
-                return true;
-            }
-        }
 
         return false;
     }

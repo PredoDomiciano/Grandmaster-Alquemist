@@ -42,6 +42,7 @@ public class PlayerFarmingController : MonoBehaviour
 
         if (Time.timeScale == 0f ||
             farmManager == null ||
+            farmManager.GroundTilemap == null ||
             inventory == null ||
             actionArea == null ||
             selectedCrop == null)
@@ -49,8 +50,13 @@ public class PlayerFarmingController : MonoBehaviour
             return;
         }
 
+        // Usa a mesma célula de grade que a enxada/regador acertam,
+        // em vez de uma posição em unidades de mundo aproximada.
+        Vector3Int targetCell =
+            actionArea.GetTargetCell(farmManager.GroundTilemap);
+
         Vector3 targetPosition =
-            actionArea.GetTargetWorldPosition();
+            farmManager.GroundTilemap.GetCellCenterWorld(targetCell);
 
         if (harvestBeforePlanting &&
             farmManager.TryHarvest(

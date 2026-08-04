@@ -80,6 +80,16 @@ public class ToolManager : MonoBehaviour
             return;
         }
 
+        // Só atualiza a direção se o jogador realmente vai começar a ação agora.
+        // Se ele já estiver ocupado (outra ferramenta/ataque em andamento), essa
+        // chamada seria descartada mas ainda contaminaria a direção da ação atual.
+        if (!player.CanAct)
+        {
+            return;
+        }
+
+        player.RefreshFacingFromCurrentInput();
+
         if (!player.TryBeginAction())
         {
             return;
