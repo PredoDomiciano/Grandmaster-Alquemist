@@ -43,8 +43,9 @@ public class MenuController : MonoBehaviour
     [SerializeField] private Vector3 ajusteMancha = new Vector3(0f, 0f, 0f);
 
     [Header("Elementos de Seleção (Seta das Opções)")]
-    [SerializeField] private RectTransform setaSelect; 
-    [SerializeField] private Vector3 ajusteSeta = new Vector3(-100f, 0f, 0f); 
+    [SerializeField] private RectTransform setaSelect;
+    [Tooltip("Folga entre a borda direita do texto selecionado e a seta.")]
+    [SerializeField] private Vector3 ajusteSeta = new Vector3(10f, 0f, 0f);
 
     [Header("Cores dos Textos")]
     [SerializeField] private Color corTextoNormal = Color.black;
@@ -52,9 +53,10 @@ public class MenuController : MonoBehaviour
     [SerializeField] private Color corTextoSetaSelecionado = new Color(0.6f, 0.2f, 0.2f); 
 
     private GameObject ultimoBotaoSelecionado;
-    private GameObject ultimoSliderSelecionado; 
-    private Vector2 ultimaPosicaoMouse; 
+    private GameObject ultimoSliderSelecionado;
+    private Vector2 ultimaPosicaoMouse;
     private bool estaEmJogo = false;
+    private Canvas canvasRaiz;
 
     // Botões que usam a MANCHA
     private List<string> botoesComMancha = new List<string> 
@@ -68,6 +70,16 @@ public class MenuController : MonoBehaviour
     {
         "Geral", "Musica", "Ambiente"
     };
+
+    private void Awake()
+    {
+        canvasRaiz = GetComponentInParent<Canvas>();
+
+        if (canvasRaiz != null)
+        {
+            canvasRaiz = canvasRaiz.rootCanvas;
+        }
+    }
 
     private void Start()
     {
@@ -148,7 +160,7 @@ public class MenuController : MonoBehaviour
         if (objetoSelecionado != null && botoesComMancha.Contains(objetoSelecionado.name))
         {
             if (manchaSelect != null && !manchaSelect.gameObject.activeSelf) manchaSelect.gameObject.SetActive(true);
-            if (manchaSelect != null) manchaSelect.position = objetoSelecionado.transform.position + ajusteMancha;
+            if (manchaSelect != null) manchaSelect.position = objetoSelecionado.transform.position + ajusteMancha * EscalaAtualDoCanvas();
 
             if (ultimoBotaoSelecionado != objetoSelecionado)
             {
@@ -171,7 +183,7 @@ public class MenuController : MonoBehaviour
         if (objetoSelecionado != null && itensComSeta.Contains(objetoSelecionado.name))
         {
             if (setaSelect != null && !setaSelect.gameObject.activeSelf) setaSelect.gameObject.SetActive(true);
-            if (setaSelect != null) setaSelect.position = objetoSelecionado.transform.position + ajusteSeta;
+            if (setaSelect != null) setaSelect.position = CalcularPosicaoDaSeta(objetoSelecionado);
 
             if (ultimoSliderSelecionado != objetoSelecionado)
             {
@@ -189,6 +201,31 @@ public class MenuController : MonoBehaviour
                 ultimoSliderSelecionado = null;
             }
         }
+    }
+
+    // Os ajustes (ajusteMancha/ajusteSeta) foram calibrados na resolução de referência do Canvas.
+    // Multiplicar pelo scaleFactor mantém o deslocamento correto em qualquer tamanho de tela.
+    private float EscalaAtualDoCanvas()
+    {
+        return canvasRaiz != null ? canvasRaiz.scaleFactor : 1f;
+    }
+
+    // A seta é posicionada a partir da borda direita real do texto (não um número fixo),
+    // porque cada item ("Geral", "Musica", "Ambiente") tem uma largura de texto diferente.
+    private Vector3 CalcularPosicaoDaSeta(GameObject objetoSelecionado)
+    {
+        TextMeshProUGUI texto = objetoSelecionado.GetComponentInChildren<TextMeshProUGUI>();
+
+        if (texto == null)
+        {
+            return objetoSelecionado.transform.position + ajusteSeta * EscalaAtualDoCanvas();
+        }
+
+        RectTransform textoRect = texto.rectTransform;
+        Vector3 bordaDireitaLocal = new Vector3(textoRect.rect.xMin + texto.preferredWidth, 0f, 0f);
+        Vector3 bordaDireitaMundo = textoRect.TransformPoint(bordaDireitaLocal);
+
+        return bordaDireitaMundo + ajusteSeta * EscalaAtualDoCanvas();
     }
 
     private void MudarCorDoTexto(GameObject objeto, Color cor)

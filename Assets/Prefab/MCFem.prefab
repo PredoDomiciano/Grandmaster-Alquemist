@@ -453,13 +453,13 @@ MonoBehaviour:
   feetOffset: {x: 0, y: -0.65}
   cellSize: 0.8
   horizontalGridDistance: 1
-  upGridDistance: 0
+  upGridDistance: 1
   downGridDistance: -1
   lastMoveXParameter: lastMoveX
   lastMoveYParameter: lastMoveY
   moveXParameter: moveX
   moveYParameter: moveY
   startingDirection: {x: 0, y: -1}
-  toolBoxSizeFacingVertical: {x: 0.5, y: 0.5}
+  toolBoxSizeFacingVertical: {x: 0.8, y: 0.8}
   combatRadius: 0.5
   previewMode: 0

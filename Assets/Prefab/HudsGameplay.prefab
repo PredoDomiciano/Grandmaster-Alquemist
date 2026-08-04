@@ -3981,11 +3981,11 @@ RectTransform:
   - {fileID: 1144642709116244528}
   m_Father: {fileID: 2754645574201550667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.25}
-  m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5.0000305, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 14.999985}
+  m_SizeDelta: {x: 785, y: 30}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1212458296170256847
 GameObject:
   m_ObjectHideFlags: 0
@@ -7636,11 +7636,11 @@ RectTransform:
   - {fileID: 8796242468554805923}
   m_Father: {fileID: 8936054616259672591}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.25}
-  m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5.0000305, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 15.000023}
+  m_SizeDelta: {x: 785, y: 30}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &2829189016344007315
 GameObject:
   m_ObjectHideFlags: 0
@@ -10702,7 +10702,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: -1758323383642786242, guid: 1247222de42602640bdf8419ff30585e, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -12920,7 +12920,7 @@ MonoBehaviour:
   botaoVoltarOpcoes: {fileID: 7931637159400221703}
   ajusteMancha: {x: 25, y: 0, z: 0}
   setaSelect: {fileID: 9196588957319054868}
-  ajusteSeta: {x: -450, y: 0, z: 0}
+  ajusteSeta: {x: -240, y: 0, z: 0}
   corTextoNormal: {r: 0, g: 0, b: 0, a: 1}
   corTextoSelecionado: {r: 1, g: 1, b: 1, a: 1}
   corTextoSetaSelecionado: {r: 0.6, g: 0.2, b: 0.2, a: 1}
@@ -18814,7 +18814,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -25375,7 +25375,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: -1758323383642786242, guid: 1247222de42602640bdf8419ff30585e, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -26025,11 +26025,11 @@ RectTransform:
   - {fileID: 6326052306728660568}
   m_Father: {fileID: 3251329744318890643}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.25}
-  m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5.0000305, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 15.000015}
+  m_SizeDelta: {x: 785, y: 30}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &9175455606002354282
 GameObject:
   m_ObjectHideFlags: 0

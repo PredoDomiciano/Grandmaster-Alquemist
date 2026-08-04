@@ -40,9 +40,6 @@ public class PlayerHealth : MonoBehaviour
 
     public event Action OnVitalsChanged;
 
-    // Compatibilidade com a HUD antiga.
-    public event Action OnHealthOrStaminaChanged;
-
     public bool IsDead { get; private set; }
     public int MaxHealth => maxHealth;
     public int CurrentHealth => currentHealth;
@@ -229,10 +226,6 @@ public class PlayerHealth : MonoBehaviour
         return maxQi <= 0 ? 0f : (float)currentQi / maxQi;
     }
 
-    public int GetCurrentHealth() => currentHealth;
-    public int GetCurrentStamina() => currentStamina;
-    public int GetCurrentQi() => currentQi;
-
     private void Die()
     {
         if (IsDead)
@@ -292,6 +285,5 @@ public class PlayerHealth : MonoBehaviour
     private void NotifyVitalsChanged()
     {
         OnVitalsChanged?.Invoke();
-        OnHealthOrStaminaChanged?.Invoke();
     }
 }

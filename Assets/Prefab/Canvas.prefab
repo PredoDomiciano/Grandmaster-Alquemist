@@ -1277,7 +1277,7 @@ MonoBehaviour:
   botaoVoltarOpcoes: {fileID: 6674638696474596702}
   ajusteMancha: {x: 35, y: 0, z: 0}
   setaSelect: {fileID: 8981425232951396505}
-  ajusteSeta: {x: -345, y: 0, z: 0}
+  ajusteSeta: {x: -240, y: 0, z: 0}
   corTextoNormal: {r: 0, g: 0, b: 0, a: 1}
   corTextoSelecionado: {r: 1, g: 1, b: 1, a: 1}
   corTextoSetaSelecionado: {r: 0.6, g: 0.2, b: 0.2, a: 1}
@@ -6839,7 +6839,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 465, y: -479}
+  m_AnchoredPosition: {x: 629, y: -449}
   m_SizeDelta: {x: 160, y: 44.1664}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6533736217817811799
@@ -8924,11 +8924,11 @@ RectTransform:
   - {fileID: 6343459091815481395}
   m_Father: {fileID: 6108672606576962322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: -998.8718, y: 0}
-  m_SizeDelta: {x: 1048.9, y: 562.34}
-  m_Pivot: {x: 0, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -855, y: -11}
+  m_SizeDelta: {x: 183.5827, y: 221.96}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7420662965197303148
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9721,7 +9721,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 350, y: -186}
+  m_AnchoredPosition: {x: 405, y: -150}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8385482879369876043

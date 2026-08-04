@@ -18,6 +18,14 @@ public class InventoryManager : MonoBehaviour
 
     void Start()
     {
+        // Se já tem inventário salvo de uma cena anterior, usa ele em vez de recomeçar.
+        if (InventoryPersistente.TemDadosSalvos)
+        {
+            slots = InventoryPersistente.slotsSalvos;
+            OnInventoryChanged?.Invoke();
+            return;
+        }
+
         // Garante que a lista cria os espaços vazios logo na abertura[cite: 15]
         if (slots.Count == 0)
         {
@@ -76,5 +84,11 @@ public class InventoryManager : MonoBehaviour
 
         Debug.Log("Inventário cheio!"); //[cite: 15]
         return false; //[cite: 15]
+    }
+
+    private void OnDestroy()
+    {
+        // Salva o estado atual pra próxima cena poder recuperar.
+        InventoryPersistente.slotsSalvos = slots;
     }
 }

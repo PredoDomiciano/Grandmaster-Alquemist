@@ -35,7 +35,7 @@ public class PlayerWateringCan : MonoBehaviour
         TileBase currentTile =
             groundTilemap.GetTile(cell);
 
-        if (!ContainsTile(dirtTiles, currentTile))
+        if (!ToolTileUtility.ContainsTile(dirtTiles, currentTile))
         {
             return;
         }
@@ -64,26 +64,6 @@ public class PlayerWateringCan : MonoBehaviour
             "PlayerWateringCan: PlayerActionArea não configurado.",
             gameObject
         );
-
-        return false;
-    }
-
-    private static bool ContainsTile(
-        TileBase[] tiles,
-        TileBase target)
-    {
-        if (target == null)
-        {
-            return false;
-        }
-
-        foreach (TileBase tile in tiles)
-        {
-            if (tile == target)
-            {
-                return true;
-            }
-        }
 
         return false;
     }
