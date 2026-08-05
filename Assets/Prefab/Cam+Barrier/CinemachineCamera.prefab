@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7363049175765672759}
   - component: {fileID: 7027094903670970425}
   - component: {fileID: 6920686246524241684}
+  - component: {fileID: 4475587272271756733}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -128,3 +129,15 @@ MonoBehaviour:
     MaxWindowSize: 0
     Padding: 0
   m_LegacyMaxWindowSize: -2
+--- !u!114 &4475587272271756733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185760490909720138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 326246349bef46ceab2ee44e42580c79, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ConfinerCacheFix

@@ -151,17 +151,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d625995f28b861a42be11af6883711d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
---- !u!114 &343936286 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6795278432268770545, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-  m_PrefabInstance: {fileID: 558451045}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25f5b45794d7a94419e63e6ecd1a8db0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerActionArea
 --- !u!114 &503812671 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5233030363368538752, guid: 67ce433bbfb8ed542894be25093607a0, type: 3}
@@ -199,11 +188,11 @@ PrefabInstance:
       objectReference: {fileID: 220037152}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -41.006683
+      value: -40.775623
       objectReference: {fileID: 0}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 13.868666
+      value: 13.854182
       objectReference: {fileID: 0}
     - target: {fileID: 7791339730369226339, guid: 3a8d7441de8c958469eb896487ae9546, type: 3}
       propertyPath: m_LocalPosition.z
@@ -293,14 +282,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2078100239332297409, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: stoneLayers.m_Bits
-      value: 128
-      objectReference: {fileID: 0}
-    - target: {fileID: 3082705212403043094, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: actionArea
-      value: 
-      objectReference: {fileID: 343936286}
     - target: {fileID: 3236853450443159655, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: groundTilemap
       value: 
@@ -308,10 +289,6 @@ PrefabInstance:
     - target: {fileID: 3707540745061182603, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: m_Name
       value: MCFem
-      objectReference: {fileID: 0}
-    - target: {fileID: 4354111174508516694, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
-      propertyPath: treeLayers.m_Bits
-      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 4466829131133968629, guid: c758b451ab9aea947bbd2a088c1a72db, type: 3}
       propertyPath: groundTilemap
