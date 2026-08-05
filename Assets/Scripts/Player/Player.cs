@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
@@ -7,6 +8,8 @@ public class Player : MonoBehaviour
     [Header("Movimento")]
     [Min(0f)]
     [SerializeField] private float speed = 3f;
+    [Min(0f)]
+    [SerializeField] private float sprintSpeed = 8f;
 
     [Header("Referências")]
     [SerializeField] private Transform attackPoint;
@@ -138,8 +141,16 @@ public class Player : MonoBehaviour
         }
 
         rb.MovePosition(
-            rb.position + movement * speed * Time.fixedDeltaTime
+            rb.position + movement * CurrentSpeed() * Time.fixedDeltaTime
         );
+    }
+
+    private float CurrentSpeed()
+    {
+        bool isSprinting = Keyboard.current != null &&
+            (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
+
+        return isSprinting ? sprintSpeed : speed;
     }
 
     private void AdjustPlayerFacingDirection()

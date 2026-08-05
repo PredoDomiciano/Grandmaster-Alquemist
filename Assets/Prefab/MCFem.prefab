@@ -237,6 +237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   speed: 5
+  sprintSpeed: 8
   attackPoint: {fileID: 1113684326064830895}
   spriteRenderer: {fileID: 2204279777174820714}
 --- !u!114 &8525256955463085274
@@ -275,7 +276,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   animator: {fileID: 6508807815240029615}
-  actionArea: {fileID: 0}
+  actionArea: {fileID: 6795278432268770545}
+  player: {fileID: 0}
   enemyLayers:
     serializedVersion: 2
     m_Bits: 1024
