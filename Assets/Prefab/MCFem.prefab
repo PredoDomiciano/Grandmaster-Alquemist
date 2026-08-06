@@ -435,7 +435,12 @@ MonoBehaviour:
   farmManager: {fileID: 0}
   inventory: {fileID: 6934863267898944519}
   actionArea: {fileID: 6795278432268770545}
-  selectedCrop: {fileID: 11400000, guid: 2ab34d9de5daaa9478cd09ce53adaade, type: 2}
+  plantableCrops:
+  - {fileID: 11400000, guid: 2ab34d9de5daaa9478cd09ce53adaade, type: 2}
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  interactRadius: 1.2
   harvestBeforePlanting: 1
 --- !u!114 &6795278432268770545
 MonoBehaviour:
@@ -452,8 +457,8 @@ MonoBehaviour:
   playerAnimator: {fileID: 6508807815240029615}
   player: {fileID: 351847255935078483}
   attackPointVisual: {fileID: 1113684326064830895}
-  feetOffset: {x: 0, y: -0.65}
-  cellSize: 0.8
+  feetOffset: {x: 0, y: -1.05}
+  cellSize: 1
   horizontalGridDistance: 1
   upGridDistance: 1
   downGridDistance: -1
