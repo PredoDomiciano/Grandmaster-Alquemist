@@ -343,10 +343,17 @@ public class MenuController : MonoBehaviour
         }
     }
 
-    public void SelecionouSair()
+        public void SelecionouSair()
     {
         Debug.Log("Fechando a aplicação...");
+
+#if UNITY_EDITOR
+        // Application.Quit() não faz nada dentro do Editor,
+        // então aqui paramos o Play mode para dar pra testar.
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 
     // --- FUNÇÕES DO MENU DE OPÇÕES (ABAS) ---

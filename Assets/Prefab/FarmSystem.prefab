@@ -65,7 +65,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 63d63f3b5de0bbd4abc76c8980fff17f, type: 2}
   cropPrefab: {fileID: 8094994976296335142, guid: 20da558d96aa1b649978f74b723be97d, type: 3}
   cropsParent: {fileID: 7534512147731105587}
-  cropPositionOffset: {x: 0, y: 0.25, z: 0}
+  cropPositionOffset: {x: 0.5, y: 0.8, z: 0}
 --- !u!1 &7006123930931471519
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,9 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using System;
 
 public class InventoryManager : MonoBehaviour
 {
+    // Os 9 primeiros slots da lista são a hotbar (teclas 1 a 9).
+    public const int HotbarSize = 9;
+
     [Header("Configurações")]
     public int maxSlots = 9; //
 
@@ -15,6 +19,40 @@ public class InventoryManager : MonoBehaviour
     public List<InventorySlot> slots = new List<InventorySlot>(); //[cite: 15]
 
     public event Action OnInventoryChanged; //[cite: 15]
+    public event Action OnSelectionChanged;
+
+    private static readonly Key[] hotbarKeys =
+    {
+        Key.Digit1, Key.Digit2, Key.Digit3,
+        Key.Digit4, Key.Digit5, Key.Digit6,
+        Key.Digit7, Key.Digit8, Key.Digit9
+    };
+
+    /// <summary>Índice do slot da hotbar que está "na mão" (0 a 8).</summary>
+    public int SelectedIndex { get; private set; }
+
+    /// <summary>Item que está atualmente na mão. Null se o slot estiver vazio.</summary>
+    public ItemData SelectedItem
+    {
+        get
+        {
+            if (slots == null ||
+                SelectedIndex < 0 ||
+                SelectedIndex >= slots.Count)
+            {
+                return null;
+            }
+
+            InventorySlot slot = slots[SelectedIndex];
+
+            if (slot == null || slot.amount <= 0)
+            {
+                return null;
+            }
+
+            return slot.item;
+        }
+    }
 
     void Start()
     {
@@ -23,6 +61,7 @@ public class InventoryManager : MonoBehaviour
         {
             slots = InventoryPersistente.slotsSalvos;
             OnInventoryChanged?.Invoke();
+            OnSelectionChanged?.Invoke();
             return;
         }
 
@@ -35,16 +74,45 @@ public class InventoryManager : MonoBehaviour
             }
         }
 
-        // --- NOVO: Dá a semente inicial no Slot 0 (Mão/Hotbar) ---
+        // --- Dá a semente inicial no Slot 0 (Mão/Hotbar) ---
         if (sementeInicial != null && slots.Count > 0)
         {
             slots[0].item = sementeInicial; //[cite: 13, 16]
             slots[0].amount = quantidadeInicial; //[cite: 13]
-            
+
             // Avisa a interface gráfica (UIInventory) para desenhar o ícone da semente no primeiro slot[cite: 15, 17]
             OnInventoryChanged?.Invoke(); //[cite: 15]
             Debug.Log($"[InventoryManager] Jogador começou com {quantidadeInicial}x {sementeInicial.itemName} no Slot 0!"); //[cite: 16]
         }
+
+        OnSelectionChanged?.Invoke();
+    }
+
+    private void Update()
+    {
+        // Não troca de item com o jogo pausado (inventário aberto / menu de pause).
+        if (Keyboard.current == null || Time.timeScale == 0f)
+        {
+            return;
+        }
+
+        for (int i = 0; i < hotbarKeys.Length; i++)
+        {
+            if (Keyboard.current[hotbarKeys[i]].wasPressedThisFrame)
+            {
+                SelectSlot(i);
+                return;
+            }
+        }
+    }
+
+    /// <summary>Seleciona um slot da hotbar (0 a 8).</summary>
+    public void SelectSlot(int index)
+    {
+        int clamped = Mathf.Clamp(index, 0, HotbarSize - 1);
+
+        SelectedIndex = clamped;
+        OnSelectionChanged?.Invoke();
     }
 
     public bool AddItem(ItemData itemToAdd, int amountToAdd) //[cite: 15, 16]

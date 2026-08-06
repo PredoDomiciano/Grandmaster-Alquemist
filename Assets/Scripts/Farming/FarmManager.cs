@@ -48,8 +48,45 @@ public class FarmManager : MonoBehaviour
         UnsubscribeFromTimeManager();
     }
 
+    /// <summary>
+    /// Centro real da célula. Não usa GetCellCenterWorld porque o Tile Anchor
+    /// deste Tilemap está em (1,1), o que devolveria um ponto meio tile deslocado.
+    /// </summary>
+    public Vector3 GetCellCenterFixed(Vector3Int cell)
+    {
+        return groundTilemap.CellToWorld(cell) +
+               groundTilemap.cellSize * 0.5f;
+    }
+
+    private Vector3Int WorldToCellSafe(Vector3 worldPosition)
+    {
+        Vector3Int cell = groundTilemap.WorldToCell(worldPosition);
+        cell.z = 0;
+        return cell;
+    }
+
     public bool TryPlant(
         Vector3 worldPosition,
+        CropData cropData,
+        InventoryManager inventory)
+    {
+        if (groundTilemap == null)
+        {
+            Debug.LogWarning(
+                "FarmManager não está totalmente configurado."
+            );
+            return false;
+        }
+
+        return TryPlant(
+            WorldToCellSafe(worldPosition),
+            cropData,
+            inventory
+        );
+    }
+
+    public bool TryPlant(
+        Vector3Int cell,
         CropData cropData,
         InventoryManager inventory)
     {
@@ -64,9 +101,6 @@ public class FarmManager : MonoBehaviour
             return false;
         }
 
-        Vector3Int cell = groundTilemap.WorldToCell(
-            worldPosition
-        );
         cell.z = 0;
 
         if (!IsPlantableCell(cell))
@@ -105,7 +139,7 @@ public class FarmManager : MonoBehaviour
         }
 
         Vector3 spawnPosition =
-            groundTilemap.GetCellCenterWorld(cell) +
+            GetCellCenterFixed(cell) +
             cropPositionOffset;
 
         Crop newCrop = Instantiate(
@@ -135,9 +169,18 @@ public class FarmManager : MonoBehaviour
             return false;
         }
 
-        Vector3Int cell = groundTilemap.WorldToCell(
-            worldPosition
-        );
+        return TryHarvest(WorldToCellSafe(worldPosition), inventory);
+    }
+
+    public bool TryHarvest(
+        Vector3Int cell,
+        InventoryManager inventory)
+    {
+        if (groundTilemap == null || inventory == null)
+        {
+            return false;
+        }
+
         cell.z = 0;
 
         if (!cropsByCell.TryGetValue(

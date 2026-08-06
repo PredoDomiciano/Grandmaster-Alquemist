@@ -188,7 +188,11 @@ public class PlayerActionArea : MonoBehaviour
 
         Vector3Int targetCell = playerCell + new Vector3Int(offsetX, offsetY, 0);
 
-        Vector3 cellCenterWorld = tilemap.GetCellCenterWorld(targetCell);
+        // Centro real da célula. Não usar GetCellCenterWorld: o Tile Anchor
+        // deste Tilemap está em (1,1) e devolveria um ponto meio tile deslocado.
+        Vector3 cellCenterWorld =
+            tilemap.CellToWorld(targetCell) + tilemap.cellSize * 0.5f;
+
         lastGridCellCenter = cellCenterWorld;
         SynchronizeVisualPoint(cellCenterWorld);
 

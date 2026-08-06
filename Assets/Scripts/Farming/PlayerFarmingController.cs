@@ -8,8 +8,15 @@ public class PlayerFarmingController : MonoBehaviour
     [SerializeField] private InventoryManager inventory;
     [SerializeField] private PlayerActionArea actionArea;
 
-    [Header("Planta selecionada")]
-    [SerializeField] private CropData selectedCrop;
+    [Header("Plantas que este jogador sabe plantar")]
+    [Tooltip("Arraste aqui todos os CropData. A semente selecionada na hotbar decide o que será plantado.")]
+    [SerializeField] private CropData[] plantableCrops;
+
+    [Header("Interação (NPC / Loja)")]
+    [SerializeField] private LayerMask interactableLayers;
+
+    [Min(0.1f)]
+    [SerializeField] private float interactRadius = 1.2f;
 
     [Header("Configuração")]
     [SerializeField] private bool harvestBeforePlanting = true;
@@ -40,36 +47,102 @@ public class PlayerFarmingController : MonoBehaviour
             return;
         }
 
-        if (Time.timeScale == 0f ||
-            farmManager == null ||
-            farmManager.GroundTilemap == null ||
-            inventory == null ||
-            actionArea == null ||
-            selectedCrop == null)
+        if (Time.timeScale == 0f)
         {
             return;
         }
 
-        // Usa a mesma célula de grade que a enxada/regador acertam,
-        // em vez de uma posição em unidades de mundo aproximada.
+        HandleInteraction();
+    }
+
+    private void HandleInteraction()
+    {
+        // 1. NPC / loja tem prioridade sobre a fazenda.
+        if (TryInteractWithNearby())
+        {
+            return;
+        }
+
+        if (farmManager == null ||
+            farmManager.GroundTilemap == null ||
+            inventory == null ||
+            actionArea == null)
+        {
+            return;
+        }
+
+        // Mesma célula que a enxada e o regador acertam.
+        // Passamos a célula direto: converter para mundo e voltar faria
+        // o alvo escorregar de tile (o Tile Anchor do mapa não é 0.5).
         Vector3Int targetCell =
             actionArea.GetTargetCell(farmManager.GroundTilemap);
 
-        Vector3 targetPosition =
-            farmManager.GroundTilemap.GetCellCenterWorld(targetCell);
-
+        // 2. Colher não depende do que está na mão.
         if (harvestBeforePlanting &&
-            farmManager.TryHarvest(
-                targetPosition,
-                inventory))
+            farmManager.TryHarvest(targetCell, inventory))
+        {
+            return;
+        }
+
+        // 3. Plantar só acontece com a semente selecionada na hotbar.
+        CropData crop = FindCropForSeed(inventory.SelectedItem);
+
+        if (crop == null)
         {
             return;
         }
 
         farmManager.TryPlant(
-            targetPosition,
-            selectedCrop,
+            targetCell,
+            crop,
             inventory
         );
+    }
+
+    private bool TryInteractWithNearby()
+    {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(
+            transform.position,
+            interactRadius,
+            interactableLayers
+        );
+
+        foreach (Collider2D hit in hits)
+        {
+            IInteractable interactable =
+                hit.GetComponentInParent<IInteractable>();
+
+            if (interactable != null)
+            {
+                interactable.Interact(gameObject);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private CropData FindCropForSeed(ItemData seed)
+    {
+        if (seed == null || plantableCrops == null)
+        {
+            return null;
+        }
+
+        foreach (CropData crop in plantableCrops)
+        {
+            if (crop != null && crop.SeedItem == seed)
+            {
+                return crop;
+            }
+        }
+
+        return null;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, interactRadius);
     }
 }

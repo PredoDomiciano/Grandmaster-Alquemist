@@ -8,7 +8,10 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
 {
     public Image iconImage;
     public TextMeshProUGUI amountText;
-    
+
+    [Header("Seleção (deixe vazio: acha sozinho pelo nome BordaSelecao)")]
+    public GameObject selectionBorder;
+
     [HideInInspector] public InventorySlot slotData; 
 
     private static GameObject draggedIconObject;
@@ -18,6 +21,25 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     void Awake()
     {
         mainCanvas = GetComponentInParent<Canvas>();
+
+        if (selectionBorder == null)
+        {
+            Transform found = transform.Find("BordaSelecao");
+
+            if (found != null)
+            {
+                selectionBorder = found.gameObject;
+            }
+        }
+    }
+
+    /// <summary>Liga ou desliga a moldura de "item na mão".</summary>
+    public void SetSelected(bool isSelected)
+    {
+        if (selectionBorder != null)
+        {
+            selectionBorder.SetActive(isSelected);
+        }
     }
 
     public void Setup(InventorySlot slot)
