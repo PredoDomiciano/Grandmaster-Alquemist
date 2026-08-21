@@ -49,6 +49,7 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         if (slot != null && slot.item != null && slot.amount > 0)
         {
             iconImage.sprite = slot.item.icon;
+                        iconImage.preserveAspect = true;
             iconImage.gameObject.SetActive(true);
 
             if (slot.amount > 1)

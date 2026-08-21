@@ -34,6 +34,13 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private string farmSceneName = "FazendaPrincipal";
     [Min(0f)]
     [SerializeField] private float blackoutDuration = 3f;
+        [Tooltip("Tempo assistindo a animação de morte antes da tela escurecer")]
+    [Min(0f)]
+    [SerializeField] private float deathAnimationDelay = 1.2f;
+    [Min(0f)]
+    [SerializeField] private float fadeOutDuration = 1f;
+    [Min(0f)]
+    [SerializeField] private float fadeInDuration = 1f;
 
     private Player player;
     private Rigidbody2D rb;
@@ -245,15 +252,40 @@ public class PlayerHealth : MonoBehaviour
         StartCoroutine(RespawnRoutine());
     }
 
-    private IEnumerator RespawnRoutine()
+       private IEnumerator RespawnRoutine()
     {
-        if (blackoutPanel != null)
+        // Deixa a animação de Death terminar antes de escurecer.
+        yield return new WaitForSecondsRealtime(deathAnimationDelay);
+
+        if (SceneFader.Instance == null)
         {
-            blackoutPanel.SetActive(true);
+            // Fallback: comportamento antigo, sem fade.
+            if (blackoutPanel != null)
+            {
+                blackoutPanel.SetActive(true);
+            }
+
+            yield return new WaitForSecondsRealtime(blackoutDuration);
+            AplicarNovoDia();
+
+            if (!string.IsNullOrWhiteSpace(farmSceneName))
+            {
+                SceneManager.LoadScene(farmSceneName);
+            }
+
+            yield break;
         }
 
-        yield return new WaitForSecondsRealtime(blackoutDuration);
+        SceneFader.Instance.TransitionToScene(
+            farmSceneName,
+            fadeOutDuration,
+            blackoutDuration,   // tempo segurando a tela preta
+            fadeInDuration,
+            AplicarNovoDia);    // roda com a tela já preta
+    }
 
+    private void AplicarNovoDia()
+    {
         if (GamePauseManager.Instance != null)
         {
             GamePauseManager.Instance.ClearAllPauses();
@@ -266,11 +298,6 @@ public class PlayerHealth : MonoBehaviour
         if (TimeManager.Instance != null)
         {
             TimeManager.Instance.PassarParaProximoDia();
-        }
-
-        if (!string.IsNullOrWhiteSpace(farmSceneName))
-        {
-            SceneManager.LoadScene(farmSceneName);
         }
     }
 

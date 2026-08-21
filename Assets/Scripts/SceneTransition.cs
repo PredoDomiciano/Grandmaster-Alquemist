@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement; // Biblioteca necessária para carregar cenas!
 
 public class SceneTransition : MonoBehaviour
 {
@@ -7,13 +6,34 @@ public class SceneTransition : MonoBehaviour
     [Tooltip("O nome exato da cena que você quer carregar")]
     public string sceneToLoad;
 
+    [Header("Transição")]
+    [Min(0f)]
+    [SerializeField] private float fadeOutDuration = 0.5f;
+    [Min(0f)]
+    [SerializeField] private float fadeInDuration = 0.5f;
+
+    private bool jaAtivada;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Verifica se quem pisou na porta foi a Player (e não um gato ou um item jogado)
-        if (collision.CompareTag("Player"))
+        if (jaAtivada || !collision.CompareTag("Player"))
         {
-            Debug.Log("Saindo da cena, carregando: " + sceneToLoad);
-            SceneManager.LoadScene(sceneToLoad);
+            return;
         }
+
+        jaAtivada = true;
+        Debug.Log("Saindo da cena, carregando: " + sceneToLoad);
+
+        if (SceneFader.Instance == null)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneToLoad);
+            return;
+        }
+
+        SceneFader.Instance.TransitionToScene(
+            sceneToLoad,
+            fadeOutDuration,
+            0f,
+            fadeInDuration);
     }
 }
