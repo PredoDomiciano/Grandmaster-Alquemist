@@ -1,0 +1,5 @@
+﻿tecnica;geracoes;validos_primeira_pct;validos_final_pct;tentativas_media;tentativas_max;tempo_medio_ms;tempo_max_ms;tempo_desvio_ms;area_media;area_desvio;area_cv_pct;distancia_media;distancia_desvio;distancia_cv_pct;becos_media;becos_desvio;becos_cv_pct;conformes_pct;com_area_combate_pct;com_bifurcacao_pct;sem_largura_unica_pct;minerios_media;inimigos_media;baus_media;memoria_delta_kb;seeds_invalidas
+CaminhadaAleatoria;1000;100,0;100,0;1,000;1;1,419;19,542;0,748;1240,375;0,484;0,039;84,592;15,808;18,687;16,178;4,137;25,573;100,0;100,0;100,0;100,0;22,000;11,000;2,999;9268;nenhuma
+AutomatoCelular;1000;73,3;100,0;1,369;6;5,612;24,365;2,782;1736,926;99,950;5,754;112,178;15,730;14,023;39,493;3,260;8,254;76,6;100,0;100,0;76,6;22,000;11,000;3,000;1976;nenhuma
+BSP;1000;100,0;100,0;1,000;1;1,495;24,027;1,185;1332,757;97,200;7,293;135,367;19,669;14,530;19,222;2,597;13,511;100,0;100,0;100,0;100,0;22,000;11,000;3,000;152;nenhuma
+Hibrido;1000;100,0;100,0;1,000;1;4,817;21,894;0,903;1564,357;113,192;7,236;124,882;20,867;16,710;38,213;3,373;8,827;99,9;100,0;100,0;99,9;22,000;11,000;3,000;-436;nenhuma

@@ -13,7 +13,7 @@ public class SceneTransition : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             Debug.Log("Saindo da cena, carregando: " + sceneToLoad);
-            SceneManager.LoadScene(sceneToLoad);
+            TransicaoTela.TrocarCena(sceneToLoad);
         }
     }
 }

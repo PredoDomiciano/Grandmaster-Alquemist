@@ -32,6 +32,14 @@ public class PlayerWateringCan : MonoBehaviour
         Vector3Int cell =
             actionArea.GetTargetCell(groundTilemap);
 
+        // O FarmManager decide o que é terra seca e qual tile molhado usar.
+        FarmManager fazenda = FindAnyObjectByType<FarmManager>();
+        if (fazenda != null && fazenda.GroundTilemap == groundTilemap)
+        {
+            fazenda.TryWaterCell(cell);
+            return;
+        }
+
         TileBase currentTile =
             groundTilemap.GetTile(cell);
 

@@ -1,0 +1,7 @@
+﻿Data: 01/11/2026 17:53
+Unity: 6000.5.0f1
+Processador: AMD Ryzen 5 4500 6-Core Processor  (12 núcleos)
+Memória RAM: 32557 MB
+Placa de vídeo: NVIDIA GeForce RTX 4060
+Sistema: Windows 11  (10.0.26200)
+Obs.: testes executados no Editor da Unity, em uma única thread.

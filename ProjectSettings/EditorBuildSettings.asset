@@ -15,13 +15,13 @@ EditorBuildSettings:
     path: Assets/Scenes/MainFarm.unity
     guid: 0c091121c90ddc54f903c076b5ce652a
   - enabled: 1
-    path: Assets/Scenes/MainFarm 1.unity
-    guid: 3124dee75cfc89843bcd64512b3d709a
-  - enabled: 1
     path: Assets/Scenes/Mines.unity
     guid: 7312c06f20cae45479ffbcd5d1fb8a95
   - enabled: 1
     path: Assets/Scenes/MainVillage.unity
     guid: b809a21393e1e5b48b4b5bac40fa59eb
+  - enabled: 1
+    path: Assets/Scenes/Masmorra.unity
+    guid: ca81956709dde5247b93856106b72334
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2ff0e3ad9559f094380641767eeaa848, type: 3}

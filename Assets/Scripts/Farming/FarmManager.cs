@@ -49,13 +49,13 @@ public class FarmManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Centro real da célula. Não usa GetCellCenterWorld porque o Tile Anchor
-    /// deste Tilemap está em (1,1), o que devolveria um ponto meio tile deslocado.
+    /// Posição em que o tile da célula é desenhado na tela, considerando o
+    /// Tile Anchor do Tilemap. É nela que a planta deve nascer para ficar
+    /// centralizada no bloco de terra arada.
     /// </summary>
     public Vector3 GetCellCenterFixed(Vector3Int cell)
     {
-        return groundTilemap.CellToWorld(cell) +
-               groundTilemap.cellSize * 0.5f;
+        return groundTilemap.GetCellCenterWorld(cell);
     }
 
     private Vector3Int WorldToCellSafe(Vector3 worldPosition)
@@ -282,6 +282,56 @@ public class FarmManager : MonoBehaviour
         groundTilemap.SetTile(cell, dryTile);
     }
 
+    // ------------------------------------------------------------------
+    // Fonte única dos tiles de solo: a enxada e o regador usam estes métodos,
+    // assim os três sempre concordam sobre o que é terra seca e molhada.
+    // ------------------------------------------------------------------
+
+    public bool IsCellDry(Vector3Int cell)
+    {
+        return groundTilemap != null && ContainsTile(dryDirtTiles, groundTilemap.GetTile(cell));
+    }
+
+    // Enxada: transforma a célula em terra arada seca.
+    public bool TillCell(Vector3Int cell)
+    {
+        if (groundTilemap == null || dryDirtTiles == null || dryDirtTiles.Length == 0)
+        {
+            return false;
+        }
+        groundTilemap.SetTile(cell, dryDirtTiles[Random.Range(0, dryDirtTiles.Length)]);
+        return true;
+    }
+
+    // Regador: só molha terra arada seca.
+    public bool TryWaterCell(Vector3Int cell)
+    {
+        if (!IsCellDry(cell) || wateredDirtTiles == null || wateredDirtTiles.Length == 0)
+        {
+            return false;
+        }
+        groundTilemap.SetTile(cell, wateredDirtTiles[Random.Range(0, wateredDirtTiles.Length)]);
+        return true;
+    }
+
+    // Na virada do dia toda terra molhada seca, tenha planta ou não
+    // (antes só secava a célula que tinha planta).
+    private void DryAllWateredCells()
+    {
+        if (groundTilemap == null)
+        {
+            return;
+        }
+        BoundsInt limites = groundTilemap.cellBounds;
+        foreach (Vector3Int cell in limites.allPositionsWithin)
+        {
+            if (ContainsTile(wateredDirtTiles, groundTilemap.GetTile(cell)))
+            {
+                ResetCellToDry(cell);
+            }
+        }
+    }
+
     public void UnregisterCrop(Crop crop)
     {
         if (crop == null)
@@ -318,6 +368,9 @@ public class FarmManager : MonoBehaviour
                 crop.ProcessNewDay();
             }
         }
+
+        // Depois das plantas (que leem se a terra estava molhada), seca o resto.
+        DryAllWateredCells();
     }
 
     private void SubscribeToTimeManager()

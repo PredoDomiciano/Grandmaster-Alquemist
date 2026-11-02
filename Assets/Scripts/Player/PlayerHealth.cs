@@ -270,7 +270,7 @@ public class PlayerHealth : MonoBehaviour
 
         if (!string.IsNullOrWhiteSpace(farmSceneName))
         {
-            SceneManager.LoadScene(farmSceneName);
+            TransicaoTela.TrocarCena(farmSceneName);
         }
     }
 

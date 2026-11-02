@@ -47,14 +47,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FarmManager
   groundTilemap: {fileID: 0}
   dryDirtTiles:
-  - {fileID: 11400000, guid: 65bb11739a43b4c4f8b3657ff20499d1, type: 2}
-  - {fileID: 11400000, guid: 8da910e1e36331648ac4415ca9bbb39f, type: 2}
-  - {fileID: 11400000, guid: 152c435e86164aa4eae20ff12d763bfe, type: 2}
-  - {fileID: 11400000, guid: f3a00d2f86e8dd44798f1c287e001a33, type: 2}
-  - {fileID: 11400000, guid: 4ad03e16acb6ea04c8f9a7e6a01b7506, type: 2}
-  - {fileID: 11400000, guid: 0192fb3c20ab59c46a746c85ccbe6423, type: 2}
-  - {fileID: 11400000, guid: 16b6fc342fecd5941935089613be6fc3, type: 2}
-  - {fileID: 11400000, guid: b71cc4dbc5e5b15498ea6cef69e63ebd, type: 2}
+  - {fileID: 11400000, guid: df0345ee47b73cc4b86eace46a522ca2, type: 2}
+  - {fileID: 11400000, guid: 7f967c7b3dd9e1c4f948b1d026b34f99, type: 2}
+  - {fileID: 11400000, guid: a2bedad21d77d2246a5345e2a14ad2da, type: 2}
+  - {fileID: 11400000, guid: 8f7f64291507e1140b1bb4010dccf228, type: 2}
+  - {fileID: 11400000, guid: 6aa6e6f8cf032d443ac1a50662e13960, type: 2}
+  - {fileID: 11400000, guid: 994780a406149b44f887a103e4970cfd, type: 2}
+  - {fileID: 11400000, guid: 508ca85e11bef1544880bee0a4bd8d14, type: 2}
+  - {fileID: 11400000, guid: 74980eeb8500654438476bb3b47ad541, type: 2}
   wateredDirtTiles:
   - {fileID: 11400000, guid: 1024d55fc1842114288ebd4d163c8c71, type: 2}
   - {fileID: 11400000, guid: 31e8bdfe6782afe4fae33b40ea6e86c5, type: 2}
@@ -65,7 +65,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 63d63f3b5de0bbd4abc76c8980fff17f, type: 2}
   cropPrefab: {fileID: 8094994976296335142, guid: 20da558d96aa1b649978f74b723be97d, type: 3}
   cropsParent: {fileID: 7534512147731105587}
-  cropPositionOffset: {x: 0.5, y: 0.8, z: 0}
+  cropPositionOffset: {x: 0, y: 0.3, z: 0}
 --- !u!1 &7006123930931471519
 GameObject:
   m_ObjectHideFlags: 0

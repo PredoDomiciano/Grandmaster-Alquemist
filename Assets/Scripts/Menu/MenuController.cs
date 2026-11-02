@@ -285,12 +285,12 @@ public class MenuController : MonoBehaviour
     public void VoltarParaTelaInicial()
     {
         Time.timeScale = 1f; // Descongela o tempo ao mudar de cena
-        SceneManager.LoadScene(nomeCenaMenuPrincipal);
+        TransicaoTela.TrocarCena(nomeCenaMenuPrincipal);
     }
 
     public void SelecionouJogar()
     {
-        SceneManager.LoadScene(nomeCenaJogo);
+        TransicaoTela.TrocarCena(nomeCenaJogo);
     }
 
     public void SelecionouOpcoes()
