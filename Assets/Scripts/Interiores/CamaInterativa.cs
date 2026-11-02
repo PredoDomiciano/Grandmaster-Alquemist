@@ -28,6 +28,10 @@ public class CamaInterativa : MonoBehaviour
             "Dormir?",
             "A noite passa e começa um novo dia.\nAs plantas regadas crescem.",
             "Dormir", "Ainda não",
-            () => TransicaoTela.Fazer(() => vida.SleepAndStartNewDay(), 0.8f));
+            () => TransicaoTela.Fazer(() =>
+            {
+                vida.SleepAndStartNewDay();
+                EstadoMundo.SalvarNoDisco();   // dormir = salvar o jogo (o "Continuar" do menu volta daqui)
+            }, 0.8f));
     }
 }

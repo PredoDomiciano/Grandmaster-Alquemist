@@ -15,6 +15,10 @@ public class PortaInterior : MonoBehaviour
     // Evita que a porta de chegada dispare logo em seguida.
     private static float bloqueadoAte;
 
+    // Também dispara enquanto a jogadora continua em cima: se ela pisou na
+    // porta durante o bloqueio (logo depois de chegar), sai quando ele acabar.
+    private void OnTriggerStay2D(Collider2D outro) => OnTriggerEnter2D(outro);
+
     private void OnTriggerEnter2D(Collider2D outro)
     {
         if (Time.time < bloqueadoAte || TransicaoTela.EmAndamento || Destino == null)

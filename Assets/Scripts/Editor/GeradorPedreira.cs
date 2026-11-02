@@ -251,8 +251,6 @@ public static class GeradorPedreira
         Tilemap fundo = CriarTilemap(grid.transform, "Fundo", -3, new Color(0.42f, 0.4f, 0.43f), false);
         Tilemap paredes = CriarTilemap(grid.transform, "Paredoes", -2, new Color(0.78f, 0.74f, 0.7f), true);
         Tilemap chao = CriarTilemap(grid.transform, "Chao", -1, Color.white, false);
-        Tilemap lajes = CriarTilemap(grid.transform, "Lajes", 0, new Color(0.92f, 0.9f, 0.86f), false);
-        Tilemap tunel = CriarTilemap(grid.transform, "Boca do Tunel", 1, new Color(0.06f, 0.05f, 0.08f), false);
 
         TileBase rocha = ConfigurarCenaMasmorra.CriarTileRocha();
         Object[] tilesChao = ConfigurarCenaMasmorra.TilesDoChao();
@@ -265,12 +263,6 @@ public static class GeradorPedreira
                 var celula = new Vector3Int(origem.x + x, origem.y + y, 0);
                 fundo.SetTile(celula, rocha);
 
-                // Boca do túnel da masmorra: paredão escuro logo atrás do selo.
-                if (Mathf.Abs(x - Portao.x) <= 1 && y >= Portao.y + 2 && y <= Portao.y + 3)
-                {
-                    tunel.SetTile(celula, rocha);
-                }
-
                 // Abaixo da rampa sul o chão continua (caminho para a fazenda).
                 bool chaoAqui = mapa.EhChao(x, y) || (y < 0 && x >= 26 && x <= 34);
                 if (!chaoAqui)
@@ -280,11 +272,6 @@ public static class GeradorPedreira
                 }
 
                 int indice = AutotileBlob.Indice((a, b) => mapa.EhChao(a, b) || (b < 0 && a >= 26 && a <= 34), x, y);
-                if (EhLaje(x, y))
-                {
-                    // Praça de lajes antigas diante do portão.
-                    lajes.SetTile(celula, rocha);
-                }
                 if (indice == AutotileBlob.IndiceMiolo && rng.NextDouble() < 0.15)
                 {
                     indice = variacoes[rng.Next(variacoes.Length)];
@@ -295,11 +282,6 @@ public static class GeradorPedreira
                 }
             }
         }
-    }
-
-    private static bool EhLaje(int x, int y)
-    {
-        return mapa.EhChao(x, y) && Mathf.Abs(x - Portao.x) <= 4 && y >= Portao.y - 5 && y <= Portao.y + 1;
     }
 
     private static Tilemap CriarTilemap(Transform grid, string nome, int ordem, Color cor, bool colisao)
@@ -332,15 +314,28 @@ public static class GeradorPedreira
     {
         Transform grupo = CriarGrupo("Portao da Masmorra");
 
-        GameObject selo = CriarSprite(Desenho(ArteMina + "/Passagens/Selo_Descida.png"), Portao, 5, false, null);
+        // Portal animado (portão lunar com redemoinho) no lugar da antiga pedra-selo.
+        if (AssetDatabase.LoadAssetAtPath<Texture2D>(ArtePortal.Caminho) == null)
+        {
+            ArtePortal.Criar();
+        }
+        var quadros = new List<Sprite>();
+        foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(ArtePortal.Caminho))
+        {
+            if (o is Sprite s) quadros.Add(s);
+        }
+        quadros.Sort((a, b) => a.rect.x.CompareTo(b.rect.x));
+
+        GameObject selo = CriarSprite(quadros[0], Portao, 5, false, null);
         selo.name = NomeSelo;
         selo.transform.SetParent(null, true); // na raiz, como o menu da masmorra espera
+        selo.AddComponent<AnimacaoSprite>().Configurar(quadros.ToArray(), 6f);
         var gatilho = selo.AddComponent<BoxCollider2D>();
         gatilho.isTrigger = true;
-        gatilho.size = new Vector2(1.8f, 1.8f);
-        gatilho.offset = new Vector2(0f, 0.4f);
+        gatilho.size = new Vector2(2.2f, 1.2f);       // na frente da base: pisou, abre a janela
+        gatilho.offset = new Vector2(0f, 0.5f);
         selo.AddComponent<PassagemMasmorra>().CenaDestino = "Masmorra";
-        AdicionarLuz(selo.transform, new Color(0.45f, 0.75f, 1f), 6f, 1.3f, false);
+        AdicionarLuz(selo.transform, new Color(0.62f, 0.45f, 1f), 7f, 1.5f, false);
         Reservar(Portao, 2);
 
         Sprite lanterna = Desenho(ArteMina + "/Luzes/Lanternas/Lanterna_Pedra.png");

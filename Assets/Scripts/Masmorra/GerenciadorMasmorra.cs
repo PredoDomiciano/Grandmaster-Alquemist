@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
@@ -64,7 +66,11 @@ public class GerenciadorMasmorra : MonoBehaviour
     private Transform raizObjetos;
     private readonly HashSet<Vector2Int> ocupado = new HashSet<Vector2Int>();
     private readonly List<(int id, EnemyHealth vida)> inimigosVivos = new List<(int, EnemyHealth)>();
-    private GUIStyle estiloAndar;
+    private bool desafio;
+    private TextMeshProUGUI hudAndar;
+    private TextMeshProUGUI hudDetalhe;
+    private const int IdInimigoExtra = 1000;
+    private const int IdBauDesafio = 1000;
 
     public int AndarAtual => PersistenciaMasmorra.Dados.andarAtual;
 
@@ -91,7 +97,8 @@ public class GerenciadorMasmorra : MonoBehaviour
     {
         int andar = Mathf.Clamp(AndarAtual, 1, ParametrosAndar.AndarMaximo);
         dadosAndar = PersistenciaMasmorra.ObterAndar(andar);
-        PersistenciaMasmorra.Dados.andarMaisFundo = Mathf.Max(PersistenciaMasmorra.Dados.andarMaisFundo, andar);
+        int maisFundoAntes = PersistenciaMasmorra.Dados.andarMaisFundo;
+        PersistenciaMasmorra.Dados.andarMaisFundo = Mathf.Max(maisFundoAntes, andar);
 
         ResultadoGeracao resultado = ConstrutorAndar.Gerar(GeradoresMasmorra.Padrao(), dadosAndar.seed, andar);
         mapa = resultado.Mapa;
@@ -105,11 +112,14 @@ public class GerenciadorMasmorra : MonoBehaviour
         CriarSelos();
         CriarMinerios(andar);
         CriarInimigos();
+        PrepararDesafio(andar);
         CriarCaixas();
         CriarLuzes();
         CriarDecoracao();
         EscurecerAmbiente();
         PosicionarJogadora();
+        MontarHud();
+        AvisarChegada(andar, maisFundoAntes);
 
         PersistenciaMasmorra.Salvar();
     }
@@ -133,24 +143,150 @@ public class GerenciadorMasmorra : MonoBehaviour
                 AdicionarUnico(dadosAndar.inimigosDerrotados, inimigosVivos[i].id);
                 inimigosVivos.RemoveAt(i);
                 PersistenciaMasmorra.Salvar();
+                AtualizarHud();
             }
+        }
+
+        VerificarDesafio();
+    }
+
+    // ------------------------------------------------------------------
+    // Checkpoints e andares de desafio
+    // ------------------------------------------------------------------
+
+    private bool DesafioAtivo => desafio && !dadosAndar.desafioVencido;
+
+    // Andares 10, 20, 30...: o dobro de inimigos e o selo de descida lacrado
+    // até todos caírem. Os inimigos extras usam ids a partir de 1000, então
+    // os derrotados ficam salvos como os outros.
+    private void PrepararDesafio(int andar)
+    {
+        desafio = PersistenciaMasmorra.EhDesafio(andar);
+        if (!desafio)
+        {
+            return;
+        }
+
+        if (!dadosAndar.desafioVencido && prefabInimigo != null)
+        {
+            var rnd = new System.Random(dadosAndar.seed + 777);
+            int extras = Mathf.Max(3, mapa.Inimigos.Count);
+            for (int i = 0, tentativas = 0; i < extras && tentativas < 400; tentativas++)
+            {
+                var c = new Vector2Int(rnd.Next(1, mapa.Largura - 1), rnd.Next(1, mapa.Altura - 1));
+                if (!mapa.EhChao(c) || ocupado.Contains(c) || Vector2Int.Distance(c, mapa.Entrada) < 8f)
+                {
+                    continue;
+                }
+                int id = IdInimigoExtra + i;
+                i++;
+                Reservar(c, 1);
+                if (dadosAndar.inimigosDerrotados.Contains(id))
+                {
+                    continue;
+                }
+                GameObject inimigo = Instantiate(prefabInimigo, new Vector3(c.x + 0.5f, c.y + 0.5f, 0f), Quaternion.identity, raizObjetos);
+                inimigo.name = "Inimigo do Desafio " + i;
+                inimigosVivos.Add((id, inimigo.GetComponent<EnemyHealth>()));
+            }
+        }
+
+        if (dadosAndar.desafioVencido)
+        {
+            CriarBauDoDesafio();
         }
     }
 
-    private void OnGUI()
+    private void VerificarDesafio()
     {
-        if (estiloAndar == null)
+        if (!DesafioAtivo || inimigosVivos.Count > 0)
         {
-            estiloAndar = new GUIStyle(GUI.skin.label)
-            {
-                fontSize = Mathf.RoundToInt(Screen.height * 0.03f),
-                alignment = TextAnchor.UpperCenter,
-                fontStyle = FontStyle.Bold,
-            };
-            estiloAndar.normal.textColor = new Color(0.85f, 1f, 0.9f);
+            return;
         }
 
-        GUI.Label(new Rect(0, Screen.height * 0.02f, Screen.width, 60), $"Masmorra — Andar {AndarAtual}", estiloAndar);
+        dadosAndar.desafioVencido = true;
+        PersistenciaMasmorra.Salvar();
+        CriarBauDoDesafio();
+        AtualizarHud();
+        AvisoTela.Mostrar("Desafio vencido!", "O selo foi liberado e um baú de recompensa apareceu.", TemaUI.Jade);
+    }
+
+    // Baú de recompensa ao lado do selo de descida.
+    private void CriarBauDoDesafio()
+    {
+        Vector2Int lugar = mapa.Saida;
+        foreach (var d in new[] { new Vector2Int(3, 0), new Vector2Int(-3, 0), new Vector2Int(0, -2), new Vector2Int(2, -2), new Vector2Int(-2, -2) })
+        {
+            var c = mapa.Saida + d;
+            if (mapa.EhChao(c) && mapa.EhChao(c.x, c.y + 1))
+            {
+                lugar = c;
+                break;
+            }
+        }
+        bool aberta = dadosAndar.bausAbertos.Contains(IdBauDesafio);
+        GameObject caixa = CriarObjeto("Bau do Desafio", spriteCaixaFechada, lugar, 5, true);
+        caixa.transform.localScale = Vector3.one * 1.25f;
+        AdicionarLuz(caixa.transform, new Color(1f, 0.8f, 0.35f), 3.5f, 1.1f);
+        caixa.AddComponent<BauMasmorra>().Configurar(IdBauDesafio, recompensasBau, aberta, spriteCaixaAberta);
+    }
+
+    private void AvisarChegada(int andar, int maisFundoAntes)
+    {
+        if (DesafioAtivo)
+        {
+            AvisoTela.Mostrar($"Andar {andar}: Desafio", "Derrote todos os inimigos para liberar o selo de descida.", TemaUI.VermelhoAviso, 3.2f);
+        }
+        else if (PersistenciaMasmorra.EhCheckpoint(andar) && andar > maisFundoAntes)
+        {
+            AvisoTela.Mostrar("Checkpoint conquistado!", $"Agora o portal da pedreira pode te trazer direto ao andar {andar}.", TemaUI.Ouro);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // HUD do andar: placa no topo da tela
+    // ------------------------------------------------------------------
+
+    private void MontarHud()
+    {
+        Canvas canvas = TemaUI.CriarCanvas("HUD da Masmorra", 90);
+        canvas.transform.SetParent(raizObjetos, false);
+        Image placa = TemaUI.CriarImagem("Placa", canvas.transform, TemaUI.PlacaPequena, Color.white, new Vector2(520f, 92f), true);
+        var rt = (RectTransform)placa.transform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
+        rt.pivot = new Vector2(0.5f, 1f);
+        rt.anchoredPosition = new Vector2(0f, -18f);
+
+        hudAndar = TemaUI.CriarTexto("Andar", placa.transform, 34, TemaUI.Ouro, new Vector2(500f, 44f), new Vector2(0f, 14f));
+        hudAndar.fontStyle = FontStyles.Bold;
+        hudDetalhe = TemaUI.CriarTexto("Detalhe", placa.transform, 22, TemaUI.Jade, new Vector2(500f, 30f), new Vector2(0f, -22f));
+        AtualizarHud();
+    }
+
+    private void AtualizarHud()
+    {
+        if (hudAndar == null)
+        {
+            return;
+        }
+
+        hudAndar.text = $"Masmorra  ·  Andar {AndarAtual}";
+        if (DesafioAtivo)
+        {
+            hudDetalhe.text = $"Desafio: {inimigosVivos.Count} inimigo(s) restante(s)";
+            hudDetalhe.color = TemaUI.VermelhoAviso;
+        }
+        else if (desafio)
+        {
+            hudDetalhe.text = "Desafio vencido";
+            hudDetalhe.color = TemaUI.Jade;
+        }
+        else
+        {
+            int proximo = (AndarAtual / PersistenciaMasmorra.IntervaloCheckpoint + 1) * PersistenciaMasmorra.IntervaloCheckpoint;
+            hudDetalhe.text = PersistenciaMasmorra.EhCheckpoint(AndarAtual) ? "Checkpoint" : $"Próximo checkpoint: andar {proximo}";
+            hudDetalhe.color = TemaUI.Jade;
+        }
     }
 
     // ------------------------------------------------------------------
@@ -166,8 +302,19 @@ public class GerenciadorMasmorra : MonoBehaviour
             return;
         }
 
+        if (DesafioAtivo)
+        {
+            DialogoMasmorra.Mostrar("O selo está lacrado",
+                $"Este é um andar de desafio.\nDerrote todos os inimigos para descer (faltam {inimigosVivos.Count}).",
+                "Entendi", null, null);
+            return;
+        }
+
+        int proximo = AndarAtual + 1;
+        string extra = PersistenciaMasmorra.EhDesafio(proximo) ? "\nO próximo andar é um desafio!"
+            : PersistenciaMasmorra.EhCheckpoint(proximo) ? "\nO próximo andar é um checkpoint." : "";
         DialogoMasmorra.Mostrar("Deseja descer mais?",
-            $"Andar {AndarAtual}  >  Andar {AndarAtual + 1}", "Sim", "Não", Descer);
+            $"Andar {AndarAtual}  >  Andar {proximo}{extra}", "Descer", "Ficar", Descer);
     }
 
     public void PerguntarSair()
@@ -200,16 +347,20 @@ public class GerenciadorMasmorra : MonoBehaviour
     {
         if (!TrocandoDeCena)
         {
+            ChegadaEntreCenas.AnotarOrigem(SceneManager.GetActiveScene().name);   // aparece na frente do portal
             TrocarCena(cenaSuperior);
         }
     }
 
-    // Entrada vinda da mina (andar 1), usada pelo selo que fica na cena Mines.
-    public static void EntrarPeloTopo(string cenaMasmorra)
+    // Entrada vinda da pedreira, pelo portal da cena Mines: andar 1 ou um
+    // checkpoint já conquistado (escolhido no SeletorAndar).
+    public static void EntrarNoAndar(string cenaMasmorra, int andar)
     {
-        PersistenciaMasmorra.Dados.andarAtual = 1;
+        PersistenciaMasmorra.Dados.andarAtual = Mathf.Clamp(andar, 1, Mathf.Max(1, PersistenciaMasmorra.UltimoCheckpoint));
         TrocarCena(cenaMasmorra);
     }
+
+    public static void EntrarPeloTopo(string cenaMasmorra) => EntrarNoAndar(cenaMasmorra, 1);
 
     private static void TrocarCena(string cena)
     {

@@ -23,6 +23,9 @@ public class SceneTransition : MonoBehaviour
 
         jaAtivada = true;
         Debug.Log("Saindo da cena, carregando: " + sceneToLoad);
+        // Na cena nova, a jogadora aparece pela saída que volta para esta.
+        ChegadaEntreCenas.AnotarOrigem(gameObject.scene.name);
+        EstadoMundo.Capturar();   // relógio, vida, solo e plantas seguem para a próxima cena
 
         if (SceneFader.Instance == null)
         {

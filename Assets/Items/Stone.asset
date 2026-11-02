@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Stone
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: Stone_basic
-  itemName: Stone
-  icon: {fileID: -529350370, guid: 363ed29cc0de6c54397a3e52069e934f, type: 3}
+  itemName: Pedra
+  icon: {fileID: 21300000, guid: 09bc260a3c682be48b2c72c9cdc834bb, type: 3}
   isStackable: 1
   maxStack: 99

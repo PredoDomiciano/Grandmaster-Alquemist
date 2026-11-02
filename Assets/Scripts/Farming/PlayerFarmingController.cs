@@ -55,6 +55,15 @@ public class PlayerFarmingController : MonoBehaviour
         HandleInteraction();
     }
 
+    // Clique com semente na mão (UsarItemDaMao): o mesmo que apertar E.
+    public void Interagir()
+    {
+        if (Time.timeScale != 0f)
+        {
+            HandleInteraction();
+        }
+    }
+
     private void HandleInteraction()
     {
         // 1. NPC / loja tem prioridade sobre a fazenda.

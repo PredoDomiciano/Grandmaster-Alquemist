@@ -72,6 +72,19 @@ public class ToolManager : MonoBehaviour
         TryUseTool(wateringCanCost, "UseWateringCan");
     }
 
+    // Usado pela hotbar (UsarItemDaMao): mesma regra de estamina e animação
+    // das teclas. A espada não passa por aqui (é o PlayerCombat).
+    public void UsarFerramenta(TipoFerramenta tipo)
+    {
+        switch (tipo)
+        {
+            case TipoFerramenta.Machado: TryUseTool(axeCost, "UseAxe"); break;
+            case TipoFerramenta.Enxada: TryUseTool(hoeCost, "UseHoe"); break;
+            case TipoFerramenta.Picareta: TryUseTool(pickaxeCost, "UsePickaxe"); break;
+            case TipoFerramenta.Regador: TryUseTool(wateringCanCost, "UseWateringCan"); break;
+        }
+    }
+
     private void TryUseTool(int staminaCost, string animationTrigger)
     {
         if (GamePauseManager.Instance != null &&

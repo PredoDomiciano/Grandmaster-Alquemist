@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6185165297530877055}
   - component: {fileID: 4511296871777150563}
   - component: {fileID: 4273938272208849519}
-  - component: {fileID: 2834344544866113951}
+  - component: {fileID: 7655828154045346809}
   m_Layer: 6
   m_Name: Ameixeira
   m_TagString: Tree
@@ -111,7 +111,7 @@ MonoBehaviour:
   grausBalanco: 1.5
   lascasPorGolpe: 6
   folhasPorGolpe: 3
---- !u!61 &2834344544866113951
+--- !u!61 &7655828154045346809
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

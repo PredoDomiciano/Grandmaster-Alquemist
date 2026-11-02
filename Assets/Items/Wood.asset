@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Wood
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: Wood_basic
-  itemName: Wood
-  icon: {fileID: -5411317347419688969, guid: 363ed29cc0de6c54397a3e52069e934f, type: 3}
+  itemName: Madeira
+  icon: {fileID: 21300000, guid: 9dd0269df374eee4693fa52e3f53ec97, type: 3}
   isStackable: 1
   maxStack: 99

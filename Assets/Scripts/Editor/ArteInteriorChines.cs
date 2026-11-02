@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -56,68 +56,80 @@ public static class ArteInteriorChines
     // frente, com as colunas e o cobertor, por cima dela)
     // ------------------------------------------------------------------
 
+    // Medidas da cama (56x76): a base fica embaixo, o dossel no alto.
+    private const int CamaL = 56, CamaA = 76;
+
     private static Tela CamaEstrutura()
     {
-        var t = new Tela(40, 60);
-        SombraChao(t, 2, 0, 36, 3);
+        var t = new Tela(CamaL, CamaA);
+        SombraChao(t, 1, 0, 54, 4);
 
         // Colunas de trás (mais escuras, deslocadas para a direita = fundo).
-        Coluna(t, 4, 12, 44, Laca, -1);
-        Coluna(t, 36, 12, 44, Laca, -1);
+        Coluna(t, 6, 22, 48, Laca, -1);
+        Coluna(t, 50, 22, 48, Laca, -1);
 
-        // Painel de trás com treliça, entre as colunas.
-        Bloco(t, 6, 30, 30, 20, 0, 0, Madeira, 1);
-        for (int x = 8; x < 35; x += 4) t.LinhaV(x, 32, 16, Madeira[2]);
-        for (int y = 33; y < 49; y += 4) t.LinhaH(7, y, 28, Madeira[2]);
-        for (int x = 8; x < 35; x += 4) t.LinhaV(x + 1, 32, 16, Madeira[0]);   // sombra de cada ripa
+        // Cabeceira de treliça entre as colunas, com moldura.
+        Bloco(t, 9, 40, 41, 26, 0, 0, Madeira, 1);
+        t.Moldura(9, 40, 41, 26, Madeira[0]);
+        for (int x = 12; x < 48; x += 5) { t.LinhaV(x, 42, 22, Madeira[2]); t.LinhaV(x + 1, 42, 22, Madeira[0]); }
+        for (int y = 44; y < 64; y += 5) { t.LinhaH(10, y, 39, Madeira[2]); t.LinhaH(10, y - 1, 39, Madeira[0]); }
+        Esfera(t, 29, 53, 4, 4, Jade);                                     // medalhão de jade no meio
 
-        // Cortinas de seda recolhidas (dobras sombreadas como tubos).
-        Cortina(t, 6, 22, 52, 5, false);
-        Cortina(t, 30, 22, 52, 5, true);
+        // Cortinas de seda presas nas laterais (dobras) com cordão dourado.
+        Cortina(t, 9, 26, 68, 7, false);
+        Cortina(t, 41, 26, 68, 7, true);
+        foreach (int x in new[] { 10, 44 }) { t.Ret(x, 40, 6, 2, Ouro); t.P(x + 2, 38, Ouro); t.P(x + 3, 37, OuroEscuro); }
 
-        // Estrutura da base: frente + borda de cima + lateral direita.
-        t.Ret(2, 0, 3, 5, Laca[0]);
-        t.Ret(32, 0, 3, 5, Laca[0]);
-        Bloco(t, 1, 4, 34, 7, 4, 4, Laca, 2);
-        t.Ret(4, 6, 28, 3, Laca[1]);                                       // painel rebaixado na frente
-        t.LinhaH(4, 8, 28, Laca[0]);
-        t.LinhaH(4, 5, 28, Laca[3]);
+        // Base: frente esculpida com cravos, borda de cima e lateral direita.
+        foreach (int x in new[] { 2, 45 }) { t.Ret(x, 0, 4, 6, Laca[0]); t.LinhaV(x, 0, 6, Laca[1]); }
+        Bloco(t, 1, 5, 48, 10, 6, 6, Laca, 2);
+        t.Ret(5, 7, 40, 5, Laca[1]);                                        // painel rebaixado
+        t.Moldura(5, 7, 40, 5, Ouro);
+        for (int x = 9; x < 44; x += 6) t.P(x, 9, Ouro);                    // cravos dourados
 
         // Colchão (frente fina) e lençol visto de cima, recuando para o fundo.
-        Bloco(t, 3, 10, 30, 3, 3, 18, PapelV, 2);
-        // Travesseiro no fundo, com volume.
-        Bloco(t, 9, 25, 20, 2, 2, 3, PapelV, 3);
-        t.LinhaH(10, 29, 18, PapelV[4]);
+        Bloco(t, 4, 14, 42, 4, 5, 22, PapelV, 2);
 
-        // Dossel: faixa da frente com friso dourado + topo visto de cima.
-        Bloco(t, 0, 50, 36, 5, 4, 4, Laca, 2);
-        for (int x = 2; x < 34; x += 6) { t.Ret(x, 51, 3, 2, Ouro); t.P(x + 2, 51, OuroEscuro); }
-        t.LinhaH(0, 50, 36, Laca[0]);
+        // Travesseiro cilíndrico chinês, com as pontas bordadas.
+        for (int x = 14; x <= 40; x++)
+        {
+            t.P(x, 37, PapelV[1]); t.P(x, 38, PapelV[3]); t.P(x, 39, PapelV[4]); t.P(x, 40, PapelV[3]); t.P(x, 41, PapelV[2]);
+        }
+        foreach (int x in new[] { 13, 41 }) { Elipse(t, x, 39, 1, 2, Laca[2]); t.P(x, 39, Ouro); }
+
+        // Dossel: faixa da frente com friso dourado, topo visto de cima e borlas.
+        Bloco(t, 0, 68, 50, 6, 6, 2, Laca, 2);
+        for (int x = 3; x < 48; x += 7) { t.Ret(x, 70, 4, 2, Ouro); t.P(x + 3, 70, OuroEscuro); }
+        t.LinhaH(0, 68, 50, Laca[0]);
+        foreach (int x in new[] { 2, 25, 47 }) { t.LinhaV(x, 64, 4, Ouro); t.P(x, 63, Laca[3]); t.P(x, 62, Laca[2]); }
         ContornarCor(t);
         return t;
     }
 
     private static Tela CamaFrente()
     {
-        var t = new Tela(40, 60);
-        // Cobertor bordado sobre a metade da frente do colchão.
-        Bloco(t, 3, 9, 30, 5, 3, 9, Seda, 2);
-        for (int x = 7; x < 32; x += 7)                                    // nuvens bordadas no topo
+        var t = new Tela(CamaL, CamaA);
+        // Colcha bordada sobre a metade da frente do colchão: azul com nuvens
+        // douradas, barra vermelha na beirada e dobra clara em cima.
+        Bloco(t, 4, 13, 42, 6, 5, 12, Seda, 2);
+        for (int x = 4; x < 51; x++)
+            for (int y = 13; y < 31; y++)
+                if (t.Pegar(x, y).a > 128 && (y == 13 || y == 14)) t.P(x, y, Laca[2]);   // barra vermelha
+        for (int x = 9; x < 44; x += 9)                                    // nuvens bordadas
         {
-            int y = 17;
-            t.Ret(x + 1, y, 4, 2, Ouro);
-            t.P(x + 2, y + 2, Ouro);
-            t.P(x + 4, y, OuroEscuro);
+            int y = 24;
+            t.Ret(x + 1, y, 5, 2, Ouro);
+            t.Ret(x + 2, y + 2, 3, 1, Ouro);
+            t.P(x + 5, y, OuroEscuro); t.P(x, y + 1, Ouro);
         }
-        t.LinhaH(3, 13, 30, Seda[3]);                                      // dobra da borda
+        t.LinhaH(4, 18, 42, Seda[4]);                                       // dobra da colcha
         // Colunas da frente, cilíndricas, até o dossel.
-        Coluna(t, 0, 0, 51, Laca, 0);
-        Coluna(t, 33, 0, 51, Laca, 0);
+        Coluna(t, 0, 0, 69, Laca, 0);
+        Coluna(t, 47, 0, 69, Laca, 0);
         ContornarCor(t);
         return t;
     }
 
-    // ------------------------------------------------------------------
 
     // Biombo de quatro folhas em zigue-zague: folhas viradas para a luz claras,
     // as viradas para o outro lado na sombra; topo e base acompanham o ângulo.

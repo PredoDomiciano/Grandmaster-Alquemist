@@ -313,10 +313,11 @@ public static class GeradorFazendaPrincipal
 
     private static void MontarBordaDoCampo(Transform pai)
     {
-        // Feno e ferramentas guardadas nas pontas do campo.
-        V.ColocarPrefab(V.fenoPrefab, new Vector2(-47.5f, 5f), pai);
-        V.ColocarPrefab(V.fenoPrefab, new Vector2(-47.5f, -2f), pai);
-        V.ColocarPrefab(V.fenoPrefab, new Vector2(-17.5f, 4f), pai);
+        // Feixes de arroz guardados ao lado do celeiro (antes ficavam nas
+        // pontas do campo, perto da casa, atrapalhando o plantio).
+        V.ColocarPrefab(V.fenoPrefab, new Vector2(41.2f, 23.3f), pai);
+        V.ColocarPrefab(V.fenoPrefab, new Vector2(51.0f, 23.3f), pai);
+        V.ColocarPrefab(V.fenoPrefab, new Vector2(52.4f, 22.3f), pai);
         V.ColocarPrefab(V.caixotePrefab, new Vector2(-17.5f, 0f), pai);
         V.ColocarSprite(V.pastaProps + "Chines_Tonel.png", new Vector2(-16f, 1.6f), pai, 5, true);
         V.ColocarSprite(V.pastaProps + "Chines_Saco_Arroz.png", new Vector2(-17.6f, -2f), pai, 5, true);

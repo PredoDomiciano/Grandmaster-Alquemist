@@ -27,6 +27,7 @@ public static class OrdenarPelaBase
         {
             if (jogadora.GetComponent<OrdemPelosPes>() == null) jogadora.gameObject.AddComponent<OrdemPelosPes>();
             if (jogadora.GetComponent<MarcadorAlvo>() == null) jogadora.gameObject.AddComponent<MarcadorAlvo>();
+            if (jogadora.GetComponent<UsarItemDaMao>() == null) jogadora.gameObject.AddComponent<UsarItemDaMao>();
         }
     }
 }

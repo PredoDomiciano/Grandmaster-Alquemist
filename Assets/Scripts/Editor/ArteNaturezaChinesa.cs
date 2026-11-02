@@ -423,32 +423,43 @@ public static class ArteNaturezaChinesa
     // boca aparece vista de cima (elipse), com tampa de pano vermelho amarrada.
     private static Tela DesenharJarro()
     {
-        var t = new Tela(16, 21);
-        SombraChao(t, 8, 1, 7, 1);
-        for (int y = 1; y < 16; y++)
+        var t = new Tela(18, 24);
+        int cx = 9;
+        SombraChao(t, cx, 1, 8, 1);
+        // Vidrado marrom-escuro (5 tons) com reflexo forte à esquerda.
+        var vidrado = new[] { C(42, 24, 18), C(74, 40, 26), C(110, 62, 36), C(150, 92, 54), C(214, 170, 120) };
+        for (int y = 1; y <= 15; y++)
         {
-            float meia = 3f + Mathf.Sin((y - 1) / 14f * Mathf.PI) * 4.2f;
-            for (int x = Mathf.RoundToInt(8 - meia); x <= Mathf.RoundToInt(7 + meia); x++)
+            // Perfil: base estreita, barriga larga, ombro e pescoço.
+            float k = (y - 1) / 14f;
+            float meia = y <= 2 ? 4.5f : 3.5f + Mathf.Sin(Mathf.Clamp01((k - 0.05f) / 0.9f) * Mathf.PI) * 4.3f;
+            if (y >= 13) meia = Mathf.Lerp(5.5f, 3.5f, (y - 13) / 2f);
+            for (int x = Mathf.RoundToInt(cx - meia); x <= Mathf.RoundToInt(cx + meia - 1); x++)
             {
-                float u = (x - 7.5f) / meia;
-                float v = (y - 9f) / 7f;
-                float l = -u * 0.6f + v * 0.35f + 0.45f;
-                if ((x + y) % 2 == 0) l += 0.05f;
-                int tom = l > 0.85f ? 4 : l > 0.6f ? 3 : l > 0.3f ? 2 : l > 0.05f ? 1 : 0;
-                t.P(x, y, CeramicaV[tom]);
+                float u = (x - cx + 0.5f) / meia;
+                int tom = u < -0.6f ? 2 : u < 0.1f ? 3 : u < 0.6f ? 2 : 1;
+                if (u > 0.82f) tom = 0;
+                t.P(x, y, vidrado[tom]);
             }
         }
-        t.LinhaH(4, 9, 8, Ouro);                                       // faixa
-        t.LinhaH(10, 9, 2, C(160, 118, 46));
-        t.P(7, 9, Vermelho); t.P(8, 9, Vermelho);
-        // Gargalo e tampa: elipse de cima (pano) mais clara, amarração escura.
-        Elipse(t, 8, 16, 3, 1, CeramicaV[1]);
-        Elipse(t, 8, 18, 4, 2, Vermelho);
-        Elipse(t, 7, 19, 2, 1, VermelhoLuz);
-        t.LinhaH(5, 17, 7, C(120, 24, 20));
+        for (int y = 4; y <= 11; y++) t.P(cx - 4, y, vidrado[4]);            // reflexo do vidrado
+        t.P(cx - 3, 12, vidrado[4]); t.P(cx - 3, 3, vidrado[4]);
+        t.LinhaH(cx - 5, 12, 10, vidrado[1]);                                 // linha do ombro
+        // Etiqueta de papel com caractere.
+        t.Ret(cx - 1, 6, 4, 5, C(236, 222, 186));
+        t.LinhaV(cx + 2, 6, 5, C(196, 176, 136));
+        t.LinhaH(cx - 1, 9, 3, C(40, 30, 30)); t.LinhaV(cx, 7, 3, C(40, 30, 30));
+        // Boca larga e tampa de pano vermelho amarrada com barbante.
+        t.Ret(cx - 3, 16, 6, 1, vidrado[1]);
+        Elipse(t, cx, 18, 5, 2, Vermelho);
+        Elipse(t, cx - 1, 19, 3, 1, VermelhoLuz);
+        t.LinhaH(cx - 4, 17, 8, C(120, 24, 20));
+        for (int x = cx - 5; x <= cx + 4; x += 3) t.P(x, 16, Vermelho);       // pontas do pano
+        t.LinhaH(cx - 4, 16, 8, C(200, 180, 130));                            // barbante
         ContornarCor(t);
         return t;
     }
+
 
     // ------------------------------------------------------------------
     // Poço, poste e placa

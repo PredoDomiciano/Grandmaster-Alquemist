@@ -12,6 +12,7 @@ public class DadosAndar
     public List<int> mineriosRemovidos = new List<int>();
     public List<int> inimigosDerrotados = new List<int>();
     public List<int> bausAbertos = new List<int>();
+    public bool desafioVencido;        // andares de desafio (10, 20, ...): todos os inimigos derrotados
 }
 
 [Serializable]
@@ -64,6 +65,17 @@ public static class PersistenciaMasmorra
         Dados.andares.Add(novo);
         return novo;
     }
+
+    // Checkpoints: a cada 5 andares alcançados, aquele andar vira ponto de
+    // partida. Ex.: chegou ao 7 -> checkpoint 5 (pode escolher do 1 ao 5).
+    public const int IntervaloCheckpoint = 5;
+    public const int IntervaloDesafio = 10;
+
+    public static int UltimoCheckpoint =>
+        (Mathf.Min(Dados.andarMaisFundo, ParametrosAndar.AndarMaximo) / IntervaloCheckpoint) * IntervaloCheckpoint;
+
+    public static bool EhCheckpoint(int andar) => andar % IntervaloCheckpoint == 0;
+    public static bool EhDesafio(int andar) => andar % IntervaloDesafio == 0;
 
     public static void Salvar()
     {

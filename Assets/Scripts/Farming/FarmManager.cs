@@ -300,7 +300,34 @@ public class FarmManager : MonoBehaviour
             return false;
         }
         groundTilemap.SetTile(cell, dryDirtTiles[Random.Range(0, dryDirtTiles.Length)]);
+        LimparDecoracao(cell);
         return true;
+    }
+
+    // Tira os enfeites soltos (flores, capim, pedrinhas, mato) de cima do
+    // quadrado arado. Só some o que não tem colisão sólida: pedras, árvores,
+    // casas e plantas ficam.
+    public void LimparDecoracao(Vector3Int cell)
+    {
+        Vector3 centro = groundTilemap.GetCellCenterWorld(cell);
+        foreach (SpriteRenderer sr in FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
+        {
+            if (sr == null || sr.gameObject.scene != gameObject.scene) continue;
+            Vector2 pe = new Vector2(sr.bounds.center.x, sr.bounds.min.y);
+            if (Mathf.Abs(pe.x - centro.x) > 0.5f || Mathf.Abs(pe.y - centro.y) > 0.5f) continue;
+            if (sr.GetComponentInParent<Crop>() != null || sr.GetComponentInParent<Player>() != null || sr.GetComponentInParent<Canvas>() != null) continue;
+            if (sr.name.StartsWith("Marcador")) continue;
+
+            bool solido = false;
+            foreach (Collider2D c in sr.GetComponents<Collider2D>())
+            {
+                if (!c.isTrigger) { solido = true; break; }
+            }
+            if (!solido)
+            {
+                Destroy(sr.gameObject);
+            }
+        }
     }
 
     // Regador: só molha terra arada seca.
@@ -330,6 +357,43 @@ public class FarmManager : MonoBehaviour
                 ResetCellToDry(cell);
             }
         }
+    }
+
+    // ------------------------------------------------------------------
+    // Estado salvo (EstadoMundo): terra arada/molhada e plantas.
+    // ------------------------------------------------------------------
+
+    public List<(Vector3Int celula, bool molhada)> ListarSolo()
+    {
+        var lista = new List<(Vector3Int, bool)>();
+        if (groundTilemap == null) return lista;
+        foreach (Vector3Int cell in groundTilemap.cellBounds.allPositionsWithin)
+        {
+            TileBase tile = groundTilemap.GetTile(cell);
+            if (ContainsTile(wateredDirtTiles, tile)) lista.Add((cell, true));
+            else if (ContainsTile(dryDirtTiles, tile)) lista.Add((cell, false));
+        }
+        return lista;
+    }
+
+    public IEnumerable<Crop> ListarPlantas() => cropsByCell.Values;
+
+    public void RestaurarCelula(Vector3Int cell, bool molhada)
+    {
+        if (groundTilemap == null) return;
+        TileBase[] tiles = molhada ? wateredDirtTiles : dryDirtTiles;
+        if (tiles == null || tiles.Length == 0) return;
+        groundTilemap.SetTile(cell, tiles[Mathf.Abs(cell.x * 31 + cell.y * 17) % tiles.Length]);
+        LimparDecoracao(cell);   // a cena recria os enfeites ao carregar
+    }
+
+    public void RestaurarPlanta(CropData dados, Vector3Int cell, int diasRegados)
+    {
+        if (groundTilemap == null || cropPrefab == null || dados == null || cropsByCell.ContainsKey(cell)) return;
+        Crop planta = Instantiate(cropPrefab, GetCellCenterFixed(cell) + cropPositionOffset, Quaternion.identity, cropsParent);
+        planta.Initialize(dados, this, groundTilemap, cell);
+        planta.Restaurar(diasRegados);
+        cropsByCell.Add(cell, planta);
     }
 
     public void UnregisterCrop(Crop crop)

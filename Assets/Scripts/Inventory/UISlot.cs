@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using TMPro;
 
 [RequireComponent(typeof(Image))]
-public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerClickHandler
 {
     public Image iconImage;
     public TextMeshProUGUI amountText;
@@ -30,6 +30,45 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             {
                 selectionBorder = found.gameObject;
             }
+        }
+
+        // Número da pilha bem legível (branco com contorno escuro) e desenhado
+        // por último, para ficar por cima da moldura de seleção.
+        if (amountText != null)
+        {
+            amountText.color = Color.white;
+            amountText.fontStyle = FontStyles.Bold;
+            amountText.raycastTarget = false;
+            if (amountText.transform.parent != transform)
+            {
+                amountText.transform.SetParent(transform, true);
+            }
+            amountText.transform.SetAsLastSibling();
+        }
+    }
+
+    // Clicar num slot da hotbar seleciona ele (igual às teclas 1 a 9).
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left || eventData.dragging)
+        {
+            return;
+        }
+
+        UIInventory uiInventory = GetComponentInParent<UIInventory>();
+        if (uiInventory == null)
+        {
+            uiInventory = FindFirstObjectByType<UIInventory>();
+        }
+        if (uiInventory == null || uiInventory.playerInventory == null)
+        {
+            return;
+        }
+
+        int indice = System.Array.IndexOf(uiInventory.allUISlots, this);
+        if (indice >= 0 && indice < InventoryManager.HotbarSize)
+        {
+            uiInventory.playerInventory.SelectSlot(indice);
         }
     }
 
@@ -58,6 +97,13 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 {
                     amountText.text = slot.amount.ToString();
                     amountText.gameObject.SetActive(true);
+                    // Contorno escuro só com o texto já ativo (desativado, o TMP
+                    // ainda não tem material e dá erro).
+                    if (amountText.isActiveAndEnabled && amountText.fontSharedMaterial != null)
+                    {
+                        amountText.outlineWidth = 0.3f;
+                        amountText.outlineColor = new Color32(30, 16, 10, 255);
+                    }
                 }
             }
             else

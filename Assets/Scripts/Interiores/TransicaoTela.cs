@@ -48,6 +48,10 @@ public class TransicaoTela : MonoBehaviour
     private IEnumerator RodarTroca(string cena)
     {
         emAndamento = true;
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "MainMenu")
+        {
+            EstadoMundo.Capturar();
+        }
         yield return Fade(0f, 1f);
 
         AsyncOperation carga = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(cena);

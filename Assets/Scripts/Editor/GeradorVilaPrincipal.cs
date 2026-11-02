@@ -923,6 +923,16 @@ public static class GeradorVilaPrincipal
             Vector2 pe = PontoAleatorio(zonas[rng.Next(zonas.Length)]);
             TentarSprite(pastaRochas + pedrasSoltas[rng.Next(pedrasSoltas.Length)], pe, pai, 5, true);
         }
+
+        // As pedras de jardim (Taihu) também quebram com a picareta e soltam pedra.
+        var dropPedra = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Drops/Prefab/Stone.prefab");
+        int camadaPedra = LayerMask.NameToLayer("Stone");
+        foreach (Transform filho in pai)
+        {
+            if (!filho.name.StartsWith("Pedra_Jardim") || filho.GetComponent<Stone>() != null) continue;
+            if (camadaPedra >= 0) filho.gameObject.layer = camadaPedra;
+            filho.gameObject.AddComponent<Stone>().DefinirDrop(dropPedra);
+        }
     }
 
     internal static void EspalharArbustos(Transform pai)
@@ -937,9 +947,18 @@ public static class GeradorVilaPrincipal
         {
             Vector2 pe = PontoAleatorio(areaJogavel);
             string arbusto = arbustos[rng.Next(arbustos.Length)];
-            // Arbustos grandes têm colisão; os pequenos o jogador atravessa.
-            bool grande = arbusto.StartsWith("Arbusto") || arbusto.StartsWith("Azaleia") || arbusto.StartsWith("Bambu");
-            TentarSprite(pastaArbustos + arbusto, pe, pai, grande ? 5 : 3, grande);
+            // Arbustos grandes têm colisão; capim e bambu baixo a jogadora
+            // atravessa, e a espada corta (como o mato alto).
+            bool grande = arbusto.StartsWith("Arbusto") || arbusto.StartsWith("Azaleia");
+            GameObject criado = TentarSprite(pastaArbustos + arbusto, pe, pai, grande ? 5 : 3, grande);
+            if (criado != null && (arbusto.StartsWith("Capim") || arbusto.StartsWith("Bambu")))
+            {
+                var gatilho = criado.AddComponent<BoxCollider2D>();
+                gatilho.isTrigger = true;
+                gatilho.size = new Vector2(0.9f, 0.6f);
+                gatilho.offset = new Vector2(0f, 0.3f);
+                criado.AddComponent<MatoCortavel>();
+            }
         }
 
         // Moitas de mato alto em grupinhos: cenário que dá para cortar com a espada.

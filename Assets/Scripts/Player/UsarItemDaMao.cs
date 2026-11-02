@@ -1,0 +1,59 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
+// Clique esquerdo = usar o que está selecionado na hotbar:
+//  - machado, enxada, picareta, regador -> a ferramenta (ToolManager);
+//  - espada -> ataque (o PlayerCombat cuida, só com a espada na mão);
+//  - semente ou outro item -> interagir/plantar (o mesmo que a tecla E).
+// As teclas antigas das ferramentas continuam funcionando como atalho.
+public class UsarItemDaMao : MonoBehaviour
+{
+    private InventoryManager inventario;
+    private ToolManager ferramentas;
+    private PlayerFarmingController fazenda;
+
+    private void Awake()
+    {
+        inventario = GetComponent<InventoryManager>();
+        ferramentas = GetComponent<ToolManager>();
+        fazenda = GetComponent<PlayerFarmingController>();
+    }
+
+    // O PlayerCombat pergunta isto antes de atacar com o clique.
+    public static bool EspadaNaMao(GameObject jogadora)
+    {
+        var inv = jogadora.GetComponent<InventoryManager>();
+        if (inv == null)
+        {
+            return true;   // sem inventário: comportamento antigo (clique sempre ataca)
+        }
+        return inv.SelectedItem is ItemFerramenta f && f.tipo == TipoFerramenta.Espada;
+    }
+
+    private void Update()
+    {
+        if (inventario == null || Time.timeScale == 0f || Mouse.current == null ||
+            !Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            return;
+        }
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            return;   // clique em cima da interface (hotbar, inventário)
+        }
+
+        ItemData item = inventario.SelectedItem;
+        if (item is ItemFerramenta ferramenta)
+        {
+            if (ferramenta.tipo != TipoFerramenta.Espada && ferramentas != null)
+            {
+                ferramentas.UsarFerramenta(ferramenta.tipo);
+            }
+        }
+        else if (item != null && fazenda != null)
+        {
+            fazenda.Interagir();
+        }
+    }
+}

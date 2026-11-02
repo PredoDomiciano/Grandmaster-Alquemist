@@ -82,27 +82,27 @@ public static class GeradorInteriores
         // Cama com dossel, no estilo Stardew: a jogadora entra nela. A estrutura
         // fica atrás (ordem 3) e o cobertor com as colunas da frente por cima
         // (ordem 6), cobrindo-a da cintura para baixo.
-        GameObject cama = i.Sprite(cn + "Cama_Dossel.png", new Vector2(1.6f, 5.9f), 3, false);
+        GameObject cama = i.Sprite(cn + "Cama_Dossel.png", new Vector2(2.1f, 4.9f), 3, false);
         if (cama != null)
         {
             cama.name = "Cama";
             i.SpriteFilho(cama, cn + "Cama_Dossel_Frente.png", 6);
             var colchao = cama.AddComponent<BoxCollider2D>();
             colchao.isTrigger = true;
-            colchao.size = new Vector2(1.6f, 1.2f);
-            colchao.offset = new Vector2(0f, 0.95f); // pivô na base: o colchão fica na parte de baixo do desenho
+            colchao.size = new Vector2(2.4f, 1.6f);
+            colchao.offset = new Vector2(0f, 1.5f);  // pivô na base: o colchão fica na parte de baixo do desenho
             cama.AddComponent<CamaInterativa>();
         }
 
         // Parede do fundo: lanterna de papel, armário de laca, pergaminhos,
         // janela de treliça e o altar com incenso.
-        GameObject lanterna = i.Sprite(cn + "Lanterna_Papel.png", new Vector2(3.5f, 8.05f), 5, true);
+        GameObject lanterna = i.Sprite(cn + "Lanterna_Papel.png", new Vector2(4.25f, 8.05f), 5, true);
         if (lanterna != null)
         {
             i.Luz(lanterna.transform, new Vector3(0f, 1.7f, 0f), new Color(1f, 0.82f, 0.55f), 5f, 1f, 0.06f);
         }
 
-        i.Sprite(cn + "Armario_Laca.png", new Vector2(5.4f, 8.05f), 5, true);
+        i.Sprite(cn + "Armario_Laca.png", new Vector2(5.8f, 8.05f), 5, true);
         i.Sprite(cn + "Pergaminho_Paisagem.png", new Vector2(6.95f, 9.65f), -1, false);
 
         GameObject janela = i.Sprite(cn + "Janela_Trelica.png", new Vector2(8.6f, 9.7f), -1, false);
@@ -127,14 +127,16 @@ public static class GeradorInteriores
         i.Sprite(cn + "Almofada.png", new Vector2(8.8f, 3.6f), 4, false);
         i.Sprite(cn + "Almofada.png", new Vector2(7f, 2.2f), 4, false);
 
-        // Canto direito: biombo pintado e a cozinha com fogão de barro.
-        i.Sprite(cn + "Biombo.png", new Vector2(12.6f, 4.4f), 5, true);
-        GameObject fogao = i.Sprite(cn + "Fogao_Barro.png", new Vector2(12.8f, 0.3f), 5, true);
+        // Lado direito: a cozinha com o fogão de barro encostado na parede
+        // (antes ficava colado na parede da frente, cortado) e um jarro ao
+        // lado; o biombo pintado fica no canto da frente, perto da porta.
+        GameObject fogao = i.Sprite(cn + "Fogao_Barro.png", new Vector2(12.4f, 4.4f), 5, true);
         if (fogao != null)
         {
             i.Luz(fogao.transform, new Vector3(-0.3f, 0.5f, 0f), new Color(1f, 0.55f, 0.25f), 4f, 0.9f, 0.25f);
         }
-        i.Sprite(natureza + "Jarro.png", new Vector2(10.9f, 0.3f), 5, true);
+        i.Sprite(natureza + "Jarro.png", new Vector2(10.6f, 4.4f), 5, true);
+        i.Sprite(cn + "Biombo.png", new Vector2(12.4f, 0.4f), 5, true);
 
         // Canto esquerdo de baixo: jarros de conserva e saco de arroz.
         i.Sprite(natureza + "Jarro.png", new Vector2(0.8f, 0.3f), 5, true);
@@ -385,6 +387,13 @@ public static class GeradorInteriores
         PortaInterior sair = portaDentro.AddComponent<PortaInterior>();
         sair.Destino = chegadaFora;
         sair.LimiteCameraDestino = limiteFora;
+
+        // Barreira invisível logo abaixo do vão da porta: a jogadora fica em
+        // cima do gatilho de saída, mas nunca anda para o vazio fora da casa.
+        var barreira = new GameObject("Barreira da Porta");
+        barreira.transform.SetParent(raiz.transform, false);
+        barreira.transform.position = interior.Mundo(new Vector2(l / 2f, -1.6f));
+        barreira.AddComponent<BoxCollider2D>().size = new Vector2(2.6f, 0.6f);
 
         config.Mobiliar?.Invoke(interior);
         Debug.Log($"[Interiores] {config.Nome} montado em {o}. Limite da câmera de fora: {(limiteFora != null ? limiteFora.name : "nenhum")}.");

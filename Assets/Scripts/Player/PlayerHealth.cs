@@ -199,6 +199,17 @@ public class PlayerHealth : MonoBehaviour
         NotifyVitalsChanged();
     }
 
+    // Usado pelo EstadoMundo: volta vida/estamina/qi/toxicidade guardados
+    // (entre cenas e no save). Valores <= 0 ficam como estão.
+    public void RestaurarVitais(int vida, int estamina, int qi, float toxicidade)
+    {
+        if (vida > 0) currentHealth = Mathf.Min(vida, maxHealth);
+        if (estamina > 0) currentStamina = Mathf.Min(estamina, maxStamina);
+        if (qi > 0) currentQi = Mathf.Min(qi, maxQi);
+        toxicity = Mathf.Max(0f, toxicidade);
+        NotifyVitalsChanged();
+    }
+
     public void SleepAndStartNewDay()
     {
         IsDead = false;

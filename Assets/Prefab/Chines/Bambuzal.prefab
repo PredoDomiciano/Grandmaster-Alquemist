@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6185165297530877055}
   - component: {fileID: 4511296871777150563}
   - component: {fileID: 4273938272208849519}
-  - component: {fileID: 5711414699231795393}
+  - component: {fileID: 9057898400702933540}
   m_Layer: 6
   m_Name: Bambuzal
   m_TagString: Tree
@@ -111,7 +111,7 @@ MonoBehaviour:
   grausBalanco: 1.5
   lascasPorGolpe: 6
   folhasPorGolpe: 3
---- !u!61 &5711414699231795393
+--- !u!61 &9057898400702933540
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
