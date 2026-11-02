@@ -111,6 +111,8 @@ public static class GeradorFazendaPrincipal
         V.EspalharRochas(natureza);
         V.EspalharArbustos(natureza);
         V.EspalharFlores(natureza);
+        V.TornarMatoCortavel(V.raiz);
+        V.TornarPedrinhasQuebraveis(V.raiz);
 
         EditorSceneManager.MarkSceneDirty(cena);
         EditorSceneManager.SaveScene(cena);

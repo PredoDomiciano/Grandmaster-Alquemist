@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemFerramenta
   id: ferramenta_regador
   itemName: Regador
-  icon: {fileID: 21300000, guid: 6d913d9b37692c4478cb45fe3e68a13b, type: 3}
+  icon: {fileID: 21300000, guid: 88d2da11e17a81c4a8ae77c87405c4c5, type: 3}
   isStackable: 0
   maxStack: 1
   tipo: 3

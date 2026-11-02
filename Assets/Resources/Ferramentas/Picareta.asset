@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemFerramenta
   id: ferramenta_picareta
   itemName: Picareta
-  icon: {fileID: 21300000, guid: 0471a55de8971f24dba509e0e6aefd2d, type: 3}
+  icon: {fileID: 21300000, guid: 5cf722345ff38984eb233bd8a231e0f9, type: 3}
   isStackable: 0
   maxStack: 1
   tipo: 2

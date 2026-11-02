@@ -13,6 +13,12 @@ public class Stone : MonoBehaviour
         dropItemPrefab = novoDrop;
     }
 
+    // Quantos golpes de picareta aguenta (as pedrinhas de enfeite: 1).
+    public void DefinirResistencia(int golpes)
+    {
+        durability = Mathf.Max(1, golpes);
+    }
+
     [Header("Efeito da picaretada")]
     [SerializeField] private int lascasPorGolpe = 7;
 
