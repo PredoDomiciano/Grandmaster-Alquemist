@@ -1,0 +1,112 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+[Serializable]
+public class DadosAndar
+{
+    public int andar;
+    public int seed;
+    public bool concluido;
+    public List<int> mineriosRemovidos = new List<int>();
+    public List<int> inimigosDerrotados = new List<int>();
+    public List<int> bausAbertos = new List<int>();
+}
+
+[Serializable]
+public class DadosMasmorra
+{
+    public int seedMundo;
+    public int andarAtual = 1;
+    public int andarMaisFundo;
+    public List<DadosAndar> andares = new List<DadosAndar>();
+}
+
+// Persistência dos andares em JSON. Guarda só a seed de cada andar e o que o
+// jogador mudou nele (minérios quebrados, inimigos derrotados, baús abertos):
+// o resto é regerado igual a partir da seed, sem salvar a grade inteira.
+public static class PersistenciaMasmorra
+{
+    private const string NomeArquivo = "masmorra.json";
+
+    private static DadosMasmorra dados;
+
+    public static string Caminho => Path.Combine(Application.persistentDataPath, NomeArquivo);
+
+    public static DadosMasmorra Dados
+    {
+        get
+        {
+            if (dados == null)
+            {
+                Carregar();
+            }
+            return dados;
+        }
+    }
+
+    public static DadosAndar ObterAndar(int andar)
+    {
+        foreach (DadosAndar a in Dados.andares)
+        {
+            if (a.andar == andar)
+            {
+                return a;
+            }
+        }
+
+        var novo = new DadosAndar
+        {
+            andar = andar,
+            seed = ConstrutorAndar.SeedDoAndar(Dados.seedMundo, andar),
+        };
+        Dados.andares.Add(novo);
+        return novo;
+    }
+
+    public static void Salvar()
+    {
+        try
+        {
+            File.WriteAllText(Caminho, JsonUtility.ToJson(Dados, true));
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"[Masmorra] Não foi possível salvar: {e.Message}");
+        }
+    }
+
+    public static void Resetar()
+    {
+        dados = NovoJogo();
+        Salvar();
+    }
+
+    private static void Carregar()
+    {
+        try
+        {
+            if (File.Exists(Caminho))
+            {
+                dados = JsonUtility.FromJson<DadosMasmorra>(File.ReadAllText(Caminho));
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"[Masmorra] Save corrompido, começando de novo: {e.Message}");
+            dados = null;
+        }
+
+        if (dados == null)
+        {
+            dados = NovoJogo();
+        }
+    }
+
+    private static DadosMasmorra NovoJogo()
+    {
+        // Seed do mundo sorteada uma vez por save: cada jogo tem sua própria masmorra.
+        return new DadosMasmorra { seedMundo = Environment.TickCount ^ Guid.NewGuid().GetHashCode() };
+    }
+}

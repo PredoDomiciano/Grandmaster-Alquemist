@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a690447f077f8140b8deebeb3c94de7, type: 3}
+  m_Name: Seixo_Jade
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: jade_pebble
+  itemName: Seixo de Jade
+  icon: {fileID: 3767632655630909760, guid: cd9f15f8cbb09994292bf9bfc0c30fdd, type: 3}
+  isStackable: 1
+  maxStack: 99

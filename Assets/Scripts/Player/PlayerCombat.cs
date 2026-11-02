@@ -90,6 +90,17 @@ public class PlayerCombat : MonoBehaviour
                 enemy.TakeDamage(attackDamage);
             }
         }
+
+        // Mato decorativo: a espada corta qualquer moita na área do golpe,
+        // em qualquer camada.
+        foreach (Collider2D hit in actionArea.GetCombatHits(Physics2D.AllLayers))
+        {
+            MatoCortavel mato = hit.GetComponentInParent<MatoCortavel>();
+            if (mato != null)
+            {
+                mato.Cortar();
+            }
+        }
     }
 
     private bool ResolveReferences()

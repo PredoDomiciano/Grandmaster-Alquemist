@@ -164,8 +164,9 @@ public class PlayerActionArea : MonoBehaviour
     {
         previewMode = PreviewMode.GridCell;
 
-        Vector3 feetPosition = transform.position + (Vector3)feetOffset;
-        Vector3Int playerCell = tilemap.WorldToCell(feetPosition);
+        // Um pouco acima da sola, para "o tile onde ela pisa" ser o dos pés.
+        Vector3 feetPosition = transform.position + (Vector3)feetOffset + new Vector3(0f, 0.2f, 0f);
+        Vector3Int playerCell = CelulaDesenhadaEm(tilemap, feetPosition);
 
         int offsetX = 0;
         int offsetY = 0;
@@ -188,15 +189,41 @@ public class PlayerActionArea : MonoBehaviour
 
         Vector3Int targetCell = playerCell + new Vector3Int(offsetX, offsetY, 0);
 
-        // Centro real da célula. Não usar GetCellCenterWorld: o Tile Anchor
-        // deste Tilemap está em (1,1) e devolveria um ponto meio tile deslocado.
-        Vector3 cellCenterWorld =
-            tilemap.CellToWorld(targetCell) + tilemap.cellSize * 0.5f;
+        // Posição em que o tile é realmente desenhado na tela. Como o Tile Anchor
+        // deste Tilemap é (1,1), é GetCellCenterWorld que devolve esse ponto —
+        // usá-lo aqui alinha o gizmo e o ponto visual com o bloco que aparece.
+        Vector3 cellCenterWorld = tilemap.GetCellCenterWorld(targetCell);
 
         lastGridCellCenter = cellCenterWorld;
         SynchronizeVisualPoint(cellCenterWorld);
 
         return targetCell;
+    }
+
+    // Célula cujo tile aparece DESENHADO no ponto dado. O Tile Anchor muda de
+    // tilemap para tilemap (0.5 ou 1), então o WorldToCell sozinho pode
+    // devolver a célula vizinha (o alvo ficava colado num lado e longe do
+    // outro). Procura, em volta, a célula com o centro desenhado mais perto.
+    private static Vector3Int CelulaDesenhadaEm(Tilemap tilemap, Vector3 ponto)
+    {
+        Vector3Int inicial = tilemap.WorldToCell(ponto);
+        Vector3Int melhor = inicial;
+        float menor = float.MaxValue;
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                Vector3Int celula = inicial + new Vector3Int(dx, dy, 0);
+                Vector3 centro = tilemap.GetCellCenterWorld(celula);
+                float distancia = Mathf.Max(Mathf.Abs(centro.x - ponto.x), Mathf.Abs(centro.y - ponto.y));
+                if (distancia < menor)
+                {
+                    menor = distancia;
+                    melhor = celula;
+                }
+            }
+        }
+        return melhor;
     }
 
     /// <summary>

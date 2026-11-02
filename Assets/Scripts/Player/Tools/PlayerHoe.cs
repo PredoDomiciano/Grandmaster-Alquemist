@@ -40,10 +40,24 @@ public class PlayerHoe : MonoBehaviour
             return;
         }
 
+        // A terra arada vem do FarmManager (mesma lista que o regador e as
+        // plantas usam); a lista local só serve se não houver FarmManager.
+        FarmManager fazenda = FindAnyObjectByType<FarmManager>();
+        if (fazenda != null && fazenda.GroundTilemap == groundTilemap && fazenda.TillCell(cell))
+        {
+            return;
+        }
+
         TileBase dirtTile =
             dirtTiles[Random.Range(0, dirtTiles.Length)];
 
         groundTilemap.SetTile(cell, dirtTile);
+    }
+
+    // Usado pelo marcador de alvo: este tile pode ser arado?
+    public bool PodeArar(TileBase tile)
+    {
+        return ToolTileUtility.ContainsTile(grassTiles, tile);
     }
 
     private bool ResolveReferences()
