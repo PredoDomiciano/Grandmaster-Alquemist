@@ -192,6 +192,8 @@ public static class GeradorVilaPrincipal
         EspalharRochas(natureza);
         EspalharArbustos(natureza);
         EspalharFlores(natureza);
+        TornarMatoCortavel(raiz);
+        TornarPedrinhasQuebraveis(raiz);
 
         Undo.CollapseUndoOperations(grupoUndo);
         EditorSceneManager.MarkSceneDirty(grupo.scene);
@@ -932,6 +934,54 @@ public static class GeradorVilaPrincipal
             if (!filho.name.StartsWith("Pedra_Jardim") || filho.GetComponent<Stone>() != null) continue;
             if (camadaPedra >= 0) filho.gameObject.layer = camadaPedra;
             filho.gameObject.AddComponent<Stone>().DefinirDrop(dropPedra);
+        }
+    }
+
+    // Todo capim e bambu baixo da cena (venha de onde vier: margens, pedras
+    // soltas, arbustos) vira mato atravessável que a espada corta.
+    // Pedrinhas de enfeite: quebram com 1 golpe de picareta e não soltam nada.
+    internal static void TornarPedrinhasQuebraveis(Transform raiz)
+    {
+        int camadaPedra = LayerMask.NameToLayer("Stone");
+        foreach (Transform t in raiz.GetComponentsInChildren<Transform>(true))
+        {
+            if (!t.name.StartsWith("Pedrinhas") || t.GetComponent<Stone>() != null)
+            {
+                continue;
+            }
+            if (t.GetComponent<Collider2D>() == null)
+            {
+                var gatilho = t.gameObject.AddComponent<BoxCollider2D>();   // só para a picareta achar
+                gatilho.isTrigger = true;
+                gatilho.size = new Vector2(0.8f, 0.5f);
+                gatilho.offset = new Vector2(0f, 0.25f);
+            }
+            if (camadaPedra >= 0) t.gameObject.layer = camadaPedra;
+            var pedra = t.gameObject.AddComponent<Stone>();
+            pedra.DefinirResistencia(1);
+            pedra.DefinirDrop(null);
+        }
+    }
+
+    internal static void TornarMatoCortavel(Transform raiz)
+    {
+        foreach (Transform t in raiz.GetComponentsInChildren<Transform>(true))
+        {
+            if (!(t.name.StartsWith("Capim") || t.name.StartsWith("Bambu_Baixo")) || t.GetComponent<MatoCortavel>() != null)
+            {
+                continue;
+            }
+            foreach (Collider2D c in t.GetComponents<Collider2D>())
+            {
+                Object.DestroyImmediate(c);
+            }
+            var gatilho = t.gameObject.AddComponent<BoxCollider2D>();
+            gatilho.isTrigger = true;
+            gatilho.size = new Vector2(0.9f, 0.6f);
+            gatilho.offset = new Vector2(0f, 0.3f);
+            t.gameObject.AddComponent<MatoCortavel>();
+            var desenho = t.GetComponent<SpriteRenderer>();
+            if (desenho != null) desenho.sortingOrder = 3;
         }
     }
 

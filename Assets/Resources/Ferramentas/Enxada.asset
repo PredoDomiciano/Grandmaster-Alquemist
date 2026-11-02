@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemFerramenta
   id: ferramenta_enxada
   itemName: Enxada
-  icon: {fileID: 21300000, guid: 8e0a1f1766344724dbb30528bf17faa2, type: 3}
+  icon: {fileID: 21300000, guid: 8af11f03401e274438527b6ce1f25e8a, type: 3}
   isStackable: 0
   maxStack: 1
   tipo: 1

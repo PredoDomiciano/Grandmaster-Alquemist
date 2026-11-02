@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemFerramenta
   id: ferramenta_espada
   itemName: Espada
-  icon: {fileID: 21300000, guid: 34521e52ace8b9a4287a1d50e381d2d3, type: 3}
+  icon: {fileID: 21300000, guid: 22e075c47892d0c45876cd0d933285ba, type: 3}
   isStackable: 0
   maxStack: 1
   tipo: 4

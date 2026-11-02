@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.IO;
 using UnityEditor;
@@ -70,94 +70,134 @@ public static class ArteFerramentas
         });
     }
 
-    private static Color32[] Machado()
+    // Ferramentas desenhadas à mão, pixel por pixel (16x16). Tudo fica dentro
+    // das colunas/linhas 1 a 14: sobra 1 pixel em cada borda para o contorno
+    // caber inteiro (nada cortado). Cabo fino e reto na diagonal, cabeça de
+    // metal compacta com luz em cima e sombra embaixo.
+    // Letras: B/b cabo claro/escuro, w empunhadura, H/M/m metal claro/médio/
+    // escuro, g ouro, r laca vermelha, j jade, D/C/c cobre claro/médio/escuro.
+    private static Color32[] Machado() => Grade(new[]
     {
-        var p = new Pincel(T);
-        Cabo(p, new Vector2(4.5f, 3.5f), new Vector2(20f, 22f), 3.4f, 0.32f);
-        // Lâmina em leque, gume claro na borda curva.
-        p.Poligono(new[] { V(17.5f, 19.5f), V(21f, 26f), V(25f, 30.5f), V(29.5f, 28.5f), V(30f, 22f), V(28f, 16.5f), V(23.5f, 14.5f), V(20f, 16.5f) },
-            (x, y) =>
-            {
-                float borda = Mathf.Max(0f, (x - 17f) * 0.55f + Mathf.Abs(y - 22f) * 0.25f);
-                int tom = borda > 6.3f ? 4 : (y - x * 0.4f) > 13f ? 3 : (y - x * 0.4f) > 9f ? 2 : 1;
-                return (Metal, tom);
-            });
-        // Costas da cabeça (talão) e anel dourado.
-        p.Poligono(new[] { V(15f, 21f), V(17.5f, 24.5f), V(20f, 22.5f), V(17.5f, 19f) }, (x, y) => (Metal, y > 22f ? 2 : 1));
-        p.Elipse(18.6f, 20.6f, 1.6f, 1.6f, (dx, dy) => (Ouro, dy - dx > 0.2f ? 4 : 2));
-        return p.Finalizar();
-    }
+        "................",
+        "......HH........",
+        ".....HHMm.......",
+        "....HHMMMm......",
+        "....HMMMMMm.Bb..",
+        "....HMMMMMmBb...",
+        ".....HMMMmBb....",
+        "......mmmBb.....",
+        "........Bb......",
+        ".......Bb.......",
+        "......Bb........",
+        ".....Bb.........",
+        "....Bb..........",
+        "...ww...........",
+        "..ww............",
+        "................",
+    });
 
-    private static Color32[] Enxada()
+    private static Color32[] Enxada() => Grade(new[]
     {
-        var p = new Pincel(T);
-        Cabo(p, new Vector2(4.5f, 3.5f), new Vector2(20f, 23f), 3.4f, 0.32f);
-        // Pescoço de ferro saindo do topo e lâmina larga virada para baixo.
-        p.Linha(new Vector2(18.5f, 23.5f), new Vector2(26.5f, 25.5f), 2.6f, 2.4f, (u, v) => (Metal, v < 0f ? 3 : 2));
-        p.Poligono(new[] { V(24.5f, 27f), V(30f, 27f), V(30.5f, 14f), V(24f, 13f) },
-            (x, y) =>
-            {
-                int tom = y < 15f ? 4 : x < 26f ? 3 : x > 29f ? 1 : 2;           // fio brilhando embaixo
-                return (Metal, tom);
-            });
-        p.Elipse(19.2f, 23.2f, 1.6f, 1.6f, (dx, dy) => (Ouro, dy - dx > 0.2f ? 4 : 2));
-        return p.Finalizar();
-    }
+        "................",
+        "................",
+        "...........BMMM.",
+        "..........BbHHm.",
+        ".........Bb..Mm.",
+        "........Bb...Mm.",
+        ".......Bb....Mm.",
+        "......Bb.....HH.",
+        ".....Bb.........",
+        "....Bb..........",
+        "...Bb...........",
+        "..ww............",
+        ".ww.............",
+        "................",
+        "................",
+        "................",
+    });
 
-    private static Color32[] Picareta()
+    private static Color32[] Picareta() => Grade(new[]
     {
-        var p = new Pincel(T);
-        Cabo(p, new Vector2(6f, 3.5f), new Vector2(17f, 21f), 3.4f, 0.34f);
-        // Cabeça em meia-lua: grossa no meio e afinando até duas pontas.
-        p.Arco(16.5f, 12.5f, 13.5f, 22f, 158f, 3.6f, 0.6f, (u, v) =>
+        "................",
+        "................",
+        "................",
+        ".......MMMM.....",
+        "......HHHHMm....",
+        ".....HmmBbmmMH..",
+        "....H...Bb...MH.",
+        ".......Bb.......",
+        "......Bb........",
+        ".....Bb.........",
+        "....Bb..........",
+        "...Bb...........",
+        "..ww............",
+        ".ww.............",
+        "................",
+        "................",
+    });
+
+    private static Color32[] Regador() => Grade(new[]
+    {
+        "................",
+        "................",
+        "....cccc........",
+        "...c....c.......",
+        "...c....c.......",
+        "..cCCCCCCc......",
+        ".cDDCCCCCCc..D..",
+        ".cDCCCCCCCc.cDc.",
+        ".cDggggggggcCc..",
+        ".cDCCCCCCCCcc...",
+        ".cDCCCCCCCCc....",
+        ".cCCCCCCCCCc....",
+        "..cccccccccc....",
+        "................",
+        "................",
+        "................",
+    });
+
+    // Jian: lâmina reta (gume claro + sombra), guarda dourada, cabo vermelho,
+    // pomo de jade e borla.
+    private static Color32[] Espada() => Grade(new[]
+    {
+        "................",
+        ".............HM.",
+        "............HMm.",
+        "...........HMm..",
+        "..........HMm...",
+        ".........HMm....",
+        "........HMm.....",
+        ".......HMm......",
+        "...g..HMm.......",
+        "....gggm........",
+        "....ggg.........",
+        "...rr.g.........",
+        "..rr............",
+        ".j..............",
+        "................",
+        "................",
+    });
+
+    private static Color32[] Grade(string[] linhas)
+    {
+        var cores = new System.Collections.Generic.Dictionary<char, Color32>
         {
-            float ponta = Mathf.Abs(u - 0.5f);
-            int tom = ponta > 0.42f ? 4 : v < -0.2f ? 3 : v < 0.4f ? 2 : 1;
-            return (Metal, tom);
-        });
-        p.Elipse(16.8f, 21.3f, 1.8f, 1.6f, (dx, dy) => (Ouro, dy - dx > 0.2f ? 4 : 2));
-        return p.Finalizar();
-    }
-
-    private static Color32[] Regador()
-    {
-        var p = new Pincel(T);
-        // Alça em arco atrás do corpo.
-        p.Arco(13f, 17f, 7.5f, 10f, 170f, 2.4f, 2.4f, (u, v) => (Cobre, v < 0f ? 2 : 1));
-        // Bico subindo para a direita (afinando) e o crivo na ponta.
-        p.Linha(new Vector2(19f, 8.5f), new Vector2(27.5f, 18f), 3.2f, 1.8f, (u, v) => (Cobre, v < -0.2f ? 3 : 2));
-        p.Elipse(28.3f, 19.2f, 2.4f, 1.6f, (dx, dy) => (Cobre, dy > 0.2f ? 4 : 2));
-        // Corpo arredondado (cilindro deitado na luz), faixa dourada, tampa.
-        p.Poligono(new[] { V(5.5f, 4f), V(21f, 4f), V(22f, 6f), V(22f, 15f), V(20.5f, 17f), V(6.5f, 17f), V(5f, 15f), V(4.5f, 6f) },
-            (x, y) =>
+            { 'B', C(176, 122, 74) }, { 'b', C(112, 70, 42) }, { 'w', C(96, 56, 40) },
+            { 'H', C(232, 238, 246) }, { 'M', C(160, 172, 190) }, { 'm', C(96, 108, 128) },
+            { 'g', C(230, 188, 90) }, { 'r', C(196, 46, 38) }, { 'j', C(104, 196, 156) },
+            { 'D', C(170, 222, 194) }, { 'C', C(96, 164, 138) }, { 'c', C(56, 112, 96) },
+        };
+        const int L = 16;
+        var px = new Color32[L * L];
+        for (int r = 0; r < L; r++)
+            for (int x = 0; x < L; x++)
             {
-                float u = (x - 13.3f) / 8.7f;
-                int tom = u < -0.6f ? 3 : u < 0.15f ? 4 : u < 0.6f ? 2 : 1;
-                if (y < 5f) tom = 1;
-                if (y > 11.6f && y < 13.4f) return (Ouro, u < 0f ? 4 : 2);
-                return (Cobre, tom);
-            });
-        p.Elipse(13.3f, 17.2f, 4.5f, 1.2f, (dx, dy) => (Cobre, 1));
-        p.Elipse(13.3f, 17.6f, 3.2f, 0.8f, (dx, dy) => (Cobre, 3));
-        return p.Finalizar();
+                char ch = linhas[r][x];
+                if (cores.TryGetValue(ch, out Color32 c)) px[(L - 1 - r) * L + x] = c;   // linha 0 = topo
+            }
+        return Contornar(px, L);
     }
 
-    // Jian: lâmina reta com sulco central e ponta, guarda dourada, cabo de
-    // laca vermelha com voltas douradas, pomo de jade e borla.
-    private static Color32[] Espada()
-    {
-        var p = new Pincel(T);
-        p.Linha(new Vector2(9.5f, 9.5f), new Vector2(28.5f, 28.5f), 3.6f, 0.4f, (u, v) =>
-        {
-            if (Mathf.Abs(v) < 0.22f) return (Metal, 2);                          // sulco
-            return (Metal, v < 0f ? 4 : 3);
-        });
-        p.Linha(new Vector2(4f, 11f), new Vector2(11f, 4f), 2.6f, 2.6f, (u, v) => (Ouro, Mathf.Abs(u - 0.5f) < 0.14f ? 1 : v < 0f ? 4 : 3));
-        p.Linha(new Vector2(7f, 7f), new Vector2(2.8f, 2.8f), 2.6f, 2.4f, (u, v) => ((int)(u * 8f) % 3 == 1 ? Ouro : Laca, v < 0f ? 3 : 2));
-        p.Elipse(2.3f, 2.3f, 1.7f, 1.7f, (dx, dy) => (Jade, dy - dx > 0.2f ? 4 : 2));
-        p.Linha(new Vector2(1.6f, 1.2f), new Vector2(0.4f, -2f), 1.4f, 1.2f, (u, v) => (Laca, 3));
-        return p.Finalizar();
-    }
 
     // Duas toras deitadas uma sobre a outra, pontas cortadas com anéis e casca
     // com veio, amarradas com corda.
@@ -361,10 +401,10 @@ public static class ArteFerramentas
     // Arquivos
     // ------------------------------------------------------------------
 
-    private static Sprite SalvarIcone(string nome, Color32[] px, float ppu)
+    private static Sprite SalvarIcone(string nome, Color32[] px, float ppu, int lado = T)
     {
         string png = $"{PastaIcones}/{nome}.png";
-        var tex = new Texture2D(T, T, TextureFormat.RGBA32, false);
+        var tex = new Texture2D(lado, lado, TextureFormat.RGBA32, false);
         tex.SetPixels32(px);
         tex.Apply();
         File.WriteAllBytes(png, tex.EncodeToPNG());
@@ -384,7 +424,11 @@ public static class ArteFerramentas
 
     private static void CriarFerramenta(string nome, string id, TipoFerramenta tipo, Color32[] px)
     {
-        Sprite icone = SalvarIcone("Icone_" + nome, px, 32);
+        // Se existir o recorte da ferramenta tirado das animações do jogo
+        // (Sprites/Ferramentas/Recortes, vindos da pasta Tools), usa ele; senão
+        // desenha pela grade.
+        string recorte = $"{PastaIcones}/Recortes/Icone_{nome}.png";
+        Sprite icone = File.Exists(recorte) ? ImportarRecorte(recorte) : SalvarIcone("Icone_" + nome, px, 16, 16);
         string caminho = $"{PastaItens}/{nome}.asset";
         var item = AssetDatabase.LoadAssetAtPath<ItemFerramenta>(caminho);
         if (item == null)
@@ -399,6 +443,20 @@ public static class ArteFerramentas
         item.maxStack = 1;
         item.tipo = tipo;
         EditorUtility.SetDirty(item);
+    }
+
+    private static Sprite ImportarRecorte(string png)
+    {
+        AssetDatabase.ImportAsset(png);
+        var imp = (TextureImporter)AssetImporter.GetAtPath(png);
+        imp.textureType = TextureImporterType.Sprite;
+        imp.spriteImportMode = SpriteImportMode.Single;
+        imp.spritePixelsPerUnit = 16;
+        imp.filterMode = FilterMode.Point;
+        imp.textureCompression = TextureImporterCompression.Uncompressed;
+        imp.mipmapEnabled = false;
+        imp.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Sprite>(png);
     }
 
     private static void AtualizarDrop(string caminhoItem, string caminhoPrefab, Sprite sprite, string nome)

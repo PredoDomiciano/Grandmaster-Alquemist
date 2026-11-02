@@ -36,6 +36,7 @@ public static class MenuSalvamento
         {
             GameObject copia = Object.Instantiate(jogar.gameObject, jogar.transform.parent);
             copia.name = "Continuar";
+            PermitirMancha(copia.name);
             copia.transform.SetSiblingIndex(jogar.transform.GetSiblingIndex());
             copia.GetComponentInChildren<TextMeshProUGUI>(true).text = "CONTINUAR";
             var botao = copia.GetComponent<Button>();
@@ -69,6 +70,18 @@ public static class MenuSalvamento
                 comecar();
             }
         });
+    }
+
+    // O MenuController só põe a mancha de seleção nos botões cujo nome está
+    // na lista botoesComMancha; inclui o botão novo nela.
+    private static void PermitirMancha(string nomeBotao)
+    {
+        MenuController menu = Object.FindAnyObjectByType<MenuController>(FindObjectsInactive.Include);
+        FieldInfo campo = typeof(MenuController).GetField("botoesComMancha", BindingFlags.NonPublic | BindingFlags.Instance);
+        if (menu != null && campo != null && campo.GetValue(menu) is System.Collections.Generic.List<string> lista && !lista.Contains(nomeBotao))
+        {
+            lista.Add(nomeBotao);
+        }
     }
 
     // A cena do jogo configurada no MenuController (campo nomeCenaJogo).

@@ -21,6 +21,43 @@ public static class ChegadaEntreCenas
         SceneManager.sceneLoaded += (cena, modo) => Posicionar();
     }
 
+    // Procura, nas 4 direções a partir da saída e a algumas distâncias, um
+    // ponto onde os pés da jogadora não encostem em nada sólido (parede,
+    // barreira, árvore) e fora do próprio gatilho da saída. Entre os livres,
+    // prefere o mais perto do ponto inicial da cena. Sem nenhum livre, não
+    // mexe (fica no ponto inicial, que sempre é seguro).
+    private static Vector3? PontoLivreAoLado(Vector3 centro, Collider2D gatilho, Vector3 inicial)
+    {
+        Physics2D.SyncTransforms();   // a cena acabou de carregar: garante as colisões no lugar
+        Vector3? melhor = null;
+        float menor = float.MaxValue;
+        Vector3[] direcoes = { Vector3.down, Vector3.up, Vector3.left, Vector3.right };
+        foreach (float distancia in new[] { 2f, 2.5f, 3.2f, 4f })
+        {
+            foreach (Vector3 dir in direcoes)
+            {
+                Vector3 ponto = centro + dir * distancia;
+                if (gatilho != null && gatilho.OverlapPoint(ponto)) continue;
+                if (TemSolido(ponto)) continue;
+                float d = (ponto - inicial).sqrMagnitude;
+                if (d < menor) { menor = d; melhor = ponto; }
+            }
+            if (melhor != null) return melhor;   // a menor distância que funcionar
+        }
+        return null;
+    }
+
+    // Os pés da jogadora ficam ~1 unidade abaixo do pivô: testa uma área ali.
+    private static bool TemSolido(Vector3 pivo)
+    {
+        Vector2 pes = new Vector2(pivo.x, pivo.y - 0.6f);
+        foreach (Collider2D c in Physics2D.OverlapBoxAll(pes, new Vector2(0.9f, 0.9f), 0f))
+        {
+            if (!c.isTrigger && c.GetComponentInParent<Player>() == null) return true;
+        }
+        return false;
+    }
+
     private static void Posicionar()
     {
         string de = origem;
@@ -56,13 +93,9 @@ public static class ChegadaEntreCenas
                 {
                     continue;
                 }
-                Vector3 centro = saida.GetComponent<Collider2D>() != null ? (Vector3)saida.GetComponent<Collider2D>().bounds.center : saida.transform.position;
-                Vector3 paraDentro = (inicial - centro);
-                paraDentro.z = 0f;
-                paraDentro = paraDentro.sqrMagnitude > 0.01f ? paraDentro.normalized : Vector3.down;
-                // Anda só no eixo principal, para não sair de lado do caminho.
-                paraDentro = Mathf.Abs(paraDentro.x) > Mathf.Abs(paraDentro.y) ? new Vector3(Mathf.Sign(paraDentro.x), 0f, 0f) : new Vector3(0f, Mathf.Sign(paraDentro.y), 0f);
-                destino = centro + paraDentro * 2.5f;
+                Collider2D gatilho = saida.GetComponent<Collider2D>();
+                Vector3 centro = gatilho != null ? gatilho.bounds.center : saida.transform.position;
+                destino = PontoLivreAoLado(centro, gatilho, inicial);
                 break;
             }
         }
@@ -71,6 +104,10 @@ public static class ChegadaEntreCenas
             return;
         }
 
+        if (destino == null)
+        {
+            return;
+        }
         Vector3 pos = new Vector3(destino.Value.x, destino.Value.y, inicial.z);
         jogadora.transform.position = pos;
         var corpo = jogadora.GetComponent<Rigidbody2D>();

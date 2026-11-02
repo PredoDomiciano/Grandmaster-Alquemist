@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemFerramenta
   id: ferramenta_machado
   itemName: Machado
-  icon: {fileID: 21300000, guid: 5b1b66eb14b2a3d478efbc9515c8fee1, type: 3}
+  icon: {fileID: 21300000, guid: 5be45f58f7e95f34bbfb516082a0d155, type: 3}
   isStackable: 0
   maxStack: 1
   tipo: 0
