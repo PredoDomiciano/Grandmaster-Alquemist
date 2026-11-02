@@ -212,53 +212,117 @@ public static class ArteObjetosChineses
         return t;
     }
 
+    // Saco de arroz: corpo estufado com dobras, boca amarrada com franja,
+    // etiqueta vermelha com caractere dourado e grãos derramados no chão.
     private static Tela SacoArroz()
     {
-        var t = new Tela(16, 16);
-        SombraOval(t, 8, 1, 7, 1);
-        Elipse(t, 8, 5, 6, 5, SacoSombra);
-        Elipse(t, 7, 6, 5, 4, Saco);
-        t.Ret(6, 10, 4, 3, Saco);                                         // boca amarrada
-        t.LinhaH(5, 10, 6, Madeira[1]);
-        t.P(6, 13, Saco); t.P(9, 13, Saco);
-        t.LinhaH(5, 6, 4, Vermelho[2]); t.LinhaV(7, 4, 4, Vermelho[2]);    // caractere "arroz"
-        Contornar(t);
-        return t;
-    }
-
-    private static Tela CestoBambu()
-    {
-        var t = new Tela(20, 16);
-        SombraOval(t, 10, 1, 9, 1);
-        Cilindro(t, 10, 1, 8, 3, 6, Bambu);
-        for (int x = 3; x < 18; x += 2) for (int y = 2; y < 7; y++) if ((x + y) % 4 == 0) t.P(x, y, Bambu[0]); // trançado
-        Elipse(t, 10, 8, 6, 2, Bambu[0]);                                  // interior
-        Elipse(t, 9, 9, 3, 1, C(110, 150, 70));                            // folhas dentro
-        Contornar(t);
-        return t;
-    }
-
-    // Feixes de palha de arroz empilhados em cone, amarrados.
-    private static Tela FeixeArroz()
-    {
-        var t = new Tela(26, 30);
-        SombraOval(t, 13, 2, 11, 2);
-        for (int y = 1; y < 26; y++)
+        var t = new Tela(18, 19);
+        int cx = 9;
+        SombraOval(t, cx, 1, 8, 1);
+        var tons = new[] { C(140, 118, 84), SacoSombra, Saco, C(236, 222, 190) };
+        for (int y = 1; y <= 12; y++)
         {
-            float k = y / 25f;
-            int meia = Mathf.RoundToInt(Mathf.Lerp(11, 2, k * k));
-            for (int x = 13 - meia; x <= 13 + meia; x++)
+            float meia = 7f - Mathf.Abs(y - 5.5f) * 0.32f;
+            if (y == 1) meia -= 1.5f;
+            for (int x = Mathf.RoundToInt(cx - meia); x <= Mathf.RoundToInt(cx + meia - 1); x++)
             {
-                int tom = x < 13 - meia / 2 ? 3 : x > 13 + meia / 2 ? 0 : 2;  // luz na esquerda
-                if ((x + y * 2) % 5 == 0) tom = Mathf.Max(0, tom - 1);       // fios de palha
-                t.P(x, y, Palha[tom]);
+                float u = (x - cx + 0.5f) / meia;
+                int tom = u < -0.55f ? 3 : u < 0.25f ? 2 : u < 0.7f ? 1 : 0;
+                if ((x == cx - 3 && y > 2 && y < 11) || (x == cx + 2 && y > 3 && y < 10)) tom = Mathf.Max(0, tom - 1); // dobras
+                t.P(x, y, tons[tom]);
             }
         }
-        foreach (int y in new[] { 9, 18 }) for (int x = 2; x < 24; x++) if (t.Pegar(x, y).a > 0) t.P(x, y, Madeira[1]); // amarras
-        t.Ret(12, 26, 3, 3, Palha[1]);
+        for (int y = 13; y <= 14; y++) for (int x = cx - 2; x <= cx + 1; x++) t.P(x, y, x < cx ? tons[2] : tons[1]);   // pescoço
+        t.LinhaH(cx - 3, 13, 6, Madeira[1]);                                // corda
+        t.P(cx + 3, 12, Madeira[1]); t.P(cx + 4, 11, Madeira[0]);          // ponta da corda
+        for (int x = cx - 3; x <= cx + 2; x++) t.P(x, 15 + (x % 2), x < cx ? tons[3] : tons[2]);   // franja
+        t.Ret(cx - 2, 5, 4, 4, Vermelho[2]);                                // etiqueta
+        t.LinhaH(cx - 2, 8, 4, Vermelho[3]);
+        t.LinhaV(cx, 5, 3, Ouro); t.LinhaH(cx - 1, 6, 3, Ouro);
+        foreach (var (x, y) in new[] { (15, 1), (16, 2), (14, 0), (17, 1) }) t.P(x, y, Branco);   // grãos
         Contornar(t);
         return t;
     }
+
+    // Cesto de bambu alto: trançado em xadrez, borda grossa clara, alças e
+    // verduras saindo por cima (repolho e rabanetes).
+    private static Tela CestoBambu()
+    {
+        var t = new Tela(22, 22);
+        int cx = 11;
+        SombraOval(t, cx, 1, 10, 2);
+        Cilindro(t, cx, 1, 8, 3, 9, Bambu);
+        for (int x = cx - 8; x <= cx + 8; x++)                              // trançado
+            for (int y = 1; y < 12; y++)
+            {
+                Color32 c = t.Pegar(x, y);
+                if (c.a == 0) continue;
+                if (((x + 20) / 2 + y / 2) % 2 == 0) t.P(x, y, Escurecer(c, 0.82f));
+            }
+        // Borda (anel claro) e interior escuro.
+        Elipse(t, cx, 13, 8, 3, Bambu[3]);
+        Elipse(t, cx, 13, 6, 2, C(70, 60, 30));
+        // Verduras: repolho verde e dois rabanetes vermelhos com folhas.
+        Elipse(t, cx - 2, 15, 3, 2, Folha[2]); t.P(cx - 3, 16, Folha[3]); t.P(cx - 2, 16, Folha[3]);
+        foreach (int x in new[] { cx + 2, cx + 4 })
+        {
+            Elipse(t, x, 14, 1, 1, Vermelho[2]); t.P(x - 1, 15, Vermelho[3]);
+            t.P(x, 16, Folha[2]); t.P(x + 1, 17, Folha[3]); t.P(x - 1, 17, Folha[1]);
+        }
+        // Alças.
+        foreach (int lado in new[] { -1, 1 })
+        {
+            t.P(cx + lado * 9, 11, Bambu[1]); t.P(cx + lado * 9, 12, Bambu[1]); t.P(cx + lado * 8, 13, Bambu[2]);
+        }
+        Contornar(t);
+        return t;
+    }
+
+    // Três feixes de arroz em pé, amarrados na cintura, com as espigas
+    // douradas caindo para os lados (o de trás mais escuro, dá profundidade).
+    private static Tela FeixeArroz()
+    {
+        var t = new Tela(28, 30);
+        SombraOval(t, 14, 2, 12, 2);
+        Feixe(t, 14, 6, 21, -1);        // de trás, no meio
+        Feixe(t, 8, 1, 20, 0);          // esquerda
+        Feixe(t, 20, 1, 20, 0);         // direita
+        Contornar(t);
+        return t;
+    }
+
+    private static void Feixe(Tela t, int cx, int baseY, int altura, int desloc)
+    {
+        int cintura = baseY + altura * 45 / 100, topo = baseY + altura * 72 / 100;
+        for (int y = baseY; y <= topo; y++)
+        {
+            // Mais aberto embaixo, fino na amarra, abre de novo em cima.
+            float meia = y < cintura ? Mathf.Lerp(5f, 2.5f, (y - baseY) / (float)(cintura - baseY)) : Mathf.Lerp(2.5f, 4f, (y - cintura) / (float)(topo - cintura));
+            for (int x = Mathf.RoundToInt(cx - meia); x <= Mathf.RoundToInt(cx + meia); x++)
+            {
+                int tom = x < cx - 1 ? 3 : x > cx + 1 ? 1 : 2;
+                if ((x + y) % 3 == 0) tom--;                                   // hastes
+                t.P(x, y, Palha[Mathf.Clamp(tom + desloc, 0, 3)]);
+            }
+        }
+        t.LinhaH(cx - 3, cintura, 7, Madeira[1]);                             // amarra
+        t.LinhaH(cx - 3, cintura + 1, 7, Madeira[2]);
+        // Espigas: sobem e caem para os lados, com grãos claros.
+        var grao = C(236, 200, 96);
+        var graoClaro = C(252, 230, 150);
+        for (int k = -2; k <= 2; k++)
+        {
+            int x = cx + k, y = topo;
+            for (int s = 0; s < 6; s++)
+            {
+                y += s < 3 ? 1 : 0;
+                x += s >= 2 ? (k < 0 ? -1 : k > 0 ? 1 : (s % 2 == 0 ? 1 : 0)) : 0;
+                if (s >= 3 && k == 0) y--;
+                t.P(x, y, s % 2 == 0 ? Escurecer(grao, desloc < 0 ? 0.8f : 1f) : graoClaro);
+            }
+        }
+    }
+
 
     // ------------------------------------------------------------------
     // Acampamento

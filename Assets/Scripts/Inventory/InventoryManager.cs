@@ -74,15 +74,28 @@ public class InventoryManager : MonoBehaviour
             }
         }
 
-        // --- Dá a semente inicial no Slot 0 (Mão/Hotbar) ---
-        if (sementeInicial != null && slots.Count > 0)
+        // --- Ferramentas nos primeiros slots da hotbar (Resources/Ferramentas),
+        // na ordem machado, enxada, picareta, regador, espada ---
+        ItemFerramenta[] ferramentas = Resources.LoadAll<ItemFerramenta>("Ferramentas");
+        System.Array.Sort(ferramentas, (a, b) => a.tipo.CompareTo(b.tipo));
+        int proximoSlot = 0;
+        foreach (ItemFerramenta ferramenta in ferramentas)
         {
-            slots[0].item = sementeInicial; //[cite: 13, 16]
-            slots[0].amount = quantidadeInicial; //[cite: 13]
+            if (proximoSlot >= slots.Count) break;
+            slots[proximoSlot].item = ferramenta;
+            slots[proximoSlot].amount = 1;
+            proximoSlot++;
+        }
+
+        // --- Dá a semente inicial logo depois das ferramentas ---
+        if (sementeInicial != null && proximoSlot < slots.Count)
+        {
+            slots[proximoSlot].item = sementeInicial; //[cite: 13, 16]
+            slots[proximoSlot].amount = quantidadeInicial; //[cite: 13]
 
             // Avisa a interface gráfica (UIInventory) para desenhar o ícone da semente no primeiro slot[cite: 15, 17]
             OnInventoryChanged?.Invoke(); //[cite: 15]
-            Debug.Log($"[InventoryManager] Jogador começou com {quantidadeInicial}x {sementeInicial.itemName} no Slot 0!"); //[cite: 16]
+            Debug.Log($"[InventoryManager] Jogador começou com {quantidadeInicial}x {sementeInicial.itemName} no Slot {proximoSlot + 1}!"); //[cite: 16]
         }
 
         OnSelectionChanged?.Invoke();

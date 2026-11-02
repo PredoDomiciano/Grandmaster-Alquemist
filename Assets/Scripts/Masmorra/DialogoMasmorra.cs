@@ -1,19 +1,22 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
-// Janela de confirmação da masmorra ("Sair ou ficar?", "Descer mais?").
-// É montada por código na primeira vez que for usada, pausa o jogo enquanto
-// está aberta e destaca o botão que está sob o mouse (ou selecionado pelo
-// teclado): só um botão aparece destacado por vez.
+// Janela de confirmação do jogo ("Dormir?", "Entrar na masmorra?", "Descer
+// mais?", "Sair?"), no tema xianxia do TemaUI: moldura de laca com friso
+// dourado, título dourado com divisor de jade e botões em placa. É montada
+// por código na primeira vez, pausa o jogo enquanto está aberta e entra com
+// uma animação curta (aparece crescendo e clareando).
 public class DialogoMasmorra : MonoBehaviour
 {
     private static DialogoMasmorra instancia;
 
     private GameObject painel;
+    private CanvasGroup grupo;
+    private RectTransform janela;
     private TextMeshProUGUI titulo;
     private TextMeshProUGUI texto;
     private BotaoDialogo botaoSim;
@@ -37,7 +40,7 @@ public class DialogoMasmorra : MonoBehaviour
 
     private void Abrir(string tituloTexto, string corpo, string textoSim, string textoNao, Action sim, Action nao)
     {
-        if (painel.activeSelf)
+        if (painel.activeSelf || SeletorAndar.Aberto)
         {
             return;
         }
@@ -52,7 +55,7 @@ public class DialogoMasmorra : MonoBehaviour
         }
 
         // Com um botão só, ele fica centralizado.
-        ((RectTransform)botaoSim.transform).anchoredPosition = textoNao != null ? new Vector2(-170f, -95f) : new Vector2(0f, -95f);
+        ((RectTransform)botaoSim.transform).anchoredPosition = textoNao != null ? new Vector2(-165f, -120f) : new Vector2(0f, -120f);
 
         aoSim = sim;
         aoNao = nao;
@@ -60,10 +63,35 @@ public class DialogoMasmorra : MonoBehaviour
         escalaDeTempoAnterior = Time.timeScale > 0f ? Time.timeScale : 1f;
         Time.timeScale = 0f;
         painel.SetActive(true);
+        StartCoroutine(Entrar());
 
         // Começa na opção segura ("Ficar"/"Não"); o mouse troca a seleção.
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(textoNao != null ? botaoNao.gameObject : botaoSim.gameObject);
+    }
+
+    private IEnumerator Entrar()
+    {
+        for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / 0.18f)
+        {
+            float k = 1f - (1f - t) * (1f - t);            // desacelera no final
+            grupo.alpha = k;
+            janela.localScale = Vector3.one * Mathf.Lerp(0.9f, 1f, k);
+            yield return null;
+        }
+        grupo.alpha = 1f;
+        janela.localScale = Vector3.one;
+    }
+
+    private void Update()
+    {
+        // Esc = escolher a opção segura (o botão "não"), se houver.
+        if (painel.activeSelf && botaoNao.gameObject.activeSelf &&
+            UnityEngine.InputSystem.Keyboard.current != null &&
+            UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            Escolher(false);
+        }
     }
 
     private void Escolher(bool sim)
@@ -94,124 +122,36 @@ public class DialogoMasmorra : MonoBehaviour
     // Montagem da interface
     // ------------------------------------------------------------------
 
-    private static readonly Color CorCaixa = new Color(0.07f, 0.09f, 0.11f, 0.96f);
-    private static readonly Color CorBorda = new Color(0.45f, 0.85f, 0.65f, 1f);
-    private static readonly Color CorTitulo = new Color(0.95f, 0.85f, 0.5f, 1f);
-
     private static DialogoMasmorra Criar()
     {
-        GarantirEventSystem();
-
-        var raiz = new GameObject("Dialogo da Masmorra");
-        var dialogo = raiz.AddComponent<DialogoMasmorra>();
-
-        var canvas = raiz.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 500;
-        var escala = raiz.AddComponent<CanvasScaler>();
-        escala.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        escala.referenceResolution = new Vector2(1920f, 1080f);
-        escala.matchWidthOrHeight = 0.5f;
-        raiz.AddComponent<GraphicRaycaster>();
+        Canvas canvas = TemaUI.CriarCanvas("Dialogo do Jogo", 500);
+        var dialogo = canvas.gameObject.AddComponent<DialogoMasmorra>();
 
         // Fundo escurecido que também bloqueia cliques no jogo.
-        dialogo.painel = CriarImagem("Painel", raiz.transform, new Color(0f, 0f, 0f, 0.6f));
-        Esticar((RectTransform)dialogo.painel.transform);
+        Image fundo = TemaUI.CriarImagem("Painel", canvas.transform, null, new Color(0f, 0f, 0f, 0.55f), Vector2.zero, false);
+        TemaUI.Esticar((RectTransform)fundo.transform);
+        dialogo.painel = fundo.gameObject;
+        dialogo.grupo = fundo.gameObject.AddComponent<CanvasGroup>();
 
-        GameObject borda = CriarImagem("Borda", dialogo.painel.transform, CorBorda);
-        ((RectTransform)borda.transform).sizeDelta = new Vector2(788f, 388f);
+        var area = new GameObject("Area", typeof(RectTransform));
+        area.transform.SetParent(fundo.transform, false);
+        dialogo.janela = (RectTransform)area.transform;
+        RectTransform moldura = TemaUI.CriarJanela(area.transform, new Vector2(820f, 420f));
 
-        GameObject caixa = CriarImagem("Caixa", dialogo.painel.transform, CorCaixa);
-        ((RectTransform)caixa.transform).sizeDelta = new Vector2(780f, 380f);
+        dialogo.titulo = TemaUI.CriarTitulo(moldura, 720f, 135f);
+        dialogo.texto = TemaUI.CriarTexto("Texto", moldura, 32, TemaUI.Creme, new Vector2(700f, 130f), new Vector2(0f, 15f));
+        dialogo.texto.lineSpacing = 8f;
 
-        dialogo.titulo = CriarTexto("Titulo", caixa.transform, 56, CorTitulo, FontStyles.Bold);
-        RectTransform rtTitulo = (RectTransform)dialogo.titulo.transform;
-        rtTitulo.sizeDelta = new Vector2(720f, 80f);
-        rtTitulo.anchoredPosition = new Vector2(0f, 110f);
-
-        dialogo.texto = CriarTexto("Texto", caixa.transform, 30, new Color(0.85f, 0.88f, 0.9f), FontStyles.Normal);
-        RectTransform rtTexto = (RectTransform)dialogo.texto.transform;
-        rtTexto.sizeDelta = new Vector2(700f, 100f);
-        rtTexto.anchoredPosition = new Vector2(0f, 25f);
-
-        dialogo.botaoSim = CriarBotao("Botao Sim", caixa.transform, new Vector2(-170f, -95f));
-        dialogo.botaoNao = CriarBotao("Botao Nao", caixa.transform, new Vector2(170f, -95f));
+        dialogo.botaoSim = TemaUI.CriarBotao("Botao Sim", moldura, new Vector2(290f, 92f), new Vector2(-165f, -120f));
+        dialogo.botaoNao = TemaUI.CriarBotao("Botao Nao", moldura, new Vector2(290f, 92f), new Vector2(165f, -120f));
         dialogo.botaoSim.GetComponent<Button>().onClick.AddListener(() => dialogo.Escolher(true));
         dialogo.botaoNao.GetComponent<Button>().onClick.AddListener(() => dialogo.Escolher(false));
 
         // Setas/WASD trocam entre os dois botões.
-        var navSim = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = dialogo.botaoNao.GetComponent<Button>() };
-        var navNao = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = dialogo.botaoSim.GetComponent<Button>() };
-        dialogo.botaoSim.GetComponent<Button>().navigation = navSim;
-        dialogo.botaoNao.GetComponent<Button>().navigation = navNao;
+        dialogo.botaoSim.GetComponent<Button>().navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = dialogo.botaoNao.GetComponent<Button>() };
+        dialogo.botaoNao.GetComponent<Button>().navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = dialogo.botaoSim.GetComponent<Button>() };
 
         dialogo.painel.SetActive(false);
         return dialogo;
-    }
-
-    private static void GarantirEventSystem()
-    {
-        if (EventSystem.current != null)
-        {
-            return;
-        }
-
-        var es = new GameObject("EventSystem");
-        es.AddComponent<EventSystem>();
-        es.AddComponent<InputSystemUIInputModule>();
-    }
-
-    private static GameObject CriarImagem(string nome, Transform pai, Color cor)
-    {
-        var go = new GameObject(nome, typeof(RectTransform), typeof(Image));
-        go.transform.SetParent(pai, false);
-        go.GetComponent<Image>().color = cor;
-        return go;
-    }
-
-    private static TextMeshProUGUI CriarTexto(string nome, Transform pai, float tamanho, Color cor, FontStyles estilo)
-    {
-        var go = new GameObject(nome, typeof(RectTransform));
-        go.transform.SetParent(pai, false);
-        var tmp = go.AddComponent<TextMeshProUGUI>();
-        tmp.fontSize = tamanho;
-        tmp.color = cor;
-        tmp.fontStyle = estilo;
-        tmp.alignment = TextAlignmentOptions.Center;
-        tmp.textWrappingMode = TextWrappingModes.Normal;
-        tmp.raycastTarget = false;
-        return tmp;
-    }
-
-    private static BotaoDialogo CriarBotao(string nome, Transform pai, Vector2 posicao)
-    {
-        GameObject go = CriarImagem(nome, pai, Color.white);
-        var rt = (RectTransform)go.transform;
-        rt.sizeDelta = new Vector2(280f, 90f);
-        rt.anchoredPosition = posicao;
-
-        var botao = go.AddComponent<Button>();
-        botao.transition = Selectable.Transition.None; // o destaque é feito pelo BotaoDialogo
-
-        TextMeshProUGUI rotulo = CriarTexto("Rotulo", go.transform, 40, Color.white, FontStyles.Bold);
-        Esticar((RectTransform)rotulo.transform);
-        // Rótulos longos ("> Ainda não <") encolhem em vez de quebrar a linha.
-        rotulo.textWrappingMode = TextWrappingModes.NoWrap;
-        rotulo.enableAutoSizing = true;
-        rotulo.fontSizeMin = 22;
-        rotulo.fontSizeMax = 40;
-        rotulo.margin = new Vector4(12f, 0f, 12f, 0f);
-
-        var componente = go.AddComponent<BotaoDialogo>();
-        componente.Configurar(go.GetComponent<Image>(), rotulo);
-        return componente;
-    }
-
-    private static void Esticar(RectTransform rt)
-    {
-        rt.anchorMin = Vector2.zero;
-        rt.anchorMax = Vector2.one;
-        rt.offsetMin = Vector2.zero;
-        rt.offsetMax = Vector2.zero;
     }
 }

@@ -44,8 +44,11 @@ public class PlayerCombat : MonoBehaviour
             return;
         }
 
+        // Com a hotbar, o clique só ataca se a espada estiver na mão; com
+        // outra ferramenta, quem usa o clique é o UsarItemDaMao.
         if (Mouse.current != null &&
-            Mouse.current.leftButton.wasPressedThisFrame)
+            Mouse.current.leftButton.wasPressedThisFrame &&
+            UsarItemDaMao.EspadaNaMao(gameObject))
         {
             // Só atualiza a direção se o jogador realmente vai atacar agora.
             // Se ele já estiver ocupado, isso contaminaria a direção da ação em andamento.

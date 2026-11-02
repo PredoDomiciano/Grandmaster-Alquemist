@@ -20,18 +20,28 @@ public class PassagemMasmorra : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D outro)
     {
-        if (Time.time < liberadoEm || DialogoMasmorra.Aberto || outro.GetComponentInParent<Player>() == null)
+        if (Time.time < liberadoEm || DialogoMasmorra.Aberto || SeletorAndar.Aberto || outro.GetComponentInParent<Player>() == null)
         {
             return;
         }
 
         if (!string.IsNullOrEmpty(CenaDestino))
         {
-            DialogoMasmorra.Mostrar(
-                "Entrar na masmorra?",
-                "Você começará no andar 1.",
-                "Entrar", "Ficar",
-                () => GerenciadorMasmorra.EntrarPeloTopo(CenaDestino));
+            // Antes do primeiro checkpoint (andar 5) só pergunta se quer entrar;
+            // depois abre o seletor com os andares já conquistados.
+            int checkpoint = PersistenciaMasmorra.UltimoCheckpoint;
+            if (checkpoint < PersistenciaMasmorra.IntervaloCheckpoint)
+            {
+                DialogoMasmorra.Mostrar(
+                    "Entrar na masmorra?",
+                    "O portal leva ao andar 1.\nA cada 5 andares você ganha um checkpoint.",
+                    "Entrar", "Ficar",
+                    () => GerenciadorMasmorra.EntrarNoAndar(CenaDestino, 1));
+            }
+            else
+            {
+                SeletorAndar.Abrir(checkpoint, andar => GerenciadorMasmorra.EntrarNoAndar(CenaDestino, andar));
+            }
             return;
         }
 

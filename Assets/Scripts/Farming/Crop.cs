@@ -47,6 +47,13 @@ public class Crop : MonoBehaviour
         UpdateVisual();
     }
 
+    // Usado pelo EstadoMundo ao voltar para a fazenda ou carregar o save.
+    public void Restaurar(int diasRegados)
+    {
+        wateredGrowthDays = Mathf.Max(0, diasRegados);
+        UpdateGrowthStage();
+    }
+
     public void ProcessNewDay()
     {
         if (cropData == null ||

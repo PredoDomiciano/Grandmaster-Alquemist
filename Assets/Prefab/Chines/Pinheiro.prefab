@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6185165297530877055}
   - component: {fileID: 4511296871777150563}
   - component: {fileID: 4273938272208849519}
-  - component: {fileID: 8636638870173856030}
+  - component: {fileID: 6242478312105437042}
   m_Layer: 6
   m_Name: Pinheiro
   m_TagString: Tree
@@ -111,7 +111,7 @@ MonoBehaviour:
   grausBalanco: 1.5
   lascasPorGolpe: 6
   folhasPorGolpe: 3
---- !u!61 &8636638870173856030
+--- !u!61 &6242478312105437042
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

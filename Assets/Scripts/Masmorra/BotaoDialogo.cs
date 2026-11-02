@@ -3,25 +3,20 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Botão da janela de confirmação. Passar o mouse por cima seleciona o botão,
-// então o destaque (cor, tamanho e setas) fica sempre em um só deles.
+// Botão das janelas do jogo. Passar o mouse por cima seleciona o botão, então
+// o destaque (placa clara com friso dourado, texto branco e um leve aumento)
+// fica sempre em um só deles.
 public class BotaoDialogo : MonoBehaviour, IPointerEnterHandler, ISelectHandler, IDeselectHandler
 {
-    private static readonly Color CorNormal = new Color(0.16f, 0.18f, 0.21f, 1f);
-    private static readonly Color CorDestaque = new Color(0.22f, 0.58f, 0.43f, 1f);
-    private static readonly Color TextoNormal = new Color(0.7f, 0.72f, 0.75f, 1f);
-
     private Image fundo;
     private TextMeshProUGUI rotulo;
-    private string textoBase = "";
     private bool destacado;
 
     public string Rotulo
     {
         set
         {
-            textoBase = value;
-            Atualizar();
+            if (rotulo != null) rotulo.text = value;
         }
     }
 
@@ -65,9 +60,10 @@ public class BotaoDialogo : MonoBehaviour, IPointerEnterHandler, ISelectHandler,
             return;
         }
 
-        fundo.color = destacado ? CorDestaque : CorNormal;
-        rotulo.color = destacado ? Color.white : TextoNormal;
-        rotulo.text = destacado ? $"> {textoBase} <" : textoBase;
-        transform.localScale = destacado ? new Vector3(1.08f, 1.08f, 1f) : Vector3.one;
+        fundo.sprite = destacado ? TemaUI.BotaoDestaque : TemaUI.Botao;
+        rotulo.color = destacado ? Color.white : TemaUI.CremeApagado;
+        rotulo.outlineWidth = destacado ? 0.2f : 0f;
+        rotulo.outlineColor = new Color32(60, 14, 10, 255);
+        transform.localScale = destacado ? new Vector3(1.06f, 1.06f, 1f) : Vector3.one;
     }
 }
