@@ -51,6 +51,14 @@ public class UsarItemDaMao : MonoBehaviour
                 ferramentas.UsarFerramenta(ferramenta.tipo);
             }
         }
+        else if (item is ItemTomo tomo)
+        {
+            tomo.Usar(inventario);
+        }
+        else if (item is ItemConsumivelQi consumivel)
+        {
+            consumivel.Usar(inventario);
+        }
         else if (item != null && fazenda != null)
         {
             fazenda.Interagir();

@@ -77,6 +77,10 @@ public static class PersistenciaMasmorra
     public static bool EhCheckpoint(int andar) => andar % IntervaloCheckpoint == 0;
     public static bool EhDesafio(int andar) => andar % IntervaloDesafio == 0;
 
+    // Usado pelo Cultivo (requisito para romper de reino).
+    public static bool DesafioVencido(int andar) =>
+        Dados.andares.Exists(a => a.andar == andar && a.desafioVencido);
+
     public static void Salvar()
     {
         try

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74b48292efb39b94ea682f51913c716b, type: 3}
+  m_Name: Nucleo de Fera 1 Grau
+  m_EditorClassIdentifier: Assembly-CSharp::ItemConsumivelQi
+  id: nucleo_fera_1
+  itemName: "N\xFAcleo de Fera (1\xBA Grau)"
+  icon: {fileID: 21300000, guid: fe7b1baa2b4f2e647ac10b4dfc0aa2d3, type: 3}
+  isStackable: 1
+  maxStack: 99
+  qi: 50
+  fracaoBarra: 0
+  nivelFonte: 2
+  toxicidade: 2

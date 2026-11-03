@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
@@ -67,10 +65,11 @@ public class GerenciadorMasmorra : MonoBehaviour
     private readonly HashSet<Vector2Int> ocupado = new HashSet<Vector2Int>();
     private readonly List<(int id, EnemyHealth vida)> inimigosVivos = new List<(int, EnemyHealth)>();
     private bool desafio;
-    private TextMeshProUGUI hudAndar;
-    private TextMeshProUGUI hudDetalhe;
-    private const int IdInimigoExtra = 1000;
     private const int IdBauDesafio = 1000;
+    private const int IdChefe = 2000;
+    private const int IdMorcegos = 3000;
+    public const int AndarDoTomo = 5;   // o tomo de cultivo só cai daqui para baixo
+    private GameObject tomoNoChao;
 
     public int AndarAtual => PersistenciaMasmorra.Dados.andarAtual;
 
@@ -97,10 +96,20 @@ public class GerenciadorMasmorra : MonoBehaviour
     {
         int andar = Mathf.Clamp(AndarAtual, 1, ParametrosAndar.AndarMaximo);
         dadosAndar = PersistenciaMasmorra.ObterAndar(andar);
+        // Cada entrada reconstrói o andar: semente nova (outro mapa), minérios,
+        // baús e bichos de volta. Fica salvo só o que é progresso: andar mais
+        // fundo, checkpoints e o guardião da arena vencido (com o baú dele).
+        dadosAndar.seed = unchecked(ConstrutorAndar.SeedDoAndar(PersistenciaMasmorra.Dados.seedMundo, andar) * 31
+                                    + System.Environment.TickCount + Random.Range(0, int.MaxValue));
+        dadosAndar.mineriosRemovidos.Clear();
+        dadosAndar.bausAbertos.RemoveAll(id => id != IdBauDesafio);
+        dadosAndar.inimigosDerrotados.RemoveAll(id => id != IdChefe);
         int maisFundoAntes = PersistenciaMasmorra.Dados.andarMaisFundo;
         PersistenciaMasmorra.Dados.andarMaisFundo = Mathf.Max(maisFundoAntes, andar);
 
-        ResultadoGeracao resultado = ConstrutorAndar.Gerar(GeradoresMasmorra.Padrao(), dadosAndar.seed, andar);
+        // Andares de desafio (10, 20...) são arenas; os outros, minas.
+        IGeradorMasmorra gerador = PersistenciaMasmorra.EhDesafio(andar) ? new GeradorArena() : GeradoresMasmorra.Padrao();
+        ResultadoGeracao resultado = ConstrutorAndar.Gerar(gerador, dadosAndar.seed, andar);
         mapa = resultado.Mapa;
         Debug.Log($"[Masmorra] Andar {andar} (seed {dadosAndar.seed}) gerado em {resultado.TempoMs:0.0} ms, " +
                   $"{resultado.Tentativas} tentativa(s), válido: {resultado.Valido}.");
@@ -118,7 +127,6 @@ public class GerenciadorMasmorra : MonoBehaviour
         CriarDecoracao();
         EscurecerAmbiente();
         PosicionarJogadora();
-        MontarHud();
         AvisarChegada(andar, maisFundoAntes);
 
         PersistenciaMasmorra.Salvar();
@@ -128,11 +136,24 @@ public class GerenciadorMasmorra : MonoBehaviour
     {
 #if UNITY_EDITOR
         // Atalho de teste (só no Editor): abre as mesmas telas dos selos.
-        // F9 = "Deseja descer mais?", F8 = "Sair da masmorra?".
+        // F9 = "Deseja descer mais?", F8 = "Sair da masmorra?",
+        // F7 = pula direto para o próximo andar de chefe (10, 20...),
+        // F6 = derruba o Tomo de Cultivo ao lado do jogador.
         if (!DialogoMasmorra.Aberto && UnityEngine.InputSystem.Keyboard.current != null)
         {
             if (UnityEngine.InputSystem.Keyboard.current.f9Key.wasPressedThisFrame) PerguntarDescer();
             if (UnityEngine.InputSystem.Keyboard.current.f8Key.wasPressedThisFrame) PerguntarSair();
+            if (UnityEngine.InputSystem.Keyboard.current.f6Key.wasPressedThisFrame)
+            {
+                GameObject jogador = GameObject.FindGameObjectWithTag("Player");
+                if (jogador != null) TentarDroparTomo(jogador.transform.position + new Vector3(1.2f, -0.6f, 0f), true);
+            }
+            if (UnityEngine.InputSystem.Keyboard.current.f7Key.wasPressedThisFrame && !TrocandoDeCena)
+            {
+                int intervalo = PersistenciaMasmorra.IntervaloDesafio;
+                PersistenciaMasmorra.Dados.andarAtual = Mathf.Min(ParametrosAndar.AndarMaximo, (AndarAtual / intervalo + 1) * intervalo);
+                TrocarCena(SceneManager.GetActiveScene().name);
+            }
         }
 #endif
 
@@ -140,10 +161,13 @@ public class GerenciadorMasmorra : MonoBehaviour
         {
             if (inimigosVivos[i].vida == null || inimigosVivos[i].vida.IsDead)
             {
+                if (inimigosVivos[i].vida != null)
+                {
+                    DroparLoot(inimigosVivos[i].vida);
+                }
                 AdicionarUnico(dadosAndar.inimigosDerrotados, inimigosVivos[i].id);
                 inimigosVivos.RemoveAt(i);
                 PersistenciaMasmorra.Salvar();
-                AtualizarHud();
             }
         }
 
@@ -156,9 +180,8 @@ public class GerenciadorMasmorra : MonoBehaviour
 
     private bool DesafioAtivo => desafio && !dadosAndar.desafioVencido;
 
-    // Andares 10, 20, 30...: o dobro de inimigos e o selo de descida lacrado
-    // até todos caírem. Os inimigos extras usam ids a partir de 1000, então
-    // os derrotados ficam salvos como os outros.
+    // Andares 10, 20, 30...: arena com o guardião no centro e o selo de
+    // descida lacrado até ele cair.
     private void PrepararDesafio(int andar)
     {
         desafio = PersistenciaMasmorra.EhDesafio(andar);
@@ -167,34 +190,139 @@ public class GerenciadorMasmorra : MonoBehaviour
             return;
         }
 
-        if (!dadosAndar.desafioVencido && prefabInimigo != null)
+        if (!dadosAndar.desafioVencido)
         {
-            var rnd = new System.Random(dadosAndar.seed + 777);
-            int extras = Mathf.Max(3, mapa.Inimigos.Count);
-            for (int i = 0, tentativas = 0; i < extras && tentativas < 400; tentativas++)
-            {
-                var c = new Vector2Int(rnd.Next(1, mapa.Largura - 1), rnd.Next(1, mapa.Altura - 1));
-                if (!mapa.EhChao(c) || ocupado.Contains(c) || Vector2Int.Distance(c, mapa.Entrada) < 8f)
-                {
-                    continue;
-                }
-                int id = IdInimigoExtra + i;
-                i++;
-                Reservar(c, 1);
-                if (dadosAndar.inimigosDerrotados.Contains(id))
-                {
-                    continue;
-                }
-                GameObject inimigo = Instantiate(prefabInimigo, new Vector3(c.x + 0.5f, c.y + 0.5f, 0f), Quaternion.identity, raizObjetos);
-                inimigo.name = "Inimigo do Desafio " + i;
-                inimigosVivos.Add((id, inimigo.GetComponent<EnemyHealth>()));
-            }
+            CriarGuardiao(andar);
         }
-
-        if (dadosAndar.desafioVencido)
+        else
         {
             CriarBauDoDesafio();
         }
+    }
+
+    // Andar 10: Pangolim Couraça-de-Bronze. Andares 20+ ainda não têm
+    // guardião próprio: o pangolim tingido e mais forte faz o papel.
+    private void CriarGuardiao(int andar)
+    {
+        if (dadosAndar.inimigosDerrotados.Contains(IdChefe))
+        {
+            return;
+        }
+
+        GameObject prefab = PrefabInimigo("Pangolim");
+        if (prefab == null)
+        {
+            return;
+        }
+
+        Vector2Int centro = GeradorArena.Centro;
+        Reservar(centro, 3);
+        GameObject guardiao = CriarInimigo(prefab, new Vector3(centro.x + 0.5f, centro.y + 0.5f, 0f), andar);
+        if (andar == PersistenciaMasmorra.IntervaloDesafio)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Pangolim Couraça-de-Bronze", new Color32(232, 170, 90, 255));
+        }
+        else
+        {
+            ChefeMasmorra.Transformar(guardiao, andar);
+        }
+        inimigosVivos.Add((IdChefe, guardiao.GetComponent<EnemyHealth>()));
+    }
+
+    // Prefabs dos inimigos novos (Assets/Resources/Inimigos, criados pelo menu
+    // Ferramentas/Masmorra/Criar Inimigos). Sem eles, usa o inimigo da cena.
+    private GameObject PrefabInimigo(string nome)
+    {
+        GameObject prefab = Resources.Load<GameObject>("Inimigos/" + nome);
+        return prefab != null ? prefab : prefabInimigo;
+    }
+
+    // Cria um inimigo já ajustado à profundidade: +12% de vida e +8% de dano
+    // por andar (andar 50: ~7x a vida e ~5x o dano do andar 1).
+    private GameObject CriarInimigo(GameObject prefab, Vector3 posicao, int andar)
+    {
+        GameObject inimigo = Instantiate(prefab, posicao, Quaternion.identity, raizObjetos);
+        int profundidade = Mathf.Max(0, andar - 1);
+        inimigo.GetComponent<EnemyHealth>().MultiplicarVida(1f + 0.12f * profundidade);
+        float fatorDano = 1f + 0.08f * profundidade;
+        var novo = inimigo.GetComponent<InimigoBase>();
+        if (novo != null) novo.MultiplicarDano(fatorDano);
+        var antigo = inimigo.GetComponent<EnemyAI>();
+        if (antigo != null) antigo.MultiplicarDano(fatorDano);
+        return inimigo;
+    }
+
+    // Drops de um inimigo que acabou de cair: núcleo e cristal (chances no
+    // prefab de cada um) e, enquanto o jogador não cultiva, o tomo.
+    private void DroparLoot(EnemyHealth vida)
+    {
+        Vector3 posicao = vida.transform.position;
+        TentarDroparTomo(posicao);
+
+        InimigoBase inimigo = vida.GetComponent<InimigoBase>();
+        if (inimigo == null)
+        {
+            return;
+        }
+        if (inimigo.nucleo != null && Random.value < inimigo.chanceNucleo)
+        {
+            DroparItem(inimigo.nucleo, posicao + new Vector3(-0.4f, 0f, 0f), new Color(1f, 0.55f, 0.3f));
+        }
+        if (inimigo.cristal != null && Random.value < inimigo.chanceCristal)
+        {
+            DroparItem(inimigo.cristal, posicao + new Vector3(0.4f, 0.2f, 0f), new Color(0.6f, 0.85f, 1f));
+            AvisoTela.Mostrar("Cristal de Qi Celeste!", "Um cristal raro brilha no chão.", TemaUI.Jade, 2.4f);
+        }
+    }
+
+    // Item no chão, flutuando e brilhando, que vai para a mochila ao encostar.
+    private GameObject DroparItem(ItemData item, Vector3 posicao, Color luz)
+    {
+        var go = new GameObject(item.itemName + " no Chao");
+        go.transform.SetParent(raizObjetos, false);
+        go.transform.position = posicao;
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = item.icon;
+        sr.sortingOrder = 6;
+        if (materialSprites != null)
+        {
+            sr.sharedMaterial = materialSprites;
+        }
+        var colisor = go.AddComponent<CircleCollider2D>();
+        colisor.isTrigger = true;
+        colisor.radius = 0.45f;
+        go.AddComponent<CollectibleItem>().Configurar(item, 1);
+        go.AddComponent<FlutuarItem>();
+        AdicionarLuz(go.transform, luz, 2f, 0.8f);
+        return go;
+    }
+
+    // Enquanto o jogador não sabe cultivar, cada inimigo derrotado pode
+    // deixar cair o Tomo de Cultivo Simples, a partir do andar 5 (o Mestre da
+    // vila avisa): 15% no andar 5, +10% por andar, até 75%. Só existe um por
+    // vez (no chão ou na mochila).
+    private void TentarDroparTomo(Vector3 posicao, bool forcar = false)
+    {
+        ItemTomo tomo = ItemTomo.Simples;
+        if (tomo == null || Cultivo.Cultivador || tomoNoChao != null)
+        {
+            return;
+        }
+
+        InventoryManager inventario = FindAnyObjectByType<InventoryManager>();
+        if (inventario != null && inventario.Possui(tomo))
+        {
+            return;
+        }
+
+        float chance = AndarAtual < AndarDoTomo ? 0f : Mathf.Min(0.15f + 0.1f * (AndarAtual - AndarDoTomo), 0.75f);
+        if (!forcar && Random.value > chance)
+        {
+            return;
+        }
+
+        tomoNoChao = DroparItem(tomo, posicao, new Color(1f, 0.85f, 0.45f));
+        AvisoTela.Mostrar("Algo caiu do inimigo!", "Um tomo antigo brilha no chão.", TemaUI.Ouro, 2.4f);
     }
 
     private void VerificarDesafio()
@@ -207,7 +335,6 @@ public class GerenciadorMasmorra : MonoBehaviour
         dadosAndar.desafioVencido = true;
         PersistenciaMasmorra.Salvar();
         CriarBauDoDesafio();
-        AtualizarHud();
         AvisoTela.Mostrar("Desafio vencido!", "O selo foi liberado e um baú de recompensa apareceu.", TemaUI.Jade);
     }
 
@@ -235,57 +362,11 @@ public class GerenciadorMasmorra : MonoBehaviour
     {
         if (DesafioAtivo)
         {
-            AvisoTela.Mostrar($"Andar {andar}: Desafio", "Derrote todos os inimigos para liberar o selo de descida.", TemaUI.VermelhoAviso, 3.2f);
+            AvisoTela.Mostrar($"Andar {andar}: Arena", "Derrote o guardião da arena para liberar o selo de descida.", TemaUI.VermelhoAviso, 3.2f);
         }
         else if (PersistenciaMasmorra.EhCheckpoint(andar) && andar > maisFundoAntes)
         {
             AvisoTela.Mostrar("Checkpoint conquistado!", $"Agora o portal da pedreira pode te trazer direto ao andar {andar}.", TemaUI.Ouro);
-        }
-    }
-
-    // ------------------------------------------------------------------
-    // HUD do andar: placa no topo da tela
-    // ------------------------------------------------------------------
-
-    private void MontarHud()
-    {
-        Canvas canvas = TemaUI.CriarCanvas("HUD da Masmorra", 90);
-        canvas.transform.SetParent(raizObjetos, false);
-        Image placa = TemaUI.CriarImagem("Placa", canvas.transform, TemaUI.PlacaPequena, Color.white, new Vector2(520f, 92f), true);
-        var rt = (RectTransform)placa.transform;
-        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
-        rt.pivot = new Vector2(0.5f, 1f);
-        rt.anchoredPosition = new Vector2(0f, -18f);
-
-        hudAndar = TemaUI.CriarTexto("Andar", placa.transform, 34, TemaUI.Ouro, new Vector2(500f, 44f), new Vector2(0f, 14f));
-        hudAndar.fontStyle = FontStyles.Bold;
-        hudDetalhe = TemaUI.CriarTexto("Detalhe", placa.transform, 22, TemaUI.Jade, new Vector2(500f, 30f), new Vector2(0f, -22f));
-        AtualizarHud();
-    }
-
-    private void AtualizarHud()
-    {
-        if (hudAndar == null)
-        {
-            return;
-        }
-
-        hudAndar.text = $"Masmorra  ·  Andar {AndarAtual}";
-        if (DesafioAtivo)
-        {
-            hudDetalhe.text = $"Desafio: {inimigosVivos.Count} inimigo(s) restante(s)";
-            hudDetalhe.color = TemaUI.VermelhoAviso;
-        }
-        else if (desafio)
-        {
-            hudDetalhe.text = "Desafio vencido";
-            hudDetalhe.color = TemaUI.Jade;
-        }
-        else
-        {
-            int proximo = (AndarAtual / PersistenciaMasmorra.IntervaloCheckpoint + 1) * PersistenciaMasmorra.IntervaloCheckpoint;
-            hudDetalhe.text = PersistenciaMasmorra.EhCheckpoint(AndarAtual) ? "Checkpoint" : $"Próximo checkpoint: andar {proximo}";
-            hudDetalhe.color = TemaUI.Jade;
         }
     }
 
@@ -305,7 +386,7 @@ public class GerenciadorMasmorra : MonoBehaviour
         if (DesafioAtivo)
         {
             DialogoMasmorra.Mostrar("O selo está lacrado",
-                $"Este é um andar de desafio.\nDerrote todos os inimigos para descer (faltam {inimigosVivos.Count}).",
+                "Este andar é uma arena.\nDerrote o guardião para descer.",
                 "Entendi", null, null);
             return;
         }
@@ -401,9 +482,19 @@ public class GerenciadorMasmorra : MonoBehaviour
 
         int[] variacoes = { 48, 49, 50, 54, 55, 56 };
 
-        for (int x = -margemRocha; x < mapa.Largura + margemRocha; x++)
+        // Rocha em volta do mapa até além do que a câmera alcança: perto da
+        // borda não pode aparecer o fundo vazio.
+        int margem = margemRocha;
+        Camera cam = Camera.main;
+        if (cam != null && cam.orthographic)
         {
-            for (int y = -margemRocha; y < mapa.Altura + margemRocha; y++)
+            margem = Mathf.Max(margem, Mathf.CeilToInt(cam.orthographicSize * Mathf.Max(cam.aspect, 16f / 9f)) + 4);
+        }
+        margem = Mathf.Max(margem, 24);
+
+        for (int x = -margem; x < mapa.Largura + margem; x++)
+        {
+            for (int y = -margem; y < mapa.Altura + margem; y++)
             {
                 var celula = new Vector3Int(x, y, 0);
                 tilemapFundo.SetTile(celula, tileRocha);
@@ -531,22 +622,51 @@ public class GerenciadorMasmorra : MonoBehaviour
         if (nome.Contains("Relampago")) return dropCristalRoxo;
         if (nome.Contains("Estelar")) return dropLascaCristal;
         if (nome.Contains("Jade")) return dropSeixoJade;
-        return null; // carvão e veio azul: pedra comum
+        if (nome.Contains("Carvao")) return Resources.Load<GameObject>("Drops/Carvao");
+        if (nome.Contains("Veio_Azul")) return Resources.Load<GameObject>("Drops/Cobre_Azul");
+        return null;   // sem drop próprio: pedra comum
     }
 
+    // Em cada ponto de inimigo do mapa: um javali (60%) ou um bando de 3
+    // morcegos (4 a partir do andar 5). O sorteio usa a seed do andar, então
+    // voltar ao andar repete os mesmos bichos. Morcegos têm ids próprios
+    // (3000 + ponto*4 + n) para os derrotados ficarem salvos um a um.
     private void CriarInimigos()
     {
+        GameObject javali = PrefabInimigo("Javali");
+        GameObject morcego = PrefabInimigo("Morcego");
+        if (javali == null)
+        {
+            return;
+        }
+
+        var rnd = new System.Random(dadosAndar.seed + 4242);
         for (int id = 0; id < mapa.Inimigos.Count; id++)
         {
-            if (dadosAndar.inimigosDerrotados.Contains(id) || prefabInimigo == null)
+            Vector2Int c = mapa.Inimigos[id];
+            Vector3 centro = new Vector3(c.x + 0.5f, c.y + 0.5f, 0f);
+            bool bando = morcego != null && morcego != javali && rnd.NextDouble() < 0.4;
+
+            if (!bando)
             {
+                if (dadosAndar.inimigosDerrotados.Contains(id)) continue;
+                GameObject inimigo = CriarInimigo(javali, centro, AndarAtual);
+                inimigo.name = "Javali " + id;
+                inimigosVivos.Add((id, inimigo.GetComponent<EnemyHealth>()));
                 continue;
             }
 
-            Vector2Int c = mapa.Inimigos[id];
-            GameObject inimigo = Instantiate(prefabInimigo, new Vector3(c.x + 0.5f, c.y + 0.5f, 0f), Quaternion.identity, raizObjetos);
-            inimigo.name = "Inimigo " + id;
-            inimigosVivos.Add((id, inimigo.GetComponent<EnemyHealth>()));
+            int tamanho = AndarAtual >= 5 ? 4 : 3;
+            for (int n = 0; n < tamanho; n++)
+            {
+                int idMorcego = IdMorcegos + id * 4 + n;
+                if (dadosAndar.inimigosDerrotados.Contains(idMorcego)) continue;
+                float angulo = n * Mathf.PI * 2f / tamanho;
+                Vector3 pos = centro + new Vector3(Mathf.Cos(angulo), Mathf.Sin(angulo), 0f) * 1.2f;
+                GameObject inimigo = CriarInimigo(morcego, pos, AndarAtual);
+                inimigo.name = $"Morcego {id}-{n}";
+                inimigosVivos.Add((idMorcego, inimigo.GetComponent<EnemyHealth>()));
+            }
         }
     }
 
@@ -770,7 +890,14 @@ public class GerenciadorMasmorra : MonoBehaviour
 
         if (sr != null && sr.sprite != null)
         {
-            AjustarColisor(caixa, sr.sprite, 0.85f, 0.5f);
+            // Minério é um bloco de rocha (2x2): a colisão cobre quase o corpo
+            // todo. Só a base deixava a jogadora "entrar" na parte de cima e a
+            // picareta, batendo de cima, não achava a pedra.
+            Bounds b = sr.sprite.bounds;
+            float largura = b.size.x * 0.85f;
+            float altura = b.size.y * 0.75f;
+            caixa.size = new Vector2(largura, altura);
+            caixa.offset = new Vector2(b.center.x, b.min.y + altura / 2f);
         }
     }
 

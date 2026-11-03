@@ -5,6 +5,13 @@ public class CollectibleItem : MonoBehaviour
     [SerializeField] private ItemData itemData; // Arraste o arquivo do item criado aqui
     [SerializeField] private int amount = 1;
 
+    // Para itens criados por código (ex.: tomo que cai do inimigo).
+    public void Configurar(ItemData item, int quantidade)
+    {
+        itemData = item;
+        amount = quantidade;
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         Debug.Log("Algo encostou no item: " + collision.gameObject.name);
@@ -26,6 +33,7 @@ public class CollectibleItem : MonoBehaviour
                 if (wasAdded)
                 {
                     Debug.Log("Item adicionado com sucesso! Destruindo objeto do chão.");
+                    (itemData as ItemTomo)?.AoColetar();
                     Destroy(gameObject);
                 }
                 else

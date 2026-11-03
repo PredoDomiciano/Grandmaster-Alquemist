@@ -97,7 +97,10 @@ public class GeradorAutomatoCelular : IGeradorMasmorra
 
 public static class AutomatoCelular
 {
-    public static void Aplicar(MapaMasmorra mapa, System.Random rng, float chanceRocha)
+    // passadasPilares / limitePilar: nas primeiras passadas, vazios grandes
+    // (até limitePilar paredes no raio 2) ganham um pilar, para o resultado
+    // não virar um salão único.
+    public static void Aplicar(MapaMasmorra mapa, System.Random rng, float chanceRocha, int passadasPilares = 3, int limitePilar = 2)
     {
         int l = mapa.Largura;
         int a = mapa.Altura;
@@ -123,7 +126,7 @@ public static class AutomatoCelular
 
                     // Nas primeiras passadas, preenche grandes vazios com pilares
                     // para o resultado não virar um salão único.
-                    if (iteracao < 3 && !parede && ParedesNoRaio2(mapa, x, y) <= 2)
+                    if (iteracao < passadasPilares && !parede && ParedesNoRaio2(mapa, x, y) <= limitePilar)
                     {
                         parede = true;
                     }
@@ -244,7 +247,9 @@ public class GeradorHibrido : IGeradorMasmorra
 
     public void Escavar(MapaMasmorra mapa, System.Random rng, ParametrosAndar p)
     {
-        AutomatoCelular.Aplicar(mapa, rng, 0.47f);
+        // Mais aberto que o autômato puro e com poucos pilares soltos: salas
+        // largas onde dá para lutar.
+        AutomatoCelular.Aplicar(mapa, rng, 0.44f, 2, 0);
 
         // 1. Bolsões muito pequenos viram rocha (não valem um túnel).
         List<List<Vector2Int>> regioes = AnalisadorMapa.Regioes(mapa);
@@ -269,13 +274,13 @@ public class GeradorHibrido : IGeradorMasmorra
             for (int i = 1; i < regioes.Count; i++)
             {
                 (Vector2Int de, Vector2Int para) = ParMaisProximo(regioes[i], conectado, rng);
-                Tuneis.CorredorL(mapa, rng, de, para, 1);
+                Tuneis.CorredorL(mapa, rng, de, para, 2);
                 conectado.AddRange(regioes[i]);
             }
         }
 
-        // 3. Alarga gargalos de 1 célula para o jogador não ficar preso.
-        Tuneis.AlargarPassagensEstreitas(mapa);
+        // 3. Nenhuma passagem com menos de 3 células de largura.
+        Tuneis.GarantirLarguraMinima(mapa, 3);
     }
 
     private static (Vector2Int, Vector2Int) ParMaisProximo(List<Vector2Int> origem, List<Vector2Int> destino, System.Random rng)
@@ -329,9 +334,12 @@ public static class Tuneis
         }
     }
 
-    public static void AlargarPassagensEstreitas(MapaMasmorra mapa)
+    // Alarga toda passagem (na horizontal e na vertical) que tenha menos de
+    // "largura" células, cavando para o lado que ainda é rocha. Várias
+    // passadas, porque cavar um lado pode estreitar a conta de um vizinho.
+    public static void GarantirLarguraMinima(MapaMasmorra mapa, int largura)
     {
-        for (int passada = 0; passada < 2; passada++)
+        for (int passada = 0; passada < largura; passada++)
         {
             for (int x = 1; x < mapa.Largura - 1; x++)
             {
@@ -342,17 +350,44 @@ public static class Tuneis
                         continue;
                     }
 
-                    if (!mapa.EhChao(x - 1, y) && !mapa.EhChao(x + 1, y))
+                    int esq = Livres(mapa, x, y, -1, 0, largura);
+                    int dir = Livres(mapa, x, y, 1, 0, largura);
+                    if (esq + dir + 1 < largura)
                     {
-                        mapa.Escavar(x + 1, y);
+                        CavarNaPonta(mapa, x + dir + 1, y, x - esq - 1, y);
                     }
 
-                    if (!mapa.EhChao(x, y - 1) && !mapa.EhChao(x, y + 1))
+                    int baixo = Livres(mapa, x, y, 0, -1, largura);
+                    int cima = Livres(mapa, x, y, 0, 1, largura);
+                    if (baixo + cima + 1 < largura)
                     {
-                        mapa.Escavar(x, y + 1);
+                        CavarNaPonta(mapa, x, y + cima + 1, x, y - baixo - 1);
                     }
                 }
             }
+        }
+    }
+
+    private static int Livres(MapaMasmorra mapa, int x, int y, int dx, int dy, int limite)
+    {
+        int n = 0;
+        while (n < limite && mapa.EhChao(x + dx * (n + 1), y + dy * (n + 1)))
+        {
+            n++;
+        }
+        return n;
+    }
+
+    // Cava a primeira ponta se ela estiver dentro da borda; senão, a outra.
+    private static void CavarNaPonta(MapaMasmorra mapa, int x1, int y1, int x2, int y2)
+    {
+        if (x1 >= 1 && y1 >= 1 && x1 < mapa.Largura - 1 && y1 < mapa.Altura - 1)
+        {
+            mapa.Escavar(x1, y1);
+        }
+        else
+        {
+            mapa.Escavar(x2, y2);
         }
     }
 }

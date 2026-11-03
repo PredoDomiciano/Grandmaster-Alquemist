@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4511296871777150563}
   - component: {fileID: 4273938272208849519}
   - component: {fileID: 6242478312105437042}
+  - component: {fileID: 4569476947936273678}
   m_Layer: 6
   m_Name: Pinheiro
   m_TagString: Tree
@@ -157,3 +158,24 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9, y: 0.5}
   m_EdgeRadius: 0
+--- !u!114 &4569476947936273678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3718620449054724387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28c0a0de96b4de341baee0f468078a03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimacaoSprite
+  quadros:
+  - {fileID: 21300000, guid: 15088d633682c4f459ea47ce7e5f1c91, type: 3}
+  - {fileID: 21300000, guid: eba2113f34e1f3a4b99f1ccb4242fdad, type: 3}
+  - {fileID: 21300000, guid: ba5267b4511b0224597fe072c869b96c, type: 3}
+  - {fileID: 21300000, guid: a47105388a5e8a046b4adb2a13e964e3, type: 3}
+  - {fileID: 21300000, guid: d19e8118b4547834892c0a5e59a96c00, type: 3}
+  - {fileID: 21300000, guid: 1bed6695508a6fa4e8ad974f167a9952, type: 3}
+  quadrosPorSegundo: 2.5
+  comecarAleatorio: 1

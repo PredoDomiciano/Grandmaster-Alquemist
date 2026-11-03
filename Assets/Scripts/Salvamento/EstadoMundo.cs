@@ -19,6 +19,14 @@ public class CelulaSalva
 }
 
 [Serializable]
+public class NpcSalvo
+{
+    public string id;
+    public int diasConversados;   // dias diferentes em que conversou (libera as falas secretas)
+    public int ultimoDia;
+}
+
+[Serializable]
 public class PlantaSalva
 {
     public string planta;    // nome do asset do CropData
@@ -32,6 +40,10 @@ public class DadosJogo
     public int dia = 1, hora = 6, minuto = 0;
     public int vida, estamina, qi;
     public float toxicidade;
+    public int nivelCultivo;         // 0 = humano comum (ver Cultivo)
+    public float qiCultivo;
+    public int pedrasEspirituais;                     // dinheiro (ver Dinheiro)
+    public List<NpcSalvo> npcs = new List<NpcSalvo>(); // conversas com os moradores (ver MemoriaNpcs)
     public List<SlotSalvo> inventario = new List<SlotSalvo>();
     public List<CelulaSalva> solo = new List<CelulaSalva>();
     public List<PlantaSalva> plantas = new List<PlantaSalva>();
@@ -62,7 +74,12 @@ public static class EstadoMundo
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Iniciar()
     {
-        SceneManager.sceneLoaded += (cena, modo) => Aplicar();
+        SceneManager.sceneLoaded += (cena, modo) =>
+        {
+            // O cultivo vem antes: define a vida máxima que o Aplicar restaura.
+            Cultivo.PrepararCena();
+            Aplicar();
+        };
         var go = new GameObject("Estado do Mundo");
         UnityEngine.Object.DontDestroyOnLoad(go);
         go.AddComponent<Sincronizador>();
@@ -75,6 +92,9 @@ public static class EstadoMundo
     public static void NovoJogo()
     {
         Atual = null;
+        Cultivo.Resetar();
+        Dinheiro.Carregar(0);
+        MemoriaNpcs.Importar(null);
         InventoryPersistente.slotsSalvos = null;
         PersistenciaMasmorra.Resetar();
         try { if (File.Exists(Caminho)) File.Delete(Caminho); } catch (Exception e) { Debug.LogWarning("[Save] " + e.Message); }
@@ -92,6 +112,10 @@ public static class EstadoMundo
             Debug.LogWarning("[Save] Não foi possível ler o save: " + e.Message);
             return false;
         }
+
+        Cultivo.Carregar(Atual.nivelCultivo, Atual.qiCultivo);
+        Dinheiro.Carregar(Atual.pedrasEspirituais);
+        MemoriaNpcs.Importar(Atual.npcs);
 
         // Inventário: texto -> slots (o InventoryManager usa isso ao nascer).
         var slots = new List<InventorySlot>();
@@ -148,6 +172,11 @@ public static class EstadoMundo
             Atual.hora = TimeManager.Instance.hour;
             Atual.minuto = TimeManager.Instance.minute;
         }
+
+        Atual.nivelCultivo = Cultivo.Nivel;
+        Atual.qiCultivo = Cultivo.Qi;
+        Atual.pedrasEspirituais = Dinheiro.Pedras;
+        Atual.npcs = MemoriaNpcs.Exportar();
 
         PlayerHealth vida = UnityEngine.Object.FindAnyObjectByType<PlayerHealth>();
         if (vida != null && !vida.IsDead)

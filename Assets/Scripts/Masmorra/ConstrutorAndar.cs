@@ -21,7 +21,7 @@ public static class ConstrutorAndar
 
     public static ResultadoGeracao Gerar(IGeradorMasmorra gerador, int seed, int andar)
     {
-        ParametrosAndar p = ParametrosAndar.ParaAndar(andar);
+        ParametrosAndar p = gerador is GeradorArena ? ParametrosAndar.ParaArena(andar) : ParametrosAndar.ParaAndar(andar);
         var resultado = new ResultadoGeracao();
         var cronometro = Stopwatch.StartNew();
 
@@ -33,6 +33,11 @@ public static class ConstrutorAndar
 
             gerador.Escavar(mapa, rng, p);
             DefinirEntradaESaida(mapa, rng);
+            if (p.Arena && mapa.Entrada.y > mapa.Saida.y)
+            {
+                // Na arena, entra-se pelo corredor sul e o selo fica na sala norte.
+                (mapa.Entrada, mapa.Saida) = (mapa.Saida, mapa.Entrada);
+            }
             MetricasMapa metricas = AnalisadorMapa.Analisar(mapa, p);
 
             resultado.Tentativas = tentativa + 1;
@@ -163,7 +168,7 @@ public static class ConstrutorAndar
                 var c = new Vector2Int(x, y);
                 // Todo elemento precisa caber inteiro no chão (nada dentro da parede).
                 if (dist[x, y] >= 0 && Cabe(mapa, c) &&
-                    Manhattan(c, mapa.Entrada) > 4 && Manhattan(c, mapa.Saida) > 4)
+                    Manhattan(c, mapa.Entrada) > 6 && Manhattan(c, mapa.Saida) > 6)
                 {
                     candidatos.Add(c);
                 }
@@ -172,25 +177,25 @@ public static class ConstrutorAndar
         Embaralhar(candidatos, rng);
 
         // Inimigos: em áreas abertas, longe da entrada, espalhados.
-        Escolher(candidatos, mapa.Inimigos, p.Inimigos, 7, ocupado,
-            c => dist[c.x, c.y] >= 12 && ParedesProximas(mapa, c) == 0);
+        Escolher(candidatos, mapa.Inimigos, p.Inimigos, 13, ocupado,
+            c => dist[c.x, c.y] >= 16 && ParedesProximas(mapa, c) == 0);
 
         // Caixas de suprimento: no fundo de galerias, fora do caminho principal.
-        Escolher(candidatos, mapa.Baus, p.Baus, 12, ocupado,
+        Escolher(candidatos, mapa.Baus, p.Baus, 14, ocupado,
             c => !caminho.Contains(c) && dist[c.x, c.y] >= distanciaMaxima * 0.4f &&
                  ParedesProximas(mapa, c) >= 4);
 
         // Minérios: perto da parede (como um veio aflorando) e fora do caminho
         // principal, para nunca bloquearem a passagem até a saída.
-        Escolher(candidatos, mapa.Minerios, p.Minerios, 4, ocupado,
+        Escolher(candidatos, mapa.Minerios, p.Minerios, 7, ocupado,
             c => !caminho.Contains(c) && ParedesProximas(mapa, c) >= 3);
 
         // Cristais e cogumelos luminosos junto às paredes.
-        Escolher(candidatos, mapa.Luzes, p.Luzes, 8, ocupado,
+        Escolher(candidatos, mapa.Luzes, p.Luzes, 10, ocupado,
             c => !caminho.Contains(c) && ParedesProximas(mapa, c) >= 2);
 
         // Rochas, ruínas e vegetação de caverna.
-        Escolher(candidatos, mapa.Decoracoes, p.Decoracoes, 3, ocupado,
+        Escolher(candidatos, mapa.Decoracoes, p.Decoracoes, 6, ocupado,
             c => !caminho.Contains(c));
     }
 
@@ -235,7 +240,7 @@ public static class ConstrutorAndar
             }
 
             destino.Add(c);
-            Ocupar(ocupado, c, 1);
+            Ocupar(ocupado, c, 2);   // folga em volta de cada elemento
         }
     }
 

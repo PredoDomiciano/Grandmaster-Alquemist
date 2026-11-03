@@ -16,6 +16,9 @@ public class PlayerCombat : MonoBehaviour
     [Min(1)]
     [SerializeField] private int attackDamage = 40;
 
+    // Dano da espada já com o poder do cultivo (mostrado nos Atributos).
+    public int DanoAtual => Mathf.RoundToInt(attackDamage * Cultivo.MultiplicadorAtaque);
+
     private void Awake()
     {
         if (animator == null)
@@ -48,7 +51,8 @@ public class PlayerCombat : MonoBehaviour
         // outra ferramenta, quem usa o clique é o UsarItemDaMao.
         if (Mouse.current != null &&
             Mouse.current.leftButton.wasPressedThisFrame &&
-            UsarItemDaMao.EspadaNaMao(gameObject))
+            UsarItemDaMao.EspadaNaMao(gameObject) &&
+            !EspadaVoadora.Fora(gameObject))   // espada voando: sem golpe normal
         {
             // Só atualiza a direção se o jogador realmente vai atacar agora.
             // Se ele já estiver ocupado, isso contaminaria a direção da ação em andamento.
@@ -82,6 +86,9 @@ public class PlayerCombat : MonoBehaviour
         HashSet<EnemyHealth> damagedEnemies =
             new HashSet<EnemyHealth>();
 
+        // O reino de cultivo multiplica o dano da espada.
+        int damage = DanoAtual;
+
         foreach (Collider2D hit in hits)
         {
             EnemyHealth enemy =
@@ -90,7 +97,7 @@ public class PlayerCombat : MonoBehaviour
             if (enemy != null &&
                 damagedEnemies.Add(enemy))
             {
-                enemy.TakeDamage(attackDamage);
+                enemy.TakeDamage(damage);
             }
         }
 

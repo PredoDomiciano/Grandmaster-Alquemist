@@ -8,6 +8,9 @@ public class InventoryInputController : MonoBehaviour
 
     private bool isInventoryOpen = false;
 
+    // O HudCultivo põe o quadro do reino em cima deste painel.
+    public GameObject Painel => inventoryUI;
+
     void Update()
     {
         // Verifica se o teclado atual existe e se a tecla 'I' foi pressionada

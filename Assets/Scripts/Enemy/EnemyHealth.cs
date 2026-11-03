@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 
-[RequireComponent(typeof(EnemyAI))]
-[RequireComponent(typeof(EnemyPathFinder))]
+// Vida de qualquer inimigo. Serve à toupeira antiga (EnemyAI + Animator, com
+// os Animation Events) e aos inimigos novos da masmorra (InimigoBase), que
+// ouvem OnFerido/OnMorreu e cuidam da própria animação.
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyHealth : MonoBehaviour
 {
@@ -22,6 +24,11 @@ public class EnemyHealth : MonoBehaviour
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
 
+    // Dano recebido (já descontado) e morte. Quem ouve a morte decide quando
+    // destruir o objeto; sem ninguém ouvindo, vale o Animator/Destroy antigo.
+    public event Action<int> OnFerido;
+    public event Action OnMorreu;
+
     private void Awake()
     {
         enemyAI = GetComponent<EnemyAI>();
@@ -40,6 +47,21 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = maxHealth;
     }
 
+    // Usado pela masmorra logo depois de criar o inimigo (antes do Start):
+    // andares mais fundos e chefes têm mais vida.
+    public void MultiplicarVida(float fator)
+    {
+        maxHealth = Mathf.Max(1, Mathf.RoundToInt(maxHealth * fator));
+        currentHealth = maxHealth;
+    }
+
+    // Usado pelo morcego (mergulho que rouba vida).
+    public void Curar(int quanto)
+    {
+        if (IsDead || quanto <= 0) return;
+        currentHealth = Mathf.Min(maxHealth, currentHealth + quanto);
+    }
+
     public void TakeDamage(int damage)
     {
         if (IsDead || damage <= 0)
@@ -51,6 +73,8 @@ public class EnemyHealth : MonoBehaviour
             0,
             currentHealth - damage
         );
+
+        OnFerido?.Invoke(damage);
 
         if (currentHealth <= 0)
         {
@@ -72,9 +96,12 @@ public class EnemyHealth : MonoBehaviour
         }
 
         IsDead = true;
-        enemyAI.SetDead();
-        movement.Stop();
-        movement.enabled = false;
+        if (enemyAI != null) enemyAI.SetDead();
+        if (movement != null)
+        {
+            movement.Stop();
+            movement.enabled = false;
+        }
         rb.linearVelocity = Vector2.zero;
         rb.simulated = false;
 
@@ -86,7 +113,11 @@ public class EnemyHealth : MonoBehaviour
             }
         }
 
-        if (animator != null)
+        if (OnMorreu != null)
+        {
+            OnMorreu.Invoke();
+        }
+        else if (animator != null)
         {
             animator.SetTrigger("Death");
         }
@@ -99,19 +130,19 @@ public class EnemyHealth : MonoBehaviour
     // Chame no primeiro frame da animação Hurt.
     public void StunEnemy()
     {
-        if (!IsDead)
+        if (!IsDead && enemyAI != null)
         {
             enemyAI.SetStunned(true);
-            movement.enabled = false;
+            if (movement != null) movement.enabled = false;
         }
     }
 
     // Chame no último frame da animação Hurt.
     public void RecoverEnemy()
     {
-        if (!IsDead)
+        if (!IsDead && enemyAI != null)
         {
-            movement.enabled = true;
+            if (movement != null) movement.enabled = true;
             enemyAI.SetStunned(false);
         }
     }

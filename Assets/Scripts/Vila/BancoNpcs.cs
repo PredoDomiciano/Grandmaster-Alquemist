@@ -1,0 +1,205 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum PapelNpc { Morador, Lojista, Mestre }
+public enum Penteado { Coque, CoqueDuplo, Topete, Longo, Careca, ChapeuPalha, Capuz }
+public enum Atividade { Casa, Trabalhar, Passear }
+
+// Aparência desenhada pelo ArteNpc (cores do hanfu, cabelo, chapéu...).
+public struct Aparencia
+{
+    public Color32 Roupa, Barra, Faixa, Cabelo, Pele;
+    public Penteado Penteado;
+    public bool Barba, Mulher;
+}
+
+// Um trecho da rotina: a partir de "hora", o morador faz "atividade".
+public struct Rotina
+{
+    public int Hora;
+    public Atividade Atividade;
+    public Rotina(int hora, Atividade atividade) { Hora = hora; Atividade = atividade; }
+}
+
+public class DadosNpc
+{
+    public string Id, Nome, Titulo;
+    public PapelNpc Papel;
+    public Aparencia Aparencia;
+    public Vector2 PontoTrabalho;          // onde fica quando está "trabalhando"
+    public Vector2 OlharTrabalho = Vector2.down;
+    public Rotina[] Rotina;
+    public string[] Falas;                 // falas do dia a dia (uma por conversa, em sequência)
+    public string[] Segredos;              // liberadas com 3, 5 e 7 dias de conversa
+    // A história escondida do morador, para o jogador descobrir aos poucos
+    // (base para as próximas missões; ainda não aparece inteira no jogo).
+    public string HistoriaOculta;
+}
+
+// Os moradores da vila. Coordenadas em unidades do mundo da MainVillage
+// (praça: x -5..13, y 7..22; calçadão do lago: x -44..-29, y -21..-20).
+public static class BancoNpcs
+{
+    private static Color32 C(int r, int g, int b) => new Color32((byte)r, (byte)g, (byte)b, 255);
+
+    private static readonly Color32 PeleClara = C(244, 204, 168), PeleMorena = C(214, 166, 122);
+
+    public static readonly List<DadosNpc> Todos = new List<DadosNpc>
+    {
+        new DadosNpc
+        {
+            Id = "mestre", Nome = "???", Titulo = "Velho encapuzado", Papel = PapelNpc.Mestre,
+            Aparencia = new Aparencia { Roupa = C(58, 64, 84), Barra = C(150, 140, 110), Faixa = C(40, 40, 50), Cabelo = C(230, 230, 224), Pele = PeleClara, Penteado = Penteado.Capuz, Barba = true },
+            PontoTrabalho = new Vector2(-37.5f, -20.2f), OlharTrabalho = Vector2.down,
+            Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(5, Atividade.Trabalhar), new Rotina(23, Atividade.Casa) },
+            Falas = new[] { "..." },
+            Segredos = new[]
+            {
+                "Esse brilho nos seus olhos... eu já vi antes. Há muito tempo, em alguém que também desceu aquela mina.",
+                "A mina não foi cavada por mineiros. Foi selada. E selos, com o tempo, enfraquecem.",
+                "Pergunte ao erudito pelas páginas arrancadas. Ele finge que não sabe.",
+            },
+            HistoriaOculta = "Último ancião da Seita do Caldeirão Celeste, que selou uma fera ancestral sob a montanha. Vigia o selo há décadas e reconhece no jogador o sangue do Grande Alquimista que desapareceu na mina.",
+        },
+        new DadosNpc
+        {
+            Id = "wang_fu", Nome = "Wang Fu", Titulo = "Lojista", Papel = PapelNpc.Lojista,
+            Aparencia = new Aparencia { Roupa = C(150, 96, 44), Barra = C(232, 186, 90), Faixa = C(110, 30, 26), Cabelo = C(40, 30, 26), Pele = PeleClara, Penteado = Penteado.Topete },
+            PontoTrabalho = new Vector2(10.4f, 17.9f),
+            Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(7, Atividade.Trabalhar), new Rotina(19, Atividade.Casa) },
+            Falas = new[]
+            {
+                "Bem-vindo à barraca do Wang Fu! Compro tudo o que você trouxer da mina. Pago em Pedras Espirituais.",
+                "Carvão, cobre, jade... núcleos de fera então, esses valem ouro! Quer dizer, valem pedras.",
+                "Negócio é negócio. Mostre o que tem aí na mochila.",
+            },
+            Segredos = new[]
+            {
+                "Você pergunta demais para quem só vende pedra... Digamos que o jade não fica comigo por muito tempo.",
+                "Toda lua cheia, alguém sem rosto vem buscar o jade que eu junto. Paga bem. Não faço perguntas.",
+                "Ouvi o comprador dizer que o jade \"reforça a tampa\". Tampa de quê, eu não quero saber.",
+            },
+            HistoriaOculta = "Revende o jade da mina para um mensageiro misterioso que o usa para reforçar o selo da montanha. Não sabe disso, mas sente que é perigoso perguntar.",
+        },
+        new DadosNpc
+        {
+            Id = "li_hua", Nome = "Li Hua", Titulo = "Vovó", Papel = PapelNpc.Morador,
+            Aparencia = new Aparencia { Roupa = C(110, 70, 120), Barra = C(220, 200, 230), Faixa = C(70, 40, 80), Cabelo = C(196, 196, 200), Pele = PeleClara, Penteado = Penteado.Coque, Mulher = true },
+            PontoTrabalho = new Vector2(1.4f, 13.5f),
+            Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(8, Atividade.Passear), new Rotina(11, Atividade.Trabalhar), new Rotina(17, Atividade.Passear), new Rotina(20, Atividade.Casa) },
+            Falas = new[]
+            {
+                "Ah, mocinha... sente aqui um pouco. O sol da praça faz bem para os ossos.",
+                "Quando eu era jovem, essa vila era cheia de cultivadores. Hoje só restou o silêncio.",
+                "Cuidado na mina, viu? Leve comida e volte antes do anoitecer.",
+            },
+            Segredos = new[]
+            {
+                "Meu filho também desceu a mina. Faz trinta anos. Disse que voltava antes do anoitecer.",
+                "Às vezes, à noite, ouço a voz dele vindo de dentro do poço. Ninguém acredita em mim.",
+                "Deixo bolinhos de arroz na beira do poço toda semana. E toda semana eles somem.",
+            },
+            HistoriaOculta = "O filho de Li Hua era discípulo do Grande Alquimista e sumiu na mina junto com ele. O poço da praça se liga aos túneis profundos.",
+        },
+        new DadosNpc
+        {
+            Id = "zhang_wei", Nome = "Zhang Wei", Titulo = "Ferreiro", Papel = PapelNpc.Morador,
+            Aparencia = new Aparencia { Roupa = C(90, 70, 56), Barra = C(150, 120, 90), Faixa = C(50, 36, 28), Cabelo = C(30, 24, 22), Pele = PeleMorena, Penteado = Penteado.Careca, Barba = false },
+            PontoTrabalho = new Vector2(-1.4f, 7.6f),
+            Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(7, Atividade.Trabalhar), new Rotina(18, Atividade.Passear), new Rotina(21, Atividade.Casa) },
+            Falas = new[]
+            {
+                "Ferramenta boa é ferramenta cuidada. Essa sua picareta já viu dias melhores.",
+                "Traga minério da mina. Um dia eu forjo algo que preste para você.",
+                "Calor de forja e cheiro de carvão. Melhor coisa do mundo.",
+            },
+            Segredos = new[]
+            {
+                "Meu martelo foi forjado com uma pedra que caiu do céu. Perto da mina, ele... sussurra.",
+                "Ontem ele sussurrou um nome. \"Bai\". Não conheço nenhum Bai.",
+                "O metal da mina responde ao Qi. Se você cultiva, talvez consiga ouvir também.",
+            },
+            HistoriaOculta = "O martelo de meteorito de Zhang Wei é um fragmento do caldeirão da antiga seita; ele ecoa o nome do Mestre (Bai) e reage ao selo.",
+        },
+        new DadosNpc
+        {
+            Id = "chen_bo", Nome = "Chen Bo", Titulo = "Pescador", Papel = PapelNpc.Morador,
+            Aparencia = new Aparencia { Roupa = C(60, 100, 140), Barra = C(180, 200, 220), Faixa = C(40, 60, 80), Cabelo = C(30, 26, 24), Pele = PeleMorena, Penteado = Penteado.ChapeuPalha },
+            PontoTrabalho = new Vector2(-41.5f, -20.2f),
+            Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(6, Atividade.Trabalhar), new Rotina(17, Atividade.Passear), new Rotina(20, Atividade.Casa) },
+            Falas = new[]
+            {
+                "Shhh... vai espantar os peixes.",
+                "O lago está calmo hoje. Calmo demais.",
+                "Pesca é paciência. Igual a meditar, dizem os cultivadores.",
+            },
+            Segredos = new[]
+            {
+                "Semana passada pesquei um peixe que brilhava por dentro. Soltei. Ele me olhou como gente.",
+                "O lago não tem fundo. Já desci uma corda de cem braças e ela voltou molhada de... água quente.",
+                "Acho que o lago e a mina são a mesma coisa, só que por baixo.",
+            },
+            HistoriaOculta = "O lago é alimentado pelas fontes termais do coração da mina; criaturas tocadas pelo Qi do selo sobem por ele.",
+        },
+        new DadosNpc
+        {
+            Id = "mei_lin", Nome = "Mei Lin", Titulo = "Menina", Papel = PapelNpc.Morador,
+            Aparencia = new Aparencia { Roupa = C(232, 130, 150), Barra = C(255, 220, 230), Faixa = C(180, 60, 90), Cabelo = C(40, 28, 24), Pele = PeleClara, Penteado = Penteado.CoqueDuplo, Mulher = true },
+            PontoTrabalho = new Vector2(6.5f, 12.8f),
+            Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(8, Atividade.Passear), new Rotina(19, Atividade.Casa) },
+            Falas = new[]
+            {
+                "Oi! Você é a moça que foi na mina? Uau! Tinha monstro?",
+                "Quando eu crescer vou ser cultivadora e voar numa espada!",
+                "Brinca de pega-pega comigo? Não? Tá bom...",
+            },
+            Segredos = new[]
+            {
+                "Promete não contar? À noite, umas luzinhas dançam em volta do poço.",
+                "Desenhei um mapa da vila. Tem uma porta escondida atrás da casa do erudito!",
+                "As luzinhas cantam. Uma delas disse que está com fome. Eu levo bolinho pra ela.",
+            },
+            HistoriaOculta = "As luzes do poço são espíritos dos discípulos perdidos; Mei Lin consegue vê-los por ter uma raiz espiritual rara. A porta escondida leva à antiga biblioteca da seita.",
+        },
+        new DadosNpc
+        {
+            Id = "liu_yang", Nome = "Liu Yang", Titulo = "Erudito", Papel = PapelNpc.Morador,
+            Aparencia = new Aparencia { Roupa = C(70, 120, 90), Barra = C(220, 230, 200), Faixa = C(40, 70, 50), Cabelo = C(26, 22, 20), Pele = PeleClara, Penteado = Penteado.Longo },
+            PontoTrabalho = new Vector2(0.5f, 19.4f), OlharTrabalho = Vector2.up,
+            Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(9, Atividade.Trabalhar), new Rotina(17, Atividade.Passear), new Rotina(21, Atividade.Casa) },
+            Falas = new[]
+            {
+                "Estou escrevendo a história desta vila. Coisa séria, não é conto de vovó.",
+                "Antigamente aqui havia uma seita inteira de alquimistas. Os registros dizem que eles... partiram.",
+                "Você lê? Os clássicos dizem que o Qi flui como água: força demais e a represa rompe.",
+            },
+            Segredos = new[]
+            {
+                "Há páginas arrancadas no livro da vila. Todas sobre o mesmo homem: o \"Grande Alquimista\".",
+                "Quem arrancou as páginas escreveu na margem: \"para que ninguém o siga\".",
+                "Achei um pedaço de uma página no fundo de uma gaveta. Fala de um caldeirão e de um selo sob a montanha.",
+            },
+            HistoriaOculta = "Liu Yang é descendente do escriba da seita. As páginas foram arrancadas pelo próprio Mestre, para que ninguém seguisse o Grande Alquimista para dentro do selo.",
+        },
+        new DadosNpc
+        {
+            Id = "zhao_xiu", Nome = "Zhao Xiu", Titulo = "Fazendeira", Papel = PapelNpc.Morador,
+            Aparencia = new Aparencia { Roupa = C(150, 160, 70), Barra = C(230, 220, 160), Faixa = C(100, 80, 40), Cabelo = C(50, 34, 24), Pele = PeleMorena, Penteado = Penteado.ChapeuPalha, Mulher = true },
+            PontoTrabalho = new Vector2(-30f, 14.5f),
+            Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(6, Atividade.Trabalhar), new Rotina(12, Atividade.Passear), new Rotina(18, Atividade.Casa) },
+            Falas = new[]
+            {
+                "Bom dia, vizinha! Como vai a sua fazenda? Regue todo dia, viu?",
+                "Ginseng gosta de paciência. E de água. Muita água.",
+                "Se precisar de dica de plantio, é só chamar a Zhao!",
+            },
+            Segredos = new[]
+            {
+                "Tem um canto do meu campo onde nada nasce. Nada. Nem mato.",
+                "Cavei lá uma vez. Achei uma placa de pedra com runas que esquentavam a mão.",
+                "Enterrei de volta. Desde então sonho com um caldeirão fervendo debaixo da terra.",
+            },
+            HistoriaOculta = "No campo de Zhao Xiu está enterrada uma das pedras-âncora do selo; a terra morta é o Qi sendo drenado para mantê-lo.",
+        },
+    };
+}
