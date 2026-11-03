@@ -44,6 +44,12 @@ public class EnemyAI : MonoBehaviour
 
     public bool IsDead => state == State.Dead;
 
+    // Usado pela masmorra: andares mais fundos e chefes batem mais forte.
+    public void MultiplicarDano(float fator)
+    {
+        attackDamage = Mathf.Max(1, Mathf.RoundToInt(attackDamage * fator));
+    }
+
     private void Awake()
     {
         movement = GetComponent<EnemyPathFinder>();

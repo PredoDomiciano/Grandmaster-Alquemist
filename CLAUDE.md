@@ -1,0 +1,110 @@
+# Grandmaster Alchemist — guia para o Claude
+
+Jogo 2D top-down de fazenda + cultivo (xianxia) em Unity 6 (6000.5.0f1), TG da Fatec
+de **Diogo** (Diogo Teodoro) e **Pedro** (Pedro Domiciano). Orientadora: Profa. Luciene
+Cavalcanti; coorientadora: Profa. Lidiane Hernandez. Repositório GitHub
+`PredoDomiciano/Grandmaster-Alquemist-2026-06-22_11-25-56`, branch de trabalho `attgame`
+(merge na `main` por PR).
+
+## Como trabalhar com o Diogo
+
+- **Responder sempre em português (pt-BR)**, inclusive as mensagens de andamento.
+- **Nunca fazer commit/push** sem ele pedir naquela mensagem. Editar arquivos à vontade.
+- Pode editar scripts, prefabs e cenas direto (sem pedir antes). Antes de mexer em
+  prefab/cena, pedir para ele **sair do Play** (o Unity sobrescreve ao sair).
+- Ele não é especialista em Unity/C#: explicar a causa em termos simples, dizer o que
+  mudou e **como testar** (o que clicar, o que olhar). Passos pequenos.
+- Pode desenhar arte que falte em pixel art por código (scripts de Editor `Arte*.cs`,
+  PPU 16, Point, sem compressão, pivô na base) sem pedir. **Regra do Pedro para arte:**
+  vista 3/4 (faces laterais, volume, luz de cima/esquerda, sombra de contato, contorno
+  na cor escura do próprio objeto). Estilo chinês/xianxia. Para ícones, ele prefere
+  aprovar um por um (mandar prévia antes de aplicar).
+- A fonte do jogo (Teachers) **não tem caracteres chineses** — nada de 汉字 em texto de UI.
+- Comentários de código em português, no tom dos existentes.
+- O menu "Ferramentas" do Unity tem vários submenus (Casas Chinesas, Fazenda, Interiores,
+  Itens, Masmorra, Pedreira, Vila); alguns itens regeram cenas inteiras — cuidado.
+
+## Prazos do TG
+
+- 03/11/2026 prévia com a professora · 09/11 entrega do documento · a partir de 17/11 bancas.
+- O núcleo do TG é o **gerador procedural de masmorra** (comparação de técnicas e testes
+  de 1000 gerações em `Assets/Scripts/Editor/TestesMasmorra.cs`, menus Ferramentas/Masmorra/1–5,
+  CSVs em `TestesMasmorra/<data>/`). Mudanças de tamanho/largura dos andares alteram os números.
+
+## Cenas
+
+MainMenu, MainFarm (fazenda real), MainVillage (vila), Mines (pedreira, portal para a
+masmorra), Masmorra (andares gerados em tempo de execução). Fazenda/vila/pedreira/interiores
+são montadas por geradores de Editor (`GeradorFazendaPrincipal`, `GeradorVilaPrincipal`,
+`GeradorPedreira`, `GeradorInteriores`). Interiores ficam na mesma cena em coordenadas
+distantes (ex.: casa da fazenda em (300,300)).
+
+## Sistemas (onde está cada coisa)
+
+**Save** — `Salvamento/EstadoMundo.cs`: estado em memória entre cenas (relógio, vitais,
+solo/plantas da MainFarm, cultivo, dinheiro, conversas com NPCs) e `jogo.json`
+(persistentDataPath) **só ao dormir** (`Interiores/CamaInterativa.cs`). Inventário salvo pelo
+nome do asset via `RegistroItens` (Resources; menu Ferramentas/Itens/Atualizar Registro de
+Itens — rodar após criar ItemData/CropData). Masmorra salva à parte em `masmorra.json`
+(`Masmorra/PersistenciaMasmorra.cs`) o tempo todo. Menu Continuar/Novo Jogo: `MenuSalvamento.cs`.
+Chegada entre cenas: `Ambiente/ChegadaEntreCenas.cs`.
+
+**Jogador** — `Player/`: hotbar com ferramentas (`ItemFerramenta`, assets em
+Resources/Ferramentas, slots 1–5). Clique esquerdo usa o item na mão (`UsarItemDaMao`):
+ferramenta → `ToolManager.UsarFerramenta`, espada → `PlayerCombat`, semente → plantar,
+tomo/núcleo/cristal → consumir. **Não há mais atalhos de teclado para ferramentas.**
+`PlayerActionArea`: ferramentas usam o bloco à frente dos pés (`ActionCenter`/`GetTargetCell`);
+o golpe da espada usa `CalculateCombatCenter` (sai do corpo, raio ≥ 0,85).
+`OrdemPelosPes` ordena a jogadora pelos pés; `MarcadorAlvo` mostra a célula alvo.
+
+**HUD** — `Interface/HudNova.cs` + `ArteHud.cs` reestilizam em tempo de execução o prefab
+`HudsGameplay` (barras de vida/estamina/cultivo, hotbar, mochila 6×4, placa do relógio e
+das Pedras Espirituais) sem alterar o prefab. `Interface/TemaUI.cs` = kit de UI (janelas de
+laca, botões, títulos). Mochila com abas Mochila/Atributos: `Cultivo/AbaAtributos.cs`.
+Gotcha: o `Icon` de cada slot tem um UISlot próprio — sua imagem não pode receber raycast.
+Gotcha TMP: não definir outline em texto dentro de painel desativado (dá erro).
+
+**Cultivo** — `Cultivo/`: `Cultivo.cs` (Humano Comum → Refinamento de Qi → Fundação de Qi →
+Núcleo Dourado, 9 camadas cada; poder ×1,45 ao aprender, +6%/camada, ×1,5/reino; custo
+150·1,35^(n−1), romper reino ×5 e exige vencer o desafio do andar 20/50), `Meditacao.cs` (M;
+fadiga 2 min→50%, 5 min→25%; +3%/andar na masmorra; toxicidade reduz), `ItemTomo` +
+`MinigameCultivo` (tomo de cultivo: minigame "Circulação do Qi" para aprender),
+`ItemConsumivelQi` (núcleos e cristais), `EspadaVoadora.cs` (**Z**: espada segue o mouse,
+gasta Qi), `HudCultivo` (barra de cultivo). **F10 = Qi ×100** (teste/apresentação).
+
+**Masmorra** — `Masmorra/`: `GeradoresMasmorra` (Strategy: Caminhada, Autômato, BSP, Híbrido =
+o do jogo), `ConstrutorAndar`, `ParametrosAndar` (72×54 → 120×84), `GeradorArena` (andares
+10, 20, 30… viram arena com o guardião), `GerenciadorMasmorra` (monta o andar, inimigos,
+drops, tomo a partir do andar 5; **cada entrada reconstrói o andar** com semente nova —
+mapa, minérios, baús e inimigos novos; só ficam salvos andar mais fundo, checkpoints e o
+guardião vencido), `ChefeMasmorra`
+(barra do guardião). Atalhos só no Editor: F9 descer, F8 sair, F7 próximo andar de arena,
+F6 derrubar o tomo. Checkpoints a cada 5 andares (`Interface/SeletorAndar`).
+
+**Inimigos** — `Enemy/`: `InimigoBase` (animação por quadros, dano, recuo, morte, drops,
+barrinha de vida, números de dano) + `InimigoJavali`, `InimigoMorcego`, `InimigoPangolim`
+(guardião do andar 10). `EnemyHealth` (eventos OnFerido/OnMorreu). Arte e prefabs gerados
+pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` →
+Resources/Inimigos, Sprites/Inimigos, itens em Resources/Itens). Drops de minério:
+Ferramentas/Masmorra/Criar Drops de Minério (Carvão, Cobre Azul). Bestiário planejado
+(ainda não feito): Lobo da Névoa (andares 11–19), Escorpião Rei de Jade (andar 20),
+Tigre Branco (andar 30).
+
+**Vila** — `Vila/`: 8 moradores (`BancoNpcs`: Mestre "???" no lago, Wang Fu lojista, Li Hua,
+Zhang Wei, Chen Bo, Mei Lin, Liu Yang, Zhao Xiu), rotina por hora numa FSM (`NpcVila`),
+caminhos pelas ruas (`CaminhosVila`, Tilemap "Road"), arte gerada (`ArteNpc`), diálogo com E
+(`DialogoNpc`), dicas do Mestre (`DicasMestre`), segredos liberados com 3/5/7 dias de
+conversa (`MemoriaNpcs`; história oculta: seita que selou algo sob a montanha / Grande
+Alquimista sumido na mina), loja (`LojaUI`, só compra do jogador por enquanto) e dinheiro
+(`Dinheiro` = Pedras Espirituais). Tudo criado ao carregar a MainVillage (`PovoarVila`).
+
+**Ambiente** — árvores balançando (Ferramentas/Casas Chinesas/Animar Árvores), mato cortável
+(`MatoCortavel`), luzes noturnas (`LuzNoturna`), `AnimacaoSprite`.
+
+## Pendências conhecidas
+
+- Decidir se o save também acontece ao trocar de cena / fechar o jogo (hoje só ao dormir,
+  enquanto a masmorra salva sempre — inconsistente).
+- Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas).
+- Inimigos dos andares 11+ e chefes 20/30 próprios; alquimia (ervas → elixires).
+- Combate do javali/morcego pouco testado; balanceamento é primeira versão.

@@ -52,6 +52,12 @@ public class PlayerFarmingController : MonoBehaviour
             return;
         }
 
+        // Perto de um morador, o E é para conversar.
+        if (NpcVila.InteracaoDisponivel || DialogoNpc.Aberto)
+        {
+            return;
+        }
+
         HandleInteraction();
     }
 

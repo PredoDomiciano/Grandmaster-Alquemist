@@ -44,6 +44,8 @@ public class PlayerHealth : MonoBehaviour
 
     private Player player;
     private Rigidbody2D rb;
+    private int vidaBase = -1;   // máximos sem o bônus do cultivo
+    private int qiBase = -1;
 
     public event Action OnVitalsChanged;
 
@@ -199,6 +201,27 @@ public class PlayerHealth : MonoBehaviour
         NotifyVitalsChanged();
     }
 
+    // Usado pelo Cultivo: o máximo de vida e de Qi = valor do Inspector x
+    // poder do reino/camada. "curar" enche as duas barras (avanço de camada).
+    public void AplicarBonusCultivo(float poder, bool curar)
+    {
+        if (vidaBase < 0) vidaBase = maxHealth;
+        if (qiBase < 0) qiBase = maxQi;
+
+        poder = Mathf.Max(1f, poder);
+        maxHealth = Mathf.RoundToInt(vidaBase * poder);
+        maxQi = Mathf.RoundToInt(qiBase * poder);
+
+        if (curar)
+        {
+            currentHealth = maxHealth;
+            currentQi = maxQi;
+        }
+
+        ClampValues();
+        NotifyVitalsChanged();
+    }
+
     // Usado pelo EstadoMundo: volta vida/estamina/qi/toxicidade guardados
     // (entre cenas e no save). Valores <= 0 ficam como estão.
     public void RestaurarVitais(int vida, int estamina, int qi, float toxicidade)
@@ -213,6 +236,7 @@ public class PlayerHealth : MonoBehaviour
     public void SleepAndStartNewDay()
     {
         IsDead = false;
+        Cultivo.ZerarFadiga();   // dormir descansa a mente para meditar
         currentHealth = maxHealth;
         currentStamina = maxStamina;
         currentQi = maxQi;

@@ -167,6 +167,68 @@ public class InventoryManager : MonoBehaviour
         return false; //[cite: 15]
     }
 
+    /// <summary>Gasta itens do slot que está na mão (ex.: estudar um tomo).</summary>
+    public void ConsumirSelecionado(int quantidade)
+    {
+        if (SelectedItem == null || quantidade <= 0) return;
+
+        InventorySlot slot = slots[SelectedIndex];
+        slot.amount -= quantidade;
+        if (slot.amount <= 0)
+        {
+            slot.amount = 0;
+            slot.item = null;
+        }
+        OnInventoryChanged?.Invoke();
+        OnSelectionChanged?.Invoke();
+    }
+
+    /// <summary>Quantos deste item há na mochila inteira.</summary>
+    public int Contar(ItemData item)
+    {
+        int total = 0;
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot != null && slot.item == item) total += slot.amount;
+        }
+        return total;
+    }
+
+    /// <summary>Tira até "quantidade" deste item (venda na loja). Devolve quantos tirou.</summary>
+    public int Remover(ItemData item, int quantidade)
+    {
+        int tirados = 0;
+        foreach (InventorySlot slot in slots)
+        {
+            if (tirados >= quantidade) break;
+            if (slot == null || slot.item != item || slot.amount <= 0) continue;
+            int aqui = System.Math.Min(slot.amount, quantidade - tirados);
+            slot.amount -= aqui;
+            tirados += aqui;
+            if (slot.amount <= 0)
+            {
+                slot.amount = 0;
+                slot.item = null;
+            }
+        }
+        if (tirados > 0)
+        {
+            OnInventoryChanged?.Invoke();
+            OnSelectionChanged?.Invoke();
+        }
+        return tirados;
+    }
+
+    /// <summary>Tem pelo menos um deste item em algum slot?</summary>
+    public bool Possui(ItemData item)
+    {
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot != null && slot.item == item && slot.amount > 0) return true;
+        }
+        return false;
+    }
+
     private void OnDestroy()
     {
         // Salva o estado atual pra próxima cena poder recuperar.

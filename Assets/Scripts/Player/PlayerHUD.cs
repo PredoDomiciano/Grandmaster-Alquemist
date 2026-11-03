@@ -19,6 +19,10 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private TextMeshProUGUI qiText;
     [SerializeField] private TextMeshProUGUI toxicityText;
 
+    // O HudCultivo copia a barra de estamina para fazer a de cultivo.
+    public Slider BarraVida => healthSlider;
+    public Slider BarraEstamina => staminaSlider;
+
     private void Awake()
     {
         if (playerHealth == null)

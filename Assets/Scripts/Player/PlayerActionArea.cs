@@ -147,14 +147,29 @@ public class PlayerActionArea : MonoBehaviour
     {
         previewMode = PreviewMode.CombatCircle;
 
-        Vector3 center = ActionCenter;
+        RefreshFacingDirection();
+        Vector3 center = CalculateCombatCenter();
         SynchronizeVisualPoint(center);
 
         return Physics2D.OverlapCircleAll(
             center,
-            combatRadius,
+            CombatHitRadius,
             layerMask
         );
+    }
+
+    // O golpe sai do corpo (não do bloco à frente dos pés, que é o das
+    // ferramentas): para cima o ponto das ferramentas caía no meio do corpo
+    // e para baixo longe dos pés, e a espada "passava" sem acertar.
+    private float CombatHitRadius => Mathf.Max(combatRadius, 0.85f);
+
+    private Vector3 CalculateCombatCenter()
+    {
+        Vector2 corpo = (Vector2)transform.position + new Vector2(0f, feetOffset.y + 0.7f);
+        Vector2 dir = ToCardinal(FacingDirection);
+        float alcance = dir.y > 0.5f ? 1.15f : dir.y < -0.5f ? 1.05f : 1f;
+        Vector2 centro = corpo + dir * alcance;
+        return new Vector3(centro.x, centro.y, transform.position.z);
     }
 
     /// <summary>
@@ -419,7 +434,7 @@ public class PlayerActionArea : MonoBehaviour
         if (previewMode == PreviewMode.CombatCircle)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(center, combatRadius);
+            Gizmos.DrawWireSphere(Application.isPlaying ? CalculateCombatCenter() : center, CombatHitRadius);
             return;
         }
 

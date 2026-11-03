@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4511296871777150563}
   - component: {fileID: 4273938272208849519}
   - component: {fileID: 7655828154045346809}
+  - component: {fileID: 700666664529265027}
   m_Layer: 6
   m_Name: Ameixeira
   m_TagString: Tree
@@ -157,3 +158,24 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.8, y: 0.5}
   m_EdgeRadius: 0
+--- !u!114 &700666664529265027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3718620449054724387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28c0a0de96b4de341baee0f468078a03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimacaoSprite
+  quadros:
+  - {fileID: 21300000, guid: 0438e54f034f4114c8f7a32331b6ef66, type: 3}
+  - {fileID: 21300000, guid: 0e1cc6d81ccde9d4b8bd0f44cc28ec76, type: 3}
+  - {fileID: 21300000, guid: 49ff144a4f6e68d4994d0d7565f85780, type: 3}
+  - {fileID: 21300000, guid: 38dcbb43818998248a989ca1fb7b0cbc, type: 3}
+  - {fileID: 21300000, guid: 8c85d761d4c810e40b1f834bce490be1, type: 3}
+  - {fileID: 21300000, guid: 3ea415ebdae7bbd4dadf37ded93ef152, type: 3}
+  quadrosPorSegundo: 2.5
+  comecarAleatorio: 1
