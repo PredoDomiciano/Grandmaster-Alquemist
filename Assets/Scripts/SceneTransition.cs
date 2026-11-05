@@ -14,9 +14,52 @@ public class SceneTransition : MonoBehaviour
 
     private bool jaAtivada;
 
+    // A chegada posiciona a jogadora colada na saída que leva de volta, e o
+    // gatilho é grande o bastante para ela nascer dentro dele. Nesse caso a
+    // porta só vale depois que ela sair uma vez — senão dispararia sozinha.
+    private bool podeAtivar = true;
+
+    private void Start()
+    {
+        Collider2D meuGatilho = GetComponent<Collider2D>();
+        Player jogadora = FindAnyObjectByType<Player>();
+
+        if (meuGatilho == null || jogadora == null)
+        {
+            return;
+        }
+
+        // A cena acabou de carregar: garante as posições antes de testar.
+        Physics2D.SyncTransforms();
+
+        foreach (Collider2D dela in jogadora.GetComponentsInChildren<Collider2D>())
+        {
+            if (!dela.isTrigger && meuGatilho.IsTouching(dela))
+            {
+                podeAtivar = false;
+                return;
+            }
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            podeAtivar = true;
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (jaAtivada || !collision.CompareTag("Player"))
+        if (jaAtivada || !podeAtivar || !collision.CompareTag("Player"))
+        {
+            return;
+        }
+
+        // Enquanto a cortina do fade ainda está rodando, a troca é recusada.
+        // Sair daqui SEM marcar jaAtivada: marcar mataria a porta para sempre.
+        if (SceneFader.Instance != null && SceneFader.Instance.IsTransitioning)
         {
             return;
         }

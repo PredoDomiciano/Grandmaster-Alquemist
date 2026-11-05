@@ -134,8 +134,7 @@ public class GerenciadorMasmorra : MonoBehaviour
 
     private void Update()
     {
-#if UNITY_EDITOR
-        // Atalho de teste (só no Editor): abre as mesmas telas dos selos.
+        // Atalhos de teste e apresentação (valem também no jogo compilado):
         // F9 = "Deseja descer mais?", F8 = "Sair da masmorra?",
         // F7 = pula direto para o próximo andar de chefe (10, 20...),
         // F6 = derruba o Tomo de Cultivo ao lado do jogador.
@@ -155,7 +154,6 @@ public class GerenciadorMasmorra : MonoBehaviour
                 TrocarCena(SceneManager.GetActiveScene().name);
             }
         }
-#endif
 
         for (int i = inimigosVivos.Count - 1; i >= 0; i--)
         {
