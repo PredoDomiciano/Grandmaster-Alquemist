@@ -16,20 +16,20 @@ public static class ArteInteriorChines
     public const string Pasta = "Assets/Tiles/Art/Interior Chines";
 
     // Paletas de 5 tons (escuro -> claro).
-    private static readonly Color32[] Laca = { C(70, 14, 14), C(112, 24, 22), C(156, 38, 32), C(196, 64, 50), C(230, 110, 84) };
-    private static readonly Color32[] Madeira = { C(46, 28, 18), C(80, 50, 30), C(116, 76, 46), C(152, 106, 66), C(186, 140, 92) };
-    private static readonly Color32[] Seda = { C(40, 64, 92), C(58, 92, 128), C(82, 126, 164), C(118, 162, 196), C(172, 206, 228) };
-    private static readonly Color32[] PapelV = { C(170, 150, 112), C(200, 182, 144), C(224, 210, 174), C(240, 230, 200), C(252, 246, 226) };
-    private static readonly Color32[] Jade = { C(28, 74, 60), C(44, 108, 86), C(66, 146, 114), C(104, 182, 146), C(160, 218, 186) };
-    private static readonly Color32[] Barro = { C(80, 44, 30), C(118, 70, 46), C(156, 100, 66), C(190, 134, 92), C(218, 168, 122) };
-    private static readonly Color32[] Ferro = { C(30, 30, 36), C(48, 48, 56), C(70, 70, 80), C(98, 98, 110), C(136, 136, 150) };
-    private static readonly Color32[] Bronze = { C(70, 48, 22), C(110, 78, 34), C(156, 116, 52), C(200, 160, 76), C(236, 204, 118) };
-    private static readonly Color32 Ouro = C(224, 180, 82);
-    private static readonly Color32 OuroEscuro = C(160, 118, 46);
-    private static readonly Color32 Tinta = C(40, 36, 40);
+    internal static readonly Color32[] Laca = { C(70, 14, 14), C(112, 24, 22), C(156, 38, 32), C(196, 64, 50), C(230, 110, 84) };
+    internal static readonly Color32[] Madeira = { C(46, 28, 18), C(80, 50, 30), C(116, 76, 46), C(152, 106, 66), C(186, 140, 92) };
+    internal static readonly Color32[] Seda = { C(40, 64, 92), C(58, 92, 128), C(82, 126, 164), C(118, 162, 196), C(172, 206, 228) };
+    internal static readonly Color32[] PapelV = { C(170, 150, 112), C(200, 182, 144), C(224, 210, 174), C(240, 230, 200), C(252, 246, 226) };
+    internal static readonly Color32[] Jade = { C(28, 74, 60), C(44, 108, 86), C(66, 146, 114), C(104, 182, 146), C(160, 218, 186) };
+    internal static readonly Color32[] Barro = { C(80, 44, 30), C(118, 70, 46), C(156, 100, 66), C(190, 134, 92), C(218, 168, 122) };
+    internal static readonly Color32[] Ferro = { C(30, 30, 36), C(48, 48, 56), C(70, 70, 80), C(98, 98, 110), C(136, 136, 150) };
+    internal static readonly Color32[] Bronze = { C(70, 48, 22), C(110, 78, 34), C(156, 116, 52), C(200, 160, 76), C(236, 204, 118) };
+    internal static readonly Color32 Ouro = C(224, 180, 82);
+    internal static readonly Color32 OuroEscuro = C(160, 118, 46);
+    internal static readonly Color32 Tinta = C(40, 36, 40);
     private static readonly Color32 TintaClara = C(110, 116, 120);
-    private static readonly Color32 Fogo = C(250, 160, 60);
-    private static readonly Color32 FogoAmarelo = C(255, 218, 110);
+    internal static readonly Color32 Fogo = C(250, 160, 60);
+    internal static readonly Color32 FogoAmarelo = C(255, 218, 110);
     private static readonly Color32 SombraChaoCor = new Color32(20, 12, 8, 80);
 
     public static void CriarTudo()
@@ -443,7 +443,7 @@ public static class ArteInteriorChines
 
     // Bloco em 3/4: frente (l x a) no tom "tom", topo recuando (dx, dy) um tom
     // acima e lateral direita um tom abaixo; arestas da frente realçadas.
-    private static void Bloco(Tela t, int x, int y, int l, int a, int dx, int dy, Color32[] cor, int tom)
+    internal static void Bloco(Tela t, int x, int y, int l, int a, int dx, int dy, Color32[] cor, int tom)
     {
         int claro = Mathf.Min(cor.Length - 1, tom + 1), maisClaro = Mathf.Min(cor.Length - 1, tom + 2), escuro = Mathf.Max(0, tom - 1);
         for (int i = 1; i <= dx; i++)
@@ -463,7 +463,7 @@ public static class ArteInteriorChines
     }
 
     // Coluna cilíndrica vertical (3 px): luz na esquerda, sombra na direita.
-    private static void Coluna(Tela t, int x, int y0, int altura, Color32[] cor, int desloc)
+    internal static void Coluna(Tela t, int x, int y0, int altura, Color32[] cor, int desloc)
     {
         for (int y = y0; y < y0 + altura; y++)
         {
@@ -492,7 +492,7 @@ public static class ArteInteriorChines
     }
 
     // Volume redondo sombreado como esfera (luz de cima à esquerda).
-    private static void Esfera(Tela t, int cx, int cy, int rx, int ry, Color32[] cor)
+    internal static void Esfera(Tela t, int cx, int cy, int rx, int ry, Color32[] cor)
     {
         var luz = new Vector3(-0.55f, 0.6f, 0.58f).normalized;
         for (int x = cx - rx; x <= cx + rx; x++)
@@ -507,14 +507,14 @@ public static class ArteInteriorChines
             }
     }
 
-    private static void SombraChao(Tela t, int x0, int y0, int x1, int altura)
+    internal static void SombraChao(Tela t, int x0, int y0, int x1, int altura)
     {
         for (int x = x0; x <= x1; x++)
             for (int y = y0; y < y0 + altura; y++)
                 if (t.Pegar(x, y).a == 0) t.P(x, y, SombraChaoCor);
     }
 
-    private static void Elipse(Tela t, int cx, int cy, int rx, int ry, Color32 c)
+    internal static void Elipse(Tela t, int cx, int cy, int rx, int ry, Color32 c)
     {
         for (int x = cx - rx; x <= cx + rx; x++)
             for (int y = cy - ry; y <= cy + ry; y++)
@@ -526,7 +526,7 @@ public static class ArteInteriorChines
 
     // Contorno na cor escura do próprio objeto (laca -> vinho escuro, madeira
     // -> marrom escuro), como nos tiles do pacote.
-    private static void ContornarCor(Tela t)
+    internal static void ContornarCor(Tela t)
     {
         var copia = (Color32[])t.Px.Clone();
         for (int x = 0; x < t.L; x++)
@@ -548,7 +548,7 @@ public static class ArteInteriorChines
             }
     }
 
-    private static void Salvar(string nome, Tela t)
+    internal static void Salvar(string nome, Tela t)
     {
         string png = $"{Pasta}/{nome}.png";
         var tex = new Texture2D(t.L, t.A, TextureFormat.RGBA32, false);
@@ -572,9 +572,9 @@ public static class ArteInteriorChines
         importador.SaveAndReimport();
     }
 
-    private static Color32 C(byte r, byte g, byte b) => new Color32(r, g, b, 255);
+    internal static Color32 C(byte r, byte g, byte b) => new Color32(r, g, b, 255);
 
-    private class Tela
+    internal class Tela
     {
         public readonly int L, A;
         public readonly Color32[] Px;

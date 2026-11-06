@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Loja do Wang Fu (barraca da praça): mostra o que a jogadora tem na mochila
+// Loja do Wang Fu (ao norte da praça): mostra o que a jogadora tem na mochila
 // e quanto o lojista paga por cada coisa, em Pedras Espirituais. "Vender 1" e
 // "Vender tudo" por item. Ferramentas e o tomo de cultivo não são vendidos.
 // Pausa o jogo enquanto aberta; Esc ou "Sair" fecham.
@@ -139,7 +139,7 @@ public class LojaUI : MonoBehaviour
         TemaUI.Esticar((RectTransform)fundo.transform);
 
         RectTransform janela = TemaUI.CriarJanela(canvas.transform, new Vector2(980f, 760f));
-        TemaUI.CriarTitulo(janela, 880f, 320f).text = $"Barraca de {lojista}";
+        TemaUI.CriarTitulo(janela, 880f, 320f).text = $"Loja de {lojista}";
 
         loja.textoPedras = TemaUI.CriarTexto("Pedras", janela, 26, TemaUI.Creme, new Vector2(860f, 36f), new Vector2(0f, 236f));
         loja.textoPedras.richText = true;

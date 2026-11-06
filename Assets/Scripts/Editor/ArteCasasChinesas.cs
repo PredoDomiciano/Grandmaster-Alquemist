@@ -21,6 +21,9 @@ public static class ArteCasasChinesas
     public const string CasaGrande = PastaPrefab + "/Casa_Grande.prefab";
     public const string CasaPequena = PastaPrefab + "/Casa_Pequena.prefab";
     public const string Loja = PastaPrefab + "/Loja.prefab";
+    // Prédios únicos, com cara própria para o jogador saber o que é o quê.
+    public const string LojaWangFu = PastaPrefab + "/Loja_Wang_Fu.prefab";
+    public const string EscolaMarcial = PastaPrefab + "/Escola_Marcial.prefab";
 
     private class Config
     {
@@ -33,6 +36,9 @@ public static class ArteCasasChinesas
         public int Subida = 34;       // altura do telhado acima do beiral
         public int Colunas = 4;
         public bool TelhadoVerde;
+        public string Telha;          // "vermelha" ou "azul": telhado de outra cor
+        public bool Toldo;            // toldo listrado de comércio na fachada
+        public bool PlacaGrande;
         public bool Enxaimel;
         public bool Placa;
         public bool Lanternas = true;
@@ -48,6 +54,8 @@ public static class ArteCasasChinesas
         new Config { Nome = "Casa_Grande", Frente = 144, Corpo = 46, Beiral = 12, Dx = 18, Dy = 12, Subida = 40, Colunas = 6, LarguraPorta = 22 },
         new Config { Nome = "Casa_Pequena", Frente = 76, Corpo = 34, Beiral = 8, Dx = 14, Dy = 9, Subida = 28, Colunas = 2, Enxaimel = true, LarguraPorta = 16 },
         new Config { Nome = "Loja", Frente = 116, Corpo = 44, Subida = 36, TelhadoVerde = true, Placa = true, LarguraPorta = 22 },
+        new Config { Nome = "Loja_Wang_Fu", Frente = 128, Corpo = 46, Subida = 38, Telha = "vermelha", Placa = true, PlacaGrande = true, Toldo = true, LarguraPorta = 24 },
+        new Config { Nome = "Escola_Marcial", Frente = 184, Corpo = 52, Beiral = 14, Dx = 20, Dy = 13, Subida = 50, Colunas = 8, Telha = "azul", Placa = true, PlacaGrande = true, LarguraPorta = 30 },
     };
 
     // Fração da largura do desenho onde fica o meio da porta (a fachada não
@@ -70,6 +78,8 @@ public static class ArteCasasChinesas
 
     private static readonly Color32[] TelhaCinza = { C(30, 34, 42), C(52, 60, 72), C(76, 86, 100), C(108, 120, 134), C(146, 156, 168) };
     private static readonly Color32[] TelhaVerde = { C(20, 48, 42), C(34, 82, 68), C(52, 116, 92), C(84, 154, 122), C(136, 196, 160) };
+    private static readonly Color32[] TelhaVermelha = { C(70, 18, 18), C(116, 30, 26), C(160, 50, 38), C(198, 84, 58), C(232, 136, 100) };
+    private static readonly Color32[] TelhaAzul = { C(18, 26, 52), C(30, 44, 84), C(48, 68, 118), C(78, 102, 152), C(128, 152, 196) };
 
     private static readonly Color32 Contorno = C(32, 22, 20);
     private static readonly Color32 Reboco = C(232, 224, 204);
@@ -90,6 +100,18 @@ public static class ArteCasasChinesas
     private static readonly Color32 PortaLuz = C(174, 52, 40);
     private static readonly Color32 Lanterna = C(208, 46, 36);
     private static readonly Color32 LanternaLuz = C(248, 116, 74);
+
+    // Só os prédios únicos (não redesenha as casas que já estão nas cenas).
+    public static void CriarLojaEEscola()
+    {
+        Directory.CreateDirectory(PastaArte);
+        Directory.CreateDirectory(PastaPrefab);
+        foreach (Config c in Casas)
+        {
+            if (c.Nome == "Loja_Wang_Fu" || c.Nome == "Escola_Marcial") Criar(c);
+        }
+        AssetDatabase.SaveAssets();
+    }
 
     public static void CriarTodas()
     {
@@ -121,6 +143,7 @@ public static class ArteCasasChinesas
         DesenharFachada(t, c, x0, x1, y0, y1, portaX0, portaX1);
         DesenharVigas(t, c, x0, x1, y1);
         DesenharTelhado(t, c, x0, x1, y1);
+        if (c.Toldo) DesenharToldo(t, x0, x1, y1, portaX0, portaX1);
         if (c.Lanternas) DesenharLanternas(t, x0, x1, y1);
         if (c.Placa) DesenharPlaca(t, c, x0, y1);
         Contornar(t);
@@ -322,7 +345,7 @@ public static class ArteCasasChinesas
     // encosta da frente (luz), com beiral curvo e cumeeira com ornamentos.
     private static void DesenharTelhado(Tela t, Config c, int x0, int x1, int y1)
     {
-        Color32[] cor = c.TelhadoVerde ? TelhaVerde : TelhaCinza;
+        Color32[] cor = c.Telha == "vermelha" ? TelhaVermelha : c.Telha == "azul" ? TelhaAzul : c.TelhadoVerde ? TelhaVerde : TelhaCinza;
         int yE = y1 + 3;
         int xL = x0 - c.Beiral + 1;
         int xR = x1 + c.Beiral - 1;
@@ -440,14 +463,40 @@ public static class ArteCasasChinesas
         }
     }
 
+    // Toldo listrado de comércio, dos dois lados da porta: pano saindo da
+    // parede em direção à rua, com barra recortada e sombra na fachada.
+    private static void DesenharToldo(Tela t, int x0, int x1, int y1, int portaX0, int portaX1)
+    {
+        Color32 listraA = C(196, 52, 42), listraB = C(240, 226, 196), sombra = C(150, 136, 112);
+        int topo = y1 - 3, altura = 13;
+        foreach (var (a, b) in new[] { (x0 + 3, portaX0 - 3), (portaX1 + 3, x1 - 3) })
+        {
+            for (int x = a; x <= b; x++)
+            {
+                bool vermelha = ((x - a) / 5) % 2 == 0;
+                for (int i = 0; i < altura; i++)
+                {
+                    Color32 cor = vermelha ? listraA : listraB;
+                    if (i > altura - 4) cor = Escurecer(cor, 0.82f);
+                    t.P(x, topo - i, cor);
+                }
+                // Barra recortada e a sombra que o pano faz na parede.
+                if (((x - a) % 5) < 3) t.P(x, topo - altura, vermelha ? Escurecer(listraA, 0.8f) : Escurecer(listraB, 0.8f));
+                t.P(x, topo - altura - 2, sombra);
+            }
+            t.LinhaH(a, topo + 1, b - a + 1, Madeira[1]);   // ripa de madeira presa na parede
+        }
+    }
+
     private static void DesenharPlaca(Tela t, Config c, int x0, int y1)
     {
-        int largura = 28, altura = 9;
+        int largura = c.PlacaGrande ? 46 : 28, altura = c.PlacaGrande ? 13 : 9;
         int px = x0 + c.Frente / 2 - largura / 2;
         int py = y1 - 12;
         t.Ret(px - 1, py - 1, largura + 2, altura + 2, OuroEscuro);
         t.Ret(px, py, largura, altura, C(40, 30, 28));
         t.Moldura(px, py, largura, altura, Ouro);
+        if (c.PlacaGrande) return;   // a placa grande recebe o nome em texto, no jogo
         for (int k = 0; k < 3; k++)
         {
             int cx = px + 5 + k * 8;

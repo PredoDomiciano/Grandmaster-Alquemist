@@ -1,16 +1,17 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Quando a MainVillage carrega, cria os moradores (BancoNpcs) sem precisar
 // mexer na cena: cada um ganha uma casa (a porta de uma das casas da vila),
 // as ruas para andar e o mesmo material da jogadora (luz do dia e da noite).
-// Também põe a placa da loja na barraca do Wang Fu.
+// Na Floresta, cria o mestre da escola.
 public static class PovoarVila
 {
     private const string CenaVila = "MainVillage";
-    private static readonly Vector2 PosicaoPlacaLoja = new Vector2(10.4f, 21.4f);
+    private const string CenaEscola = "Floresta";
+    private const string GrupoCasas = "VilaPrincipal_Gerada/Casas";
+    private const float FracaoPortaCasa = 0.44f;   // a fachada fica à esquerda do desenho
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Registrar()
@@ -18,6 +19,7 @@ public static class PovoarVila
         SceneManager.sceneLoaded += (cena, modo) =>
         {
             if (cena.name == CenaVila) Povoar();
+            if (cena.name == CenaEscola) CriarMestreDaEscola();
         };
     }
 
@@ -32,7 +34,11 @@ public static class PovoarVila
         foreach (DadosNpc dados in BancoNpcs.Todos)
         {
             Vector2 casa;
-            if (dados.Papel == PapelNpc.Mestre || casas.Count == 0)
+            if (dados.PontoEntrada.HasValue)
+            {
+                casa = dados.PontoEntrada.Value;   // o lojista mora nos fundos da loja
+            }
+            else if (dados.Papel == PapelNpc.Mestre || casas.Count == 0)
             {
                 casa = dados.PontoTrabalho;   // o Mestre não tem casa: some onde está
             }
@@ -47,19 +53,31 @@ public static class PovoarVila
             go.AddComponent<Rigidbody2D>();
             go.AddComponent<NpcVila>().Iniciar(dados, ruas, casa, material);
         }
-
-        CriarPlacaLoja();
     }
 
-    // As portas das casas (PortaInterior na área da vila); o morador para um
+    // O mestre fica sempre no salão (interior da escola, na cena Floresta).
+    private static void CriarMestreDaEscola()
+    {
+        DadosNpc dados = BancoNpcs.MestreEspada;
+        var go = new GameObject("NPC");
+        go.AddComponent<Rigidbody2D>();
+        go.AddComponent<NpcVila>().Iniciar(dados, CaminhosVila.DaCena(), dados.PontoTrabalho, MaterialDaJogadora());
+    }
+
+    // As portas das casas da vila, pelo desenho de cada uma; o morador para um
     // pouco à frente da porta, na rua.
     private static List<Vector2> PortasDasCasas()
     {
         var portas = new List<Vector2>();
-        foreach (PortaInterior p in Object.FindObjectsByType<PortaInterior>())
+        GameObject grupo = GameObject.Find(GrupoCasas);
+        if (grupo == null) return portas;
+
+        foreach (Transform casa in grupo.transform)
         {
-            Vector2 pos = p.transform.position;
-            if (Mathf.Abs(pos.x) < 70f && pos.y > -30f && pos.y < 45f) portas.Add(pos + new Vector2(0f, -0.7f));
+            SpriteRenderer sr = casa.GetComponentInChildren<SpriteRenderer>();
+            if (sr == null) continue;
+            Bounds b = sr.bounds;
+            portas.Add(new Vector2(b.min.x + b.size.x * FracaoPortaCasa, b.min.y - 0.4f));
         }
         portas.Sort((a, b) => a.x.CompareTo(b.x));
         return portas;
@@ -70,22 +88,5 @@ public static class PovoarVila
         GameObject jogadora = GameObject.FindGameObjectWithTag("Player");
         SpriteRenderer sr = jogadora != null ? jogadora.GetComponentInChildren<SpriteRenderer>() : null;
         return sr != null ? sr.sharedMaterial : null;
-    }
-
-    private static void CriarPlacaLoja()
-    {
-        var go = new GameObject("Placa da Loja");
-        go.transform.position = PosicaoPlacaLoja;
-        var t = go.AddComponent<TextMeshPro>();
-        t.font = TemaUI.Fonte;
-        t.text = "Loja do Wang Fu";
-        t.fontSize = 3.6f;
-        t.fontStyle = FontStyles.Bold;
-        t.alignment = TextAlignmentOptions.Center;
-        t.color = TemaUI.Ouro;
-        t.outlineWidth = 0.3f;
-        t.outlineColor = new Color32(40, 14, 10, 255);
-        t.rectTransform.sizeDelta = new Vector2(6f, 1f);
-        t.sortingOrder = 30;
     }
 }

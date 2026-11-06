@@ -10,7 +10,7 @@ public struct Aparencia
 {
     public Color32 Roupa, Barra, Faixa, Cabelo, Pele;
     public Penteado Penteado;
-    public bool Barba, Mulher;
+    public bool Barba, Mulher, Espada;
 }
 
 // Um trecho da rotina: a partir de "hora", o morador faz "atividade".
@@ -27,8 +27,10 @@ public class DadosNpc
     public PapelNpc Papel;
     public Aparencia Aparencia;
     public Vector2 PontoTrabalho;          // onde fica quando está "trabalhando"
+    public Vector2? PontoEntrada;          // se trabalha num interior: onde entra, na rua (some aqui e aparece no PontoTrabalho)
     public Vector2 OlharTrabalho = Vector2.down;
     public Rotina[] Rotina;
+    public string[] Apresentacao;          // só na primeira conversa de todas (opcional)
     public string[] Falas;                 // falas do dia a dia (uma por conversa, em sequência)
     public string[] Segredos;              // liberadas com 3, 5 e 7 dias de conversa
     // A história escondida do morador, para o jogador descobrir aos poucos
@@ -43,6 +45,9 @@ public static class BancoNpcs
     private static Color32 C(int r, int g, int b) => new Color32((byte)r, (byte)g, (byte)b, 255);
 
     private static readonly Color32 PeleClara = C(244, 204, 168), PeleMorena = C(214, 166, 122);
+
+    // Porta da loja, ao norte da praça; o Wang Fu fica atrás do balcão, no interior.
+    public static readonly Vector2 PortaLoja = new Vector2(4.5f, 23f);
 
     public static readonly List<DadosNpc> Todos = new List<DadosNpc>
     {
@@ -65,11 +70,11 @@ public static class BancoNpcs
         {
             Id = "wang_fu", Nome = "Wang Fu", Titulo = "Lojista", Papel = PapelNpc.Lojista,
             Aparencia = new Aparencia { Roupa = C(150, 96, 44), Barra = C(232, 186, 90), Faixa = C(110, 30, 26), Cabelo = C(40, 30, 26), Pele = PeleClara, Penteado = Penteado.Topete },
-            PontoTrabalho = new Vector2(10.4f, 17.9f),
+            PontoTrabalho = new Vector2(408f, 308f), PontoEntrada = PortaLoja + new Vector2(0f, -0.7f),
             Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(7, Atividade.Trabalhar), new Rotina(19, Atividade.Casa) },
             Falas = new[]
             {
-                "Bem-vindo à barraca do Wang Fu! Compro tudo o que você trouxer da mina. Pago em Pedras Espirituais.",
+                "Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina. Pago em Pedras Espirituais.",
                 "Carvão, cobre, jade... núcleos de fera então, esses valem ouro! Quer dizer, valem pedras.",
                 "Negócio é negócio. Mostre o que tem aí na mochila.",
             },
@@ -201,5 +206,37 @@ public static class BancoNpcs
             },
             HistoriaOculta = "No campo de Zhao Xiu está enterrada uma das pedras-âncora do selo; a terra morta é o Qi sendo drenado para mantê-lo.",
         },
+    };
+
+    // O mestre da escola não mora na vila: fica no salão, na cena Floresta
+    // (PovoarVila). Trabalha o tempo todo, então nunca precisa das ruas.
+    public static readonly DadosNpc MestreEspada = new DadosNpc
+    {
+        Id = "yun_feng", Nome = "Yun Feng", Titulo = "Mestre da Espada", Papel = PapelNpc.Morador,
+        Aparencia = new Aparencia { Roupa = C(226, 228, 224), Barra = C(52, 84, 136), Faixa = C(36, 46, 76), Cabelo = C(128, 130, 140), Pele = PeleClara, Penteado = Penteado.Coque, Barba = true, Espada = true },
+        PontoTrabalho = new Vector2(310f, 310.6f), OlharTrabalho = Vector2.down,
+        Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
+        Apresentacao = new[]
+        {
+            "Então alguém ainda sobe até aqui. Sou Yun Feng, o último mestre desta escola.",
+            "Vejo uma espada na sua mão, mas você a segura como quem segura uma enxada.",
+            "O Caminho da Espada não começa na lâmina. Começa no passo, na respiração e na paciência.",
+            "Treine nos bonecos, todos os dias. Quando o golpe parar de pensar, volte para conversarmos.",
+        },
+        Falas = new[]
+        {
+            "Mil golpes no boneco valem mais que um golpe de sorte na mina. Treine antes de o sol subir.",
+            "A lâmina segue o Qi e o Qi segue a intenção. Sem intenção, sua espada é só ferro afiado.",
+            "Quem corre atrás da força tropeça nela. Ande o Caminho da Espada um passo por dia.",
+            "Os bichos da mata não são seus inimigos. Uma espada que corta sem motivo já perdeu o Caminho.",
+            "Sente-se nas almofadas e medite antes de empunhar. Uma mente parada vê o golpe antes que ele nasça.",
+        },
+        Segredos = new[]
+        {
+            "Esta escola não nasceu para vencer torneios. Nasceu para guardar a montanha.",
+            "Vi a seita descer a mina com o Grande Alquimista. Os outros voltaram. Ele, nem morto.",
+            "Existe uma técnica que não ensino a ninguém: a que corta selos. Reze para nunca precisar dela.",
+        },
+        HistoriaOculta = "Foi espadachim da guarda da Seita do Caldeirão Celeste. Ficou na escola esperando alguém capaz de herdar a técnica que corta o selo da montanha, e teme que esse dia chegue.",
     };
 }

@@ -239,7 +239,13 @@ public class GerenciadorMasmorra : MonoBehaviour
     // por andar (andar 50: ~7x a vida e ~5x o dano do andar 1).
     private GameObject CriarInimigo(GameObject prefab, Vector3 posicao, int andar)
     {
-        GameObject inimigo = Instantiate(prefab, posicao, Quaternion.identity, raizObjetos);
+        return InstanciarInimigo(prefab, posicao, andar, raizObjetos);
+    }
+
+    // Também usado pela floresta (MonstrosDaFloresta).
+    public static GameObject InstanciarInimigo(GameObject prefab, Vector3 posicao, int andar, Transform pai)
+    {
+        GameObject inimigo = Instantiate(prefab, posicao, Quaternion.identity, pai);
         int profundidade = Mathf.Max(0, andar - 1);
         inimigo.GetComponent<EnemyHealth>().MultiplicarVida(1f + 0.12f * profundidade);
         float fatorDano = 1f + 0.08f * profundidade;
@@ -254,9 +260,14 @@ public class GerenciadorMasmorra : MonoBehaviour
     // prefab de cada um) e, enquanto o jogador não cultiva, o tomo.
     private void DroparLoot(EnemyHealth vida)
     {
-        Vector3 posicao = vida.transform.position;
-        TentarDroparTomo(posicao);
+        TentarDroparTomo(vida.transform.position);
+        SortearDrops(vida, raizObjetos, materialSprites);
+    }
 
+    // Núcleo e cristal; a floresta usa o mesmo sorteio (MonstrosDaFloresta).
+    public static void SortearDrops(EnemyHealth vida, Transform pai, Material material)
+    {
+        Vector3 posicao = vida.transform.position;
         InimigoBase inimigo = vida.GetComponent<InimigoBase>();
         if (inimigo == null)
         {
@@ -264,27 +275,27 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
         if (inimigo.nucleo != null && Random.value < inimigo.chanceNucleo)
         {
-            DroparItem(inimigo.nucleo, posicao + new Vector3(-0.4f, 0f, 0f), new Color(1f, 0.55f, 0.3f));
+            ItemNoChao(inimigo.nucleo, posicao + new Vector3(-0.4f, 0f, 0f), new Color(1f, 0.55f, 0.3f), pai, material);
         }
         if (inimigo.cristal != null && Random.value < inimigo.chanceCristal)
         {
-            DroparItem(inimigo.cristal, posicao + new Vector3(0.4f, 0.2f, 0f), new Color(0.6f, 0.85f, 1f));
+            ItemNoChao(inimigo.cristal, posicao + new Vector3(0.4f, 0.2f, 0f), new Color(0.6f, 0.85f, 1f), pai, material);
             AvisoTela.Mostrar("Cristal de Qi Celeste!", "Um cristal raro brilha no chão.", TemaUI.Jade, 2.4f);
         }
     }
 
     // Item no chão, flutuando e brilhando, que vai para a mochila ao encostar.
-    private GameObject DroparItem(ItemData item, Vector3 posicao, Color luz)
+    public static GameObject ItemNoChao(ItemData item, Vector3 posicao, Color luz, Transform pai, Material material)
     {
         var go = new GameObject(item.itemName + " no Chao");
-        go.transform.SetParent(raizObjetos, false);
+        go.transform.SetParent(pai, false);
         go.transform.position = posicao;
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = item.icon;
         sr.sortingOrder = 6;
-        if (materialSprites != null)
+        if (material != null)
         {
-            sr.sharedMaterial = materialSprites;
+            sr.sharedMaterial = material;
         }
         var colisor = go.AddComponent<CircleCollider2D>();
         colisor.isTrigger = true;
@@ -319,7 +330,7 @@ public class GerenciadorMasmorra : MonoBehaviour
             return;
         }
 
-        tomoNoChao = DroparItem(tomo, posicao, new Color(1f, 0.85f, 0.45f));
+        tomoNoChao = ItemNoChao(tomo, posicao, new Color(1f, 0.85f, 0.45f), raizObjetos, materialSprites);
         AvisoTela.Mostrar("Algo caiu do inimigo!", "Um tomo antigo brilha no chão.", TemaUI.Ouro, 2.4f);
     }
 

@@ -1,122 +1,141 @@
 #if UNITY_EDITOR
-using System.IO;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using static ArteNaturezaChinesa;
 
-// Árvores balançando ao vento: a partir do desenho de cada árvore chinesa,
-// gera 6 quadros em que a copa desliza de 0 a 2 px para o lado (mais no
-// topo, nada no tronco) e põe um AnimacaoSprite no prefab. Como as cenas usam
-// os prefabs, todas as árvores da vila e da fazenda passam a balançar.
-// Menu: Ferramentas/Casas Chinesas/Animar Árvores.
+// Plantas ao vento. Em vez de só empurrar o desenho para o lado, cada planta é
+// redesenhada em 8 quadros com o vento ligado (ArteNaturezaChinesa.Vento): as
+// camadas do pinheiro e as bolhas dos arbustos mexem cada uma na sua fase, os
+// colmos de bambu envergam no alto e as lâminas de capim ondulam. Quem toca os
+// quadros é o BalancoRosa, com a onda de vento passando pelo mapa.
+//
+// Menu Ferramentas/Vila/Animar Natureza, Agua e Flores: desenha tudo, atualiza
+// as cenas da vila e da fazenda e refaz a Floresta.
 public static class ArteBalancoArvores
 {
-    private static readonly string[] Arvores = { "Pinheiro", "Pinheiro_Jovem", "Ameixeira", "Bambuzal" };
-    private const string PastaArte = "Assets/Tiles/Art/Natureza Chinesa";
-    private const string PastaQuadros = PastaArte + "/Balanco";
+    private const int Quadros = 8;
+    private const string Pasta = "Balanco";
+    private const string CenaVila = "Assets/Scenes/MainVillage.unity";
+    private const string CenaFazenda = "Assets/Scenes/MainFarm.unity";
 
-    // Deslocamento do topo da copa em cada quadro (o vento sopra mais para um lado).
-    private static readonly int[] Ondas = { 0, 1, 2, 1, 0, -1 };
+    private class Planta
+    {
+        public string Nome, Prefab;
+        public System.Func<Tela> Desenhar;
+        public float Velocidade;
+    }
+
+    private static readonly Planta[] Plantas =
+    {
+        new Planta { Nome = "Pinheiro", Prefab = Pinheiro, Desenhar = () => DesenharPinheiro(64, 88, 4), Velocidade = 0.28f },
+        new Planta { Nome = "Pinheiro_Jovem", Prefab = PinheiroJovem, Desenhar = () => DesenharPinheiro(48, 64, 3), Velocidade = 0.32f },
+        new Planta { Nome = "Bambuzal", Prefab = Bambuzal, Desenhar = () => DesenharBambu(40, 96, 5), Velocidade = 0.4f },
+        new Planta { Nome = "Mato_Alto", Prefab = Mato, Desenhar = () => DesenharMato(false), Velocidade = 0.55f },
+        new Planta { Nome = "Mato_Florido", Prefab = MatoFlorido, Desenhar = () => DesenharMato(true), Velocidade = 0.55f },
+        // Sem prefab: ficam soltos nas cenas (AnimarObjetosDaCena).
+        new Planta { Nome = "Arbusto_Redondo", Desenhar = () => DesenharArbusto(false), Velocidade = 0.38f },
+        new Planta { Nome = "Azaleia", Desenhar = () => DesenharArbusto(true), Velocidade = 0.38f },
+        new Planta { Nome = "Bambu_Baixo", Desenhar = () => DesenharBambu(24, 36, 3), Velocidade = 0.5f },
+        new Planta { Nome = "Capim", Desenhar = DesenharCapim, Velocidade = 0.6f },
+    };
+
+    [MenuItem("Ferramentas/Vila/Animar Natureza, Agua e Flores")]
+    public static void AnimarTudo()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            EditorUtility.DisplayDialog("Vila", "Saia do modo Play antes de animar.", "Ok");
+            return;
+        }
+
+        Animar();
+        ArteFlores.CriarTudo();
+        ArteAgua.Desenhar();
+
+        foreach (string cena in new[] { CenaVila, CenaFazenda })
+        {
+            if (!GeradorInteriores.AbrirCena(cena)) return;
+            AnimarObjetosDaCena();
+            GeradorInteriores.SalvarCena();
+        }
+
+        GeradorEscola.Montar();
+        Debug.Log("[Natureza] Plantas, água e flores animadas.");
+    }
 
     [MenuItem("Ferramentas/Casas Chinesas/Animar Árvores")]
     public static void Animar()
     {
-        if (!AssetDatabase.IsValidFolder(PastaQuadros)) AssetDatabase.CreateFolder(PastaArte, "Balanco");
+        if (!AssetDatabase.IsValidFolder($"{PastaArte}/{Pasta}")) AssetDatabase.CreateFolder(PastaArte, Pasta);
 
-        foreach (string nome in Arvores)
+        foreach (Planta planta in Plantas)
         {
-            string prefab = $"Assets/Prefab/Chines/{nome}.prefab";
-            string png = $"{PastaArte}/{nome}.png";
-            if (!File.Exists(png) || AssetDatabase.LoadAssetAtPath<GameObject>(prefab) == null) continue;
-
-            var original = new Texture2D(2, 2);
-            original.LoadImage(File.ReadAllBytes(png));
-            var impOriginal = (TextureImporter)AssetImporter.GetAtPath(png);
-            var config = new TextureImporterSettings();
-            impOriginal.ReadTextureSettings(config);
-
-            var quadros = new Sprite[Ondas.Length];
-            for (int i = 0; i < Ondas.Length; i++)
-            {
-                quadros[i] = SalvarQuadro($"{PastaQuadros}/{nome}_{i}.png", Balancar(original, Ondas[i]),
-                    original.width, original.height, impOriginal.spritePixelsPerUnit, config);
-            }
-            Object.DestroyImmediate(original);
-
-            GameObject raiz = PrefabUtility.LoadPrefabContents(prefab);
-            SpriteRenderer sr = raiz.GetComponentInChildren<SpriteRenderer>();
-            if (sr != null)
-            {
-                AnimacaoSprite anim = sr.GetComponent<AnimacaoSprite>();
-                if (anim == null) anim = sr.gameObject.AddComponent<AnimacaoSprite>();
-                anim.Configurar(quadros, nome == "Bambuzal" ? 4f : 2.5f);
-            }
-            PrefabUtility.SaveAsPrefabAsset(raiz, prefab);
-            PrefabUtility.UnloadPrefabContents(raiz);
+            Sprite[] quadros = DesenharQuadros(planta);
+            if (planta.Prefab != null) AtualizarPrefab(planta, quadros);
         }
-
         AssetDatabase.SaveAssets();
-        Debug.Log("[Árvores] Pinheiros, ameixeira e bambuzal balançando.");
     }
 
-    // Copia o desenho deslocando cada linha da copa: 0 px no tronco (terço de
-    // baixo do desenho) até "topo" px na ponta, numa curva suave.
-    private static Color32[] Balancar(Texture2D tex, int topo)
+    private static Sprite[] DesenharQuadros(Planta planta)
     {
-        int l = tex.width, a = tex.height;
-        Color32[] origem = tex.GetPixels32();
-        var saida = new Color32[origem.Length];
-        if (topo == 0)
+        var quadros = new Sprite[Quadros];
+        ComVento = true;
+        for (int f = 0; f < Quadros; f++)
         {
-            System.Array.Copy(origem, saida, origem.Length);
-            return saida;
+            FaseVento = f * Mathf.PI * 2f / Quadros;
+            quadros[f] = AssetDatabase.LoadAssetAtPath<Sprite>(Salvar($"{Pasta}/{planta.Nome}_{f}", planta.Desenhar()));
         }
-
-        int minY = a, maxY = -1;
-        for (int y = 0; y < a; y++)
-            for (int x = 0; x < l; x++)
-                if (origem[y * l + x].a > 10) { minY = Mathf.Min(minY, y); maxY = Mathf.Max(maxY, y); }
-        if (maxY < 0) return origem;
-
-        float baseCopa = minY + (maxY - minY) * 0.35f;
-        for (int y = 0; y < a; y++)
-        {
-            float k = Mathf.Clamp01((y - baseCopa) / Mathf.Max(1f, maxY - baseCopa));
-            int desloc = Mathf.RoundToInt(topo * k * k);
-            for (int x = 0; x < l; x++)
-            {
-                int xo = x - desloc;
-                saida[y * l + x] = xo >= 0 && xo < l ? origem[y * l + xo] : new Color32(0, 0, 0, 0);
-            }
-        }
-        return saida;
+        ComVento = false;
+        return quadros;
     }
 
-    // Salva o quadro com as mesmas configurações do desenho original (mesmo
-    // pivô e pixels por unidade), para trocar de quadro sem a árvore pular.
-    private static Sprite SalvarQuadro(string png, Color32[] px, int largura, int altura, float ppu, TextureImporterSettings configOriginal)
+    private static Sprite[] QuadrosProntos(string nome)
     {
-        var tex = new Texture2D(largura, altura, TextureFormat.RGBA32, false);
-        tex.SetPixels32(px);
-        tex.Apply();
-        File.WriteAllBytes(png, tex.EncodeToPNG());
-        Object.DestroyImmediate(tex);
-        AssetDatabase.ImportAsset(png);
+        var quadros = new Sprite[Quadros];
+        for (int f = 0; f < Quadros; f++)
+        {
+            quadros[f] = AssetDatabase.LoadAssetAtPath<Sprite>($"{PastaArte}/{Pasta}/{nome}_{f}.png");
+        }
+        return quadros;
+    }
 
-        var imp = (TextureImporter)AssetImporter.GetAtPath(png);
-        imp.textureType = TextureImporterType.Sprite;
-        imp.spriteImportMode = SpriteImportMode.Single;
-        imp.spritePixelsPerUnit = ppu;
-        imp.filterMode = FilterMode.Point;
-        imp.textureCompression = TextureImporterCompression.Uncompressed;
-        imp.mipmapEnabled = false;
-        var config = new TextureImporterSettings();
-        imp.ReadTextureSettings(config);
-        config.spriteAlignment = configOriginal.spriteAlignment;
-        config.spritePivot = configOriginal.spritePivot;
-        config.spriteMeshType = configOriginal.spriteMeshType;
-        imp.SetTextureSettings(config);
-        imp.SaveAndReimport();
-        return AssetDatabase.LoadAssetAtPath<Sprite>(png);
+    private static void AtualizarPrefab(Planta planta, Sprite[] quadros)
+    {
+        GameObject raiz = PrefabUtility.LoadPrefabContents(planta.Prefab);
+        SpriteRenderer sr = raiz.GetComponentInChildren<SpriteRenderer>();
+        AnimacaoSprite antiga = sr.GetComponent<AnimacaoSprite>();
+        if (antiga != null) Object.DestroyImmediate(antiga);
+        Balancar(sr.gameObject, quadros, planta.Velocidade);
+        PrefabUtility.SaveAsPrefabAsset(raiz, planta.Prefab);
+        PrefabUtility.UnloadPrefabContents(raiz);
+    }
+
+    internal static void Balancar(GameObject objeto, Sprite[] quadros, float velocidade)
+    {
+        BalancoRosa balanco = objeto.GetComponent<BalancoRosa>();
+        if (balanco == null) balanco = objeto.AddComponent<BalancoRosa>();
+        balanco.quadros = quadros;
+        balanco.velocidade = velocidade;
+    }
+
+    // Arbustos e capim são sprites soltos na cena, sem prefab: acha cada um
+    // pelo desenho. Os geradores chamam isto depois de espalhar a natureza.
+    internal static void AnimarObjetosDaCena()
+    {
+        var soltas = new Dictionary<string, Planta>();
+        foreach (Planta planta in Plantas)
+        {
+            if (planta.Prefab == null) soltas[planta.Nome] = planta;
+        }
+
+        var quadros = new Dictionary<string, Sprite[]>();
+        foreach (SpriteRenderer sr in Object.FindObjectsByType<SpriteRenderer>())
+        {
+            if (sr.sprite == null || !soltas.TryGetValue(sr.sprite.name, out Planta planta)) continue;
+            if (!quadros.ContainsKey(planta.Nome)) quadros[planta.Nome] = QuadrosProntos(planta.Nome);
+            Balancar(sr.gameObject, quadros[planta.Nome], planta.Velocidade);
+        }
     }
 }
 #endif

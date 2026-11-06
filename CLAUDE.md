@@ -33,7 +33,8 @@ Cavalcanti; coorientadora: Profa. Lidiane Hernandez. Repositório GitHub
 
 ## Cenas
 
-MainMenu, MainFarm (fazenda real), MainVillage (vila), Mines (pedreira, portal para a
+MainMenu, MainFarm (fazenda real), MainVillage (vila), Floresta (mata com bichos neutros e escola
+de artes marciais, ao norte da vila), Mines (pedreira, portal para a
 masmorra), Masmorra (andares gerados em tempo de execução). Fazenda/vila/pedreira/interiores
 são montadas por geradores de Editor (`GeradorFazendaPrincipal`, `GeradorVilaPrincipal`,
 `GeradorPedreira`, `GeradorInteriores`). Interiores ficam na mesma cena em coordenadas
@@ -83,7 +84,7 @@ F6 derrubar o tomo. Checkpoints a cada 5 andares (`Interface/SeletorAndar`).
 
 **Inimigos** — `Enemy/`: `InimigoBase` (animação por quadros, dano, recuo, morte, drops,
 barrinha de vida, números de dano) + `InimigoJavali`, `InimigoMorcego`, `InimigoPangolim`
-(guardião do andar 10). `EnemyHealth` (eventos OnFerido/OnMorreu). Arte e prefabs gerados
+(guardião do andar 10), `BichoNeutro` (lebre e cervo, bichos comuns da Floresta). `EnemyHealth` (eventos OnFerido/OnMorreu). Arte e prefabs gerados
 pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` →
 Resources/Inimigos, Sprites/Inimigos, itens em Resources/Itens). Drops de minério:
 Ferramentas/Masmorra/Criar Drops de Minério (Carvão, Cobre Azul). Bestiário planejado
@@ -97,8 +98,22 @@ caminhos pelas ruas (`CaminhosVila`, Tilemap "Road"), arte gerada (`ArteNpc`), d
 conversa (`MemoriaNpcs`; história oculta: seita que selou algo sob a montanha / Grande
 Alquimista sumido na mina), loja (`LojaUI`, só compra do jogador por enquanto) e dinheiro
 (`Dinheiro` = Pedras Espirituais). Tudo criado ao carregar a MainVillage (`PovoarVila`).
+Loja do Wang Fu: prédio ao norte da praça com interior em (400,300); ele entra pela porta às 7h
+e fica atrás do balcão (`DadosNpc.PontoEntrada`).
 
-**Ambiente** — árvores balançando (Ferramentas/Casas Chinesas/Animar Árvores), mato cortável
+**Floresta e escola** — menu **Ferramentas/Vila/Montar Loja e Floresta** (`Editor/GeradorEscola.cs`;
+refaz o prédio e interior da loja, o pórtico da saída norte da vila e a cena Floresta inteira; rodar
+de novo depois de gerar a vila). Arte: `ArteLoja`, `ArteEscola`, `ArteArvoreRosa` (8 quadros por tufo,
+`BalancoRosa` + `PetalasCaindo`; a ameixeira usa a mesma animação). `BichosDaFloresta` põe
+3 a 5 lebres e 1 a 2 cervos sorteados no meio do mato a cada entrada (ambientação; neutros: só atacam depois de apanhar; nada de mobs da masmorra na
+floresta). Interior da escola em (300,300) da cena Floresta, com o mestre Yun Feng (`BancoNpcs.MestreEspada`, criado em `PovoarVila`), que sugere treinar o Caminho da Espada; o treino em si ainda não existe.
+Gotcha: mudar campo de prefab na cena por código sem registrar não fica salvo; por isso as saídas
+são objetos novos (`GeradorEscola.Saida`).
+
+**Ambiente** — plantas ao vento, água e flores: menu **Ferramentas/Vila/Animar Natureza, Agua e Flores**
+(`ArteBalancoArvores` redesenha pinheiros, bambu, arbustos, capim e mato em 8 quadros com `ArteNaturezaChinesa.Vento`;
+`ArteFlores` = 5 espécies próprias; `ArteAgua` = quadros novos nos tiles Animados/Agua_N, mantendo o recorte da colisão).
+Tudo tocado pelo `BalancoRosa`, com a onda de vento vindo da posição no mundo. Mato cortável
 (`MatoCortavel`), luzes noturnas (`LuzNoturna`), `AnimacaoSprite`.
 
 ## Pendências conhecidas
@@ -106,5 +121,6 @@ Alquimista sumido na mina), loja (`LojaUI`, só compra do jogador por enquanto) 
 - Decidir se o save também acontece ao trocar de cena / fechar o jogo (hoje só ao dormir,
   enquanto a masmorra salva sempre — inconsistente).
 - Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas).
+- Treino do Caminho da Espada na escola (hoje só diálogo); barraca antiga da praça ficou só de enfeite.
 - Inimigos dos andares 11+ e chefes 20/30 próprios; alquimia (ervas → elixires).
 - Combate do javali/morcego pouco testado; balanceamento é primeira versão.

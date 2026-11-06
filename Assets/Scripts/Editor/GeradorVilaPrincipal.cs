@@ -183,6 +183,8 @@ public static class GeradorVilaPrincipal
         MontarAcampamentoPesca(CriarGrupo("Acampamento de Pesca"));
         MontarHorta(CriarGrupo("Horta Comunitaria"));
         ocupados.Add(Rect.MinMaxRect(-8f, -1.5f, 10f, 6.5f)); // terreno da horta fica livre para arar
+        ocupados.Add(Rect.MinMaxRect(-3f, 22f, 12f, 31f));    // loja do Wang Fu (GeradorEscola)
+        ocupados.Add(Rect.MinMaxRect(-43f, 32f, -33f, 41f));  // pórtico da floresta (GeradorEscola)
 
         // 3. Natureza
         Transform natureza = CriarGrupo("Natureza");
@@ -194,6 +196,7 @@ public static class GeradorVilaPrincipal
         EspalharFlores(natureza);
         TornarMatoCortavel(raiz);
         TornarPedrinhasQuebraveis(raiz);
+        ArteBalancoArvores.AnimarObjetosDaCena();
 
         Undo.CollapseUndoOperations(grupoUndo);
         EditorSceneManager.MarkSceneDirty(grupo.scene);
@@ -580,6 +583,7 @@ public static class GeradorVilaPrincipal
             resultado[indice] = tile;
         }
 
+        ArteAgua.AplicarNosTiles();
         AssetDatabase.SaveAssets();
         return resultado;
     }
@@ -1041,18 +1045,14 @@ public static class GeradorVilaPrincipal
 
     internal static void CanteiroFlores(Vector2 centro, int quantidade, float raio, Transform pai)
     {
+        // Cada canteiro é de uma espécie só, como num jardim plantado.
+        Sprite[] quadros = ArteFlores.Quadros(rng.Next(ArteFlores.TotalEspecies));
+
         for (int i = 0; i < quantidade; i++)
         {
             Vector2 pe = centro + new Vector2(
                 (float)(rng.NextDouble() * 2 - 1) * raio,
                 (float)(rng.NextDouble() * 2 - 1) * raio * 0.6f);
-
-            string folha = rng.NextDouble() < 0.5 ? "Flowers_Red" : "Flowers_White";
-            Texture2D textura = AssetDatabase.LoadAssetAtPath<Texture2D>(pastaProps + "Animation/" + folha + ".png");
-            if (textura == null)
-            {
-                continue;
-            }
 
             Rect r = new Rect(pe.x - 0.9f, pe.y, 1.8f, 1.2f);
             if (!Livre(r, r, 0.1f))
@@ -1061,16 +1061,8 @@ public static class GeradorVilaPrincipal
             }
 
             // Ordem 3: flores ficam sempre atrás do jogador, sem colisão.
-            var flor = new GameObject(folha);
-            flor.transform.SetParent(pai, false);
-            flor.transform.position = new Vector3(pe.x, pe.y, 0f);
-            SpriteRenderer sr = flor.AddComponent<SpriteRenderer>();
-            sr.sortingOrder = 3;
-            if (materialSprites != null)
-            {
-                sr.sharedMaterial = materialSprites;
-            }
-            flor.AddComponent<FlorAnimada>().Configurar(textura, rng.Next(3), 4f);
+            GameObject flor = CriarObjetoSprite(quadros[0].name, quadros[0], pe, pai, 3, false);
+            ArteFlores.Animar(flor, quadros);
             ocupados.Add(r);
         }
     }
