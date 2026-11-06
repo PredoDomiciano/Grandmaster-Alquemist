@@ -45,8 +45,9 @@ public static class DicasMestre
         {
             "Seu Qi já move mais do que o seu corpo. Solte a espada da mão (Z) e guie-a com a mente.",
             "Os núcleos das feras são Qi condensado. Meditar é a raiz; a caça é o adubo.",
-            "Venda o que achar na mina ao Wang Fu, na barraca da praça. Pedras Espirituais abrem muitas portas.",
+            "Venda o que achar na mina ao Wang Fu, na loja ao norte da praça. Pedras Espirituais abrem muitas portas.",
             "A meditação rende mais nas profundezas. O Qi da montanha é mais denso lá embaixo.",
+            "Ao norte da vila há uma mata tranquila, cheia de bichos. Quem a atravessa encontra a escola de artes marciais, entre as árvores rosa.",
             "Converse com os moradores em dias diferentes. Esta vila guarda mais segredos do que parece.",
         };
         int dia = TimeManager.Instance != null ? TimeManager.Instance.day : 0;

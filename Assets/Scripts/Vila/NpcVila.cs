@@ -20,6 +20,7 @@ public class NpcVila : MonoBehaviour
 
     private const float Velocidade = 1.7f;
     private const float AlcanceConversa = 1.7f;
+    private const float AlcanceBalcao = 3.8f;   // o lojista atende por cima do balcão
 
     public DadosNpc Dados { get; private set; }
     public Estado EstadoAtual => estado;
@@ -145,9 +146,14 @@ public class NpcVila : MonoBehaviour
             Posicionar(casa);
             Esconder(false);
         }
+        else if (Dados.PontoEntrada.HasValue && estado == Estado.Trabalhando)
+        {
+            // Fim do expediente: sai pela porta do interior onde trabalha.
+            Posicionar(Dados.PontoEntrada.Value);
+        }
 
         Vector2 destino = atividade == Atividade.Casa ? casa
-            : atividade == Atividade.Trabalhar ? Dados.PontoTrabalho
+            : atividade == Atividade.Trabalhar ? Dados.PontoEntrada ?? Dados.PontoTrabalho
             : (caminhos.Valido ? caminhos.PontoAleatorio() : Dados.PontoTrabalho);
         Caminhar(destino);
     }
@@ -201,6 +207,7 @@ public class NpcVila : MonoBehaviour
                 Esconder(true);
                 break;
             case Atividade.Trabalhar:
+                if (Dados.PontoEntrada.HasValue) Posicionar(Dados.PontoTrabalho);   // entrou pela porta
                 estado = Estado.Trabalhando;
                 break;
             default:
@@ -242,13 +249,14 @@ public class NpcVila : MonoBehaviour
     {
         bool visivel = desenho.enabled;
         float dist = jogador != null && visivel ? Vector2.Distance(jogador.position + new Vector3(0f, -0.9f, 0f), transform.position) : float.MaxValue;
+        float alcance = estado == Estado.Trabalhando && Dados.PontoEntrada.HasValue ? AlcanceBalcao : AlcanceConversa;
 
-        if (dist < AlcanceConversa && (maisPerto == null || maisPerto == this || dist < distanciaMaisPerto))
+        if (dist < alcance && (maisPerto == null || maisPerto == this || dist < distanciaMaisPerto))
         {
             maisPerto = this;
             distanciaMaisPerto = dist;
         }
-        else if (maisPerto == this && dist >= AlcanceConversa)
+        else if (maisPerto == this && dist >= alcance)
         {
             maisPerto = null;
         }
@@ -288,9 +296,13 @@ public class NpcVila : MonoBehaviour
         {
             falas.AddRange(DicasMestre.Falas(diasConversados));
         }
+        else if (diasConversados == 0 && primeiraHoje && Dados.Apresentacao != null)
+        {
+            falas.AddRange(Dados.Apresentacao);
+        }
         else if (Dados.Papel == PapelNpc.Lojista && estadoAntesDeConversar != Estado.Trabalhando)
         {
-            falas.Add("A barraca abre às 7 e fecha às 19. Passe lá na praça nesse horário!");
+            falas.Add("A loja abre às 7 e fecha às 19. Fica ao norte da praça, passe lá nesse horário!");
         }
         else
         {

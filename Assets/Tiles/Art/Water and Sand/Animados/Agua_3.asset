@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: Agua_3
   m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
   m_AnimatedSprites:
-  - {fileID: -3084822969857752293, guid: 7d080443df955424a85fa63e0eb415fa, type: 3}
-  - {fileID: -304509031, guid: 7d080443df955424a85fa63e0eb415fa, type: 3}
-  - {fileID: 337039414, guid: 7d080443df955424a85fa63e0eb415fa, type: 3}
-  - {fileID: 1488711147, guid: 7d080443df955424a85fa63e0eb415fa, type: 3}
-  m_MinSpeed: 2.5
-  m_MaxSpeed: 2.5
+  - {fileID: -7296486603457766049, guid: 7de79892bff719b478754a83e0753506, type: 3}
+  - {fileID: 6758947793248107228, guid: 7de79892bff719b478754a83e0753506, type: 3}
+  - {fileID: -4824903957558403485, guid: 7de79892bff719b478754a83e0753506, type: 3}
+  - {fileID: -868366261031692117, guid: 7de79892bff719b478754a83e0753506, type: 3}
+  - {fileID: -3214559148503736381, guid: 7de79892bff719b478754a83e0753506, type: 3}
+  - {fileID: -6412671978190876879, guid: 7de79892bff719b478754a83e0753506, type: 3}
+  - {fileID: -3955969979753075260, guid: 7de79892bff719b478754a83e0753506, type: 3}
+  - {fileID: 8923721428378002775, guid: 7de79892bff719b478754a83e0753506, type: 3}
+  m_MinSpeed: 4
+  m_MaxSpeed: 4
   m_AnimationStartTime: 0
   m_AnimationStartFrame: 0
   m_TileColliderType: 1

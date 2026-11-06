@@ -283,6 +283,124 @@ public static class ArteInimigos
     }
 
     // ------------------------------------------------------------------
+    // Lebre-do-Capim (24x24, olhando para a direita, pés em y = 3)
+    // ------------------------------------------------------------------
+
+    private enum PoseLebre { Pular, Comer, Bote }
+
+    private static Tela Lebre(PoseLebre pose, int fase)
+    {
+        var t = new Tela(24, 24);
+        Color32 claro = C(186, 148, 104), medio = C(146, 110, 74), escuro = C(100, 72, 50);
+        Color32 barriga = C(236, 222, 196), orelha = C(226, 152, 150), contorno = C(58, 38, 28);
+
+        // Pulo: agachada, impulso, no ar, pousando.
+        int sobe = pose == PoseLebre.Pular ? new[] { 0, 2, 4, 1 }[fase % 4] : pose == PoseLebre.Bote ? 2 + fase : 0;
+        int estica = pose == PoseLebre.Pular ? new[] { 0, 1, 2, 0 }[fase % 4] : pose == PoseLebre.Bote ? 3 : 0;
+        int abaixa = pose == PoseLebre.Comer ? 2 + fase % 2 : 0;
+        int y = 3 + sobe;
+
+        // Patas de longe.
+        t.Ret(6 - estica / 2, y, 9 - estica / 2, y + 1, escuro);
+        t.Ret(14 + estica, y, 15 + estica, y + 2, escuro);
+
+        // Corpo, coxa e rabo branco.
+        t.Volume(10.5f, y + 5.5f, 6.5f + estica * 0.5f, 4.2f, claro, medio, escuro);
+        t.Volume(6.5f, y + 4.5f, 3.6f, 3.6f, claro, medio, escuro);
+        t.Volume(3.5f, y + 7f, 1.8f, 1.8f, C(255, 250, 240), barriga, C(200, 186, 164));
+        t.Ret(9, y + 2, 13 + estica / 2, y + 2, barriga);
+
+        // Patas de perto (a de trás é comprida, de lebre).
+        t.Ret(5 - estica, y, 10 - estica, y + 1, medio);
+        t.Ret(16 + estica, y, 17 + estica, y + 3, medio);
+
+        // Cabeça, focinho e olho.
+        int cx = 17 + estica, cy = y + 8 - abaixa;
+        t.Volume(cx, cy, 3.4f, 3f, claro, medio, escuro);
+        t.P(cx + 3, cy - 1, C(214, 120, 120));
+        t.P(cx + 2, cy - 2, barriga); t.P(cx + 3, cy - 2, barriga);
+        t.P(cx + 1, cy + 1, C(24, 14, 12));
+
+        // Orelhas compridas: em pé parada, deitadas para trás no ar e no bote.
+        int deita = pose == PoseLebre.Comer ? 0 : 1 + sobe / 2;
+        for (int i = 0; i < 7; i++)
+        {
+            int oy = cy + 2 + i - (i * deita) / 5;
+            int ox = cx - 1 - (i * (1 + deita)) / 3;
+            t.P(ox - 2, oy, escuro); t.P(ox - 1, oy, medio);
+            t.P(ox, oy, claro); t.P(ox + 1, oy, i > 0 && i < 6 ? orelha : claro);
+        }
+
+        t.Contorno(contorno);
+        t.Sombra(11f, 3.5f, 8f - sobe, 1.6f);
+        return t;
+    }
+
+    // ------------------------------------------------------------------
+    // Cervo-Sika (36x36, olhando para a direita, pés em y = 4)
+    // ------------------------------------------------------------------
+
+    private enum PoseCervo { Andar, Pastar, Bote }
+
+    private static Tela Cervo(PoseCervo pose, int fase)
+    {
+        var t = new Tela(36, 36);
+        Color32 claro = C(186, 122, 70), medio = C(150, 92, 50), escuro = C(100, 60, 34);
+        Color32 creme = C(240, 226, 196), casco = C(44, 30, 24), chifre = C(214, 192, 150), chifreEscuro = C(150, 126, 92);
+
+        int a = pose == PoseCervo.Andar ? new[] { 0, 2, 0, -2 }[fase % 4] : pose == PoseCervo.Bote ? 2 : 0;
+        int bob = pose == PoseCervo.Andar ? fase % 2 : 0;
+
+        void Perna(int x, int dx, Color32 cor)
+        {
+            t.Linha(x, 12 + bob, x + dx, 4, cor);
+            t.Linha(x + 1, 12 + bob, x + 1 + dx, 4, cor);
+            t.Ret(x + dx, 4, x + dx + 1, 4, casco);
+        }
+
+        // Pernas de longe, corpo com pintas e rabo branco.
+        Perna(9, -a, escuro);
+        Perna(21, a, escuro);
+        t.Volume(15f, 15.5f + bob, 10f, 4.8f, claro, medio, escuro);
+        t.Volume(23f, 16f + bob, 4f, 4.4f, claro, medio, escuro);
+        t.Ret(9, 11 + bob, 20, 11 + bob, creme);
+        foreach (Vector2Int p in new[] { new Vector2Int(9, 17), new Vector2Int(13, 18), new Vector2Int(17, 17), new Vector2Int(11, 15), new Vector2Int(15, 15), new Vector2Int(20, 16) })
+        {
+            t.P(p.x, p.y + bob, creme);
+        }
+        t.Ret(4, 16 + bob, 5, 18 + bob, creme);
+
+        Perna(11, a, medio);
+        Perna(23, -a, medio);
+
+        // Pescoço e cabeça: erguidos, baixos no pasto, para a frente no bote.
+        int hx = pose == PoseCervo.Pastar ? 28 : pose == PoseCervo.Bote ? 30 : 28;
+        int hy = pose == PoseCervo.Pastar ? 8 + fase % 2 : pose == PoseCervo.Bote ? 17 + fase : 25 + bob;
+        for (int i = -1; i <= 1; i++)
+        {
+            t.Linha(24 + i, 17 + bob, hx - 1 + i, hy, i < 0 ? claro : i > 0 ? escuro : medio);
+        }
+        t.Volume(hx, hy, 3.4f, 2.6f, claro, medio, escuro);
+        t.Ret(hx + 2, hy - 2, hx + 4, hy - 1, medio);
+        t.P(hx + 4, hy - 1, casco);
+        t.P(hx + 3, hy - 2, creme); t.P(hx + 4, hy - 2, creme);
+        t.P(hx + 1, hy, C(24, 14, 12));
+        t.Ret(hx - 3, hy + 1, hx - 2, hy + 2, escuro);
+
+        t.Contorno(C(52, 30, 20));
+
+        // Galhada por cima do contorno (fina, com contorno viraria um bloco).
+        int inclina = pose == PoseCervo.Bote ? 3 : 0;
+        t.Linha(hx, hy + 2, hx - 2 + inclina, hy + 8, chifre);
+        t.Linha(hx - 1 + inclina / 2, hy + 5, hx + 2 + inclina, hy + 7, chifre);
+        t.Linha(hx - 2 + inclina, hy + 8, hx - 4 + inclina, hy + 9, chifre);
+        t.Linha(hx - 1, hy + 2, hx - 4 + inclina, hy + 7, chifreEscuro);
+
+        t.Sombra(17f, 4.5f, 12f, 2.2f);
+        return t;
+    }
+
+    // ------------------------------------------------------------------
     // Pangolim Couraça-de-Bronze (48x48, olhando para a direita, pés em y = 5)
     // ------------------------------------------------------------------
 
@@ -535,6 +653,37 @@ public static class ArteInimigos
         if (material != null) srS.sharedMaterial = material;
         SalvarPrefab(morcego);
 
+        // Lebre (bicho comum do caminho para a escola).
+        float plY = 3.5f / 24f;
+        var lebre = Montar("Lebre", camada, material, ordem, 0.28f, 0.28f, 0.5f, 60, out SpriteRenderer srL, Vector3.zero);
+        CaixaDeAcerto(srL, new Vector2(1.3f, 1f), new Vector2(0f, 0.55f));
+        var cl = lebre.AddComponent<BichoNeutro>();
+        cl.visual = srL;
+        cl.andaAosPulos = true;
+        cl.andando = Quadros("Lebre", "pular", 4, f => Lebre(PoseLebre.Pular, f), 0.5f, plY);
+        cl.pastando = Quadros("Lebre", "comer", 2, f => Lebre(PoseLebre.Comer, f), 0.5f, plY);
+        cl.bote = Quadros("Lebre", "bote", 2, f => Lebre(PoseLebre.Bote, f), 0.5f, plY);
+        cl.dano = 3; cl.raioDeteccao = 4f;
+        cl.nucleo = nucleo; cl.chanceNucleo = 0.06f; cl.cristal = cristal; cl.chanceCristal = 0.002f;
+        srL.sprite = cl.pastando[0];
+        SalvarPrefab(lebre);
+
+        // Cervo (bicho comum, maior e mais resistente que a lebre).
+        float pcY = 4.5f / 36f;
+        var cervo = Montar("Cervo", camada, material, ordem, 0.45f, 0.45f, 2f, 120, out SpriteRenderer srC, Vector3.zero);
+        CaixaDeAcerto(srC, new Vector2(2f, 1.8f), new Vector2(0.1f, 1.1f));
+        var cc = cervo.AddComponent<BichoNeutro>();
+        cc.visual = srC;
+        cc.velocidadePasseio = 1.2f; cc.velocidadePerseguicao = 2.6f; cc.velocidadeFuga = 4.6f; cc.velocidadeBote = 7f;
+        cc.distanciaBote = 1.6f; cc.vidaParaFugir = 0.35f;
+        cc.andando = Quadros("Cervo", "andar", 4, f => Cervo(PoseCervo.Andar, f), 0.5f, pcY);
+        cc.pastando = Quadros("Cervo", "pastar", 2, f => Cervo(PoseCervo.Pastar, f), 0.5f, pcY);
+        cc.bote = Quadros("Cervo", "bote", 2, f => Cervo(PoseCervo.Bote, f), 0.5f, pcY);
+        cc.dano = 5; cc.raioDeteccao = 4.5f;
+        cc.nucleo = nucleo; cc.chanceNucleo = 0.08f; cc.cristal = cristal; cc.chanceCristal = 0.002f;
+        srC.sprite = cc.pastando[0];
+        SalvarPrefab(cervo);
+
         // Pangolim (guardião do andar 10).
         float ppY = 5.5f / 48f;
         var pangolim = Montar("Pangolim", camada, material, ordem, 1.1f, 1.0f, 20f, 600, out SpriteRenderer srP, Vector3.zero);
@@ -553,7 +702,7 @@ public static class ArteInimigos
 
         AssetDatabase.SaveAssets();
         ConstruirRegistroItens.Construir();
-        Debug.Log("[Inimigos] Javali, Morcego e Pangolim criados em " + PastaPrefabs + ".");
+        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo e Pangolim criados em " + PastaPrefabs + ".");
     }
 
     // Objeto base de um inimigo: Rigidbody (sem gravidade, sem girar),

@@ -41,10 +41,10 @@ public static class ArteNaturezaChinesa
 
     // Paleta.
     private static readonly Color32 Contorno = C(30, 24, 22);
-    private static readonly Color32[] Folha = { C(26, 58, 44), C(40, 86, 58), C(62, 118, 72), C(98, 154, 88), C(146, 192, 116) };
+    internal static readonly Color32[] Folha = { C(26, 58, 44), C(40, 86, 58), C(62, 118, 72), C(98, 154, 88), C(146, 192, 116) };
     private static readonly Color32[] FolhaBambu = { C(46, 92, 48), C(76, 134, 62), C(118, 172, 78), C(170, 208, 110) };
     private static readonly Color32[] Tronco = { C(48, 32, 26), C(78, 52, 38), C(110, 76, 54), C(140, 102, 74) };
-    private static readonly Color32[] Flor = { C(132, 48, 84), C(184, 78, 112), C(226, 124, 154), C(246, 174, 194), C(255, 226, 234) };
+    internal static readonly Color32[] Flor = { C(132, 48, 84), C(184, 78, 112), C(226, 124, 154), C(246, 174, 194), C(255, 226, 234) };
     private static readonly Color32[] Pedra = { C(70, 72, 80), C(104, 108, 116), C(140, 144, 150), C(178, 182, 186) };
     private static readonly Color32[] Telha = { C(34, 38, 46), C(58, 66, 78), C(82, 92, 106), C(116, 128, 142) };
     private static readonly Color32[] Madeira = { C(58, 36, 22), C(96, 60, 34), C(136, 88, 50), C(176, 122, 74) };
@@ -57,6 +57,20 @@ public static class ArteNaturezaChinesa
     private static readonly Color32[] PedraV = { C(58, 60, 68), C(90, 94, 102), C(126, 130, 136), C(162, 166, 170), C(198, 200, 202) };
     private static readonly Color32[] CeramicaV = { C(62, 34, 24), C(100, 58, 36), C(140, 86, 52), C(178, 120, 76), C(210, 156, 106) };
     private static readonly Color32[] VermelhoV = { C(104, 20, 18), C(150, 32, 28), C(196, 48, 38), C(232, 92, 66), C(255, 150, 110) };
+
+    // Vento do quadro que está sendo desenhado (ArteBalancoArvores). Fora da
+    // animação fica desligado e os desenhos saem parados. Cada parte (camada,
+    // bolha, colmo, lâmina) mexe com a sua própria fase; "altura" vai de 0 na
+    // base a 1 no topo, e a sequência de sorteios não muda entre os quadros.
+    internal static bool ComVento;
+    internal static float FaseVento;
+
+    internal static float VentoExato(float altura, int parte, float forca)
+    {
+        return ComVento ? Mathf.Sin(FaseVento + parte * 0.85f) * forca * (0.3f + altura * 0.7f) : 0f;
+    }
+
+    internal static int Vento(float altura, int parte, float forca) => Mathf.RoundToInt(VentoExato(altura, parte, forca));
 
     [MenuItem("Ferramentas/Casas Chinesas/Desenhar Natureza e Objetos")]
     public static void CriarTudo()
@@ -105,7 +119,7 @@ public static class ArteNaturezaChinesa
     // Cada camada é feita de várias "bolhas" de folhagem iluminadas pela
     // esquerda/cima (como as árvores do pacote), com o topo da camada mais claro
     // (visto de cima, em 3/4) e uma faixa de sombra embaixo.
-    private static Tela DesenharPinheiro(int l, int a, int camadas)
+    internal static Tela DesenharPinheiro(int l, int a, int camadas)
     {
         var t = new Tela(l, a);
         var rnd = new System.Random(l * 7 + a);
@@ -120,7 +134,7 @@ public static class ArteNaturezaChinesa
             float k = i / (float)(camadas - 1);
             int cy = (int)Mathf.Lerp(a * 0.42f, a - 10, k);
             int lado = i % 2 == 0 ? -1 : 1;
-            int cx = meio + (i == camadas - 1 ? 0 : lado * (int)(l * 0.12f));
+            int cx = meio + (i == camadas - 1 ? 0 : lado * (int)(l * 0.12f)) + Vento(k, i, 2f);
             int rx = (int)Mathf.Lerp(l * 0.36f, l * 0.25f, k);
             int ry = Mathf.Max(5, (int)(a * 0.08f));
 
@@ -145,14 +159,14 @@ public static class ArteNaturezaChinesa
         for (int i = 0; i < n; i++)
         {
             float u = n == 1 ? 0 : i / (float)(n - 1);
-            int bx = cx + Mathf.RoundToInt(Mathf.Lerp(-rx + ry, rx - ry, u));
+            int bx = cx + Mathf.RoundToInt(Mathf.Lerp(-rx + ry, rx - ry, u)) + Vento(0.5f, i + 3, 1.2f);
             Bolha(t, bx, cy + ry / 2 + rnd.Next(0, 2), ry + 1, Mathf.Max(3, ry - 1), cor, rnd, -1);
         }
         // Fileira da frente (mais baixa, mais larga, com luz).
         for (int i = 0; i < n; i++)
         {
             float u = n == 1 ? 0 : (i + 0.5f) / n;
-            int bx = cx + Mathf.RoundToInt(Mathf.Lerp(-rx + ry / 2, rx - ry / 2, u));
+            int bx = cx + Mathf.RoundToInt(Mathf.Lerp(-rx + ry / 2, rx - ry / 2, u)) + Vento(0.7f, i + 6, 1.4f);
             Bolha(t, bx, cy - rnd.Next(0, 2), ry + 2, ry, cor, rnd, 0);
         }
     }
@@ -197,7 +211,7 @@ public static class ArteNaturezaChinesa
 
     // Bambu: colmos cilíndricos com nós, uma fileira de trás mais escura (dá
     // profundidade), touceira na base com sombra e folhas finas em leque.
-    private static Tela DesenharBambu(int l, int a, int colmos)
+    internal static Tela DesenharBambu(int l, int a, int colmos)
     {
         var t = new Tela(l, a);
         var rnd = new System.Random(l * 31 + a);
@@ -209,7 +223,7 @@ public static class ArteNaturezaChinesa
         {
             int x = 3 + i * (l - 8) / Mathf.Max(1, colmos - 1) + (l - 8) / Mathf.Max(1, colmos - 1) / 2;
             int altura = a - rnd.Next(a / 6, a / 3);
-            Colmo(t, x, 3, altura, escuro, 2);
+            Colmo(t, x, 3, altura, escuro, 2, i + 5);
         }
 
         var alturas = new int[colmos];
@@ -217,7 +231,7 @@ public static class ArteNaturezaChinesa
         {
             int x = 3 + i * (l - 8) / Mathf.Max(1, colmos - 1);
             alturas[i] = a - rnd.Next(0, a / 4) - 4;
-            Colmo(t, x, 1, alturas[i], FolhaBambu, 3);
+            Colmo(t, x, 1, alturas[i], FolhaBambu, 3, i);
         }
 
         // Touceira: brotos e folhas secas na base.
@@ -245,11 +259,11 @@ public static class ArteNaturezaChinesa
                     Color32 sombra = lado < 0 ? FolhaBambu[1] : FolhaBambu[0];
                     for (int folha = 0; folha < 3; folha++)
                     {
-                        float angulo = (20f + folha * 22f + (y % 5) * 2f) * Mathf.Deg2Rad;
+                        float angulo = (20f + folha * 22f + (y % 5) * 2f + VentoExato(1f, y + folha, 14f)) * Mathf.Deg2Rad;
                         int comprimento = 8 - folha;
                         for (int s = 1; s <= comprimento; s++)
                         {
-                            int fx = x + 1 + Mathf.RoundToInt(lado * Mathf.Cos(angulo) * s);
+                            int fx = x + 1 + CurvaColmo(y, altura, i) + Mathf.RoundToInt(lado * Mathf.Cos(angulo) * s);
                             int fy = y - Mathf.RoundToInt(Mathf.Sin(angulo) * s);
                             bool meioDaFolha = s > 1 && s < comprimento - 1;
                             t.P(fx, fy, meioDaFolha ? luz : sombra);
@@ -262,18 +276,26 @@ public static class ArteNaturezaChinesa
         return t;
     }
 
+    // O colmo só enverga no alto: a base fica presa na touceira.
+    private static int CurvaColmo(int y, int altura, int parte)
+    {
+        float k = y / (float)Mathf.Max(1, altura);
+        return Mathf.RoundToInt(VentoExato(1f, parte, 3f) * k * k);
+    }
+
     // Colmo cilíndrico: luz na esquerda, sombra na direita, nós marcados.
-    private static void Colmo(Tela t, int x, int y0, int altura, Color32[] cor, int largura)
+    private static void Colmo(Tela t, int x, int y0, int altura, Color32[] cor, int largura, int parte)
     {
         for (int y = y0; y < altura; y++)
         {
             bool no = (y - y0) % 12 == 11;
+            int curva = CurvaColmo(y, altura, parte);
             for (int i = 0; i < largura; i++)
             {
                 int tom = largura == 2 ? (i == 0 ? 2 : 1) : (i == 0 ? 3 : i == 1 ? 2 : 1);
-                t.P(x + i, y, no ? cor[0] : cor[tom]);
+                t.P(x + i + curva, y, no ? cor[0] : cor[tom]);
             }
-            if (no) t.P(x - 1, y, cor[0]);
+            if (no) t.P(x - 1 + curva, y, cor[0]);
         }
     }
 
@@ -283,21 +305,21 @@ public static class ArteNaturezaChinesa
 
     // Arbusto: bolhas de folhagem (trás mais escuro, frente iluminada) e,
     // na azaleia, flores com luz e sombra.
-    private static Tela DesenharArbusto(bool florido)
+    internal static Tela DesenharArbusto(bool florido)
     {
         var t = new Tela(32, 22);
         var rnd = new System.Random(florido ? 5 : 3);
         SombraChao(t, 16, 2, 14, 2);
-        Bolha(t, 10, 12, 7, 6, Folha, rnd, -1);
-        Bolha(t, 21, 13, 7, 6, Folha, rnd, -1);
-        Bolha(t, 7, 7, 6, 5, Folha, rnd, 0);
-        Bolha(t, 16, 9, 8, 6, Folha, rnd, 0);
-        Bolha(t, 25, 7, 6, 5, Folha, rnd, 0);
+        Bolha(t, 10 + Vento(0.7f, 0, 1.3f), 12, 7, 6, Folha, rnd, -1);
+        Bolha(t, 21 + Vento(0.7f, 2, 1.3f), 13, 7, 6, Folha, rnd, -1);
+        Bolha(t, 7 + Vento(0.4f, 4, 1.3f), 7, 6, 5, Folha, rnd, 0);
+        Bolha(t, 16 + Vento(0.6f, 6, 1.3f), 9, 8, 6, Folha, rnd, 0);
+        Bolha(t, 25 + Vento(0.4f, 1, 1.3f), 7, 6, 5, Folha, rnd, 0);
         if (florido)
         {
             for (int n = 0; n < 14; n++)
             {
-                int x = 4 + rnd.Next(24), y = 5 + rnd.Next(12);
+                int x = 4 + rnd.Next(24) + Vento(0.6f, n, 1.3f), y = 5 + rnd.Next(12);
                 if (t.Pegar(x, y).a < 128) continue;
                 t.P(x, y, Flor[3]);
                 t.P(x + 1, y, Flor[2]);
@@ -312,7 +334,7 @@ public static class ArteNaturezaChinesa
 
     // Moita de mato alto: lâminas de trás escuras, da frente claras com ponta
     // iluminada, abrindo em leque a partir da base, e sombra no chão.
-    private static Tela DesenharMato(bool florido)
+    internal static Tela DesenharMato(bool florido)
     {
         var t = new Tela(22, 20);
         var rnd = new System.Random(florido ? 41 : 17);
@@ -320,19 +342,19 @@ public static class ArteNaturezaChinesa
         for (int i = 0; i < 9; i++)                                       // fundo
         {
             int x0 = 4 + i * 14 / 8;
-            Lamina(t, x0, 11 + rnd.Next(6), (x0 - 11) * 0.5f + rnd.Next(-1, 2), Folha[1], Folha[0]);
+            Lamina(t, x0, 11 + rnd.Next(6), (x0 - 11) * 0.5f + rnd.Next(-1, 2) + VentoExato(1f, i, 3f), Folha[1], Folha[0]);
         }
         for (int i = 0; i < 7; i++)                                       // frente
         {
             int x0 = 5 + i * 12 / 6;
-            Lamina(t, x0, 7 + rnd.Next(5), (x0 - 11) * 0.7f + rnd.Next(-1, 2), Folha[3], Folha[2]);
+            Lamina(t, x0, 7 + rnd.Next(5), (x0 - 11) * 0.7f + rnd.Next(-1, 2) + VentoExato(1f, i + 4, 3.5f), Folha[3], Folha[2]);
         }
         for (int x = 4; x < 18; x++) if (t.Pegar(x, 2).a > 128) t.P(x, 2, Folha[0]);   // base sombreada
         if (florido)
         {
             for (int n = 0; n < 5; n++)
             {
-                int x = 5 + rnd.Next(12), y = 9 + rnd.Next(7);
+                int x = 5 + rnd.Next(12) + Vento(1f, n, 2f), y = 9 + rnd.Next(7);
                 if (t.Pegar(x, y).a < 128) continue;
                 Color32 cor = n % 2 == 0 ? C(246, 240, 222) : C(250, 214, 104);
                 t.P(x, y, cor); t.P(x + 1, y, cor); t.P(x, y + 1, cor); t.P(x, y - 1, Folha[0]);
@@ -354,7 +376,7 @@ public static class ArteNaturezaChinesa
             if (k < 0.55f) t.P(x + 1, y, sombra);
         }
     }
-    private static Tela DesenharCapim()
+    internal static Tela DesenharCapim()
     {
         var t = new Tela(16, 12);
         int[] base_ = { 2, 4, 6, 8, 10, 12, 13 };
@@ -364,7 +386,7 @@ public static class ArteNaturezaChinesa
             int inclina = i < 3 ? -1 : i > 4 ? 1 : 0;
             for (int y = 0; y < alt[i]; y++)
             {
-                int x = base_[i] + (inclina * y) / 4;
+                int x = base_[i] + (inclina * y) / 4 + Vento(y / (float)alt[i], i, 2.2f);
                 t.P(x, y, y > alt[i] - 3 ? Folha[4] : y > alt[i] / 2 ? Folha[3] : Folha[2]);
             }
         }
@@ -652,7 +674,7 @@ public static class ArteNaturezaChinesa
     // esquerda (igual às árvores do pacote): 5 tons, com pontilhado na troca de
     // tom, folhinhas de textura e, quando a bolha fica na frente de outra, uma
     // borda escura separando as duas. "desloc" -1 escurece (bolhas de trás).
-    private static void Bolha(Tela t, int cx, int cy, int rx, int ry, Color32[] cor, System.Random rnd, int desloc)
+    internal static void Bolha(Tela t, int cx, int cy, int rx, int ry, Color32[] cor, System.Random rnd, int desloc)
     {
         var luz = new Vector3(-0.55f, 0.6f, 0.58f).normalized;
         for (int x = cx - rx; x <= cx + rx; x++)
@@ -693,7 +715,7 @@ public static class ArteNaturezaChinesa
 
     // Tronco cilíndrico, levemente sinuoso, afinando para cima, com raízes
     // abertas na base, luz na esquerda e marcas de casca.
-    private static void Tronco3D(Tela t, int cx0, int altura, float meiaBase, float meiaTopo, float curva)
+    internal static void Tronco3D(Tela t, int cx0, int altura, float meiaBase, float meiaTopo, float curva)
     {
         for (int y = 0; y < altura; y++)
         {
@@ -712,7 +734,7 @@ public static class ArteNaturezaChinesa
     }
 
     // Galho cilíndrico: faixa com lado esquerdo claro e direito escuro.
-    private static void Galho(Tela t, int x0, int y0, int x1, int y1, int espessura)
+    internal static void Galho(Tela t, int x0, int y0, int x1, int y1, int espessura)
     {
         int passos = Mathf.Max(Mathf.Abs(x1 - x0), Mathf.Abs(y1 - y0));
         for (int i = 0; i <= passos; i++)
@@ -731,7 +753,7 @@ public static class ArteNaturezaChinesa
     }
 
     // Sombra oval de contato no chão (semitransparente).
-    private static void SombraChao(Tela t, int cx, int cy, int rx, int ry)
+    internal static void SombraChao(Tela t, int cx, int cy, int rx, int ry)
     {
         for (int x = cx - rx; x <= cx + rx; x++)
             for (int y = cy - ry; y <= cy + ry; y++)
@@ -758,7 +780,7 @@ public static class ArteNaturezaChinesa
 
     // Contorno de 1 px na cor escura do próprio objeto (como no pacote: folha
     // tem contorno verde-escuro, tronco marrom-escuro), e não preto chapado.
-    private static void ContornarCor(Tela t)
+    internal static void ContornarCor(Tela t)
     {
         var copia = (Color32[])t.Px.Clone();
         for (int x = 0; x < t.L; x++)
@@ -789,7 +811,7 @@ public static class ArteNaturezaChinesa
     // Arquivos e prefabs
     // ------------------------------------------------------------------
 
-    private static string Salvar(string nome, Tela t)
+    internal static string Salvar(string nome, Tela t)
     {
         string png = $"{PastaArte}/{nome}.png";
         var tex = new Texture2D(t.L, t.A, TextureFormat.RGBA32, false);
@@ -893,9 +915,9 @@ public static class ArteNaturezaChinesa
         PrefabUtility.UnloadPrefabContents(conteudo);
     }
 
-    private static Color32 C(byte r, byte g, byte b) => new Color32(r, g, b, 255);
+    internal static Color32 C(byte r, byte g, byte b) => new Color32(r, g, b, 255);
 
-    private class Tela
+    internal class Tela
     {
         public readonly int L, A;
         public readonly Color32[] Px;

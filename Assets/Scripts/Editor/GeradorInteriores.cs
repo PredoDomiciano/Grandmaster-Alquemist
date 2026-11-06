@@ -57,9 +57,9 @@ public static class GeradorInteriores
     private static void MobiliarCasaDaJogadora(Interior i)
     {
         ArteInteriorChines.CriarTudo();
+        ArteCasaJogadora.CriarTudo();
         string arte = ArteInterior.Pasta + "/";
         string cn = ArteInteriorChines.Pasta + "/";
-        string natureza = ArteNaturezaChinesa.PastaArte + "/";
 
         // Sombras suaves sob os móveis (ordem 2: acima do piso e do tapete).
         void Sombra(float x, float y, float largura)
@@ -71,48 +71,50 @@ public static class GeradorInteriores
             }
         }
 
-        Sombra(1.6f, 5.9f, 2.7f);   // cama
-        Sombra(3.5f, 8.05f, 1f);    // lanterna
-        Sombra(5.4f, 8.05f, 2.2f);  // armário
+        Sombra(2.1f, 5.9f, 3.4f);   // cama
+        Sombra(2.1f, 3.6f, 2.6f);   // baú
+        Sombra(4.6f, 8.05f, 1.4f);  // criado-mudo
+        Sombra(6.3f, 8.05f, 2.2f);  // armário
         Sombra(12.1f, 8.05f, 2.4f); // altar
         Sombra(7f, 3.4f, 2.8f);     // mesa
         Sombra(12.8f, 0.3f, 2.4f);  // fogão
         Sombra(12.6f, 4.4f, 3f);    // biombo
 
-        // Cama com dossel, no estilo Stardew: a jogadora entra nela. A estrutura
-        // fica atrás (ordem 3) e o cobertor com as colunas da frente por cima
-        // (ordem 6), cobrindo-a da cintura para baixo.
-        GameObject cama = i.Sprite(cn + "Cama_Dossel.png", new Vector2(2.1f, 4.9f), 3, false);
+        // Cama de madeira, no estilo Stardew: a jogadora entra nela. A estrutura
+        // fica atrás (ordem 3) e a colcha com o pé da cama por cima (ordem 6),
+        // cobrindo-a da cintura para baixo.
+        GameObject cama = i.Sprite(cn + "Cama_Madeira.png", new Vector2(2.1f, 5.9f), 3, false);
         if (cama != null)
         {
             cama.name = "Cama";
-            i.SpriteFilho(cama, cn + "Cama_Dossel_Frente.png", 6);
+            i.SpriteFilho(cama, cn + "Cama_Madeira_Frente.png", 6);
             var colchao = cama.AddComponent<BoxCollider2D>();
             colchao.isTrigger = true;
-            colchao.size = new Vector2(2.4f, 1.6f);
-            colchao.offset = new Vector2(0f, 1.5f);  // pivô na base: o colchão fica na parte de baixo do desenho
+            colchao.size = new Vector2(2.2f, 2.2f);
+            colchao.offset = new Vector2(0f, 1.9f);  // pivô na base: o colchão fica na parte de baixo do desenho
             cama.AddComponent<CamaInterativa>();
         }
+        i.Sprite(cn + "Bau_Madeira.png", new Vector2(2.1f, 3.6f), 5, true);
 
-        // Parede do fundo: lanterna de papel, armário de laca, pergaminhos,
+        // Parede do fundo: criado-mudo com vela, armário de laca, pergaminhos,
         // janela de treliça e o altar com incenso.
-        GameObject lanterna = i.Sprite(cn + "Lanterna_Papel.png", new Vector2(4.25f, 8.05f), 5, true);
-        if (lanterna != null)
+        GameObject criado = i.Sprite(cn + "Criado_Mudo.png", new Vector2(4.6f, 8.05f), 5, true);
+        if (criado != null)
         {
-            i.Luz(lanterna.transform, new Vector3(0f, 1.7f, 0f), new Color(1f, 0.82f, 0.55f), 5f, 1f, 0.06f);
+            i.Luz(criado.transform, new Vector3(0.1f, 1.8f, 0f), new Color(1f, 0.82f, 0.55f), 5f, 1f, 0.08f);
         }
 
-        i.Sprite(cn + "Armario_Laca.png", new Vector2(5.8f, 8.05f), 5, true);
-        i.Sprite(cn + "Pergaminho_Paisagem.png", new Vector2(6.95f, 9.65f), -1, false);
+        i.Sprite(cn + "Armario_Laca.png", new Vector2(6.3f, 8.05f), 5, true);
+        i.Sprite(cn + "Pergaminho_Paisagem.png", new Vector2(7.7f, 9.65f), -1, false);
 
-        GameObject janela = i.Sprite(cn + "Janela_Trelica.png", new Vector2(8.6f, 9.7f), -1, false);
+        GameObject janela = i.Sprite(cn + "Janela_Trelica.png", new Vector2(9.1f, 9.7f), -1, false);
         if (janela != null)
         {
             // Claridade suave atravessando o papel da janela.
             i.Luz(janela.transform, new Vector3(0f, -1.2f, 0f), new Color(1f, 0.95f, 0.85f), 3.5f, 0.45f, 0f);
         }
 
-        i.Sprite(cn + "Pergaminho_Caligrafia.png", new Vector2(10.2f, 9.65f), -1, false);
+        i.Sprite(cn + "Pergaminho_Caligrafia.png", new Vector2(10.5f, 9.65f), -1, false);
 
         GameObject altar = i.Sprite(cn + "Altar.png", new Vector2(12.1f, 8.05f), 5, true);
         if (altar != null)
@@ -128,21 +130,22 @@ public static class GeradorInteriores
         i.Sprite(cn + "Almofada.png", new Vector2(7f, 2.2f), 4, false);
 
         // Lado direito: a cozinha com o fogão de barro encostado na parede
-        // (antes ficava colado na parede da frente, cortado) e um jarro ao
-        // lado; o biombo pintado fica no canto da frente, perto da porta.
+        // (antes ficava colado na parede da frente, cortado);
+        // o biombo pintado fica no canto da frente, perto da porta.
         GameObject fogao = i.Sprite(cn + "Fogao_Barro.png", new Vector2(12.4f, 4.4f), 5, true);
         if (fogao != null)
         {
             i.Luz(fogao.transform, new Vector3(-0.3f, 0.5f, 0f), new Color(1f, 0.55f, 0.25f), 4f, 0.9f, 0.25f);
         }
-        i.Sprite(natureza + "Jarro.png", new Vector2(10.6f, 4.4f), 5, true);
         i.Sprite(cn + "Biombo.png", new Vector2(12.4f, 0.4f), 5, true);
 
-        // Canto esquerdo de baixo: jarros de conserva e saco de arroz.
-        i.Sprite(natureza + "Jarro.png", new Vector2(0.8f, 0.3f), 5, true);
-        i.Sprite(natureza + "Jarro.png", new Vector2(1.9f, 0.3f), 5, true);
-        i.Sprite(natureza + "Jarro.png", new Vector2(0.8f, 1.6f), 5, true);
-        i.Sprite(Props + "Chines_Saco_Arroz.png", new Vector2(3f, 0.4f), 5, true);
+        // Canto esquerdo de baixo: lanterna de papel e saco de arroz.
+        GameObject lanterna = i.Sprite(cn + "Lanterna_Papel.png", new Vector2(0.9f, 0.5f), 5, true);
+        if (lanterna != null)
+        {
+            i.Luz(lanterna.transform, new Vector3(0f, 1.7f, 0f), new Color(1f, 0.82f, 0.55f), 5f, 1f, 0.06f);
+        }
+        i.Sprite(Props + "Chines_Saco_Arroz.png", new Vector2(2.3f, 0.4f), 5, true);
     }
 
     // Copia um desenho da pasta New Tiles (Área de Trabalho) para a pasta
@@ -316,7 +319,7 @@ public static class GeradorInteriores
         Tilemap bordas = CriarTilemap(raiz.transform, "Bordas", 7, new Color(0.22f, 0.15f, 0.11f), true);
 
         int portaX0 = l / 2 - 1; // abertura da porta: 2 células no meio da parede de baixo
-        for (int x = -12; x < l + 12; x++)
+        for (int x = -18; x < l + 18; x++)
         {
             for (int y = -10; y < a + 14; y++)
             {
@@ -403,7 +406,7 @@ public static class GeradorInteriores
     // Auxiliares
     // ------------------------------------------------------------------
 
-    private static bool AbrirCena(string caminho)
+    internal static bool AbrirCena(string caminho)
     {
         if (EditorApplication.isPlaying)
         {
@@ -422,7 +425,7 @@ public static class GeradorInteriores
         return true;
     }
 
-    private static void SalvarCena()
+    internal static void SalvarCena()
     {
         Scene cena = SceneManager.GetActiveScene();
         EditorSceneManager.MarkSceneDirty(cena);
@@ -430,7 +433,7 @@ public static class GeradorInteriores
     }
 
     // O limite que a câmera usa no mapa de fora (CamLimit), para a porta de saída.
-    private static Collider2D LimiteAtualDaCamera()
+    internal static Collider2D LimiteAtualDaCamera()
     {
         foreach (CinemachineConfiner2D c in UnityEngine.Object.FindObjectsByType<CinemachineConfiner2D>())
         {
@@ -442,7 +445,7 @@ public static class GeradorInteriores
         return null;
     }
 
-    private static Tilemap CriarTilemap(Transform pai, string nome, int ordem, Color cor, bool colisao)
+    internal static Tilemap CriarTilemap(Transform pai, string nome, int ordem, Color cor, bool colisao)
     {
         var go = new GameObject(nome, typeof(Tilemap), typeof(TilemapRenderer));
         go.transform.SetParent(pai, false);
@@ -492,7 +495,7 @@ public static class GeradorInteriores
         return tile;
     }
 
-    private static Transform Ponto(Transform pai, string nome, Vector3 posicao)
+    internal static Transform Ponto(Transform pai, string nome, Vector3 posicao)
     {
         var go = new GameObject(nome);
         go.transform.SetParent(pai, false);
@@ -500,7 +503,7 @@ public static class GeradorInteriores
         return go.transform;
     }
 
-    private static GameObject Porta(Transform pai, string nome, Vector3 posicao, Vector2 tamanho)
+    internal static GameObject Porta(Transform pai, string nome, Vector3 posicao, Vector2 tamanho)
     {
         var go = new GameObject(nome);
         go.transform.SetParent(pai, false);

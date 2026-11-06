@@ -38,6 +38,24 @@ public static class ArteNpc
         Color32 sapato = new Color32(42, 32, 30, 255);
         Color32 roupaClara = Mix(ap.Roupa, new Color32(255, 255, 255, 255), 0.18f), roupaEscura = Escuro(ap.Roupa, 0.72f);
 
+        // Espada nas costas: a bainha cruza o corpo e o punho sai pelo ombro.
+        void Espada()
+        {
+            if (!ap.Espada) return;
+            Color32 bainha = new Color32(58, 40, 30, 255), ouro = new Color32(224, 180, 82, 255), punho = new Color32(150, 40, 34, 255);
+            for (int i = 0; i <= 18; i++)
+            {
+                int x = 3 + i * 13 / 18, y = 6 + i + bob;
+                P(x, y, bainha); P(x + 1, y, Escuro(bainha, 0.7f));
+            }
+            P(3, 6 + bob, ouro); P(4, 6 + bob, ouro);
+            P(15, 25 + bob, ouro); P(16, 25 + bob, ouro); P(17, 24 + bob, ouro);
+            for (int i = 0; i < 4; i++) P(17 + i / 2, 26 + i + bob, punho);
+            P(19, 30 + bob, ouro);
+        }
+
+        if (!costas) Espada();
+
         // Sapatos.
         if (lado)
         {
@@ -175,6 +193,8 @@ public static class ArteNpc
                 for (int x = bx - meia; x <= bx + meia - (lado ? 1 : 0); x++) P(x, y + b, barba);
             }
         }
+
+        if (costas) Espada();
 
         // Contorno e sombra no chão.
         var contorno = new List<int>();

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7033855173401076518}
   - component: {fileID: 2221254382398839101}
   - component: {fileID: 1841822944163277937}
+  - component: {fileID: 1209275615973389283}
   m_Layer: 0
   m_Name: Mato_Florido
   m_TagString: Untagged
@@ -152,3 +153,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dab2f6f388cc896459e326ef7688c0f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatoCortavel
+--- !u!114 &1209275615973389283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5627601382113574074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65f16cecb1a67a946840d61685267361, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BalancoRosa
+  quadros:
+  - {fileID: 21300000, guid: e1470ef8d53cef443bc00a88d992573e, type: 3}
+  - {fileID: 21300000, guid: c329bdd750361e24ba058379d19759a1, type: 3}
+  - {fileID: 21300000, guid: 358ca71ae3667c64b9f2661af1bd89fd, type: 3}
+  - {fileID: 21300000, guid: 1cd03893cef415a429d7b06328fbb9d2, type: 3}
+  - {fileID: 21300000, guid: 5bc2450cd94f31e4481324ae8305aa31, type: 3}
+  - {fileID: 21300000, guid: fc7ad65d02500bd47bc63361ac0ea381, type: 3}
+  - {fileID: 21300000, guid: de6a0452b03727a4491f620901911251, type: 3}
+  - {fileID: 21300000, guid: 208d4b88eaae64b408219dc8d592787c, type: 3}
+  velocidade: 0.55
