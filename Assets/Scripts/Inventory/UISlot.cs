@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using TMPro;
 
 [RequireComponent(typeof(Image))]
-public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerClickHandler
+public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public Image iconImage;
     public TextMeshProUGUI amountText;
@@ -17,6 +18,7 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     private static GameObject draggedIconObject;
     private static UISlot draggedFromSlot; 
     private Canvas mainCanvas;
+    private bool mostrandoDica;
 
     void Awake()
     {
@@ -50,6 +52,16 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     // Clicar num slot da hotbar seleciona ele (igual às teclas 1 a 9).
     public void OnPointerClick(PointerEventData eventData)
     {
+        // Mochila aberta: botão direito ou Shift + clique manda o item para o
+        // outro lado (barra rápida <-> mochila).
+        bool shift = Keyboard.current != null && Keyboard.current.shiftKey.isPressed;
+        bool direito = eventData.button == PointerEventData.InputButton.Right;
+        if (InventoryInputController.Aberta && !eventData.dragging && (direito || shift))
+        {
+            MoverParaOutroLado();
+            return;
+        }
+
         if (eventData.button != PointerEventData.InputButton.Left || eventData.dragging)
         {
             return;
@@ -69,6 +81,25 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         if (indice >= 0 && indice < InventoryManager.HotbarSize)
         {
             uiInventory.playerInventory.SelectSlot(indice);
+        }
+    }
+
+    private void MoverParaOutroLado()
+    {
+        UIInventory uiInventory = GetComponentInParent<UIInventory>();
+        if (uiInventory == null)
+        {
+            uiInventory = FindFirstObjectByType<UIInventory>();
+        }
+        if (uiInventory == null || uiInventory.playerInventory == null)
+        {
+            return;
+        }
+
+        int indice = System.Array.IndexOf(uiInventory.allUISlots, this);
+        if (indice >= 0 && uiInventory.playerInventory.MoverParaOutroLado(indice))
+        {
+            EsconderDica();
         }
     }
 
@@ -101,7 +132,7 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                     // ainda não tem material e dá erro).
                     if (amountText.isActiveAndEnabled && amountText.fontSharedMaterial != null)
                     {
-                        amountText.outlineWidth = 0.3f;
+                        amountText.outlineWidth = 0.35f;
                         amountText.outlineColor = new Color32(30, 16, 10, 255);
                     }
                 }
@@ -119,10 +150,32 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         }
     }
 
+    // Nome do item ao passar o mouse, só com a mochila aberta (DicaItem).
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (InventoryInputController.Aberta && draggedIconObject == null && slotData != null && slotData.item != null)
+        {
+            DicaItem.Mostrar(slotData.item.itemName);
+            mostrandoDica = true;
+        }
+    }
+
+    public void OnPointerExit(PointerEventData eventData) => EsconderDica();
+
+    private void OnDisable() => EsconderDica();
+
+    private void EsconderDica()
+    {
+        if (!mostrandoDica) return;
+        mostrandoDica = false;
+        DicaItem.Esconder();
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (slotData == null || slotData.item == null) return;
 
+        EsconderDica();
         draggedFromSlot = this;
 
         // Cria a cópia visual do ícone para seguir o mouse

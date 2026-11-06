@@ -8,8 +8,13 @@ public class InventoryInputController : MonoBehaviour
 
     private bool isInventoryOpen = false;
 
+    // A dica com o nome do item só aparece com a mochila aberta.
+    public static bool Aberta { get; private set; }
+
     // O HudCultivo põe o quadro do reino em cima deste painel.
     public GameObject Painel => inventoryUI;
+
+    private void OnDestroy() => Aberta = false;
 
     void Update()
     {
@@ -17,6 +22,7 @@ public class InventoryInputController : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
         {
             isInventoryOpen = !isInventoryOpen;
+            Aberta = isInventoryOpen;
 
             // Ativa ou desativa o painel na tela
             if (inventoryUI != null)

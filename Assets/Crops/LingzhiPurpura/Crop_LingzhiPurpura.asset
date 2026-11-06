@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a7fdf571461d62479352981c6fa3684, type: 3}
+  m_Name: Crop_LingzhiPurpura
+  m_EditorClassIdentifier: Assembly-CSharp::CropData
+  cropName: "Lingzhi P\xFArpura"
+  seedItem: {fileID: 11400000, guid: 827f1bd009440224f9b22055fcbcd97f, type: 2}
+  harvestedItem: {fileID: 11400000, guid: 152f402a27f50584ab93f51af39876d2, type: 2}
+  seedSprite: {fileID: 21300000, guid: 026f902d579a11741941b474c90cefa0, type: 3}
+  youngSprite: {fileID: 21300000, guid: 312fe728181ea314c83208c1e23403f0, type: 3}
+  matureSprite: {fileID: 21300000, guid: 7c26dfa082c407d4aa7083465490054c, type: 3}
+  wateredDaysToYoung: 2
+  wateredDaysToMature: 5
+  minimumHarvestAmount: 1
+  maximumHarvestAmount: 2

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a7fdf571461d62479352981c6fa3684, type: 3}
+  m_Name: Crop_ArrozJade
+  m_EditorClassIdentifier: Assembly-CSharp::CropData
+  cropName: Arroz de Jade
+  seedItem: {fileID: 11400000, guid: e1db42a1b59883c47a17b27faac0d57c, type: 2}
+  harvestedItem: {fileID: 11400000, guid: e4ee2a5f31ca4094f8dfb69b91466d79, type: 2}
+  seedSprite: {fileID: 21300000, guid: fb2b17d7209a1294984fdfc783e56436, type: 3}
+  youngSprite: {fileID: 21300000, guid: e2868e200da6acc49bffc8221e04df96, type: 3}
+  matureSprite: {fileID: 21300000, guid: 51c2e6b3012eddb449e500b43302be11, type: 3}
+  wateredDaysToYoung: 1
+  wateredDaysToMature: 2
+  minimumHarvestAmount: 2
+  maximumHarvestAmount: 4

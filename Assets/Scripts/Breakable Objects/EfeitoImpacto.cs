@@ -75,6 +75,17 @@ public static class EfeitoImpacto
         }
     }
 
+    // Brilho: pontinhos dourados que sobem e somem (item parado ou coletado).
+    public static void Brilho(Vector3 origem, int quantidade, Material material)
+    {
+        for (int i = 0; i < quantidade; i++)
+        {
+            Color cor = Random.value < 0.5f ? new Color(1f, 0.95f, 0.7f) : new Color(1f, 0.8f, 0.35f);
+            CriarPedaco(origem + (Vector3)Random.insideUnitCircle * 0.3f, cor, 1, material)
+                .Iniciar(new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(0.5f, 1.1f)), 0f, -9999f, Random.Range(0.3f, 0.5f), false);
+        }
+    }
+
     // Tremor curto: desloca o desenho 1 px para os lados, cada vez menos.
     public static IEnumerator Tremer(Transform alvo, float pixels, float duracao)
     {

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a7fdf571461d62479352981c6fa3684, type: 3}
+  m_Name: Crop_ErvaLua
+  m_EditorClassIdentifier: Assembly-CSharp::CropData
+  cropName: Erva da Lua
+  seedItem: {fileID: 11400000, guid: 992cf866d7cf19448b7c39e59a7438a1, type: 2}
+  harvestedItem: {fileID: 11400000, guid: cf81675faed042c46a5c5dcf8054e74e, type: 2}
+  seedSprite: {fileID: 21300000, guid: 0680771a72f29564089c30f561896029, type: 3}
+  youngSprite: {fileID: 21300000, guid: fe51f546d24c82142bbda254fd151b71, type: 3}
+  matureSprite: {fileID: 21300000, guid: 541483d8c82f10b459150ea51c781bdb, type: 3}
+  wateredDaysToYoung: 2
+  wateredDaysToMature: 4
+  minimumHarvestAmount: 1
+  maximumHarvestAmount: 3

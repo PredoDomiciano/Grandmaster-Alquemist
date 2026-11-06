@@ -62,6 +62,7 @@ o golpe da espada usa `CalculateCombatCenter` (sai do corpo, raio ≥ 0,85).
 `HudsGameplay` (barras de vida/estamina/cultivo, hotbar, mochila 6×4, placa do relógio e
 das Pedras Espirituais) sem alterar o prefab. `Interface/TemaUI.cs` = kit de UI (janelas de
 laca, botões, títulos). Mochila com abas Mochila/Atributos: `Cultivo/AbaAtributos.cs`.
+Com a mochila aberta: nome do item ao passar o mouse (`Inventory/DicaItem.cs`) e botão direito ou Shift + clique manda o item entre barra e mochila (`InventoryManager.MoverParaOutroLado`).
 Gotcha: o `Icon` de cada slot tem um UISlot próprio — sua imagem não pode receber raycast.
 Gotcha TMP: não definir outline em texto dentro de painel desativado (dá erro).
 
@@ -91,6 +92,8 @@ Ferramentas/Masmorra/Criar Drops de Minério (Carvão, Cobre Azul). Bestiário p
 (ainda não feito): Lobo da Névoa (andares 11–19), Escorpião Rei de Jade (andar 20),
 Tigre Branco (andar 30).
 
+**Plantas** — 5 culturas em `Assets/Crops` (Ginseng Espiritual, Arroz de Jade, Lingzhi Púrpura, Lótus Carmesim, Erva da Lua), desenhadas por `Editor/ArteSementes.cs` (menu Ferramentas/Itens/Criar Sementes e Plantas). Plantar acha a cultura pelo `RegistroItens`.
+
 **Vila** — `Vila/`: 8 moradores (`BancoNpcs`: Mestre "???" no lago, Wang Fu lojista, Li Hua,
 Zhang Wei, Chen Bo, Mei Lin, Liu Yang, Zhao Xiu), rotina por hora numa FSM (`NpcVila`),
 caminhos pelas ruas (`CaminhosVila`, Tilemap "Road"), arte gerada (`ArteNpc`), diálogo com E
@@ -114,13 +117,13 @@ são objetos novos (`GeradorEscola.Saida`).
 (`ArteBalancoArvores` redesenha pinheiros, bambu, arbustos, capim e mato em 8 quadros com `ArteNaturezaChinesa.Vento`;
 `ArteFlores` = 5 espécies próprias; `ArteAgua` = quadros novos nos tiles Animados/Agua_N, mantendo o recorte da colisão).
 Tudo tocado pelo `BalancoRosa`, com a onda de vento vindo da posição no mundo. Mato cortável
-(`MatoCortavel`), luzes noturnas (`LuzNoturna`), `AnimacaoSprite`.
+(`MatoCortavel`), luzes noturnas (`LuzNoturna`), `AnimacaoSprite`. Itens: `CollectibleItem` adiciona `AnimacaoDrop` (salto, flutuação, ímã; criar drops com `AnimacaoDrop.Soltar`). Árvores tombam em `TreeObject.Cair` e só depois soltam o material.
 
 ## Pendências conhecidas
 
 - Decidir se o save também acontece ao trocar de cena / fechar o jogo (hoje só ao dormir,
   enquanto a masmorra salva sempre — inconsistente).
-- Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas).
+- Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas). As sementes novas só vêm no kit inicial por enquanto.
 - Treino do Caminho da Espada na escola (hoje só diálogo); barraca antiga da praça ficou só de enfeite.
 - Inimigos dos andares 11+ e chefes 20/30 próprios; alquimia (ervas → elixires).
 - Combate do javali/morcego pouco testado; balanceamento é primeira versão.

@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a7fdf571461d62479352981c6fa3684, type: 3}
   m_Name: Crop_Ginseng
   m_EditorClassIdentifier: Assembly-CSharp::CropData
-  cropName: Nova Planta
+  cropName: Ginseng Espiritual
   seedItem: {fileID: 11400000, guid: a6b12595e3e2e224bbd0feca454c02f3, type: 2}
   harvestedItem: {fileID: 11400000, guid: 5e063fe6cdd4ad1469d3dfa1bb70ca2c, type: 2}
-  seedSprite: {fileID: -7253174434215253356, guid: 238a4e0b37e6e774198611bed437b1e7, type: 3}
-  youngSprite: {fileID: -651786330387247143, guid: 238a4e0b37e6e774198611bed437b1e7, type: 3}
-  matureSprite: {fileID: 6888318573142411696, guid: 238a4e0b37e6e774198611bed437b1e7, type: 3}
+  seedSprite: {fileID: 21300000, guid: ad0e01bada45d184bb1139d28b1fffce, type: 3}
+  youngSprite: {fileID: 21300000, guid: 03e930504c86b224d9cc38cd5dcabaa5, type: 3}
+  matureSprite: {fileID: 21300000, guid: 19357b7df021faf488f1619ae01a40b4, type: 3}
   wateredDaysToYoung: 1
   wateredDaysToMature: 3
   minimumHarvestAmount: 1

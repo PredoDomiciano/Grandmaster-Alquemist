@@ -65,7 +65,6 @@ public class AtalhoTomoApresentacao : MonoBehaviour
         colisor.radius = 0.45f;
 
         go.AddComponent<CollectibleItem>().Configurar(tomo, 1);
-        go.AddComponent<FlutuarItem>();
 
         AvisoTela.Mostrar("Tomo de Cultivo", "Um tomo antigo brilha no chão.", TemaUI.Ouro, 2.4f);
     }

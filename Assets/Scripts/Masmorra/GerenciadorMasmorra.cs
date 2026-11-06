@@ -284,7 +284,7 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
     }
 
-    // Item no chão, flutuando e brilhando, que vai para a mochila ao encostar.
+    // Item que salta do inimigo, fica flutuando e vai para a mochila (AnimacaoDrop).
     public static GameObject ItemNoChao(ItemData item, Vector3 posicao, Color luz, Transform pai, Material material)
     {
         var go = new GameObject(item.itemName + " no Chao");
@@ -301,7 +301,7 @@ public class GerenciadorMasmorra : MonoBehaviour
         colisor.isTrigger = true;
         colisor.radius = 0.45f;
         go.AddComponent<CollectibleItem>().Configurar(item, 1);
-        go.AddComponent<FlutuarItem>();
+        go.GetComponent<AnimacaoDrop>().Lancar(posicao);
         AdicionarLuz(go.transform, luz, 2f, 0.8f);
         return go;
     }

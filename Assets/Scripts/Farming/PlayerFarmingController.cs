@@ -8,10 +8,6 @@ public class PlayerFarmingController : MonoBehaviour
     [SerializeField] private InventoryManager inventory;
     [SerializeField] private PlayerActionArea actionArea;
 
-    [Header("Plantas que este jogador sabe plantar")]
-    [Tooltip("Arraste aqui todos os CropData. A semente selecionada na hotbar decide o que será plantado.")]
-    [SerializeField] private CropData[] plantableCrops;
-
     [Header("Interação (NPC / Loja)")]
     [SerializeField] private LayerMask interactableLayers;
 
@@ -137,14 +133,15 @@ public class PlayerFarmingController : MonoBehaviour
         return false;
     }
 
+    // Plantas novas só precisam estar no registro (Ferramentas/Itens).
     private CropData FindCropForSeed(ItemData seed)
     {
-        if (seed == null || plantableCrops == null)
+        if (seed == null || RegistroItens.Instancia == null)
         {
             return null;
         }
 
-        foreach (CropData crop in plantableCrops)
+        foreach (CropData crop in RegistroItens.Instancia.plantas)
         {
             if (crop != null && crop.SeedItem == seed)
             {
