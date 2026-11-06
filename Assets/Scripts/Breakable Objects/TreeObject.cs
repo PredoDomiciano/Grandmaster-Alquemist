@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class TreeObject : MonoBehaviour
@@ -12,19 +13,26 @@ public class TreeObject : MonoBehaviour
     [SerializeField] private int lascasPorGolpe = 6;
     [SerializeField] private int folhasPorGolpe = 3;
 
+    [Header("Queda da árvore")]
+    [SerializeField] private float duracaoQueda = 0.8f;
+    [SerializeField] private float grausDeitada = 86f;
+    [SerializeField] private float grausAntesDeCair = 3f;
+
     private Coroutine balanco;
+    private bool caindo;
 
     public void TakeHit(int damage)
     {
+        if (caindo) return;
+
         durability -= damage;
-        Debug.Log("Árvore atingida! Durabilidade: " + durability);
 
         bool quebrou = durability <= 0;
         SoltarLascas(quebrou);
 
         if (quebrou)
         {
-            BreakTree();
+            StartCoroutine(Cair());
         }
     }
 
@@ -56,14 +64,84 @@ public class TreeObject : MonoBehaviour
         }
     }
 
-    private void BreakTree()
+    // A árvore range, tomba para o lado oposto ao machado, quica ao bater no
+    // chão e só então some e solta o material, no meio do tronco caído.
+    private IEnumerator Cair()
     {
-        Debug.Log("Árvore destruída!");
+        caindo = true;
+        foreach (Collider2D colisor in GetComponentsInChildren<Collider2D>()) colisor.enabled = false;
+        foreach (BalancoRosa vento in GetComponentsInChildren<BalancoRosa>()) vento.enabled = false;
+        foreach (AnimacaoSprite vento in GetComponentsInChildren<AnimacaoSprite>()) vento.enabled = false;
+        foreach (PetalasCaindo petalas in GetComponentsInChildren<PetalasCaindo>()) petalas.enabled = false;
+        if (balanco != null) StopCoroutine(balanco);
 
-        // 2. A LINHA MÁGICA: Cria o item na exata posição em que a árvore está, sem rotação
+        SpriteRenderer desenho = GetComponentInChildren<SpriteRenderer>();
+        float lado = -EfeitoImpacto.LadoDaJogadora(transform.position);
+        if (desenho == null)
+        {
+            SoltarMaterial(transform.position);
+            yield break;
+        }
+
+        Transform arvore = desenho.transform;
+        arvore.localRotation = Quaternion.identity;
+        Material material = desenho.sharedMaterial;
+        float altura = desenho.bounds.size.y;
+
+        // Range: inclina um pouco para o lado contrário antes de ceder.
+        for (float t = 0f; t < 0.2f; t += Time.deltaTime)
+        {
+            Inclinar(arvore, lado, -grausAntesDeCair * Mathf.Sin(t / 0.2f * Mathf.PI));
+            yield return null;
+        }
+
+        // Queda: começa devagar e acelera, como um tronco pesado.
+        for (float t = 0f; t < duracaoQueda; t += Time.deltaTime)
+        {
+            float k = t / duracaoQueda;
+            Inclinar(arvore, lado, grausDeitada * k * k * k);
+            yield return null;
+        }
+
+        Vector3 direcao = new Vector3(lado, 0f, 0f);
+        for (float k = 0.25f; k <= 1f; k += 0.25f)
+        {
+            EfeitoImpacto.Poeira(transform.position + direcao * altura * k, 5, material);
+        }
+        EfeitoImpacto.Folhas(transform.position + direcao * altura * 0.8f + Vector3.up, folhasPorGolpe * 3, material);
+
+        // Quique: o tronco sobe um pouco depois de bater.
+        for (float t = 0f; t < 0.24f; t += Time.deltaTime)
+        {
+            Inclinar(arvore, lado, grausDeitada - 7f * Mathf.Sin(t / 0.24f * Mathf.PI));
+            yield return null;
+        }
+        Inclinar(arvore, lado, grausDeitada);
+
+        // Some aos poucos, e o material salta de onde o tronco estava.
+        Vector3 meio = transform.position + direcao * altura * 0.5f + new Vector3(0f, 0.2f, 0f);
+        Color cor = desenho.color;
+        for (float t = 0f; t < 0.35f; t += Time.deltaTime)
+        {
+            cor.a = 1f - t / 0.35f;
+            desenho.color = cor;
+            yield return null;
+        }
+
+        SoltarMaterial(AnimacaoDrop.Livre(meio) ? meio : transform.position);
+    }
+
+    // Graus para o lado da queda, girando pela base do tronco.
+    private static void Inclinar(Transform arvore, float lado, float graus)
+    {
+        arvore.localRotation = Quaternion.Euler(0f, 0f, -lado * graus);
+    }
+
+    private void SoltarMaterial(Vector3 posicao)
+    {
         if (dropItemPrefab != null)
         {
-            Instantiate(dropItemPrefab, transform.position, Quaternion.identity);
+            AnimacaoDrop.Soltar(dropItemPrefab, posicao);
         }
 
         Destroy(gameObject);

@@ -11,6 +11,9 @@ public class InventoryManager : MonoBehaviour
     [Header("Configurações")]
     public int maxSlots = 9; //
 
+    private static readonly string[] SementesExtras = { "seed_arroz_jade", "seed_lingzhi_purpura", "seed_lotus_carmesim", "seed_erva_lua" };
+    private const int QuantidadeExtra = 5;
+
     [Header("Itens Iniciais (Começo do Jogo)")]
     [SerializeField] private ItemData sementeInicial; // Arraste o ScriptableObject da Semente aqui no Inspector!
     [SerializeField] private int quantidadeInicial = 15; // Quantas sementes ele começa na mão
@@ -98,6 +101,17 @@ public class InventoryManager : MonoBehaviour
             Debug.Log($"[InventoryManager] Jogador começou com {quantidadeInicial}x {sementeInicial.itemName} no Slot {proximoSlot + 1}!"); //[cite: 16]
         }
 
+        // --- Um pouco de cada semente espiritual nos espaços seguintes ---
+        foreach (string nome in SementesExtras)
+        {
+            ItemData semente = RegistroItens.Item(nome);
+            proximoSlot++;
+            if (semente == null || proximoSlot >= slots.Count) continue;
+            slots[proximoSlot].item = semente;
+            slots[proximoSlot].amount = QuantidadeExtra;
+        }
+        OnInventoryChanged?.Invoke();
+
         OnSelectionChanged?.Invoke();
     }
 
@@ -165,6 +179,48 @@ public class InventoryManager : MonoBehaviour
 
         Debug.Log("Inventário cheio!"); //[cite: 15]
         return false; //[cite: 15]
+    }
+
+    /// <summary>
+    /// Manda o item da barra rápida para a mochila, ou da mochila para a barra:
+    /// primeiro completa pilhas do mesmo item, depois usa o primeiro espaço
+    /// vazio. Sem lugar, o que sobrar fica onde está.
+    /// </summary>
+    public bool MoverParaOutroLado(int indice)
+    {
+        if (indice < 0 || indice >= slots.Count) return false;
+        InventorySlot origem = slots[indice];
+        if (origem.item == null || origem.amount <= 0) return false;
+
+        bool saiDaBarra = indice < HotbarSize;
+        int inicio = saiDaBarra ? HotbarSize : 0;
+        int fim = saiDaBarra ? slots.Count : Mathf.Min(HotbarSize, slots.Count);
+        int antes = origem.amount;
+
+        if (origem.item.isStackable)
+        {
+            for (int i = inicio; i < fim && origem.amount > 0; i++)
+            {
+                if (slots[i].item != origem.item) continue;
+                int cabe = Mathf.Min(origem.item.maxStack - slots[i].amount, origem.amount);
+                slots[i].amount += cabe;
+                origem.amount -= cabe;
+            }
+        }
+
+        for (int i = inicio; i < fim && origem.amount > 0; i++)
+        {
+            if (slots[i].item != null) continue;
+            slots[i].item = origem.item;
+            slots[i].amount = origem.amount;
+            origem.amount = 0;
+        }
+
+        if (origem.amount == antes) return false;
+        if (origem.amount == 0) origem.item = null;
+        OnInventoryChanged?.Invoke();
+        OnSelectionChanged?.Invoke();
+        return true;
     }
 
     /// <summary>Gasta itens do slot que está na mão (ex.: estudar um tomo).</summary>

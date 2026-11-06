@@ -23,6 +23,7 @@ public class LojaUI : MonoBehaviour
         { "Cristal_Roxo", 25 }, { "Bloco_Jade", 40 },
         { "Nucleo de Fera 1 Grau", 20 }, { "Nucleo de Fera 2 Grau Maior", 120 },
         { "Cristal de Qi Celeste", 150 }, { "Cristal de Qi Celeste Maior", 400 },
+        { "Item_ArrozJade", 5 }, { "Item_Ginseng", 9 }, { "Item_ErvaLua", 12 }, { "Item_LotusCarmesim", 15 }, { "Item_LingzhiPurpura", 20 },
     };
     private const int PrecoPadrao = 4;   // colheita, sementes e o que mais aparecer
 

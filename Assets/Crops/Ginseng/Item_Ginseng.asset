@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a690447f077f8140b8deebeb3c94de7, type: 3}
   m_Name: Item_Ginseng
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  id: basic_item
-  itemName: Name of the item
-  icon: {fileID: -5943849839128237441, guid: 37a8e50e00304bd4483ee0f790b39a05, type: 3}
+  id: item_ginseng
+  itemName: Ginseng Espiritual
+  icon: {fileID: 21300000, guid: 2ed5ddc4804972140a8cce436a9345fd, type: 3}
   isStackable: 1
   maxStack: 99

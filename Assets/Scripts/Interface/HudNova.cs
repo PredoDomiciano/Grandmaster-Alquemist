@@ -213,10 +213,18 @@ public class HudNova : MonoBehaviour
             Transform slot = grade.GetChild(i);
             EstilizarSlot(slot);
 
-            TextMeshProUGUI numero = TemaUI.CriarTexto("Numero", slot, 17, TemaUI.CremeApagado, new Vector2(24f, 22f), Vector2.zero);
+            // Número do atalho no canto de cima, sobre um fundo escuro; a
+            // quantidade do item fica no canto oposto (EstilizarSlot).
+            Image fundoNumero = TemaUI.CriarImagem("FundoNumero", slot, ArteCultivo.Branco, new Color32(24, 10, 8, 210), new Vector2(20f, 20f), false);
+            fundoNumero.raycastTarget = false;
+            var rtFundoNumero = (RectTransform)fundoNumero.transform;
+            rtFundoNumero.anchorMin = rtFundoNumero.anchorMax = new Vector2(0f, 1f);
+            rtFundoNumero.anchoredPosition = new Vector2(16f, -16f);
+
+            TextMeshProUGUI numero = TemaUI.CriarTexto("Numero", slot, 16, TemaUI.Creme, new Vector2(20f, 20f), Vector2.zero);
             var rtNum = (RectTransform)numero.transform;
             rtNum.anchorMin = rtNum.anchorMax = new Vector2(0f, 1f);
-            rtNum.anchoredPosition = new Vector2(16f, -15f);
+            rtNum.anchoredPosition = new Vector2(16f, -16f);
             numero.text = (i + 1).ToString();
             numero.fontStyle = FontStyles.Bold;
         }
@@ -291,6 +299,24 @@ public class HudNova : MonoBehaviour
             // dele recebesse o clique, o arraste começaria nele e não no slot.
             Image imagemIcone = icone.GetComponent<Image>();
             if (imagemIcone != null) imagemIcone.raycastTarget = false;
+        }
+
+        // Quantidade no canto de baixo, à direita, longe do número do atalho.
+        // Muda de pai aqui, sem manter a posição antiga, para o UISlot não
+        // bagunçar o lugar ao acordar depois (a mochila começa fechada).
+        UISlot dados = slot.GetComponent<UISlot>();
+        if (dados != null && dados.amountText != null)
+        {
+            TextMeshProUGUI quantidade = dados.amountText;
+            quantidade.transform.SetParent(slot, false);
+            var rt = (RectTransform)quantidade.transform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 0f);
+            rt.anchoredPosition = new Vector2(-8f, 5f);
+            rt.sizeDelta = new Vector2(62f, 30f);
+            quantidade.enableAutoSizing = false;
+            quantidade.fontSize = 20f;
+            quantidade.alignment = TextAlignmentOptions.BottomRight;
+            quantidade.textWrappingMode = TextWrappingModes.NoWrap;
         }
     }
 

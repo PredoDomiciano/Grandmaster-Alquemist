@@ -13,8 +13,16 @@ MonoBehaviour:
   m_Name: RegistroItens
   m_EditorClassIdentifier: Assembly-CSharp::RegistroItens
   itens:
+  - {fileID: 11400000, guid: e4ee2a5f31ca4094f8dfb69b91466d79, type: 2}
+  - {fileID: 11400000, guid: e1db42a1b59883c47a17b27faac0d57c, type: 2}
+  - {fileID: 11400000, guid: cf81675faed042c46a5c5dcf8054e74e, type: 2}
+  - {fileID: 11400000, guid: 992cf866d7cf19448b7c39e59a7438a1, type: 2}
   - {fileID: 11400000, guid: 5e063fe6cdd4ad1469d3dfa1bb70ca2c, type: 2}
   - {fileID: 11400000, guid: a6b12595e3e2e224bbd0feca454c02f3, type: 2}
+  - {fileID: 11400000, guid: 152f402a27f50584ab93f51af39876d2, type: 2}
+  - {fileID: 11400000, guid: 827f1bd009440224f9b22055fcbcd97f, type: 2}
+  - {fileID: 11400000, guid: aa8f0d735a0ce7c4ea88e8ad11c80ec8, type: 2}
+  - {fileID: 11400000, guid: de4f63a42056c0b4da3cd7001ae587c8, type: 2}
   - {fileID: 11400000, guid: ce20d2e57af6a81459985716b3dae276, type: 2}
   - {fileID: 11400000, guid: 66ec6562b0f6251438de46eec7723d94, type: 2}
   - {fileID: 11400000, guid: 6f82b36cfe57a5b4f92c6459bce48719, type: 2}
@@ -34,4 +42,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 858bd872a3f0f394fbd4572d03c650fb, type: 2}
   - {fileID: 11400000, guid: 0e5daa161e80def43811e6a457bf3ce0, type: 2}
   plantas:
+  - {fileID: 11400000, guid: c205f30cc7a72614dbf5db8fdad394f7, type: 2}
+  - {fileID: 11400000, guid: ba2320be897cea445a2ef73b77e9504d, type: 2}
   - {fileID: 11400000, guid: 2ab34d9de5daaa9478cd09ce53adaade, type: 2}
+  - {fileID: 11400000, guid: 06eddb5196647ee4ca20f1c984dfb9c2, type: 2}
+  - {fileID: 11400000, guid: 475cd48a8988b2140801b2944d9a3383, type: 2}

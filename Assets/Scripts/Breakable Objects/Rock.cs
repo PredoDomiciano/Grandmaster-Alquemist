@@ -79,10 +79,10 @@ public class Stone : MonoBehaviour
     {
         Debug.Log("Pedra destruída!");
         
-        // 2. A LINHA MÁGICA: Cria o item na exata posição em que a pedra está
+        // 2. A LINHA MÁGICA: O item salta de onde a pedra estava
         if (dropItemPrefab != null)
         {
-            Instantiate(dropItemPrefab, transform.position, Quaternion.identity);
+            AnimacaoDrop.Soltar(dropItemPrefab, transform.position);
         }
         
         Destroy(gameObject); 
