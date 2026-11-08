@@ -14,6 +14,7 @@ public class BauMasmorra : MonoBehaviour
     private bool aberto;
     private Sprite spriteAberto;
     private Transform jogadora;
+    private AvisoTecla aviso;
 
     public void Configurar(int id, ItemData[] recompensas, bool jaAberto, Sprite desenhoAberto)
     {
@@ -30,17 +31,18 @@ public class BauMasmorra : MonoBehaviour
     {
         Player p = FindAnyObjectByType<Player>();
         jogadora = p != null ? p.transform : null;
+
+        float topo = GetComponent<SpriteRenderer>().bounds.max.y - transform.position.y;
+        aviso = AvisoTecla.Criar(transform, topo + 0.15f);
     }
 
     private void Update()
     {
-        if (aberto || jogadora == null || Time.timeScale == 0f ||
-            Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            return;
-        }
+        bool perto = !aberto && jogadora != null && Time.timeScale != 0f &&
+            Vector2.Distance(jogadora.position, transform.position) <= Raio;
+        aviso.Mostrar(perto);
 
-        if (Vector2.Distance(jogadora.position, transform.position) > Raio)
+        if (!perto || Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
         {
             return;
         }

@@ -2,7 +2,7 @@
 
 Jogo 2D top-down de fazenda + cultivo (xianxia) em Unity 6 (6000.5.0f1), TG da Fatec
 de **Diogo** (Diogo Teodoro) e **Pedro** (Pedro Domiciano). Orientadora: Profa. Luciene
-Cavalcanti; coorientadora: Profa. Lidiane Hernandez. Repositório GitHub
+Cavalcanti (no artigo, só ela; não citar coorientadora). Repositório GitHub
 `PredoDomiciano/Grandmaster-Alquemist-2026-06-22_11-25-56`, branch de trabalho `attgame`
 (merge na `main` por PR).
 
@@ -33,6 +33,8 @@ Cavalcanti; coorientadora: Profa. Lidiane Hernandez. Repositório GitHub
 
 ## Cenas
 
+Ligações: fazenda (saída leste) ↔ vila (oeste); vila (leste) ↔ pedreira (oeste); vila (norte) ↔ Floresta. Menu Ferramentas/Vila/Refazer Mapas e Conexoes refaz tudo isso.
+
 MainMenu, MainFarm (fazenda real), MainVillage (vila), Floresta (mata com bichos neutros e escola
 de artes marciais, ao norte da vila), Mines (pedreira, portal para a
 masmorra), Masmorra (andares gerados em tempo de execução). Fazenda/vila/pedreira/interiores
@@ -57,22 +59,28 @@ tomo/núcleo/cristal → consumir. **Não há mais atalhos de teclado para ferra
 `PlayerActionArea`: ferramentas usam o bloco à frente dos pés (`ActionCenter`/`GetTargetCell`);
 o golpe da espada usa `CalculateCombatCenter` (sai do corpo, raio ≥ 0,85).
 `OrdemPelosPes` ordena a jogadora pelos pés; `MarcadorAlvo` mostra a célula alvo.
+Ordem de desenho: uma só sorting layer; quase tudo do mundo na ordem 5, ordenado pelo Y do pivô (base).
+`Ambiente/OrdenarPelaBase` aplica isso ao carregar a cena; objeto criado depois chama `OrdenarPelaBase.Ajustar(go)`.
+Casas/loja/escola (colisor começa acima da base do desenho) ganham `OrdemPelaParede` (ordem decidida no meio da parede).
+Arte dela: 16×32 px em células 20×36 (a mesma dos moradores), pivô no meio do corpo, pés 1 unidade abaixo. Hitbox só na base; ritmo da caminhada, respiração parada e quadros de dano/queda em `Editor/ArtePersonagem.cs` (menu Ferramentas/Itens/Ajustar Personagem).
 
 **HUD** — `Interface/HudNova.cs` + `ArteHud.cs` reestilizam em tempo de execução o prefab
 `HudsGameplay` (barras de vida/estamina/cultivo, hotbar, mochila 6×4, placa do relógio e
 das Pedras Espirituais) sem alterar o prefab. `Interface/TemaUI.cs` = kit de UI (janelas de
 laca, botões, títulos). Mochila com abas Mochila/Atributos: `Cultivo/AbaAtributos.cs`.
 Com a mochila aberta: nome do item ao passar o mouse (`Inventory/DicaItem.cs`) e botão direito ou Shift + clique manda o item entre barra e mochila (`InventoryManager.MoverParaOutroLado`).
+**Menu de atalhos (F10)** — `Interface/MenuAtalhos.cs` (vale também no jogo compilado, pausa o jogo, Esc fecha): Qi ×100, derrubar tomo (`AtalhoTomoApresentacao`), kit de alquimia (`AtalhoAlquimia`), descer/próximo guardião/sair na masmorra e a página **TPs** (fazenda, vila, loja, floresta, escola, pedreira, portal, masmorra andar 1 e último checkpoint; usa `ChegadaEntreCenas.AnotarOrigem/AnotarAlvo`). Não existem mais teclas F4–F9 soltas; F12 (print, só no Editor) continua.
+Aviso de interação: `Interface/AvisoTecla.cs` (tecla E em pixel art sobre moradores e baús).
 Gotcha: o `Icon` de cada slot tem um UISlot próprio — sua imagem não pode receber raycast.
 Gotcha TMP: não definir outline em texto dentro de painel desativado (dá erro).
 
-**Cultivo** — `Cultivo/`: `Cultivo.cs` (Humano Comum → Refinamento de Qi → Fundação de Qi →
-Núcleo Dourado, 9 camadas cada; poder ×1,45 ao aprender, +6%/camada, ×1,5/reino; custo
-150·1,35^(n−1), romper reino ×5 e exige vencer o desafio do andar 20/50), `Meditacao.cs` (M;
+**Cultivo** — `Cultivo/`: `Cultivo.cs` (Humano Comum → Condensação de Qi → Condensação de Sangue →
+Transformação de Tendões = os 3 primeiros dos 14 reinos do design, 9 camadas cada; poder ×1,45 ao aprender, +6%/camada, ×1,5/reino; custo
+150·1,35^(n−1), romper reino ×5 e exige vencer o desafio do andar 10/20), `Meditacao.cs` (M;
 fadiga 2 min→50%, 5 min→25%; +3%/andar na masmorra; toxicidade reduz), `ItemTomo` +
 `MinigameCultivo` (tomo de cultivo: minigame "Circulação do Qi" para aprender),
 `ItemConsumivelQi` (núcleos e cristais), `EspadaVoadora.cs` (**Z**: espada segue o mouse,
-gasta Qi), `HudCultivo` (barra de cultivo). **F10 = Qi ×100** (teste/apresentação).
+gasta Qi), `HudCultivo` (barra de cultivo). Qi ×100 (teste/apresentação) fica no menu de atalhos (F10).
 
 **Masmorra** — `Masmorra/`: `GeradoresMasmorra` (Strategy: Caminhada, Autômato, BSP, Híbrido =
 o do jogo), `ConstrutorAndar`, `ParametrosAndar` (72×54 → 120×84), `GeradorArena` (andares
@@ -80,17 +88,23 @@ o do jogo), `ConstrutorAndar`, `ParametrosAndar` (72×54 → 120×84), `GeradorA
 drops, tomo a partir do andar 5; **cada entrada reconstrói o andar** com semente nova —
 mapa, minérios, baús e inimigos novos; só ficam salvos andar mais fundo, checkpoints e o
 guardião vencido), `ChefeMasmorra`
-(barra do guardião). Atalhos só no Editor: F9 descer, F8 sair, F7 próximo andar de arena,
-F6 derrubar o tomo. Checkpoints a cada 5 andares (`Interface/SeletorAndar`).
+(barra do guardião). Descer, sair e próximo andar de guardião ficam no menu de atalhos (F10). Checkpoints a cada 5 andares (`Interface/SeletorAndar`).
 
 **Inimigos** — `Enemy/`: `InimigoBase` (animação por quadros, dano, recuo, morte, drops,
 barrinha de vida, números de dano) + `InimigoJavali`, `InimigoMorcego`, `InimigoPangolim`
-(guardião do andar 10), `BichoNeutro` (lebre e cervo, bichos comuns da Floresta). `EnemyHealth` (eventos OnFerido/OnMorreu). Arte e prefabs gerados
-pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` →
+(guardião do andar 10); andares 11+: `InimigoLobo` (Lobo da Névoa, matilha que uiva, rodeia e dá bote; vira névoa ao apanhar),
+`InimigoSlime` (Slime de Sangue, salto com marca no chão, divide em 2 filhotes, derruba Essência de Sangue) e
+`InimigoEscorpiao` (Escorpião Rei de Jade, guardião do 20 e, tingido, dos andares 30+). Cada faixa de 10 andares
+tem bichos próprios (`GerenciadorMasmorra.CriarInimigos`). `EfeitoMasmorra` = anel, marca de aviso no chão, espinho brotando.
+`EnemyHealth.Invulneravel` (escorpião enterrado, lobo em névoa). `BichoNeutro` (lebre e cervo, bichos comuns da Floresta). `EnemyHealth` (eventos OnFerido/OnMorreu). Arte e prefabs gerados
+pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` + `ArteInimigosFaixa2.cs` →
 Resources/Inimigos, Sprites/Inimigos, itens em Resources/Itens). Drops de minério:
 Ferramentas/Masmorra/Criar Drops de Minério (Carvão, Cobre Azul). Bestiário planejado
-(ainda não feito): Lobo da Névoa (andares 11–19), Escorpião Rei de Jade (andar 20),
-Tigre Branco (andar 30).
+(ainda não feito): andares 21–29 (Lesma de Cristal, Golem de Jade), Tigre Branco (andar 30).
+
+**Casa** — todo móvel é um `ItemMovel` (Items/Moveis, prefabs em Prefab/Moveis, gerados por `ArteMoveis` ao rodar Ferramentas/Interiores/Gerar Casa da Jogadora). Dentro da casa, botão direito pega e clique esquerdo coloca (`Interiores/DecoracaoCasa.cs`); posições no save. Baú: criado na aba Criar da mochila (`Inventory/PaginaCriar.cs`); E perto dele abre a janela ao lado da mochila (`Inventory/BauUI.cs`, 24 espaços por baú em `Interiores/BauCasa.cs`, conteúdo no save). Baú com itens não pode ser guardado. Baú e caldeirão (`ItemMovel.foraDeCasa`) também podem ficar na fazenda; E usa o mais perto (`Interiores/MovelUsavel.cs`).
+
+**Alquimia** — `Alquimia/`: caldeirão criado na aba Criar; E abre `JanelaCaldeirao` (escolhe a receita, gasta os ingredientes) e `MinigameAlquimia` (Espaço controla a temperatura, teclas 1/2 adicionam na ordem; pureza decide a qualidade; temperatura no topo explode). `ReceitaPilula` em Resources/Receitas e `ItemPilula` em Items/Pilulas (4 pílulas × 4 qualidades, com toxina), gerados por `Editor/ArteCaldeirao.cs` (menu Ferramentas/Itens/Criar Caldeirao e Pilulas). Kit de alquimia (caldeirão, baú e ingredientes) no menu de atalhos (F10).
 
 **Plantas** — 5 culturas em `Assets/Crops` (Ginseng Espiritual, Arroz de Jade, Lingzhi Púrpura, Lótus Carmesim, Erva da Lua), desenhadas por `Editor/ArteSementes.cs` (menu Ferramentas/Itens/Criar Sementes e Plantas). Plantar acha a cultura pelo `RegistroItens`.
 
@@ -125,5 +139,5 @@ Tudo tocado pelo `BalancoRosa`, com a onda de vento vindo da posição no mundo.
   enquanto a masmorra salva sempre — inconsistente).
 - Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas). As sementes novas só vêm no kit inicial por enquanto.
 - Treino do Caminho da Espada na escola (hoje só diálogo); barraca antiga da praça ficou só de enfeite.
-- Inimigos dos andares 11+ e chefes 20/30 próprios; alquimia (ervas → elixires).
+- Inimigos dos andares 11+ e chefes 20/30 próprios.
 - Combate do javali/morcego pouco testado; balanceamento é primeira versão.

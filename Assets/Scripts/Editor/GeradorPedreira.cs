@@ -10,11 +10,11 @@ using UnityEngine.Tilemaps;
 
 // Transforma a cena Mines numa pedreira a céu aberto: uma cava cercada por
 // paredões de rocha, com o portão ancestral que leva à masmorra no paredão
-// norte, acampamento dos mineiros perto da saída para a fazenda e grupos de
+// norte, acampamento dos mineiros perto da saída para a vila e grupos de
 // rochas para minerar nas laterais.
 //
 // Menu: Ferramentas/Pedreira/Gerar Pedreira (com a cena Mines aberta, fora do
-// Play). Mantém a jogadora, a câmera, o HUD e a saída para a fazenda; o resto
+// Play). Mantém a jogadora, a câmera e o HUD; a saída para a vila é refeita e o resto
 // do mapa antigo é substituído. Rodar de novo refaz tudo igual (mesma seed).
 public static class GeradorPedreira
 {
@@ -29,7 +29,7 @@ public static class GeradorPedreira
     private const int MargemRocha = 14;
 
     // Célula do mapa onde a jogadora nasce (o mapa é posicionado em volta dela).
-    private static readonly Vector2Int Nascimento = new Vector2Int(30, 8);
+    private static readonly Vector2Int Nascimento = new Vector2Int(6, 22);
     private static readonly Vector2Int Portao = new Vector2Int(30, 38);
 
     private const string ArteMina = "Assets/Tiles/Art/Mina Xianxia";
@@ -91,6 +91,7 @@ public static class GeradorPedreira
         MontarZonasDeMineracao();
         EspalharDetalhes();
         // Sem inimigos: a pedreira é uma área tranquila de mineração.
+        GeradorEscola.Saida(raiz, "Saida para a Vila", new Vector2(origem.x + 1f, origem.y + 22.5f), new Vector2(1.4f, 9f), "MainVillage");
 
         EditorSceneManager.MarkSceneDirty(cena);
         EditorSceneManager.SaveScene(cena);
@@ -107,7 +108,7 @@ public static class GeradorPedreira
         {
             string n = obj.name;
             bool manter = n.StartsWith("MCFem") || n.StartsWith("Main Camera") || n.StartsWith("HudsGameplay") ||
-                          n.StartsWith("Exit") || n.StartsWith("EventSystem") || n.StartsWith("CinemachineCamera");
+                          n.StartsWith("EventSystem") || n.StartsWith("CinemachineCamera");
             if (!manter)
             {
                 Object.DestroyImmediate(obj);
@@ -139,10 +140,10 @@ public static class GeradorPedreira
             }
         }
 
-        // Rampa de acesso ao sul (de onde a jogadora chega da fazenda).
-        for (int x = 26; x <= 34; x++)
+        // Rampa de acesso a oeste (a pedreira fica à direita da vila).
+        for (int x = 0; x <= 12; x++)
         {
-            for (int y = 0; y <= 12; y++)
+            for (int y = 18; y <= 26; y++)
             {
                 mapa.Chao[x, y] = true;
             }
@@ -188,10 +189,10 @@ public static class GeradorPedreira
             }
         }
 
-        // A rampa sul também fica livre (saída para a fazenda).
-        for (int x = 27; x <= 33; x++)
+        // A rampa oeste também fica livre (saída para a vila).
+        for (int x = 0; x <= 10; x++)
         {
-            for (int y = 0; y <= 10; y++)
+            for (int y = 19; y <= 25; y++)
             {
                 caminho.Add(new Vector2Int(x, y));
             }
@@ -221,10 +222,10 @@ public static class GeradorPedreira
             }
         }
 
-        // A rampa sul precisa continuar aberta até a borda do mapa.
-        for (int x = 26; x <= 34; x++)
+        // A rampa oeste precisa continuar aberta até a borda do mapa.
+        for (int y = 18; y <= 26; y++)
         {
-            mapa.Chao[x, 0] = true;
+            mapa.Chao[0, y] = true;
         }
     }
 
@@ -263,15 +264,15 @@ public static class GeradorPedreira
                 var celula = new Vector3Int(origem.x + x, origem.y + y, 0);
                 fundo.SetTile(celula, rocha);
 
-                // Abaixo da rampa sul o chão continua (caminho para a fazenda).
-                bool chaoAqui = mapa.EhChao(x, y) || (y < 0 && x >= 26 && x <= 34);
+                // A oeste da rampa o chão continua (caminho para a vila).
+                bool chaoAqui = mapa.EhChao(x, y) || (x < 0 && y >= 18 && y <= 26);
                 if (!chaoAqui)
                 {
                     paredes.SetTile(celula, rocha);
                     continue;
                 }
 
-                int indice = AutotileBlob.Indice((a, b) => mapa.EhChao(a, b) || (b < 0 && a >= 26 && a <= 34), x, y);
+                int indice = AutotileBlob.Indice((a, b) => mapa.EhChao(a, b) || (a < 0 && b >= 18 && b <= 26), x, y);
                 if (indice == AutotileBlob.IndiceMiolo && rng.NextDouble() < 0.15)
                 {
                     indice = variacoes[rng.Next(variacoes.Length)];

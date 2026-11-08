@@ -86,8 +86,6 @@ public class Meditacao : MonoBehaviour
         Keyboard teclado = Keyboard.current;
         if (teclado == null || Time.timeScale == 0f) return;
 
-        if (teclado.f10Key.wasPressedThisFrame) Cultivo.AlternarModoTeste();
-
         if (teclado.mKey.wasPressedThisFrame)
         {
             if (Meditando) Parar();

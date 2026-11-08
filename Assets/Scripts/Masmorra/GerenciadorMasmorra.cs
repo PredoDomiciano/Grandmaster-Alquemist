@@ -128,33 +128,14 @@ public class GerenciadorMasmorra : MonoBehaviour
         EscurecerAmbiente();
         PosicionarJogadora();
         AvisarChegada(andar, maisFundoAntes);
+        OrdenarPelaBase.Aplicar();   // tudo do andar foi criado agora, depois da cena carregar
 
         PersistenciaMasmorra.Salvar();
     }
 
     private void Update()
     {
-        // Atalhos de teste e apresentação (valem também no jogo compilado):
-        // F9 = "Deseja descer mais?", F8 = "Sair da masmorra?",
-        // F7 = pula direto para o próximo andar de chefe (10, 20...),
-        // F6 = derruba o Tomo de Cultivo ao lado do jogador.
-        if (!DialogoMasmorra.Aberto && UnityEngine.InputSystem.Keyboard.current != null)
-        {
-            if (UnityEngine.InputSystem.Keyboard.current.f9Key.wasPressedThisFrame) PerguntarDescer();
-            if (UnityEngine.InputSystem.Keyboard.current.f8Key.wasPressedThisFrame) PerguntarSair();
-            if (UnityEngine.InputSystem.Keyboard.current.f6Key.wasPressedThisFrame)
-            {
-                GameObject jogador = GameObject.FindGameObjectWithTag("Player");
-                if (jogador != null) TentarDroparTomo(jogador.transform.position + new Vector3(1.2f, -0.6f, 0f), true);
-            }
-            if (UnityEngine.InputSystem.Keyboard.current.f7Key.wasPressedThisFrame && !TrocandoDeCena)
-            {
-                int intervalo = PersistenciaMasmorra.IntervaloDesafio;
-                PersistenciaMasmorra.Dados.andarAtual = Mathf.Min(ParametrosAndar.AndarMaximo, (AndarAtual / intervalo + 1) * intervalo);
-                TrocarCena(SceneManager.GetActiveScene().name);
-            }
-        }
-
+        // Os atalhos de teste (descer, sair, próximo guardião) ficam no menu de atalhos (F10).
         for (int i = inimigosVivos.Count - 1; i >= 0; i--)
         {
             if (inimigosVivos[i].vida == null || inimigosVivos[i].vida.IsDead)
@@ -198,8 +179,9 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
     }
 
-    // Andar 10: Pangolim Couraça-de-Bronze. Andares 20+ ainda não têm
-    // guardião próprio: o pangolim tingido e mais forte faz o papel.
+    // Andar 10: Pangolim Couraça-de-Bronze. Andar 20: Escorpião Rei de Jade.
+    // Andares 30+ ainda não têm guardião próprio: o escorpião tingido e mais
+    // forte faz o papel.
     private void CriarGuardiao(int andar)
     {
         if (dadosAndar.inimigosDerrotados.Contains(IdChefe))
@@ -207,7 +189,9 @@ public class GerenciadorMasmorra : MonoBehaviour
             return;
         }
 
-        GameObject prefab = PrefabInimigo("Pangolim");
+        int intervalo = PersistenciaMasmorra.IntervaloDesafio;
+        GameObject escorpiao = Resources.Load<GameObject>("Inimigos/Escorpiao");
+        GameObject prefab = andar > intervalo && escorpiao != null ? escorpiao : PrefabInimigo("Pangolim");
         if (prefab == null)
         {
             return;
@@ -216,9 +200,13 @@ public class GerenciadorMasmorra : MonoBehaviour
         Vector2Int centro = GeradorArena.Centro;
         Reservar(centro, 3);
         GameObject guardiao = CriarInimigo(prefab, new Vector3(centro.x + 0.5f, centro.y + 0.5f, 0f), andar);
-        if (andar == PersistenciaMasmorra.IntervaloDesafio)
+        if (andar == intervalo)
         {
             ChefeMasmorra.MostrarBarra(guardiao, "Pangolim Couraça-de-Bronze", new Color32(232, 170, 90, 255));
+        }
+        else if (andar == intervalo * 2 && prefab == escorpiao)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Escorpião Rei de Jade", new Color32(120, 230, 170, 255));
         }
         else
         {
@@ -246,6 +234,7 @@ public class GerenciadorMasmorra : MonoBehaviour
     public static GameObject InstanciarInimigo(GameObject prefab, Vector3 posicao, int andar, Transform pai)
     {
         GameObject inimigo = Instantiate(prefab, posicao, Quaternion.identity, pai);
+        OrdenarPelaBase.Ajustar(inimigo);
         int profundidade = Mathf.Max(0, andar - 1);
         inimigo.GetComponent<EnemyHealth>().MultiplicarVida(1f + 0.12f * profundidade);
         float fatorDano = 1f + 0.08f * profundidade;
@@ -281,6 +270,10 @@ public class GerenciadorMasmorra : MonoBehaviour
         {
             ItemNoChao(inimigo.cristal, posicao + new Vector3(0.4f, 0.2f, 0f), new Color(0.6f, 0.85f, 1f), pai, material);
             AvisoTela.Mostrar("Cristal de Qi Celeste!", "Um cristal raro brilha no chão.", TemaUI.Jade, 2.4f);
+        }
+        if (inimigo.extra != null && Random.value < inimigo.chanceExtra)
+        {
+            ItemNoChao(inimigo.extra, posicao + new Vector3(0f, -0.35f, 0f), new Color(1f, 0.35f, 0.35f), pai, material);
         }
     }
 
@@ -429,6 +422,15 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
 
         dados.andarAtual++;
+        TrocarCena(SceneManager.GetActiveScene().name);
+    }
+
+    // Menu de atalhos: pula direto para o próximo andar de guardião (10, 20...).
+    public void IrProximoDesafio()
+    {
+        if (TrocandoDeCena) return;
+        int intervalo = PersistenciaMasmorra.IntervaloDesafio;
+        PersistenciaMasmorra.Dados.andarAtual = Mathf.Min(ParametrosAndar.AndarMaximo, (AndarAtual / intervalo + 1) * intervalo);
         TrocarCena(SceneManager.GetActiveScene().name);
     }
 
@@ -636,15 +638,23 @@ public class GerenciadorMasmorra : MonoBehaviour
         return null;   // sem drop próprio: pedra comum
     }
 
-    // Em cada ponto de inimigo do mapa: um javali (60%) ou um bando de 3
-    // morcegos (4 a partir do andar 5). O sorteio usa a seed do andar, então
-    // voltar ao andar repete os mesmos bichos. Morcegos têm ids próprios
+    // Cada faixa de 10 andares tem bichos próprios (não repetem):
+    //   andares 1-10:  javali sozinho (60%) ou bando de 3 morcegos (4 a partir do 5);
+    //   andares 11+:   slime de sangue sozinho (50%) ou matilha de 2 lobos da
+    //                  névoa (3 a partir do 15).
+    // O sorteio usa a seed do andar. Os do bando têm ids próprios
     // (3000 + ponto*4 + n) para os derrotados ficarem salvos um a um.
     private void CriarInimigos()
     {
-        GameObject javali = PrefabInimigo("Javali");
-        GameObject morcego = PrefabInimigo("Morcego");
-        if (javali == null)
+        int andar = AndarAtual;
+        bool faixa2 = andar > PersistenciaMasmorra.IntervaloDesafio;
+        GameObject sozinho = PrefabInimigo(faixa2 ? "Slime" : "Javali");
+        GameObject doBando = PrefabInimigo(faixa2 ? "Lobo" : "Morcego");
+        string nomeSozinho = faixa2 ? "Slime" : "Javali";
+        string nomeBando = faixa2 ? "Lobo" : "Morcego";
+        double chanceBando = faixa2 ? 0.5 : 0.4;
+        int tamanho = faixa2 ? (andar >= 15 ? 3 : 2) : (andar >= 5 ? 4 : 3);
+        if (sozinho == null)
         {
             return;
         }
@@ -654,27 +664,26 @@ public class GerenciadorMasmorra : MonoBehaviour
         {
             Vector2Int c = mapa.Inimigos[id];
             Vector3 centro = new Vector3(c.x + 0.5f, c.y + 0.5f, 0f);
-            bool bando = morcego != null && morcego != javali && rnd.NextDouble() < 0.4;
+            bool bando = doBando != null && doBando != sozinho && rnd.NextDouble() < chanceBando;
 
             if (!bando)
             {
                 if (dadosAndar.inimigosDerrotados.Contains(id)) continue;
-                GameObject inimigo = CriarInimigo(javali, centro, AndarAtual);
-                inimigo.name = "Javali " + id;
+                GameObject inimigo = CriarInimigo(sozinho, centro, andar);
+                inimigo.name = nomeSozinho + " " + id;
                 inimigosVivos.Add((id, inimigo.GetComponent<EnemyHealth>()));
                 continue;
             }
 
-            int tamanho = AndarAtual >= 5 ? 4 : 3;
             for (int n = 0; n < tamanho; n++)
             {
-                int idMorcego = IdMorcegos + id * 4 + n;
-                if (dadosAndar.inimigosDerrotados.Contains(idMorcego)) continue;
+                int idBando = IdMorcegos + id * 4 + n;
+                if (dadosAndar.inimigosDerrotados.Contains(idBando)) continue;
                 float angulo = n * Mathf.PI * 2f / tamanho;
                 Vector3 pos = centro + new Vector3(Mathf.Cos(angulo), Mathf.Sin(angulo), 0f) * 1.2f;
-                GameObject inimigo = CriarInimigo(morcego, pos, AndarAtual);
-                inimigo.name = $"Morcego {id}-{n}";
-                inimigosVivos.Add((idMorcego, inimigo.GetComponent<EnemyHealth>()));
+                GameObject inimigo = CriarInimigo(doBando, pos, andar);
+                inimigo.name = $"{nomeBando} {id}-{n}";
+                inimigosVivos.Add((idBando, inimigo.GetComponent<EnemyHealth>()));
             }
         }
     }

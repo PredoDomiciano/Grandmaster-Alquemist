@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 // Clique esquerdo = usar o que está selecionado na hotbar:
 //  - machado, enxada, picareta, regador -> a ferramenta (ToolManager);
 //  - espada -> ataque (o PlayerCombat cuida, só com a espada na mão);
-//  - semente ou outro item -> interagir/plantar (o mesmo que a tecla E).
+//  - semente ou outro item -> interagir/plantar (o mesmo que a tecla E);
+//  - móvel -> nada aqui: quem coloca é a DecoracaoCasa.
 // As teclas antigas das ferramentas continuam funcionando como atalho.
 public class UsarItemDaMao : MonoBehaviour
 {
@@ -59,7 +60,11 @@ public class UsarItemDaMao : MonoBehaviour
         {
             consumivel.Usar(inventario);
         }
-        else if (item != null && fazenda != null)
+        else if (item is ItemPilula pilula)
+        {
+            pilula.Usar(inventario);
+        }
+        else if (item != null && !(item is ItemMovel) && fazenda != null)
         {
             fazenda.Interagir();
         }

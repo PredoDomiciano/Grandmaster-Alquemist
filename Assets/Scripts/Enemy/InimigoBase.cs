@@ -23,6 +23,9 @@ public abstract class InimigoBase : MonoBehaviour
     [Range(0f, 1f)] public float chanceNucleo;
     public ItemData cristal;
     [Range(0f, 1f)] public float chanceCristal;
+    [Tooltip("Material próprio do bicho (ex.: Essência de Sangue do slime).")]
+    public ItemData extra;
+    [Range(0f, 1f)] public float chanceExtra;
 
     [Header("Visual")]
     [Tooltip("Cor normal do desenho (guardiões genéricos são tingidos).")]
@@ -42,7 +45,7 @@ public abstract class InimigoBase : MonoBehaviour
     private bool emLoop = true;
     private float tempoAnimacao;
     private float piscar;
-    private Vector2 recuo;
+    protected Vector2 recuo;
     private float proximoAcerto;
 
     protected bool Morrendo { get; private set; }

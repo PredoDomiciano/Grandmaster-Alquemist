@@ -13,7 +13,7 @@ using UnityEngine;
 //    Celeste e Cristal de Qi Celeste Maior.
 // Menu: Ferramentas/Masmorra/Criar Inimigos. Quadros em Assets/Sprites/Inimigos,
 // prefabs em Assets/Resources/Inimigos, itens em Assets/Resources/Itens.
-public static class ArteInimigos
+public static partial class ArteInimigos
 {
     private const int PPU = 16;
     private const string PastaSprites = "Assets/Sprites/Inimigos";
@@ -700,9 +700,12 @@ public static class ArteInimigos
         srP.sprite = cp.andando[0];
         SalvarPrefab(pangolim);
 
+        // Andares 11-20: Lobo da Névoa, Slime de Sangue e Escorpião Rei de Jade (ArteInimigosFaixa2.cs).
+        CriarFaixa2(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior);
+
         AssetDatabase.SaveAssets();
         ConstruirRegistroItens.Construir();
-        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo e Pangolim criados em " + PastaPrefabs + ".");
+        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo, Pangolim, Lobo, Slime e Escorpião criados em " + PastaPrefabs + ".");
     }
 
     // Objeto base de um inimigo: Rigidbody (sem gravidade, sem girar),

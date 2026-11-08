@@ -115,6 +115,7 @@ MonoBehaviour:
   maxHealth: 45
   currentHealth: 0
   animator: {fileID: 0}
+  Invulneravel: 0
 --- !u!114 &2563067401390370907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,6 +135,8 @@ MonoBehaviour:
   chanceNucleo: 0.12
   cristal: {fileID: 11400000, guid: b3db984ac92c188469e0a208fd746403, type: 2}
   chanceCristal: 0.005
+  extra: {fileID: 0}
+  chanceExtra: 0
   corBase: {r: 1, g: 1, b: 1, a: 1}
   visual: {fileID: 1376315401248756038}
   velocidadeVoo: 2.8

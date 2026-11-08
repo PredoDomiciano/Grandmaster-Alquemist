@@ -18,12 +18,12 @@ public class LojaUI : MonoBehaviour
     // Preço de venda (unidade) pelo nome do asset do item.
     private static readonly Dictionary<string, int> Precos = new Dictionary<string, int>
     {
-        { "Stone", 1 }, { "Wood", 2 },
+        { "Stone", 1 }, { "Wood", 2 }, { "Bambu", 2 },
         { "Carvao", 3 }, { "Cobre_Azul", 6 }, { "Seixo_Jade", 10 }, { "Lasca_Cristal", 15 },
         { "Cristal_Roxo", 25 }, { "Bloco_Jade", 40 },
         { "Nucleo de Fera 1 Grau", 20 }, { "Nucleo de Fera 2 Grau Maior", 120 },
         { "Cristal de Qi Celeste", 150 }, { "Cristal de Qi Celeste Maior", 400 },
-        { "Item_ArrozJade", 5 }, { "Item_Ginseng", 9 }, { "Item_ErvaLua", 12 }, { "Item_LotusCarmesim", 15 }, { "Item_LingzhiPurpura", 20 },
+        { "Item_ArrozJade", 5 }, { "Item_Ginseng", 9 }, { "Item_ErvaLua", 12 }, { "Item_LotusCarmesim", 15 }, { "Item_LingzhiPurpura", 12 },
     };
     private const int PrecoPadrao = 4;   // colheita, sementes e o que mais aparecer
 

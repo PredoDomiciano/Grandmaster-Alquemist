@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf789b70eee22374ab9a565d89c3136b, type: 3}
+  m_Name: Movel_Mesa
+  m_EditorClassIdentifier: Assembly-CSharp::ItemMovel
+  id: movel_mesa
+  itemName: Mesa Baixa
+  icon: {fileID: 21300000, guid: d181bfbbfdf6ab444bacb83a6bac8302, type: 3}
+  isStackable: 1
+  maxStack: 20
+  prefab: {fileID: 1805101750832439160, guid: 5375dc00b79142940b93f77c66a4a6f1, type: 3}
+  naParede: 0
+  alturaParede: 303.4

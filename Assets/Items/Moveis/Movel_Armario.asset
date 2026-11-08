@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf789b70eee22374ab9a565d89c3136b, type: 3}
+  m_Name: Movel_Armario
+  m_EditorClassIdentifier: Assembly-CSharp::ItemMovel
+  id: movel_armario
+  itemName: "Arm\xE1rio de Laca"
+  icon: {fileID: 21300000, guid: 38b8a06dea4869f4fb57e4880300965c, type: 3}
+  isStackable: 1
+  maxStack: 20
+  prefab: {fileID: 4594241046416278153, guid: 2855f1363af7caa4990532b9ef310dfd, type: 3}
+  naParede: 0
+  alturaParede: 308.05

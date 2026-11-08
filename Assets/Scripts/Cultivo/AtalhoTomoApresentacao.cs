@@ -1,34 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Atalho de apresentação: F5 derruba o Tomo de Cultivo Simples ao lado da
-// jogadora, em qualquer cena e também no jogo compilado. Serve para mostrar
-// o sistema de cultivo sem precisar descer até o andar 5 da masmorra.
-//
-// O F6 do GerenciadorMasmorra faz algo parecido, mas só existe dentro da
-// masmorra e só no Editor. Este aqui se cria sozinho, sem precisar de setup
-// em cena nenhuma.
-public class AtalhoTomoApresentacao : MonoBehaviour
+// Atalho de apresentação (botão "Derrubar tomo" do menu de atalhos, F10):
+// derruba o Tomo de Cultivo Simples ao lado da jogadora, em qualquer cena e
+// também no jogo compilado. Serve para mostrar o sistema de cultivo sem
+// precisar descer até o andar 5 da masmorra.
+public static class AtalhoTomoApresentacao
 {
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Iniciar()
-    {
-        var go = new GameObject("~AtalhoTomoApresentacao");
-        go.AddComponent<AtalhoTomoApresentacao>();
-        DontDestroyOnLoad(go);
-    }
-
-    private void Update()
-    {
-        if (Keyboard.current == null || !Keyboard.current.f5Key.wasPressedThisFrame)
-        {
-            return;
-        }
-
-        Derrubar();
-    }
-
-    private void Derrubar()
+    public static void Derrubar()
     {
         ItemTomo tomo = ItemTomo.Simples;
         if (tomo == null)

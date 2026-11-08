@@ -29,6 +29,7 @@ public static class GeradorEscola
 
     private const string GrupoLoja = "Loja_Exterior";
     private const string GrupoSaida = "Saida_Floresta";
+    private const string GrupoMina = "Saida_Pedreira";
     private const string GrupoFloresta = "Floresta_Gerada";
 
     private const string Props = G.pastaProps;
@@ -75,6 +76,17 @@ public static class GeradorEscola
         Debug.Log("[Escola] Loja, floresta e escola montadas.");
     }
 
+    // Refaz as ligações entre os mapas: fazenda só com a vila, pela direita;
+    // vila no meio; pedreira à direita da vila e floresta ao norte.
+    [MenuItem("Ferramentas/Vila/Refazer Mapas e Conexoes")]
+    public static void RefazerMapas()
+    {
+        ArteBambu.Criar();
+        GeradorFazendaPrincipal.Gerar();
+        GeradorPedreira.Gerar();
+        Montar();
+    }
+
     private static void Preparar(Transform raiz)
     {
         G.rng = new System.Random(2027);
@@ -92,7 +104,7 @@ public static class GeradorEscola
 
     private static void MontarVila()
     {
-        foreach (string nome in new[] { GrupoLoja, GrupoSaida })
+        foreach (string nome in new[] { GrupoLoja, GrupoSaida, GrupoMina })
         {
             GameObject antigo = GameObject.Find(nome);
             if (antigo != null) Object.DestroyImmediate(antigo);
@@ -137,11 +149,36 @@ public static class GeradorEscola
         foreach (float dx in new[] { -2.95f, 2.8f }) Caixa(saida, "Pilar", pe + new Vector2(dx, 0.3f), new Vector2(1f, 0.7f));
 
         Saida(saida, "Saida para a Floresta", new Vector2(pe.x, 34.2f), new Vector2(5f, 1.4f), NomeCenaFloresta);
+
+        MontarSaidaDaPedreira();
+    }
+
+    // A avenida principal segue para o leste até a saída da pedreira. Lê as
+    // ruas já pintadas e repinta com o trecho novo, sem refazer a vila.
+    private static void MontarSaidaDaPedreira()
+    {
+        var saida = new GameObject(GrupoMina).transform;
+        G.raiz = saida;
+
+        Tilemap ruas = G.BuscarTilemap("Road");
+        G.celulasRua = new HashSet<Vector2Int>();
+        foreach (Vector3Int c in ruas.cellBounds.allPositionsWithin)
+        {
+            if (ruas.HasTile(c)) G.celulasRua.Add(new Vector2Int(c.x, c.y));
+        }
+        G.RetanguloRua(50, 13, 72, 16);
+        LimparVila(Rect.MinMaxRect(50f, 11f, 74f, 18f));
+        G.PintarRuas(ruas, G.CarregarTilesRua());
+
+        G.ColocarPoste(new Vector2(66f, 17.3f), saida);
+        G.ColocarPoste(new Vector2(66f, 11.3f), saida);
+        G.ColocarPrefab(ArteNaturezaChinesa.Placa, new Vector2(62f, 17.4f), saida);
+        Saida(saida, "Saida para a Pedreira", new Vector2(70.5f, 14.5f), new Vector2(1.4f, 5f), "Mines");
     }
 
     // Objeto novo de propósito: mudar o Exit copiado da Mines não ficaria salvo
     // (ele é prefab, e o destino voltaria a ser o do prefab, a MainFarm).
-    private static void Saida(Transform pai, string nome, Vector2 posicao, Vector2 tamanho, string cena)
+    internal static void Saida(Transform pai, string nome, Vector2 posicao, Vector2 tamanho, string cena)
     {
         var porta = new GameObject(nome);
         porta.transform.SetParent(pai, false);

@@ -44,6 +44,7 @@ public class AnimacaoDrop : MonoBehaviour
     public static GameObject Soltar(GameObject prefab, Vector3 origem)
     {
         GameObject item = Instantiate(prefab, origem, Quaternion.identity);
+        OrdenarPelaBase.Ajustar(item);
         AnimacaoDrop animacao = item.GetComponent<AnimacaoDrop>();
         if (animacao != null) animacao.Lancar(origem);
         return item;

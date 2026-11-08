@@ -7,6 +7,8 @@ public class TreeObject : MonoBehaviour
 
     // 1. Variável para guardar o Prefab da madeira
     [SerializeField] private GameObject dropItemPrefab;
+    [Min(1)] [SerializeField] private int minimoDrops = 7;
+    [Min(1)] [SerializeField] private int maximoDrops = 10;
 
     [Header("Efeito da machadada")]
     [SerializeField] private float grausBalanco = 1.5f;   // a copa só estremece de leve
@@ -79,7 +81,7 @@ public class TreeObject : MonoBehaviour
         float lado = -EfeitoImpacto.LadoDaJogadora(transform.position);
         if (desenho == null)
         {
-            SoltarMaterial(transform.position);
+            SoltarMaterial(Vector3.zero, 0f);
             yield break;
         }
 
@@ -119,7 +121,6 @@ public class TreeObject : MonoBehaviour
         Inclinar(arvore, lado, grausDeitada);
 
         // Some aos poucos, e o material salta de onde o tronco estava.
-        Vector3 meio = transform.position + direcao * altura * 0.5f + new Vector3(0f, 0.2f, 0f);
         Color cor = desenho.color;
         for (float t = 0f; t < 0.35f; t += Time.deltaTime)
         {
@@ -128,7 +129,7 @@ public class TreeObject : MonoBehaviour
             yield return null;
         }
 
-        SoltarMaterial(AnimacaoDrop.Livre(meio) ? meio : transform.position);
+        SoltarMaterial(direcao, altura);
     }
 
     // Graus para o lado da queda, girando pela base do tronco.
@@ -137,11 +138,15 @@ public class TreeObject : MonoBehaviour
         arvore.localRotation = Quaternion.Euler(0f, 0f, -lado * graus);
     }
 
-    private void SoltarMaterial(Vector3 posicao)
+    // Quantidade sorteada, espalhada ao longo do tronco caído.
+    private void SoltarMaterial(Vector3 direcao, float altura)
     {
-        if (dropItemPrefab != null)
+        int quantidade = dropItemPrefab != null ? Random.Range(minimoDrops, maximoDrops + 1) : 0;
+        for (int i = 0; i < quantidade; i++)
         {
-            AnimacaoDrop.Soltar(dropItemPrefab, posicao);
+            float ao = (i + 1f) / (quantidade + 1f);
+            Vector3 ponto = transform.position + direcao * altura * ao + new Vector3(0f, 0.2f, 0f);
+            AnimacaoDrop.Soltar(dropItemPrefab, AnimacaoDrop.Livre(ponto) ? ponto : transform.position);
         }
 
         Destroy(gameObject);

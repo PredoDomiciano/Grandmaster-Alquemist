@@ -195,32 +195,49 @@ public class InventoryManager : MonoBehaviour
         bool saiDaBarra = indice < HotbarSize;
         int inicio = saiDaBarra ? HotbarSize : 0;
         int fim = saiDaBarra ? slots.Count : Mathf.Min(HotbarSize, slots.Count);
+
+        if (!Transferir(origem, slots, inicio, fim)) return false;
+        AvisarMudanca();
+        return true;
+    }
+
+    /// <summary>
+    /// Passa o item de um espaço para uma faixa de outra lista (a própria
+    /// mochila ou um baú). Devolve se algo mudou de lugar.
+    /// </summary>
+    public static bool Transferir(InventorySlot origem, List<InventorySlot> destino, int inicio, int fim)
+    {
+        if (origem.item == null || origem.amount <= 0) return false;
         int antes = origem.amount;
 
         if (origem.item.isStackable)
         {
             for (int i = inicio; i < fim && origem.amount > 0; i++)
             {
-                if (slots[i].item != origem.item) continue;
-                int cabe = Mathf.Min(origem.item.maxStack - slots[i].amount, origem.amount);
-                slots[i].amount += cabe;
+                if (destino[i].item != origem.item) continue;
+                int cabe = Mathf.Min(origem.item.maxStack - destino[i].amount, origem.amount);
+                destino[i].amount += cabe;
                 origem.amount -= cabe;
             }
         }
 
         for (int i = inicio; i < fim && origem.amount > 0; i++)
         {
-            if (slots[i].item != null) continue;
-            slots[i].item = origem.item;
-            slots[i].amount = origem.amount;
+            if (destino[i].item != null) continue;
+            destino[i].item = origem.item;
+            destino[i].amount = origem.amount;
             origem.amount = 0;
         }
 
-        if (origem.amount == antes) return false;
         if (origem.amount == 0) origem.item = null;
+        return origem.amount != antes;
+    }
+
+    /// <summary>Avisa a interface de que os espaços mudaram por fora (baú).</summary>
+    public void AvisarMudanca()
+    {
         OnInventoryChanged?.Invoke();
         OnSelectionChanged?.Invoke();
-        return true;
     }
 
     /// <summary>Gasta itens do slot que está na mão (ex.: estudar um tomo).</summary>

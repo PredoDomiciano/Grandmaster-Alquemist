@@ -11,13 +11,13 @@ using V = GeradorVilaPrincipal;
 // vila: estradas com autotile, rio com margem e água animada, colocação de
 // objetos com checagem de espaço.
 //
-// Layout: casa da jogadora perto da chegada (oeste), estrada para a vila
-// (oeste) e para a pedreira (norte), campo de cultivo grande ao sul da casa
+// Layout: casa da jogadora a oeste e uma estrada só, até a saída para a vila
+// (leste, é o único caminho para fora), campo de cultivo grande ao sul da casa
 // (com um canteiro já arado), rio descendo pelo leste até um lago, ponte de
-// pedra levando ao pomar e ao celeiro, floresta nas bordas.
+// pedra levando ao pomar e ao celeiro, muito mato e coisas para quebrar.
 //
 // Menu: Ferramentas/Fazenda/Gerar Fazenda Principal (fora do Play).
-// Mantém jogadora, câmera, HUD, FarmSystem, limites do mapa e as saídas.
+// Mantém jogadora, câmera, HUD, FarmSystem e limites do mapa.
 public static class GeradorFazendaPrincipal
 {
     private const string Cena = "Assets/Scenes/MainFarm.unity";
@@ -72,9 +72,7 @@ public static class GeradorFazendaPrincipal
 
         // 1. Estradas
         V.celulasRua = new HashSet<Vector2Int>();
-        V.RetanguloRua(-56, 11, 44, 14);  // estrada principal (vila → ponte → pomar)
-        V.RetanguloRua(-17, 15, -13, 36); // estrada para a pedreira (norte)
-        V.RetanguloRua(44, 15, 47, 22);   // acesso ao celeiro
+        V.RetanguloRua(-42, 11, 72, 14);  // estrada única: casa → ponte → saída para a vila
         V.AdicionarCaminhoAtePorta(CasaJogadora, -44f, 16f);
         estrada.transform.position = Vector3.zero;
         V.PintarRuas(estrada, V.CarregarTilesRua());
@@ -107,13 +105,19 @@ public static class GeradorFazendaPrincipal
         V.EspalharArvoresEm(Rect.MinMaxRect(-53f, 26f, 12f, 34.5f), 110, 2.6f, 0f, natureza);   // norte (oeste do rio)
         V.EspalharArvoresEm(Rect.MinMaxRect(-53f, -37.5f, 24f, -13f), 140, 2.8f, 0f, natureza); // sul
         V.EspalharArvoresEm(Rect.MinMaxRect(52f, -37.5f, 71.5f, 8f), 70, 2.6f, 0f, natureza);   // sudeste
-        V.EspalharArvoresEm(Rect.MinMaxRect(-12f, -12f, 12f, 8f), 14, 4.5f, 0f, natureza);      // bosque ralo no meio
-        V.EspalharRochas(natureza);
-        V.EspalharArbustos(natureza);
+        V.EspalharArvoresEm(Rect.MinMaxRect(-12f, -12f, 12f, 8f), 40, 3.2f, 0f, natureza);      // bosque no meio
+        V.EspalharArvoresEm(Rect.MinMaxRect(-12f, 16f, 13f, 26f), 25, 3.2f, 0f, natureza);      // bosque ao norte da estrada
+        // Várias passadas: a fazenda é cheia de mato e de coisas para quebrar.
+        for (int i = 0; i < 3; i++)
+        {
+            V.EspalharRochas(natureza);
+            V.EspalharArbustos(natureza);
+        }
         V.EspalharFlores(natureza);
         V.TornarMatoCortavel(V.raiz);
         V.TornarPedrinhasQuebraveis(V.raiz);
         ArteBalancoArvores.AnimarObjetosDaCena();
+        GeradorEscola.Saida(V.raiz, "Saida para a Vila", new Vector2(70.5f, 12.5f), new Vector2(1.4f, 5f), "MainVillage");
 
         EditorSceneManager.MarkSceneDirty(cena);
         EditorSceneManager.SaveScene(cena);
@@ -123,7 +127,7 @@ public static class GeradorFazendaPrincipal
 
     private static void LimparFazendaAntiga(Scene cena)
     {
-        string[] antigos = { "Trees", "Rocks", "Houses", "Decoration", "Bushes", "Enemies", "Objects", NomeGrupo, NomePonte };
+        string[] antigos = { "Trees", "Rocks", "Houses", "Decoration", "Bushes", "Enemies", "Objects", "Exit", "Exit (1)", NomeGrupo, NomePonte };
         foreach (GameObject obj in cena.GetRootGameObjects())
         {
             if (System.Array.IndexOf(antigos, obj.name) >= 0)
@@ -341,8 +345,6 @@ public static class GeradorFazendaPrincipal
         V.CanteiroFlores(new Vector2(-46f, 22f), 5, 1.2f, pai);
         V.CanteiroFlores(new Vector2(-32f, 22f), 5, 1.2f, pai);
 
-        // Placa na estrada da pedreira.
-        V.ColocarPrefab(V.placaPrefab, new Vector2(-19f, 22f), pai);
     }
 
     private static void MontarPostes(Transform pai)
@@ -352,8 +354,6 @@ public static class GeradorFazendaPrincipal
             V.TentarPoste(new Vector2(x, 15.3f), pai);
         }
 
-        V.TentarPoste(new Vector2(-19.5f, 28f), pai);
-        V.TentarPoste(new Vector2(-10.5f, 22f), pai);
         V.TentarPoste(new Vector2(49.5f, 18f), pai);
     }
 

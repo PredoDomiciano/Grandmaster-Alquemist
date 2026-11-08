@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -37,7 +36,7 @@ public class NpcVila : MonoBehaviour
     private SpriteRenderer desenho;
     private Collider2D colisor;
     private Sprite[][] quadros;
-    private TextMeshPro aviso;
+    private AvisoTecla aviso;
     private Transform jogador;
 
     private Estado estado;
@@ -71,7 +70,7 @@ public class NpcVila : MonoBehaviour
         if (material != null) desenho.sharedMaterial = material;
         desenho.sprite = quadros[0][0];
 
-        aviso = CriarAviso();
+        aviso = AvisoTecla.Criar(transform, 2.45f);
 
         // Ao carregar a cena, já aparece onde a rotina manda (sem atravessar a vila).
         atividade = AtividadeAgora();
@@ -221,7 +220,7 @@ public class NpcVila : MonoBehaviour
     {
         desenho.enabled = !escondido;
         colisor.enabled = !escondido;
-        if (escondido && aviso != null) aviso.gameObject.SetActive(false);
+        if (escondido && aviso != null) aviso.Mostrar(false);
     }
 
     // ------------------------------------------------------------------
@@ -262,7 +261,7 @@ public class NpcVila : MonoBehaviour
         }
 
         bool podeFalar = maisPerto == this && !DialogoNpc.Aberto && !LojaUI.Aberta;
-        if (aviso != null) aviso.gameObject.SetActive(podeFalar && estado != Estado.Conversando);
+        if (aviso != null) aviso.Mostrar(podeFalar && estado != Estado.Conversando);
 
         if (podeFalar && Time.timeScale > 0f && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
@@ -317,25 +316,5 @@ public class NpcVila : MonoBehaviour
             falas.Add("(baixinho) " + Dados.Segredos[liberados - 1]);
         }
         return falas;
-    }
-
-    private TextMeshPro CriarAviso()
-    {
-        var go = new GameObject("Aviso E");
-        go.transform.SetParent(transform, false);
-        go.transform.localPosition = new Vector3(0f, 2.55f, 0f);
-        var t = go.AddComponent<TextMeshPro>();
-        t.font = TemaUI.Fonte;
-        t.text = "E";
-        t.fontSize = 4f;
-        t.fontStyle = FontStyles.Bold;
-        t.alignment = TextAlignmentOptions.Center;
-        t.color = TemaUI.Ouro;
-        t.outlineWidth = 0.3f;
-        t.outlineColor = new Color32(24, 10, 8, 255);
-        t.rectTransform.sizeDelta = new Vector2(2f, 1f);
-        t.sortingOrder = 40;
-        go.SetActive(false);
-        return t;
     }
 }

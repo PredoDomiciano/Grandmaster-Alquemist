@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf789b70eee22374ab9a565d89c3136b, type: 3}
+  m_Name: Movel_Bau
+  m_EditorClassIdentifier: Assembly-CSharp::ItemMovel
+  id: movel_bau
+  itemName: "Ba\xFA de Madeira"
+  icon: {fileID: 21300000, guid: deddcf0e9b9cec341a34e86c415aa309, type: 3}
+  isStackable: 1
+  maxStack: 20
+  prefab: {fileID: 414608157028752655, guid: 43785f569e8f82f4499a341ca6bd71f1, type: 3}
+  naParede: 0
+  alturaParede: 303.6
+  foraDeCasa: 1

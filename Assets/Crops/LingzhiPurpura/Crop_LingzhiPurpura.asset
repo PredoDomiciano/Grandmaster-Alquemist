@@ -20,5 +20,5 @@ MonoBehaviour:
   matureSprite: {fileID: 21300000, guid: 7c26dfa082c407d4aa7083465490054c, type: 3}
   wateredDaysToYoung: 2
   wateredDaysToMature: 5
-  minimumHarvestAmount: 1
-  maximumHarvestAmount: 2
+  minimumHarvestAmount: 3
+  maximumHarvestAmount: 3

@@ -61,25 +61,6 @@ public static class GeradorInteriores
         string arte = ArteInterior.Pasta + "/";
         string cn = ArteInteriorChines.Pasta + "/";
 
-        // Sombras suaves sob os móveis (ordem 2: acima do piso e do tapete).
-        void Sombra(float x, float y, float largura)
-        {
-            GameObject s = i.Sprite(arte + "Sombra_Movel.png", new Vector2(x, y - 0.3f), 2, false);
-            if (s != null)
-            {
-                s.transform.localScale = new Vector3(largura / 2f, 1f, 1f);
-            }
-        }
-
-        Sombra(2.1f, 5.9f, 3.4f);   // cama
-        Sombra(2.1f, 3.6f, 2.6f);   // baú
-        Sombra(4.6f, 8.05f, 1.4f);  // criado-mudo
-        Sombra(6.3f, 8.05f, 2.2f);  // armário
-        Sombra(12.1f, 8.05f, 2.4f); // altar
-        Sombra(7f, 3.4f, 2.8f);     // mesa
-        Sombra(12.8f, 0.3f, 2.4f);  // fogão
-        Sombra(12.6f, 4.4f, 3f);    // biombo
-
         // Cama de madeira, no estilo Stardew: a jogadora entra nela. A estrutura
         // fica atrás (ordem 3) e a colcha com o pé da cama por cima (ordem 6),
         // cobrindo-a da cintura para baixo.
@@ -94,7 +75,7 @@ public static class GeradorInteriores
             colchao.offset = new Vector2(0f, 1.9f);  // pivô na base: o colchão fica na parte de baixo do desenho
             cama.AddComponent<CamaInterativa>();
         }
-        i.Sprite(cn + "Bau_Madeira.png", new Vector2(2.1f, 3.6f), 5, true);
+        GameObject bau = i.Sprite(cn + "Bau_Madeira.png", new Vector2(2.1f, 3.6f), 5, true);
 
         // Parede do fundo: criado-mudo com vela, armário de laca, pergaminhos,
         // janela de treliça e o altar com incenso.
@@ -146,6 +127,10 @@ public static class GeradorInteriores
             i.Luz(lanterna.transform, new Vector3(0f, 1.7f, 0f), new Color(1f, 0.82f, 0.55f), 5f, 1f, 0.06f);
         }
         i.Sprite(Props + "Chines_Saco_Arroz.png", new Vector2(2.3f, 0.4f), 5, true);
+
+        // Tudo vira móvel. O baú não fica na casa: a jogadora cria se quiser.
+        ArteMoveis.Registrar(i.Raiz);
+        UnityEngine.Object.DestroyImmediate(bau);
     }
 
     // Copia um desenho da pasta New Tiles (Área de Trabalho) para a pasta

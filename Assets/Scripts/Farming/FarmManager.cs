@@ -149,6 +149,8 @@ public class FarmManager : MonoBehaviour
             cropsParent
         );
 
+        OrdenarPelaBase.Ajustar(newCrop.gameObject);
+
         newCrop.Initialize(
             cropData,
             this,
@@ -391,6 +393,7 @@ public class FarmManager : MonoBehaviour
     {
         if (groundTilemap == null || cropPrefab == null || dados == null || cropsByCell.ContainsKey(cell)) return;
         Crop planta = Instantiate(cropPrefab, GetCellCenterFixed(cell) + cropPositionOffset, Quaternion.identity, cropsParent);
+        OrdenarPelaBase.Ajustar(planta.gameObject);
         planta.Initialize(dados, this, groundTilemap, cell);
         planta.Restaurar(diasRegados);
         cropsByCell.Add(cell, planta);

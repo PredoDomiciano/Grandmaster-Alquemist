@@ -45,7 +45,7 @@ public static class ArteSementes
             CorSemente = Dourado[3], DiasJovem = 1, DiasTotal = 2, Minimo = 2, Maximo = 4 },
         new Planta { Pasta = "LingzhiPurpura", Arquivo = "Crop_LingzhiPurpura", Item = "Item_LingzhiPurpura", Semente = "seed_lingzhi_purpura", Nome = "Lingzhi Púrpura", NomeSemente = "Esporos de Lingzhi",
             Jovem = LingzhiJovem, Madura = LingzhiMaduro, IconeSemente = () => Saco(Roxo, Roxo[4]), Colheita = LingzhiColhido,
-            CorSemente = Roxo[3], DiasJovem = 2, DiasTotal = 5, Minimo = 1, Maximo = 2 },
+            CorSemente = Roxo[3], DiasJovem = 2, DiasTotal = 5, Minimo = 3, Maximo = 3 },
         new Planta { Pasta = "LotusCarmesim", Arquivo = "Crop_LotusCarmesim", Item = "Item_LotusCarmesim", Semente = "seed_lotus_carmesim", Nome = "Lótus Carmesim", NomeSemente = "Semente de Lótus",
             Jovem = LotusJovem, Madura = LotusMaduro, IconeSemente = () => Saco(Carmesim, Tronco[1]), Colheita = LotusColhido,
             CorSemente = Tronco[1], DiasJovem = 2, DiasTotal = 4, Minimo = 1, Maximo = 2 },
@@ -292,22 +292,26 @@ public static class ArteSementes
         return t;
     }
 
+    // A raiz com jeito de gente que dá fama ao ginseng: ombros, duas pernas,
+    // anéis no pescoço, raizinhas finas e as bagas vermelhas no topo.
     private static Tela GinsengColhido()
     {
         var t = new Tela(16, 16);
-        Bolha(t, 8, 8, 3, 4, Raiz, null, 0);
-        Linha(t, 7, 5, 5, 1, Raiz[2]); Linha(t, 9, 5, 11, 2, Raiz[2]);
-        Linha(t, 6, 9, 3, 7, Raiz[1]); Linha(t, 10, 9, 13, 8, Raiz[1]);
-        Caule(t, 8, 11, 8, 13, Folha);
-        Petala(t, 8, 12, 40f, 4f, 1.4f, Folha, 2);
-        Petala(t, 8, 12, 140f, 4f, 1.4f, Folha, 2);
-        Baga(t, 7, 14, Vermelho);
+        Bolha(t, 8, 8, 4, 4, Raiz, null, 0);
+        Linha(t, 6, 5, 4, 1, Raiz[2]); Linha(t, 7, 5, 5, 1, Raiz[1]);
+        Linha(t, 9, 5, 11, 1, Raiz[2]); Linha(t, 10, 5, 12, 2, Raiz[1]);
+        Linha(t, 4, 9, 2, 7, Raiz[2]); Linha(t, 12, 9, 14, 8, Raiz[1]);
+        t.Ret(7, 12, 3, 2, Raiz[2]);
         ContornarCor(t);
+        t.LinhaH(6, 10, 4, Raiz[1]); t.LinhaH(6, 7, 5, Raiz[1]);
+        t.P(6, 9, Raiz[4]); t.P(7, 8, Raiz[4]);
+        t.P(7, 13, Raiz[0]); t.P(9, 12, Raiz[0]);
+        Baga(t, 6, 14, Vermelho); Baga(t, 9, 14, Vermelho);
         return t;
     }
 
     // ------------------------------------------------------------------
-    // Arroz de Jade: touceira com cachos que pendem, verdes e dourados
+    // Arroz de Jade: touceira com cachos dourados que pendem
     // ------------------------------------------------------------------
 
     private static Tela ArrozJovem()
@@ -317,49 +321,60 @@ public static class ArteSementes
         for (int i = 0; i < 6; i++)
         {
             int x = 5 + i * 2;
-            Linha(t, x, 2, x + (i - 3) * 2 / 2, 8 + (i * 5) % 4, i % 2 == 0 ? Jade[3] : Jade[2]);
+            Linha(t, x, 2, x + (i - 3) * 2 / 2, 8 + (i * 5) % 4, i % 2 == 0 ? Folha[3] : Folha[2]);
         }
         return t;
     }
 
+    // Madura, a touceira amarela: hastes verdes e cachos cheios de grãos
+    // dourados que pesam para fora, com um brilho de jade aqui e ali.
     private static Tela ArrozMaduro()
     {
-        var t = new Tela(28, 30);
-        SombraChao(t, 14, 1, 9, 2);
+        var t = new Tela(30, 30);
+        SombraChao(t, 15, 1, 10, 2);
+        for (int i = 0; i < 5; i++) Linha(t, 10 + i * 2, 2, 8 + i * 3, 8 + i % 2 * 2, Folha[2]);
         for (int i = 0; i < 7; i++)
         {
             int lado = i < 3 ? -1 : i > 3 ? 1 : (i % 2 == 0 ? 1 : -1);
-            int x0 = 8 + i * 2, topo = 17 + (i * 3) % 6;
+            int x0 = 9 + i * 2, topo = 16 + (i * 3) % 5;
             int xTopo = x0 + lado * (1 + Mathf.Abs(i - 3));
-            Linha(t, x0, 2, xTopo, topo, i % 2 == 0 ? Jade[2] : Jade[1]);
+            Linha(t, x0, 2, xTopo, topo, i % 2 == 0 ? Folha[3] : Folha[2]);
 
-            // Cacho pendendo para fora, grão a grão.
-            for (int k = 0; k < 7; k++)
+            for (int k = 0; k < 8; k++)
             {
-                int gx = xTopo + lado * (k / 2 + 1), gy = topo - k * k / 6 + 1;
-                t.P(gx, gy, k % 2 == 0 ? Dourado[3] : Jade[4]);
-                t.P(gx, gy - 1, k % 2 == 0 ? Dourado[1] : Dourado[2]);
+                int gx = xTopo + lado * (k * 2 / 3 + 1), gy = topo + 2 - k * k / 5;
+                t.P(gx, gy - 1, Dourado[0]);
+                t.P(gx, gy, Dourado[3]);
+                t.P(gx + lado, gy, Dourado[2]);
+                if (k % 3 == 2) t.P(gx, gy + 1, Jade[4]);
             }
         }
-        for (int i = 0; i < 5; i++) Linha(t, 9 + i * 2, 2, 7 + i * 3, 7 + i % 2 * 2, Jade[3]);
         return t;
     }
 
+    // Uma espiga inteira, curvada, com os grãos gordos nos dois lados.
     private static Tela ArrozColhido()
     {
-        var t = new Tela(16, 16);
-        for (int i = 0; i < 5; i++)
+        var t = new Tela(20, 20);
+        Linha(t, 2, 1, 6, 6, Folha[3]);
+        Linha(t, 3, 1, 7, 6, Folha[1]);
+        for (int k = 0; k < 5; k++)
         {
-            Linha(t, 6 + i, 1, 4 + i * 2, 9, Jade[i % 2 == 0 ? 2 : 1]);
-            for (int k = 0; k < 5; k++)
-            {
-                t.P(4 + i * 2 + (i - 2) * k / 3, 10 + k, k % 2 == 0 ? Dourado[3] : Jade[4]);
-            }
+            int x = 6 + k * 2, y = 6 + (k < 3 ? k * 2 : 4 + (k - 2));
+            Grao(t, x - 2, y + 1);
+            Grao(t, x + 1, y - 2);
         }
-        t.Ret(5, 5, 6, 2, Vermelho[2]);
-        t.LinhaH(5, 6, 6, Vermelho[3]);
+        Grao(t, 13, 12);
         ContornarCor(t);
+        t.P(8, 9, Jade[4]); t.P(11, 10, Jade[4]);
         return t;
+    }
+
+    private static void Grao(Tela t, int x, int y)
+    {
+        t.Ret(x, y, 2, 3, Dourado[2]);
+        t.P(x, y + 2, Dourado[4]); t.P(x + 1, y + 2, Dourado[3]);
+        t.P(x + 1, y, Dourado[1]);
     }
 
     // ------------------------------------------------------------------
@@ -412,7 +427,7 @@ public static class ArteSementes
     }
 
     // ------------------------------------------------------------------
-    // Lótus Carmesim: folhas redondas e flor de pétalas em camadas
+    // Lótus Carmesim: rente ao chão, flor em camadas sobre folhas largas
     // ------------------------------------------------------------------
 
     private static void Flor(Tela t, int cx, int cy, float escala)
@@ -424,35 +439,46 @@ public static class ArteSementes
         t.P(cx, cy + 1, Dourado[4]);
     }
 
+    // O lótus fica rente ao chão: folha larga deitada e o botão saindo dela.
     private static Tela LotusJovem()
     {
-        var t = new Tela(20, 20);
-        SombraChao(t, 10, 1, 7, 1);
-        Bolha(t, 6, 4, 5, 2, Folha, null, 0);
-        Bolha(t, 14, 5, 5, 2, Folha, null, 0);
-        Caule(t, 10, 3, 10, 12, Jade);
-        Petala(t, 10, 12, 90f, 6f, 2.2f, Carmesim, 1);
+        var t = new Tela(24, 16);
+        SombraChao(t, 12, 1, 9, 1);
+        Folhas(t, 12, 4, 9, 3);
+        Petala(t, 12, 5, 90f, 7f, 2.4f, Carmesim, 1);
+        Petala(t, 12, 5, 90f, 5f, 1.2f, Carmesim, 3);
         ContornarCor(t);
         return t;
     }
 
+    // Folha redonda vista de cima, com o corte típico e as nervuras.
+    private static void Folhas(Tela t, int cx, int cy, int rx, int ry)
+    {
+        Bolha(t, cx, cy, rx, ry, Folha, null, 0);
+        for (int i = 1; i < ry; i++) t.P(cx + rx / 2 + i, cy - i, Folha[0]);
+        foreach (int dx in new[] { -rx / 2, 0, rx / 2 })
+        {
+            Linha(t, cx, cy, cx + dx, cy + ry - 1, Folha[4]);
+        }
+    }
+
     private static Tela LotusMaduro()
     {
-        var t = new Tela(28, 32);
-        SombraChao(t, 14, 1, 11, 2);
-        Bolha(t, 7, 6, 7, 3, Folha, null, 0);
-        Bolha(t, 21, 7, 7, 3, Folha, null, 0);
-        t.P(9, 7, Folha[0]); t.P(19, 8, Folha[0]);
-        Caule(t, 14, 3, 14, 18, Jade);
-        Flor(t, 14, 18, 1.2f);
+        var t = new Tela(32, 24);
+        SombraChao(t, 16, 1, 13, 2);
+        Folhas(t, 8, 4, 7, 3);
+        Folhas(t, 24, 5, 7, 3);
+        Folhas(t, 16, 4, 11, 4);
+        Flor(t, 16, 7, 1.2f);
         ContornarCor(t);
         return t;
     }
 
     private static Tela LotusColhido()
     {
-        var t = new Tela(16, 16);
-        Flor(t, 8, 4, 1.15f);
+        var t = new Tela(20, 20);
+        Folhas(t, 10, 4, 8, 3);
+        Flor(t, 10, 6, 1.1f);
         ContornarCor(t);
         return t;
     }
@@ -493,17 +519,22 @@ public static class ArteSementes
         return t;
     }
 
+    // A gota branca que pende dos galhos: redonda embaixo, fina em cima, com
+    // um brilho de luar dentro.
     private static Tela ErvaColhida()
     {
         var t = new Tela(16, 16);
-        Caule(t, 7, 1, 8, 13, Prata);
-        Petala(t, 8, 5, 30f, 6f, 1.4f, Prata, 1);
-        Petala(t, 8, 3, 150f, 6f, 1.4f, Prata, 1);
-        Linha(t, 8, 13, 13, 13, Prata[2]);
-        Linha(t, 8, 10, 3, 11, Prata[2]);
+        Bolha(t, 8, 6, 5, 5, Prata, null, 1);
+        for (int y = 10; y <= 14; y++)
+        {
+            int meia = (14 - y) / 2 + 1;
+            t.Ret(8 - meia, y, meia * 2 + 1, 1, y > 12 ? Prata[3] : Prata[2]);
+        }
         ContornarCor(t);
-        Sino(t, 13, 12);
-        Sino(t, 3, 10);
+        t.P(8, 15, Prata[4]);
+        t.Ret(5, 5, 2, 4, Prata[4]);
+        t.P(6, 9, Prata[4]);
+        t.P(10, 3, Prata[1]); t.P(11, 4, Prata[1]);
         return t;
     }
 }

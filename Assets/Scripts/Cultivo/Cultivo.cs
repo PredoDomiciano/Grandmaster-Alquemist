@@ -7,9 +7,9 @@ using UnityEngine;
 // barra, avança uma camada. Cada reino tem 9 camadas:
 //
 //   nível 0       Humano Comum
-//   nível 1..9    Refinamento de Qi, camadas 1 a 9
-//   nível 10..18  Fundação de Qi, camadas 1 a 9
-//   nível 19..27  Núcleo Dourado, camadas 1 a 9
+//   nível 1..9    Condensação de Qi, camadas 1 a 9
+//   nível 10..18  Condensação de Sangue, camadas 1 a 9
+//   nível 19..27  Transformação de Tendões, camadas 1 a 9
 //
 // Poder: aprender a cultivar deixa 45% mais forte; cada camada, +6%; cada
 // reino novo, x1,5. O poder multiplica o dano, a vida máxima e o Qi máximo.
@@ -31,21 +31,23 @@ public static class Cultivo
     public static readonly string[] NomesReinos =
     {
         "Humano Comum",
-        "Refinamento de Qi",
-        "Fundação de Qi",
-        "Núcleo Dourado",
+        "Condensação de Qi",
+        "Condensação de Sangue",
+        "Transformação de Tendões",
     };
 
     // Andar cujo desafio (chefe + inimigos) precisa estar vencido para
-    // entrar em cada reino. Índice = reino de destino.
-    private static readonly int[] AndarExigido = { 0, 0, 20, 50 };
+    // entrar em cada reino. Índice = reino de destino. Cada reino cobre uma
+    // faixa de 10 andares: romper para o Sangue exige o guardião do andar 10,
+    // para os Tendões o do andar 20.
+    private static readonly int[] AndarExigido = { 0, 0, 10, 20 };
 
     // Cor de cada reino (aura e barra).
     public static readonly Color[] CoresReinos =
     {
         new Color32(220, 214, 196, 255),
         new Color32(120, 210, 170, 255),
-        new Color32(130, 170, 255, 255),
+        new Color32(235, 90, 90, 255),
         new Color32(255, 204, 90, 255),
     };
 
@@ -66,8 +68,8 @@ public static class Cultivo
     public static bool ProximoEhRompimento => Cultivador && !NoMaximo && Camada == CamadasPorReino;
 
     // Qi necessário para sair do nível atual: +35% por nível e o rompimento
-    // de reino custa 5x. Só meditando, o Refinamento 1 leva ~50 s, romper
-    // para a Fundação ~30 min e para o Núcleo Dourado horas: nos reinos altos
+    // de reino custa 5x. Só meditando, a Condensação de Qi 1 leva ~50 s, romper
+    // para o Sangue ~30 min e para os Tendões horas: nos reinos altos
     // o caminho é farmar núcleos na masmorra.
     public static float QiNecessario
     {
@@ -113,7 +115,7 @@ public static class Cultivo
     {
         MultiplicadorTeste = MultiplicadorTeste > 1f ? 1f : 100f;
         AvisoTela.Mostrar(MultiplicadorTeste > 1f ? "Modo apresentação: Qi x100" : "Modo apresentação desligado",
-            MultiplicadorTeste > 1f ? "Meditação e núcleos rendem 100 vezes mais. F10 desliga." : "O Qi volta ao normal.",
+            MultiplicadorTeste > 1f ? "Meditação e núcleos rendem 100 vezes mais. Desliga no menu de atalhos (F10)." : "O Qi volta ao normal.",
             TemaUI.Jade, 2.4f);
     }
 
@@ -186,7 +188,7 @@ public static class Cultivo
         OnMudou?.Invoke(false);
     }
 
-    // Estudar o tomo: vira cultivador (Refinamento de Qi, 1ª camada).
+    // Estudar o tomo: vira cultivador (Condensação de Qi, 1ª camada).
     public static bool AprenderCultivo()
     {
         if (Cultivador) return false;
@@ -194,7 +196,7 @@ public static class Cultivo
         Qi = 0f;
         AplicarNoJogador(UnityEngine.Object.FindAnyObjectByType<PlayerHealth>(), true);
         AvisoTela.Mostrar("Você aprendeu a cultivar!",
-            "Refinamento de Qi, 1ª camada. Aperte M para meditar.", CorReino, 3.6f);
+            "Condensação de Qi, 1ª camada. Aperte M para meditar.", CorReino, 3.6f);
         OnMudou?.Invoke(true);
         return true;
     }
@@ -254,11 +256,11 @@ public static class Cultivo
     {
         if (novoReino)
         {
-            AvisoTela.Mostrar("Avanço de Reino!", $"Você rompeu para a {NomeReino}, 1ª camada.", CorReino, 3.6f);
+            AvisoTela.Mostrar("Avanço de Reino!", $"Você rompeu para: {NomeReino}, 1ª camada.", CorReino, 3.6f);
         }
         else if (NoMaximo)
         {
-            AvisoTela.Mostrar("Auge do Núcleo Dourado!", "Você chegou à 9ª camada do Núcleo Dourado.", CorReino, 3.4f);
+            AvisoTela.Mostrar("Auge da Transformação de Tendões!", "Você chegou à 9ª camada da Transformação de Tendões.", CorReino, 3.4f);
         }
         else
         {

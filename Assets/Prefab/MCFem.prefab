@@ -221,9 +221,9 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.01473999, y: -0.620128}
-  m_Size: {x: 1, y: 1}
-  m_Direction: 0
+  m_Offset: {x: 0, y: -0.82}
+  m_Size: {x: 0.7, y: 0.4}
+  m_Direction: 1
 --- !u!114 &351847255935078483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438,8 +438,6 @@ MonoBehaviour:
   farmManager: {fileID: 0}
   inventory: {fileID: 6934863267898944519}
   actionArea: {fileID: 6795278432268770545}
-  plantableCrops:
-  - {fileID: 11400000, guid: 2ab34d9de5daaa9478cd09ce53adaade, type: 2}
   interactableLayers:
     serializedVersion: 2
     m_Bits: 0
