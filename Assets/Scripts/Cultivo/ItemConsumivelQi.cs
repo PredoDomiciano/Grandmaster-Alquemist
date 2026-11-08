@@ -11,7 +11,7 @@ public class ItemConsumivelQi : ItemData
 {
     public float qi;
     [Range(0f, 1f)] public float fracaoBarra;
-    [Tooltip("Nível de cultivo do bicho (0 = humano, 1-9 Refinamento...).")]
+    [Tooltip("Nível de cultivo do bicho (0 = humano, 1-9 Condensação de Qi...).")]
     public int nivelFonte;
     [Tooltip("Toxicidade somada ao consumir (indigestão de Qi).")]
     public float toxicidade;

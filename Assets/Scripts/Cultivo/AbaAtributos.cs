@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Abas da mochila: "Mochila" (os slots, como sempre) e "Atributos" (tela
+// Abas da mochila: "Mochila" (os slots, como sempre), "Criar" (PaginaCriar) e "Atributos" (tela
 // própria com reino, camada, progresso do cultivo e os números do
 // personagem). Fica no painel FundoMochila: na aba Atributos o painel e os
 // slots somem e aparece uma janela no estilo das outras do jogo. O reino
@@ -19,13 +19,17 @@ public class AbaAtributos : MonoBehaviour
     private static readonly Color Faixa = new Color(0.05f, 0.02f, 0.02f, 0.45f);
 
     private bool montado;
-    private bool mostrandoAtributos;
+    private enum Aba { Mochila, Atributos, Criar }
+
+    private Aba abaAtual;
 
     private Image fundoMochila;
     private readonly List<GameObject> conteudoMochila = new List<GameObject>();
 
     private Image abaMochila;
     private Image abaAtributos;
+    private Image abaCriar;
+    private PaginaCriar paginaCriar;
     private TextMeshProUGUI reinoAoLado;
     private GameObject pagina;
 
@@ -52,31 +56,45 @@ public class AbaAtributos : MonoBehaviour
     {
         if (!montado) Montar();
         // Toda vez que a mochila abre, começa na aba Mochila.
-        Mostrar(false);
+        Mostrar(Aba.Mochila);
     }
 
     private void Update()
     {
         if (reinoAoLado != null) reinoAoLado.text = Cultivo.DescricaoNivel();
-        if (mostrandoAtributos) AtualizarPagina();
+        if (abaAtual == Aba.Atributos) AtualizarPagina();
+        if (abaAtual == Aba.Criar) paginaCriar.Atualizar();
     }
 
-    private void Mostrar(bool atributos)
+    private void Mostrar(Aba aba)
     {
-        mostrandoAtributos = atributos;
+        abaAtual = aba;
         if (!montado) return;
 
-        if (fundoMochila != null) fundoMochila.enabled = !atributos;
+        bool slots = aba == Aba.Mochila;
+        bool atributos = aba == Aba.Atributos;
+        if (fundoMochila != null) fundoMochila.enabled = slots;
         foreach (GameObject go in conteudoMochila)
         {
-            if (go != null) go.SetActive(!atributos);
+            if (go != null) go.SetActive(slots);
         }
         pagina.SetActive(atributos);
+        paginaCriar.gameObject.SetActive(aba == Aba.Criar);
 
         Color apagada = new Color(0.62f, 0.62f, 0.62f);
-        abaMochila.color = atributos ? apagada : Color.white;
+        abaMochila.color = slots ? Color.white : apagada;
         abaAtributos.color = atributos ? Color.white : apagada;
+        abaCriar.color = aba == Aba.Criar ? Color.white : apagada;
         if (atributos) AtualizarPagina();
+    }
+
+    // Com um baú aberto só a página da mochila aparece, sem as abas.
+    public void ModoBau(bool bau)
+    {
+        abaMochila.gameObject.SetActive(!bau);
+        abaAtributos.gameObject.SetActive(!bau);
+        abaCriar.gameObject.SetActive(!bau);
+        reinoAoLado.gameObject.SetActive(!bau);
     }
 
     private void AtualizarPagina()
@@ -102,7 +120,7 @@ public class AbaAtributos : MonoBehaviour
             barraProgresso.fillAmount = 1f;
             textoProgresso.text = "100%";
             tituloRodape.text = "Auge";
-            rodape.text = "Você chegou ao topo do Núcleo Dourado.";
+            rodape.text = "Você chegou ao topo da Transformação de Tendões.";
         }
         else
         {
@@ -203,9 +221,11 @@ public class AbaAtributos : MonoBehaviour
         rodape.richText = true;
 
         // Abas em cima do papel, e o reino à direita delas.
-        abaMochila = CriarAba("Mochila", new Vector2(-320f, topo + AlturaAbas), () => Mostrar(false));
-        abaAtributos = CriarAba("Atributos", new Vector2(-90f, topo + AlturaAbas), () => Mostrar(true));
-        reinoAoLado = TemaUI.CriarTexto("Reino Ao Lado", transform, 30, TemaUI.Ouro, new Vector2(400f, 50f), new Vector2(230f, topo + AlturaAbas));
+        paginaCriar = PaginaCriar.Criar(transform, tamanho);
+        abaMochila = CriarAba("Mochila", new Vector2(-320f, topo + AlturaAbas), () => Mostrar(Aba.Mochila));
+        abaAtributos = CriarAba("Atributos", new Vector2(-90f, topo + AlturaAbas), () => Mostrar(Aba.Atributos));
+        abaCriar = CriarAba("Criar", new Vector2(140f, topo + AlturaAbas), () => Mostrar(Aba.Criar));
+        reinoAoLado = TemaUI.CriarTexto("Reino Ao Lado", transform, 24, TemaUI.Ouro, new Vector2(170f, 50f), new Vector2(345f, topo + AlturaAbas));
         reinoAoLado.alignment = TextAlignmentOptions.Right;
         reinoAoLado.fontStyle = FontStyles.Bold;
         reinoAoLado.outlineWidth = 0.22f;

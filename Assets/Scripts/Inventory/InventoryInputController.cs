@@ -19,26 +19,27 @@ public class InventoryInputController : MonoBehaviour
     void Update()
     {
         // Verifica se o teclado atual existe e se a tecla 'I' foi pressionada
-        if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame &&
+            !JanelaCaldeirao.Aberta && !MinigameAlquimia.Aberto)
         {
-            isInventoryOpen = !isInventoryOpen;
-            Aberta = isInventoryOpen;
-
-            // Ativa ou desativa o painel na tela
-            if (inventoryUI != null)
-            {
-                inventoryUI.SetActive(isInventoryOpen);
-            }
-
-            // Pausa ou despausa o jogo
-            if (isInventoryOpen)
-            {
-                Time.timeScale = 0f; // Congela o tempo do jogo
-            }
-            else
-            {
-                Time.timeScale = 1f; // Retorna o tempo normal
-            }
+            Definir(!isInventoryOpen);
         }
+    }
+
+    // Abre ou fecha a mochila (tecla I ou baú).
+    public void Definir(bool aberta)
+    {
+        isInventoryOpen = aberta;
+        Aberta = aberta;
+        if (!aberta) BauUI.AoFecharMochila();
+
+        // Ativa ou desativa o painel na tela
+        if (inventoryUI != null)
+        {
+            inventoryUI.SetActive(aberta);
+        }
+
+        // Pausa ou despausa o jogo
+        Time.timeScale = aberta ? 0f : 1f;
     }
 }

@@ -14,6 +14,24 @@ public class PauseMenuController : MonoBehaviour
         // Detecta o pressionamento da tecla ESC no novo Input System
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            // Com o baú ou o caldeirão aberto, o Esc só fecha a janela.
+            if (BauUI.Aberto)
+            {
+                BauUI.Fechar();
+                return;
+            }
+            if (JanelaCaldeirao.Aberta)
+            {
+                JanelaCaldeirao.Fechar();
+                return;
+            }
+            if (MenuAtalhos.Aberto)
+            {
+                MenuAtalhos.Fechar();
+                return;
+            }
+            if (MinigameAlquimia.Aberto) return;
+
             TogglePauseMenu();
         }
     }

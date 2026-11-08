@@ -108,10 +108,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeObject
   durability: 5
-  dropItemPrefab: {fileID: 3372771521378777012, guid: 0b3353552e3791c41a2da76fffeffd32, type: 3}
+  dropItemPrefab: {fileID: 3372771521378777012, guid: ea7c987a403369f44bb4fdcd20ef0f69, type: 3}
+  minimoDrops: 2
+  maximoDrops: 4
   grausBalanco: 1.5
   lascasPorGolpe: 6
   folhasPorGolpe: 3
+  duracaoQueda: 0.8
+  grausDeitada: 86
+  grausAntesDeCair: 3
 --- !u!61 &9057898400702933540
 BoxCollider2D:
   m_ObjectHideFlags: 0

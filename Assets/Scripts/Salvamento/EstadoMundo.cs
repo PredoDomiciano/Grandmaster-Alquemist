@@ -35,6 +35,14 @@ public class PlantaSalva
 }
 
 [Serializable]
+public class MovelSalvo
+{
+    public string item;      // nome do asset do ItemMovel
+    public float x, y;
+    public List<SlotSalvo> conteudo = new List<SlotSalvo>();   // só o baú usa (ver BauCasa)
+}
+
+[Serializable]
 public class DadosJogo
 {
     public int dia = 1, hora = 6, minuto = 0;
@@ -48,6 +56,7 @@ public class DadosJogo
     public List<CelulaSalva> solo = new List<CelulaSalva>();
     public List<PlantaSalva> plantas = new List<PlantaSalva>();
     public bool fazendaRegistrada;   // já guardou a fazenda alguma vez (senão não mexe no solo)
+    public List<MovelSalvo> moveis = new List<MovelSalvo>();   // casa da jogadora (ver DecoracaoCasa)
 }
 
 // Estado do mundo que precisa sobreviver às trocas de cena e ao fechar o jogo.
@@ -211,6 +220,15 @@ public static class EstadoMundo
             if (planta == null || planta.Data == null) continue;
             Atual.plantas.Add(new PlantaSalva { planta = planta.Data.name, x = planta.CellPosition.x, y = planta.CellPosition.y, diasRegados = planta.WateredGrowthDays });
         }
+        Atual.moveis.Clear();
+        foreach (MovelCasa movel in MovelCasa.Todos)
+        {
+            Vector3 p = movel.transform.position;
+            var salvo = new MovelSalvo { item = movel.item.name, x = p.x, y = p.y };
+            BauCasa bau = movel.GetComponent<BauCasa>();
+            if (bau != null) salvo.conteudo = bau.Exportar();
+            Atual.moveis.Add(salvo);
+        }
         Atual.fazendaRegistrada = true;
     }
 
@@ -248,6 +266,7 @@ public static class EstadoMundo
                 {
                     fazenda.RestaurarPlanta(RegistroItens.Planta(p.planta), new Vector3Int(p.x, p.y, 0), p.diasRegados);
                 }
+                if (Atual.moveis.Count > 0) DecoracaoCasa.Restaurar(Atual.moveis);
             }
         }
         finally

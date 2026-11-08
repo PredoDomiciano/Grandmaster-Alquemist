@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -13,7 +14,11 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     [Header("Seleção (deixe vazio: acha sozinho pelo nome BordaSelecao)")]
     public GameObject selectionBorder;
 
-    [HideInInspector] public InventorySlot slotData; 
+    [HideInInspector] public InventorySlot slotData;
+
+    // Espaço de um baú aberto (BauUI). Vazio nos espaços da jogadora.
+    [System.NonSerialized] public List<InventorySlot> listaBau;
+    [System.NonSerialized] public int indiceBau;
 
     private static GameObject draggedIconObject;
     private static UISlot draggedFromSlot; 
@@ -86,6 +91,12 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
 
     private void MoverParaOutroLado()
     {
+        if (BauUI.Aberto)
+        {
+            if (BauUI.MoverRapido(this)) EsconderDica();
+            return;
+        }
+
         UIInventory uiInventory = GetComponentInParent<UIInventory>();
         if (uiInventory == null)
         {
@@ -226,35 +237,30 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
 
         if (uiInventory == null || uiInventory.playerInventory == null) return;
 
-        UISlot sourceSlot = draggedFromSlot;
-        UISlot targetSlot = this;
-
-        // Encontra os índices dos slots no array da UI
-        int sourceIndex = System.Array.IndexOf(uiInventory.allUISlots, sourceSlot);
-        int targetIndex = System.Array.IndexOf(uiInventory.allUISlots, targetSlot);
-
-        var inventoryManager = uiInventory.playerInventory;
-
-        // VERIFICAÇÕES DE SEGURANÇA (Evita o ArgumentOutOfRangeException):
-        // 1. Verifica se os slots existem no array de UI
-        // 2. Verifica se a lista do script ScriptableObject/Inventario não é nula
-        // 3. Garante que os índices estão DENTRO dos limites do tamanho da lista (slots.Count)
-        if (sourceIndex >= 0 && targetIndex >= 0 && inventoryManager.slots != null)
+        // Cada lado pode ser a mochila ou o baú aberto. A checagem evita o
+        // ArgumentOutOfRangeException de um slot fora da lista.
+        if (!draggedFromSlot.Localizar(uiInventory, out List<InventorySlot> listaOrigem, out int sourceIndex) ||
+            !Localizar(uiInventory, out List<InventorySlot> listaDestino, out int targetIndex))
         {
-            if (sourceIndex < inventoryManager.slots.Count && targetIndex < inventoryManager.slots.Count)
-            {
-                // Realiza a troca dos itens na lista oficial do inventário com segurança
-                InventorySlot temp = inventoryManager.slots[sourceIndex];
-                inventoryManager.slots[sourceIndex] = inventoryManager.slots[targetIndex];
-                inventoryManager.slots[targetIndex] = temp;
-
-                // Atualiza a interface gráfica
-                uiInventory.UpdateUI();
-            }
-            else
-            {
-                Debug.LogWarning($"[UISlot] Índice fora de alcance! Origem: {sourceIndex}, Destino: {targetIndex}, Tamanho da Lista: {inventoryManager.slots.Count}");
-            }
+            Debug.LogWarning("[UISlot] Espaço fora da lista ao soltar o item.");
+            return;
         }
+
+        // Realiza a troca dos itens nas listas oficiais com segurança
+        InventorySlot temp = listaOrigem[sourceIndex];
+        listaOrigem[sourceIndex] = listaDestino[targetIndex];
+        listaDestino[targetIndex] = temp;
+
+        // Atualiza a interface gráfica
+        uiInventory.UpdateUI();
+        BauUI.Atualizar();
+    }
+
+    // Em que lista e posição este espaço guarda o item.
+    private bool Localizar(UIInventory uiInventory, out List<InventorySlot> lista, out int indice)
+    {
+        lista = listaBau != null ? listaBau : uiInventory.playerInventory.slots;
+        indice = listaBau != null ? indiceBau : System.Array.IndexOf(uiInventory.allUISlots, this);
+        return lista != null && indice >= 0 && indice < lista.Count;
     }
 }

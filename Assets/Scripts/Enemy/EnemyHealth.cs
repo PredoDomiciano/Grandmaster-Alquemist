@@ -21,6 +21,9 @@ public class EnemyHealth : MonoBehaviour
     private Collider2D[] allColliders;
 
     public bool IsDead { get; private set; }
+
+    // Enquanto true, golpes não tiram vida (escorpião enterrado, lobo virando névoa).
+    [HideInInspector] public bool Invulneravel;
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
 
@@ -64,7 +67,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (IsDead || damage <= 0)
+        if (IsDead || damage <= 0 || Invulneravel)
         {
             return;
         }

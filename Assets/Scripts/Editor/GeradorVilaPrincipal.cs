@@ -224,6 +224,7 @@ public static class GeradorVilaPrincipal
     internal static void DesenharRuas()
     {
         RetanguloRua(-54, 13, 50, 16);   // avenida principal (começa onde o jogador nasce)
+        RetanguloRua(50, 13, 72, 16);    // saída leste, para a pedreira (GeradorEscola)
         RetanguloRua(-40, 17, -36, 33);  // estrada para o norte
         RetanguloRua(-5, 7, 13, 22);     // praça central
         RetanguloRua(2, -2, 5, 6);       // ligação praça -> avenida de baixo

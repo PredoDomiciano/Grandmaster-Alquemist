@@ -12,8 +12,13 @@ using UnityEngine.SceneManagement;
 public static class ChegadaEntreCenas
 {
     private static string origem;
+    private static string alvo;
 
     public static void AnotarOrigem(string cena) => origem = cena;
+
+    // Teleporte do menu de atalhos: aparece na frente (abaixo) do objeto com
+    // esse nome na cena nova. Aceita alternativas separadas por "|".
+    public static void AnotarAlvo(string nomes) => alvo = nomes;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Iniciar()
@@ -61,8 +66,10 @@ public static class ChegadaEntreCenas
     private static void Posicionar()
     {
         string de = origem;
+        string nomesAlvo = alvo;
         origem = null;
-        if (string.IsNullOrEmpty(de))
+        alvo = null;
+        if (string.IsNullOrEmpty(de) && string.IsNullOrEmpty(nomesAlvo))
         {
             return;
         }
@@ -75,6 +82,18 @@ public static class ChegadaEntreCenas
         Vector3 inicial = jogadora.transform.position;
 
         Vector3? destino = null;
+        // Teleporte: na frente do objeto pedido (prefere o lado de baixo, onde fica a porta).
+        if (!string.IsNullOrEmpty(nomesAlvo))
+        {
+            foreach (string nome in nomesAlvo.Split('|'))
+            {
+                GameObject objeto = GameObject.Find(nome);
+                if (objeto == null) continue;
+                Vector3 baseObjeto = objeto.transform.position;
+                destino = PontoLivreAoLado(baseObjeto + Vector3.down * 0.5f, null, baseObjeto + Vector3.down * 4f);
+                break;
+            }
+        }
         // Vindo da masmorra: na frente do portal.
         foreach (PassagemMasmorra portal in Object.FindObjectsByType<PassagemMasmorra>(FindObjectsSortMode.None))
         {

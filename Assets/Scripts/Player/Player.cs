@@ -124,6 +124,7 @@ public class Player : MonoBehaviour
         animator.SetFloat("moveX", movement.x);
         animator.SetFloat("moveY", movement.y);
         animator.SetFloat("Speed", movement.sqrMagnitude);
+        animator.SetFloat("Ritmo", CurrentSpeed() / speed);   // correndo, os passos aceleram
 
         if (movement.sqrMagnitude > 0.01f)
         {

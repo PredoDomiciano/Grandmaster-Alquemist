@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf789b70eee22374ab9a565d89c3136b, type: 3}
+  m_Name: Movel_Pergaminho_Caligrafia
+  m_EditorClassIdentifier: Assembly-CSharp::ItemMovel
+  id: movel_pergaminho_caligrafia
+  itemName: Pergaminho de Caligrafia
+  icon: {fileID: 21300000, guid: fcd33958fc92be242a49368c93f17d8b, type: 3}
+  isStackable: 1
+  maxStack: 20
+  prefab: {fileID: 6528010867665659316, guid: 1d9f7819e8c5b3a4f9806d5ea58bb2f8, type: 3}
+  naParede: 1
+  alturaParede: 309.65
