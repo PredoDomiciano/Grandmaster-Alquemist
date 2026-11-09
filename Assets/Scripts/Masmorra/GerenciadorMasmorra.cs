@@ -487,12 +487,6 @@ public class GerenciadorMasmorra : MonoBehaviour
 
     private void PintarTilemaps()
     {
-        tilemapFundo.ClearAllTiles();
-        tilemapParedes.ClearAllTiles();
-        tilemapChao.ClearAllTiles();
-
-        int[] variacoes = { 48, 49, 50, 54, 55, 56 };
-
         // Rocha em volta do mapa até além do que a câmera alcança: perto da
         // borda não pode aparecer o fundo vazio.
         int margem = margemRocha;
@@ -503,30 +497,9 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
         margem = Mathf.Max(margem, 24);
 
-        for (int x = -margem; x < mapa.Largura + margem; x++)
-        {
-            for (int y = -margem; y < mapa.Altura + margem; y++)
-            {
-                var celula = new Vector3Int(x, y, 0);
-                tilemapFundo.SetTile(celula, tileRocha);
-
-                if (!mapa.EhChao(x, y))
-                {
-                    tilemapParedes.SetTile(celula, tileRocha);
-                    continue;
-                }
-
-                int indice = AutotileBlob.Indice(mapa.EhChao, x, y);
-                if (indice == AutotileBlob.IndiceMiolo && Random.value < 0.15f)
-                {
-                    indice = variacoes[Random.Range(0, variacoes.Length)];
-                }
-                if (indice < tilesChao.Length && tilesChao[indice] != null)
-                {
-                    tilemapChao.SetTile(celula, tilesChao[indice]);
-                }
-            }
-        }
+        // Paredes em 3/4 (topo, face e chão com sombra), desenhadas pelo ArteCaverna.
+        ArteCaverna.Pintar(tilemapFundo, tilemapParedes, tilemapChao, mapa.EhChao,
+            -margem, -margem, mapa.Largura + margem, mapa.Altura + margem, Vector3Int.zero);
 
         // Os pontos do gerador já são reservados para não receberem decoração.
         Reservar(mapa.Entrada, 2);
@@ -728,11 +701,15 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
     }
 
+    // Luz natural da caverna: só cogumelos brilhantes. Os cristais de enfeite
+    // pareciam minério para quebrar (e não quebravam), então ficam de fora.
     private void CriarLuzes()
     {
+        Sprite[] cogumelos = System.Array.FindAll(luzesNaturais ?? new Sprite[0], s => s != null && !s.name.Contains("Cristal"));
+        if (cogumelos.Length == 0) cogumelos = luzesNaturais;
         foreach (Vector2Int c in mapa.Luzes)
         {
-            Sprite sprite = Sortear(luzesNaturais);
+            Sprite sprite = Sortear(cogumelos);
             if (sprite == null)
             {
                 continue;
