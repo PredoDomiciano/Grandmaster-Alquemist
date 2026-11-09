@@ -50,6 +50,8 @@ public class DadosJogo
     public float toxicidade;
     public int nivelCultivo;         // 0 = humano comum (ver Cultivo)
     public float qiCultivo;
+    public List<EntradaFundacao> fundacao = new List<EntradaFundacao>();   // rompimentos de reino (ver Fundacao)
+    public List<string> receitasConhecidas = new List<string>();        // receitas de avanço aprendidas (ver ReceitasConhecidas)
     public int pedrasEspirituais;                     // dinheiro (ver Dinheiro)
     public List<NpcSalvo> npcs = new List<NpcSalvo>(); // conversas com os moradores (ver MemoriaNpcs)
     public List<SlotSalvo> inventario = new List<SlotSalvo>();
@@ -102,6 +104,7 @@ public static class EstadoMundo
     {
         Atual = null;
         Cultivo.Resetar();
+        ReceitasConhecidas.Carregar(null);
         Dinheiro.Carregar(0);
         MemoriaNpcs.Importar(null);
         InventoryPersistente.slotsSalvos = null;
@@ -122,6 +125,8 @@ public static class EstadoMundo
             return false;
         }
 
+        Fundacao.Carregar(Atual.fundacao);
+        ReceitasConhecidas.Carregar(Atual.receitasConhecidas);
         Cultivo.Carregar(Atual.nivelCultivo, Atual.qiCultivo);
         Dinheiro.Carregar(Atual.pedrasEspirituais);
         MemoriaNpcs.Importar(Atual.npcs);
@@ -184,6 +189,8 @@ public static class EstadoMundo
 
         Atual.nivelCultivo = Cultivo.Nivel;
         Atual.qiCultivo = Cultivo.Qi;
+        Atual.fundacao = Fundacao.Exportar();
+        Atual.receitasConhecidas = ReceitasConhecidas.Exportar();
         Atual.pedrasEspirituais = Dinheiro.Pedras;
         Atual.npcs = MemoriaNpcs.Exportar();
 

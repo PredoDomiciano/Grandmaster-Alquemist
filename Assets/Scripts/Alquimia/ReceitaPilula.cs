@@ -10,6 +10,18 @@ public class ReceitaPilula : ScriptableObject
     public ItemData[] ordem;
     public ItemPilula[] pilulas;   // uma por qualidade, na ordem do enum
 
+    // Receitas de avanço (TabelaRompimento): precisam ser aprendidas (Mestre ou
+    // pergaminho da mina). As 4 pílulas comuns já nascem conhecidas.
+    public bool sempreConhecida = true;
+    // Receitas supremas: o caldeirão não explode, a chama no topo só derruba a pureza.
+    public bool semExplosao;
+    // Unidades gastas por passo da ordem (as de avanço pedem 20/10/3/1 de cada).
+    public int lote = 1;
+    public int reinoDestino;                 // 0 = não é de avanço
+    public CategoriaMaterial categoria;
+
+    public bool Conhecida => sempreConhecida || ReceitasConhecidas.Conhece(this);
+
     public static ReceitaPilula[] Todas()
     {
         ReceitaPilula[] todas = Resources.LoadAll<ReceitaPilula>("Receitas");
@@ -24,7 +36,7 @@ public class ReceitaPilula : ScriptableObject
         foreach (ItemData item in ordem)
         {
             custos.TryGetValue(item, out int quantidade);
-            custos[item] = quantidade + 1;
+            custos[item] = quantidade + Mathf.Max(1, lote);
         }
         return custos;
     }

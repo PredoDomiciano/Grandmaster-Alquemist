@@ -60,9 +60,17 @@ public class UsarItemDaMao : MonoBehaviour
         {
             consumivel.Usar(inventario);
         }
+        else if (item is ItemPilulaAvanco avanco)   // antes da ItemPilula (é uma)
+        {
+            avanco.Usar(inventario);
+        }
         else if (item is ItemPilula pilula)
         {
             pilula.Usar(inventario);
+        }
+        else if (item is ItemPergaminho pergaminho)
+        {
+            pergaminho.Usar(inventario);
         }
         else if (item != null && !(item is ItemMovel) && fazenda != null)
         {

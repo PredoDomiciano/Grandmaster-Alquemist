@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a7fdf571461d62479352981c6fa3684, type: 3}
+  m_Name: Crop_CipoSeda
+  m_EditorClassIdentifier: Assembly-CSharp::CropData
+  cropName: "Cip\xF3 Corda-de-Seda"
+  seedItem: {fileID: 11400000, guid: c63219894fb180a49827e26bc738c2b6, type: 2}
+  harvestedItem: {fileID: 11400000, guid: 1b182e400b6c8554996f1e71b9fa72ce, type: 2}
+  seedSprite: {fileID: 21300000, guid: 2c762e5be83609641a3ff3544cd5c2fe, type: 3}
+  youngSprite: {fileID: 21300000, guid: 64a106685b17ea64db3ddf76bbdb1502, type: 3}
+  matureSprite: {fileID: 21300000, guid: 0eae3213dcd59f245a6cfd1d3cdae3c6, type: 3}
+  wateredDaysToYoung: 1
+  wateredDaysToMature: 3
+  minimumHarvestAmount: 2
+  maximumHarvestAmount: 4

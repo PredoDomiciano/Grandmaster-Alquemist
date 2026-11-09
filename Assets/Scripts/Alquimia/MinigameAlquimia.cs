@@ -49,6 +49,7 @@ public class MinigameAlquimia : MonoBehaviour
     private int proximo;
     private int erros;
     private bool terminou;
+    private bool noTopo;
 
     public static bool Aberto => aberto != null;
 
@@ -96,7 +97,24 @@ public class MinigameAlquimia : MonoBehaviour
 
         AtualizarTela();
 
-        if (temperatura >= 1f) StartCoroutine(Explodir());
+        // Ingredientes supremos não explodem: a chama trava no topo e cada vez
+        // que bate lá conta um erro (a pureza cai, a fornada não se perde).
+        if (temperatura >= 1f && receita.semExplosao)
+        {
+            temperatura = 1f;
+            if (!noTopo)
+            {
+                noTopo = true;
+                erros++;
+                textoDica.text = "A chama bateu no topo! Os tesouros supremos resistem, mas a pureza cai.";
+            }
+        }
+        else if (temperatura < 0.95f)
+        {
+            noTopo = false;
+        }
+
+        if (temperatura >= 1f && !receita.semExplosao) StartCoroutine(Explodir());
         else if (decorrido >= fimDoRefino) StartCoroutine(Concluir());
     }
 

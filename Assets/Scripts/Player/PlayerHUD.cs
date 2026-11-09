@@ -27,7 +27,7 @@ public class PlayerHUD : MonoBehaviour
     {
         if (playerHealth == null)
         {
-            playerHealth = FindFirstObjectByType<PlayerHealth>();
+            playerHealth = FindAnyObjectByType<PlayerHealth>();
         }
     }
 

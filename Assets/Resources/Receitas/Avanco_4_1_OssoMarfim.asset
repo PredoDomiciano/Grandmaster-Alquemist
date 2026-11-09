@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aed3c21ee1c6e6e44bcc51d7c2e0b10a, type: 3}
+  m_Name: Avanco_4_1_OssoMarfim
+  m_EditorClassIdentifier: Assembly-CSharp::ReceitaPilula
+  nome: "P\xEDlula do Osso de Marfim"
+  efeito: "Rompe para a Forjamento de Ossos (funda\xE7\xE3o m\xE9dia)"
+  ordem:
+  - {fileID: 11400000, guid: a1077a09eb7f72247a3cb8f0a2ee00c4, type: 2}
+  - {fileID: 11400000, guid: 558bbf3a30d711541b9368bd26eb350e, type: 2}
+  - {fileID: 11400000, guid: a1077a09eb7f72247a3cb8f0a2ee00c4, type: 2}
+  - {fileID: 11400000, guid: 558bbf3a30d711541b9368bd26eb350e, type: 2}
+  pilulas:
+  - {fileID: 11400000, guid: 040ed23bd9a4ff447b5e9a60072063a7, type: 2}
+  - {fileID: 11400000, guid: 3a8d4a2675070214fa04b96a2083b41e, type: 2}
+  - {fileID: 11400000, guid: 73bf9232ddcaead42bf64e32e67f8f89, type: 2}
+  - {fileID: 11400000, guid: 889b2ab816b6e3b4ea5a4d01b1251815, type: 2}
+  sempreConhecida: 0
+  semExplosao: 0
+  lote: 5
+  reinoDestino: 4
+  categoria: 1

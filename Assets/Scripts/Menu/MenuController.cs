@@ -55,7 +55,6 @@ public class MenuController : MonoBehaviour
     private GameObject ultimoBotaoSelecionado;
     private GameObject ultimoSliderSelecionado;
     private Vector2 ultimaPosicaoMouse;
-    private bool estaEmJogo = false;
     private Canvas canvasRaiz;
 
     // Botões que usam a MANCHA
@@ -86,7 +85,6 @@ public class MenuController : MonoBehaviour
         // Se houver mais de uma cena aberta OU se não houver PainelPrincipal (estamos no gameplay)
         if (SceneManager.sceneCount > 1 || painelPrincipal == null)
         {
-            estaEmJogo = true;
             
             if (painelPrincipal != null) painelPrincipal.SetActive(false);
             if (painelOpcoes != null) painelOpcoes.SetActive(true);
@@ -101,7 +99,6 @@ public class MenuController : MonoBehaviour
         }
         else
         {
-            estaEmJogo = false;
             
             if (painelPrincipal != null) painelPrincipal.SetActive(true);
             if (painelOpcoes != null) painelOpcoes.SetActive(false);
@@ -257,7 +254,7 @@ public class MenuController : MonoBehaviour
     // Ação do Botão "Voltar" (Fecha o pause e volta para o jogo)
     public void FecharOpcoes()
     {
-        PauseMenuController pauseController = FindFirstObjectByType<PauseMenuController>();
+        PauseMenuController pauseController = FindAnyObjectByType<PauseMenuController>();
         if (pauseController != null)
         {
             pauseController.FecharPause();

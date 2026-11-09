@@ -41,7 +41,9 @@ public class ItemConsumivelQi : ItemData
         }
         if (Cultivo.Qi >= Cultivo.QiNecessario)
         {
-            AvisoTela.Mostrar("Barreira do reino", "Seu Qi já está cheio. Cumpra o requisito para romper.", TemaUI.VermelhoAviso, 2.6f);
+            AvisoTela.Mostrar("Barreira do reino", Cultivo.ProntoParaRomper
+                ? "Seu Qi já está cheio. Ofereça os materiais para romper (aba Atributos ou M)."
+                : "Seu Qi já está cheio. Cumpra o requisito para romper.", TemaUI.VermelhoAviso, 2.6f);
             return;
         }
 

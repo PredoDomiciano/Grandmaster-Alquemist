@@ -142,7 +142,7 @@ public class InimigoLobo : InimigoBase
     private void AlertarMatilha()
     {
         EfeitoMasmorra.Anel(transform.position, new Color(0.8f, 0.9f, 1f, 0.6f), 3f, 0.6f);
-        foreach (InimigoLobo outro in FindObjectsByType<InimigoLobo>(FindObjectsSortMode.None))
+        foreach (InimigoLobo outro in FindObjectsByType<InimigoLobo>())
         {
             if (outro == this || outro.estado != Estado.Passeando) continue;
             if (Vector2.Distance(outro.transform.position, transform.position) > 7f) continue;

@@ -15,6 +15,11 @@ public class JanelaCaldeirao : MonoBehaviour
 
     private InventoryManager mochila;
     private int quadroAbriu;
+    private int pagina;
+    private RectTransform janela;
+    private readonly List<GameObject> linhas = new List<GameObject>();
+
+    private const int PorPagina = 4;
 
     public static bool Aberta => aberta != null;
 
@@ -57,17 +62,52 @@ public class JanelaCaldeirao : MonoBehaviour
         var tamanho = new Vector2(920f, 760f);
         RectTransform janela = TemaUI.CriarJanela(raiz, tamanho);
         TemaUI.CriarTitulo(janela, 700f, tamanho.y * 0.5f - 72f).text = "Caldeirão";
+        this.janela = janela;
+        MostrarPagina();
+    }
 
-        ReceitaPilula[] receitas = ReceitaPilula.Todas();
-        for (int i = 0; i < receitas.Length; i++)
+    // Só as receitas conhecidas, 4 por página (as de avanço vão entrando
+    // conforme o Mestre ensina ou um pergaminho é lido).
+    private void MostrarPagina()
+    {
+        foreach (GameObject g in linhas) Destroy(g);
+        linhas.Clear();
+
+        var receitas = new List<ReceitaPilula>();
+        foreach (ReceitaPilula r in ReceitaPilula.Todas()) if (r.Conhecida) receitas.Add(r);
+        int paginas = Mathf.Max(1, Mathf.CeilToInt(receitas.Count / (float)PorPagina));
+        pagina = Mathf.Clamp(pagina, 0, paginas - 1);
+
+        for (int i = 0; i < PorPagina; i++)
         {
-            CriarLinha(janela, receitas[i], 150f - i * 116f);
+            int indice = pagina * PorPagina + i;
+            if (indice >= receitas.Count) break;
+            CriarLinha(janela, receitas[indice], 150f - i * 116f);
         }
+
+        if (paginas > 1)
+        {
+            TextMeshProUGUI numero = Texto(janela, "Pagina", 24, TemaUI.CremeApagado, -300f, $"Página {pagina + 1} de {paginas}");
+            numero.alignment = TextAlignmentOptions.Center;
+            ((RectTransform)numero.transform).anchoredPosition = new Vector2(0f, -300f);
+            linhas.Add(numero.gameObject);
+            if (pagina > 0) linhas.Add(BotaoPagina("Anterior", -300f, -1));
+            if (pagina < paginas - 1) linhas.Add(BotaoPagina("Próxima", 300f, +1));
+        }
+    }
+
+    private GameObject BotaoPagina(string rotulo, float x, int passo)
+    {
+        BotaoDialogo botao = TemaUI.CriarBotao(rotulo, janela, new Vector2(190f, 56f), new Vector2(x, -300f));
+        botao.Rotulo = rotulo;
+        botao.GetComponent<Button>().onClick.AddListener(() => { pagina += passo; MostrarPagina(); });
+        return botao.gameObject;
     }
 
     private void CriarLinha(Transform janela, ReceitaPilula receita, float y)
     {
         Image faixa = TemaUI.CriarImagem("Receita " + receita.nome, janela, ArteCultivo.Branco, Faixa, new Vector2(820f, 106f), false);
+        linhas.Add(faixa.gameObject);
         ((RectTransform)faixa.transform).anchoredPosition = new Vector2(0f, y);
 
         Image icone = TemaUI.CriarImagem("Icone", faixa.transform, receita.pilulas[(int)QualidadePilula.Comum].icon, Color.white, new Vector2(72f, 72f), false);

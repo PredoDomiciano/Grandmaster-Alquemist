@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aed3c21ee1c6e6e44bcc51d7c2e0b10a, type: 3}
+  m_Name: Avanco_2_1_SangueFervente
+  m_EditorClassIdentifier: Assembly-CSharp::ReceitaPilula
+  nome: "P\xEDlula do Sangue Fervente"
+  efeito: "Rompe para a Condensa\xE7\xE3o de Sangue (funda\xE7\xE3o m\xE9dia)"
+  ordem:
+  - {fileID: 11400000, guid: 152f402a27f50584ab93f51af39876d2, type: 2}
+  - {fileID: 11400000, guid: 6f82b36cfe57a5b4f92c6459bce48719, type: 2}
+  - {fileID: 11400000, guid: 152f402a27f50584ab93f51af39876d2, type: 2}
+  - {fileID: 11400000, guid: 6f82b36cfe57a5b4f92c6459bce48719, type: 2}
+  pilulas:
+  - {fileID: 11400000, guid: 24a806f56db6f6e438975e162ca363b8, type: 2}
+  - {fileID: 11400000, guid: 9d37cdba7531f9a47b76265219a83394, type: 2}
+  - {fileID: 11400000, guid: 1b06206e335304e41b88b600cd4853b2, type: 2}
+  - {fileID: 11400000, guid: 9b5d3b4eb78be5f4b8e820ccb89f06b9, type: 2}
+  sempreConhecida: 0
+  semExplosao: 0
+  lote: 5
+  reinoDestino: 2
+  categoria: 1

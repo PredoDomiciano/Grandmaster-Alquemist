@@ -16,6 +16,7 @@ public class TabelaMinerios : ScriptableObject
         public int peso = 1;            // chance relativa dentro da faixa
         public bool brilha;             // ganha uma luz em volta
         public Color luz = Color.white;
+        public int aPartirDoAndar;      // 0 = a faixa toda; o supremo só nos últimos andares
     }
 
     [System.Serializable]
@@ -35,6 +36,8 @@ public class TabelaMinerios : ScriptableObject
         return carregada;
     }
 
+    private static int Peso(Minerio m, int andar) => andar >= m.aPartirDoAndar ? Mathf.Max(0, m.peso) : 0;
+
     public Faixa FaixaDoAndar(int andar)
     {
         if (faixas == null || faixas.Length == 0) return null;
@@ -52,11 +55,11 @@ public class TabelaMinerios : ScriptableObject
         Faixa f = FaixaDoAndar(andar);
         if (f == null || f.minerios == null || f.minerios.Length == 0) return null;
         int total = 0;
-        foreach (Minerio m in f.minerios) total += Mathf.Max(0, m.peso);
+        foreach (Minerio m in f.minerios) total += Peso(m, andar);
         int sorteio = Random.Range(0, Mathf.Max(1, total));
         foreach (Minerio m in f.minerios)
         {
-            sorteio -= Mathf.Max(0, m.peso);
+            sorteio -= Peso(m, andar);
             if (sorteio < 0) return m;
         }
         return f.minerios[0];

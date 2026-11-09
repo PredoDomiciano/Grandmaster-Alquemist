@@ -4,25 +4,32 @@ using UnityEngine;
 // Caminho de cultivo do personagem. Começa como Humano Comum e só aprende a
 // cultivar estudando um Tomo de Cultivo Simples (cai dos inimigos da
 // masmorra). Daí em diante, meditando, junta Qi de cultivo e, ao encher a
-// barra, avança uma camada. Cada reino tem 9 camadas:
+// barra, avança uma camada. Os 5 reinos do Houtian têm 9 camadas cada, e a
+// mina tem um reino a cada 20 andares:
 //
 //   nível 0       Humano Comum
-//   nível 1..9    Condensação de Qi, camadas 1 a 9
-//   nível 10..18  Condensação de Sangue, camadas 1 a 9
-//   nível 19..27  Transformação de Tendões, camadas 1 a 9
+//   nível 1..9    Condensação de Qi          (andares 1-20)
+//   nível 10..18  Condensação de Sangue      (21-40)
+//   nível 19..27  Transformação de Tendões   (41-60)
+//   nível 28..36  Forjamento de Ossos        (61-80)
+//   nível 37..45  Abertura de Meridianos     (81-100) -> auge do Houtian
 //
 // Poder: aprender a cultivar deixa 45% mais forte; cada camada, +6%; cada
-// reino novo, x1,5. O poder multiplica o dano, a vida máxima e o Qi máximo.
+// reino novo, x1,5. O poder multiplica o dano, a vida, a estamina e o Qi
+// máximos; a Fundação (Fundacao.cs) multiplica por cima.
 //
-// Romper para um reino novo (9ª camada -> 1ª do próximo) custa muito Qi e
-// exige ter vencido o desafio de um andar da masmorra.
+// Romper para um reino novo (9ª camada -> 1ª do próximo) custa muito Qi,
+// exige ter vencido o guardião que fecha a faixa (andar 20, 40, 60, 80) e
+// não é automático: com a barra cheia, a jogadora oferece um minério e uma
+// planta da faixa, ou uma pílula de avanço, na JanelaRompimento.
 //
 // O estado é estático (passa entre cenas sozinho) e vai para o jogo.json
 // pelo EstadoMundo.
 public static class Cultivo
 {
     public const int CamadasPorReino = 9;
-    public const int NivelMaximo = 27;
+    public const int NivelMaximo = 45;
+    public const int ReinoMaximo = 5;
 
     private const float BonusDespertar = 1.45f;
     private const float BonusCamada = 1.06f;
@@ -34,13 +41,18 @@ public static class Cultivo
         "Condensação de Qi",
         "Condensação de Sangue",
         "Transformação de Tendões",
+        "Forjamento de Ossos",
+        "Abertura de Meridianos",
     };
 
     // Andar cujo desafio (chefe + inimigos) precisa estar vencido para
     // entrar em cada reino. Índice = reino de destino. Cada reino cobre uma
-    // faixa de 10 andares: romper para o Sangue exige o guardião do andar 10,
-    // para os Tendões o do andar 20.
-    private static readonly int[] AndarExigido = { 0, 0, 10, 20 };
+    // faixa de 20 andares: romper para o Sangue exige o guardião do andar 20,
+    // para os Tendões o do 40, e assim por diante.
+    private static readonly int[] AndarExigido = { 0, 0, 20, 40, 60, 80 };
+
+    public static int AndarDoRompimento(int reinoDestino) =>
+        reinoDestino >= 0 && reinoDestino < AndarExigido.Length ? AndarExigido[reinoDestino] : 0;
 
     // Cor de cada reino (aura e barra).
     public static readonly Color[] CoresReinos =
@@ -49,6 +61,8 @@ public static class Cultivo
         new Color32(120, 210, 170, 255),
         new Color32(235, 90, 90, 255),
         new Color32(255, 204, 90, 255),
+        new Color32(226, 232, 250, 255),
+        new Color32(170, 130, 255, 255),
     };
 
     public static int Nivel { get; private set; }
@@ -67,15 +81,15 @@ public static class Cultivo
     // O próximo avanço é a passagem para outro reino?
     public static bool ProximoEhRompimento => Cultivador && !NoMaximo && Camada == CamadasPorReino;
 
-    // Qi necessário para sair do nível atual: +35% por nível e o rompimento
-    // de reino custa 5x. Só meditando, a Condensação de Qi 1 leva ~50 s, romper
-    // para o Sangue ~30 min e para os Tendões horas: nos reinos altos
-    // o caminho é farmar núcleos na masmorra.
+    // Qi necessário para sair do nível atual: +22% por nível e o rompimento
+    // de reino custa 5x. Com 45 níveis, os +35% de antes passavam de 80
+    // milhões de Qi no auge; +22% deixa o nível 45 perto do que o nível 27
+    // custava. Nos reinos altos o caminho é farmar núcleos na masmorra.
     public static float QiNecessario
     {
         get
         {
-            float custo = 150f * Mathf.Pow(1.35f, Mathf.Max(0, Nivel - 1));
+            float custo = 150f * Mathf.Pow(1.22f, Mathf.Max(0, Nivel - 1));
             if (ProximoEhRompimento) custo *= 5f;
             return Mathf.Round(custo);
         }
@@ -138,18 +152,26 @@ public static class Cultivo
     // Barra cheia, mas falta cumprir o requisito do próximo reino.
     public static bool NaBarreira => ProximoEhRompimento && Qi >= QiNecessario && !RequisitoCumprido;
 
+    // Barra cheia e guardião vencido: falta só oferecer os materiais.
+    public static bool ProntoParaRomper => ProximoEhRompimento && Qi >= QiNecessario && RequisitoCumprido;
+
+    // Reino de destino do próximo rompimento (0 se não há).
+    public static int ReinoDestino => ProximoEhRompimento ? Reino + 1 : 0;
+
     public static bool RequisitoCumprido
     {
         get
         {
             if (!ProximoEhRompimento) return true;
-            int andar = AndarExigido[Reino + 1];
+            int andar = AndarDoRompimento(Reino + 1);
             return andar <= 0 || PersistenciaMasmorra.DesafioVencido(andar);
         }
     }
 
     public static string DescricaoRequisito =>
-        ProximoEhRompimento ? $"Vencer o desafio do andar {AndarExigido[Reino + 1]} da masmorra" : "";
+        !ProximoEhRompimento ? "" :
+        RequisitoCumprido ? "Ofereça um minério e uma planta da faixa (aba Atributos ou M)"
+                          : $"Vencer o guardião do andar {AndarDoRompimento(Reino + 1)} da masmorra";
 
     // ------------------------------------------------------------------
     // Poder
@@ -166,7 +188,7 @@ public static class Cultivo
         }
     }
 
-    public static float MultiplicadorAtaque => Poder;
+    public static float MultiplicadorAtaque => MultiplicadorAtaqueTotal;
 
     // ------------------------------------------------------------------
     // Estado
@@ -177,6 +199,7 @@ public static class Cultivo
         Nivel = 0;
         Qi = 0f;
         avisouBarreira = false;
+        Fundacao.Resetar();
         OnMudou?.Invoke(false);
     }
 
@@ -217,34 +240,64 @@ public static class Cultivo
             return;
         }
 
-        if (!RequisitoCumprido)
+        // Passagem de reino: espera o guardião e, depois, os materiais.
+        if (ProximoEhRompimento)
         {
             if (!avisouBarreira)
             {
                 avisouBarreira = true;
-                AvisoTela.Mostrar("Barreira do reino",
-                    $"Para romper para a {NomesReinos[Reino + 1]}: {DescricaoRequisito.ToLower()}.", TemaUI.VermelhoAviso, 3.6f);
+                if (!RequisitoCumprido)
+                {
+                    AvisoTela.Mostrar("Barreira do reino",
+                        $"Para romper para a {NomesReinos[Reino + 1]}: {DescricaoRequisito.ToLower()}.", TemaUI.VermelhoAviso, 3.6f);
+                }
+                else
+                {
+                    AvisoTela.Mostrar("Pronta para romper!",
+                        $"Ofereça um minério e uma planta para entrar na {NomesReinos[Reino + 1]}: aba Atributos da mochila ou M.", TemaUI.Ouro, 3.6f);
+                }
             }
             OnMudou?.Invoke(false);
             return;
         }
 
-        int reinoAntes = Reino;
         Nivel++;
         Qi = 0f;
         avisouBarreira = false;
         AplicarNoJogador(UnityEngine.Object.FindAnyObjectByType<PlayerHealth>(), true);
-        AvisarAvanco(Reino != reinoAntes);
+        AvisarAvanco(false);
         OnMudou?.Invoke(true);
     }
 
-    // Passa o poder para a vida/Qi máximos do jogador. "curar" enche tudo
-    // (usado no avanço de camada).
+    // Romper para o próximo reino com o que a jogadora ofereceu (categorias
+    // 0 = baixo ... 3 = supremo; poderPilula = 0 quando foi cru). A escolha
+    // fica gravada na Fundação para sempre.
+    public static bool Romper(CategoriaMaterial minerio, CategoriaMaterial planta, float poderPilula)
+    {
+        if (!ProntoParaRomper) return false;
+
+        int destino = Reino + 1;
+        Fundacao.Registrar(destino, minerio, planta, poderPilula);
+        Nivel++;
+        Qi = 0f;
+        avisouBarreira = false;
+        AplicarNoJogador(UnityEngine.Object.FindAnyObjectByType<PlayerHealth>(), true);
+        AvisarAvanco(true);
+        OnMudou?.Invoke(true);
+        return true;
+    }
+
+    // Passa o poder e a Fundação para os máximos do jogador. "curar" enche
+    // tudo (usado no avanço de camada).
     public static void AplicarNoJogador(PlayerHealth vida, bool curar)
     {
         if (vida == null) return;
-        vida.AplicarBonusCultivo(Poder, curar);
+        float poder = Poder;
+        vida.AplicarBonusCultivo(poder * Fundacao.MultCorpo, Fundacao.MultCorpo, poder * Fundacao.MultQi, curar);
     }
+
+    // Dano: o poder do reino vezes o que as pílulas de avanço somaram.
+    public static float MultiplicadorAtaqueTotal => Poder * Fundacao.MultPoder;
 
     public static string DescricaoNivel()
     {
@@ -256,11 +309,21 @@ public static class Cultivo
     {
         if (novoReino)
         {
-            AvisoTela.Mostrar("Avanço de Reino!", $"Você rompeu para: {NomeReino}, 1ª camada.", CorReino, 3.6f);
+            EntradaFundacao ultima = Fundacao.Ultima;
+            if (ultima != null && ultima.Celestial)
+            {
+                AvisoTela.Mostrar("Fundação Celestial!",
+                    $"Dois tesouros supremos: você rompeu para a {NomeReino} com uma fundação perfeita.", TemaUI.Ouro, 4.4f);
+            }
+            else
+            {
+                string fundacao = ultima != null ? $" Fundação: {ultima.Descricao}." : "";
+                AvisoTela.Mostrar("Avanço de Reino!", $"Você rompeu para: {NomeReino}, 1ª camada.{fundacao}", CorReino, 3.8f);
+            }
         }
         else if (NoMaximo)
         {
-            AvisoTela.Mostrar("Auge da Transformação de Tendões!", "Você chegou à 9ª camada da Transformação de Tendões.", CorReino, 3.4f);
+            AvisoTela.Mostrar("Auge do Houtian!", $"Você chegou à 9ª camada da {NomeReino}. O Xiantian ainda não se abre.", CorReino, 3.6f);
         }
         else
         {

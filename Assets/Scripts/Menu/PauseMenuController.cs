@@ -25,6 +25,11 @@ public class PauseMenuController : MonoBehaviour
                 BauUI.Fechar();
                 return;
             }
+            if (JanelaRompimento.Aberta)
+            {
+                JanelaRompimento.Fechar();
+                return;
+            }
             if (JanelaCaldeirao.Aberta)
             {
                 JanelaCaldeirao.Fechar();
@@ -58,7 +63,7 @@ public class PauseMenuController : MonoBehaviour
             Time.timeScale = 0f; // Congela o jogo
             
             // Desativa os controles de movimento do jogador
-            Player player = FindFirstObjectByType<Player>();
+            Player player = FindAnyObjectByType<Player>();
             if (player != null) player.DesativarControles();
         }
         else
@@ -80,7 +85,7 @@ public class PauseMenuController : MonoBehaviour
         Time.timeScale = 1f; // Retoma o jogo
 
         // Reativa os controles do jogador
-        Player player = FindFirstObjectByType<Player>();
+        Player player = FindAnyObjectByType<Player>();
         if (player != null) player.AtivarControles();
     }
 }

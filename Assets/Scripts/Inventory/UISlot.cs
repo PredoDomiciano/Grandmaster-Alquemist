@@ -75,7 +75,7 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         UIInventory uiInventory = GetComponentInParent<UIInventory>();
         if (uiInventory == null)
         {
-            uiInventory = FindFirstObjectByType<UIInventory>();
+            uiInventory = FindAnyObjectByType<UIInventory>();
         }
         if (uiInventory == null || uiInventory.playerInventory == null)
         {
@@ -100,7 +100,7 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         UIInventory uiInventory = GetComponentInParent<UIInventory>();
         if (uiInventory == null)
         {
-            uiInventory = FindFirstObjectByType<UIInventory>();
+            uiInventory = FindAnyObjectByType<UIInventory>();
         }
         if (uiInventory == null || uiInventory.playerInventory == null)
         {
@@ -232,7 +232,7 @@ public class UISlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         UIInventory uiInventory = GetComponentInParent<UIInventory>();
         if (uiInventory == null)
         {
-            uiInventory = FindFirstObjectByType<UIInventory>();
+            uiInventory = FindAnyObjectByType<UIInventory>();
         }
 
         if (uiInventory == null || uiInventory.playerInventory == null) return;

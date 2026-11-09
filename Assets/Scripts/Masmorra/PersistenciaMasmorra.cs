@@ -22,6 +22,9 @@ public class DadosMasmorra
     public int andarAtual = 1;
     public int andarMaisFundo;
     public List<DadosAndar> andares = new List<DadosAndar>();
+    // Andares 16-19 visitados sem a receita suprema cair, por reino de destino
+    // (índice = reino). Ver PremiosRompimento.
+    public List<int> tentativasReceitaSuprema = new List<int>();
 }
 
 // Persistência dos andares em JSON. Guarda só a seed de cada andar e o que o
@@ -45,6 +48,21 @@ public static class PersistenciaMasmorra
             }
             return dados;
         }
+    }
+
+    public static int TentativasReceitaSuprema(int reino)
+    {
+        List<int> t = Dados.tentativasReceitaSuprema;
+        return t != null && reino >= 0 && reino < t.Count ? t[reino] : 0;
+    }
+
+    public static void DefinirTentativasReceitaSuprema(int reino, int valor)
+    {
+        if (reino < 0) return;
+        if (Dados.tentativasReceitaSuprema == null) Dados.tentativasReceitaSuprema = new List<int>();
+        while (Dados.tentativasReceitaSuprema.Count <= reino) Dados.tentativasReceitaSuprema.Add(0);
+        Dados.tentativasReceitaSuprema[reino] = valor;
+        Salvar();
     }
 
     public static DadosAndar ObterAndar(int andar)

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aed3c21ee1c6e6e44bcc51d7c2e0b10a, type: 3}
+  m_Name: Avanco_3_1_TendaoDragao
+  m_EditorClassIdentifier: Assembly-CSharp::ReceitaPilula
+  nome: "P\xEDlula do Tend\xE3o de Drag\xE3o"
+  efeito: "Rompe para a Transforma\xE7\xE3o de Tend\xF5es (funda\xE7\xE3o m\xE9dia)"
+  ordem:
+  - {fileID: 11400000, guid: 70c1e75e1ce335e44bb077a7efee094e, type: 2}
+  - {fileID: 11400000, guid: 3706249e0630f4e48a7ee928892e7d7d, type: 2}
+  - {fileID: 11400000, guid: 70c1e75e1ce335e44bb077a7efee094e, type: 2}
+  - {fileID: 11400000, guid: 3706249e0630f4e48a7ee928892e7d7d, type: 2}
+  pilulas:
+  - {fileID: 11400000, guid: 0da5c24ac3aaacd4ca73ca8b95155846, type: 2}
+  - {fileID: 11400000, guid: affef8a9da3f20244bf90a90184699e4, type: 2}
+  - {fileID: 11400000, guid: 0ce3e999ba37a9247b2368a831b23c11, type: 2}
+  - {fileID: 11400000, guid: 9e1ea477754f4ea47bd082f855851bd1, type: 2}
+  sempreConhecida: 0
+  semExplosao: 0
+  lote: 5
+  reinoDestino: 3
+  categoria: 1

@@ -312,7 +312,7 @@ public class FarmManager : MonoBehaviour
     public void LimparDecoracao(Vector3Int cell)
     {
         Vector3 centro = groundTilemap.GetCellCenterWorld(cell);
-        foreach (SpriteRenderer sr in FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
+        foreach (SpriteRenderer sr in FindObjectsByType<SpriteRenderer>())
         {
             if (sr == null || sr.gameObject.scene != gameObject.scene) continue;
             Vector2 pe = new Vector2(sr.bounds.center.x, sr.bounds.min.y);

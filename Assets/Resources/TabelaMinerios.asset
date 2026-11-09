@@ -22,6 +22,7 @@ MonoBehaviour:
       peso: 50
       brilha: 0
       luz: {r: 0, g: 0, b: 0, a: 0}
+      aPartirDoAndar: 0
     - nome: Cobre_Azul
       sprites:
       - {fileID: -1702257392157534506, guid: 7d6dada46222d9647956706b36dcbb72, type: 3}
@@ -29,6 +30,7 @@ MonoBehaviour:
       peso: 35
       brilha: 0
       luz: {r: 0, g: 0, b: 0, a: 0}
+      aPartirDoAndar: 0
     - nome: Gema_Baixo
       sprites:
       - {fileID: 21300000, guid: 980670a5b80ba61499c59173d1359e44, type: 3}
@@ -36,6 +38,15 @@ MonoBehaviour:
       peso: 15
       brilha: 1
       luz: {r: 0.45, g: 1, b: 0.65, a: 1}
+      aPartirDoAndar: 0
+    - nome: Coracao_Terra
+      sprites:
+      - {fileID: 21300000, guid: 9427cb6e4186a0746a869dda833dc233, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 20d88cb78e5f763428b2bf95822de52d, type: 3}
+      peso: 4
+      brilha: 1
+      luz: {r: 1, g: 0.5, b: 0.35, a: 1}
+      aPartirDoAndar: 18
   - ateAndar: 40
     minerios:
     - nome: Ferro_Estelar
@@ -45,6 +56,7 @@ MonoBehaviour:
       peso: 50
       brilha: 1
       luz: {r: 0.45, g: 0.7, b: 1, a: 1}
+      aPartirDoAndar: 0
     - nome: Jade
       sprites:
       - {fileID: -1046552495266956842, guid: 27e737179c823b5469425805b9974b60, type: 3}
@@ -52,6 +64,7 @@ MonoBehaviour:
       peso: 35
       brilha: 1
       luz: {r: 0.45, g: 1, b: 0.65, a: 1}
+      aPartirDoAndar: 0
     - nome: Gema_Medio
       sprites:
       - {fileID: 21300000, guid: e1998794a42b0d746940ad49241fb869, type: 3}
@@ -59,6 +72,15 @@ MonoBehaviour:
       peso: 15
       brilha: 1
       luz: {r: 0.45, g: 0.7, b: 1, a: 1}
+      aPartirDoAndar: 0
+    - nome: Jade_Imperial
+      sprites:
+      - {fileID: 21300000, guid: f854fda7e3574a445816d1da2ea74ac6, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 8f827dbb829d0794fb9172e9a4b62e32, type: 3}
+      peso: 4
+      brilha: 1
+      luz: {r: 0.4, g: 1, b: 0.6, a: 1}
+      aPartirDoAndar: 38
   - ateAndar: 60
     minerios:
     - nome: Prata_Lunar
@@ -68,6 +90,7 @@ MonoBehaviour:
       peso: 50
       brilha: 1
       luz: {r: 0.85, g: 0.9, b: 1, a: 1}
+      aPartirDoAndar: 0
     - nome: Rubi_Jade
       sprites:
       - {fileID: 8094810610955459565, guid: d2e629c0b793ea74093a1a16d39e3fb6, type: 3}
@@ -75,6 +98,7 @@ MonoBehaviour:
       peso: 35
       brilha: 1
       luz: {r: 1, g: 0.45, b: 0.4, a: 1}
+      aPartirDoAndar: 0
     - nome: Gema_Alto
       sprites:
       - {fileID: 21300000, guid: d45c18f747c74664992d801d1c025c74, type: 3}
@@ -82,6 +106,15 @@ MonoBehaviour:
       peso: 15
       brilha: 1
       luz: {r: 0.75, g: 0.45, b: 1, a: 1}
+      aPartirDoAndar: 0
+    - nome: Perola_Lua
+      sprites:
+      - {fileID: 21300000, guid: 88f35f4f6a4f12340a59198f8d668432, type: 3}
+      drop: {fileID: 3515778967546991906, guid: fd9311271a5b17a4782fe779611d2624, type: 3}
+      peso: 4
+      brilha: 1
+      luz: {r: 0.75, g: 0.9, b: 1, a: 1}
+      aPartirDoAndar: 58
   - ateAndar: 80
     minerios:
     - nome: Ouro_Espiritual
@@ -91,6 +124,7 @@ MonoBehaviour:
       peso: 50
       brilha: 1
       luz: {r: 1, g: 0.85, b: 0.4, a: 1}
+      aPartirDoAndar: 0
     - nome: Jade_Qi
       sprites:
       - {fileID: 1321136130420095604, guid: 1e6ef420a9216ec4cbda269a2b13841c, type: 3}
@@ -98,6 +132,7 @@ MonoBehaviour:
       peso: 35
       brilha: 1
       luz: {r: 0.45, g: 1, b: 0.65, a: 1}
+      aPartirDoAndar: 0
     - nome: Gema_Superior
       sprites:
       - {fileID: 21300000, guid: 58454fce930da024e976d0740f36ed10, type: 3}
@@ -105,6 +140,15 @@ MonoBehaviour:
       peso: 15
       brilha: 1
       luz: {r: 1, g: 0.85, b: 0.4, a: 1}
+      aPartirDoAndar: 0
+    - nome: Ambar_Sol
+      sprites:
+      - {fileID: 21300000, guid: 6dbee1861cb14514697c8ebc7f5dbc06, type: 3}
+      drop: {fileID: 3515778967546991906, guid: def91770b309fff4db52802a58000ea5, type: 3}
+      peso: 4
+      brilha: 1
+      luz: {r: 1, g: 0.8, b: 0.35, a: 1}
+      aPartirDoAndar: 78
   - ateAndar: 100
     minerios:
     - nome: Meteorito_Celeste
@@ -114,6 +158,7 @@ MonoBehaviour:
       peso: 50
       brilha: 1
       luz: {r: 0.5, g: 0.95, b: 1, a: 1}
+      aPartirDoAndar: 0
     - nome: Cristal_Relampago
       sprites:
       - {fileID: -8473169565363909519, guid: f25c9e379be43a945a737cc32437b0ab, type: 3}
@@ -121,6 +166,7 @@ MonoBehaviour:
       peso: 35
       brilha: 1
       luz: {r: 0.45, g: 0.7, b: 1, a: 1}
+      aPartirDoAndar: 0
     - nome: Gema_Celestial
       sprites:
       - {fileID: 21300000, guid: 347686b7b3ee9e245b54a9f49dd7033e, type: 3}
@@ -128,3 +174,4 @@ MonoBehaviour:
       peso: 15
       brilha: 1
       luz: {r: 0.9, g: 0.97, b: 1, a: 1}
+      aPartirDoAndar: 0
