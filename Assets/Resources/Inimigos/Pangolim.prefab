@@ -134,8 +134,8 @@ MonoBehaviour:
   chanceNucleo: 1
   cristal: {fileID: 11400000, guid: 37484929aa968474fbf03b091acbf8b2, type: 2}
   chanceCristal: 0.05
-  extra: {fileID: 0}
-  chanceExtra: 0
+  extra: {fileID: 11400000, guid: 3fa3fafec7c9f1348acfabdf69f1fc33, type: 2}
+  chanceExtra: 1
   corBase: {r: 1, g: 1, b: 1, a: 1}
   visual: {fileID: 4959769265259542375}
   velocidadeAndar: 1.3

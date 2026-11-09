@@ -273,8 +273,8 @@ MonoBehaviour:
   chanceNucleo: 0.08
   cristal: {fileID: 11400000, guid: b3db984ac92c188469e0a208fd746403, type: 2}
   chanceCristal: 0.002
-  extra: {fileID: 0}
-  chanceExtra: 0
+  extra: {fileID: 11400000, guid: e29e76f703aa8fb4194c9b42fde74c5c, type: 2}
+  chanceExtra: 0.7
   corBase: {r: 1, g: 1, b: 1, a: 1}
   visual: {fileID: 8551207862380794799}
   andaAosPulos: 0

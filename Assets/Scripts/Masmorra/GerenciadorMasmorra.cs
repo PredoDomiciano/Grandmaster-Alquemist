@@ -582,6 +582,14 @@ public class GerenciadorMasmorra : MonoBehaviour
 
     private void CriarMinerios(int andar)
     {
+        // Com a tabela de faixas (1-20, 21-40...), cada faixa tem minérios próprios.
+        TabelaMinerios tabela = TabelaMinerios.Carregar();
+        if (tabela != null && tabela.FaixaDoAndar(andar) != null)
+        {
+            CriarMineriosDaFaixa(tabela, andar);
+            return;
+        }
+
         for (int id = 0; id < mapa.Minerios.Count; id++)
         {
             Sprite sprite = MinerioDaProfundidade(andar);
@@ -611,6 +619,27 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
     }
 
+    private void CriarMineriosDaFaixa(TabelaMinerios tabela, int andar)
+    {
+        for (int id = 0; id < mapa.Minerios.Count; id++)
+        {
+            TabelaMinerios.Minerio tipo = tabela.Sortear(andar);
+            if (tipo == null || tipo.sprites == null || tipo.sprites.Length == 0 || prefabMinerio == null) continue;
+            Sprite sprite = tipo.sprites[Random.Range(0, tipo.sprites.Length)];
+            if (dadosAndar.mineriosRemovidos.Contains(id)) continue;
+
+            GameObject minerio = Instantiate(prefabMinerio, PosicaoNoChao(mapa.Minerios[id]), Quaternion.identity, raizObjetos);
+            minerio.name = tipo.nome;
+            PrepararMinerio(minerio, sprite);
+            minerio.AddComponent<MinerioMasmorra>().Id = id;
+
+            Stone pedra = minerio.GetComponent<Stone>();
+            if (pedra != null && tipo.drop != null) pedra.DefinirDrop(tipo.drop);
+            if (tipo.brilha) AdicionarLuz(minerio.transform, tipo.luz, 2.5f, 0.6f);
+        }
+    }
+
+    // Sem a TabelaMinerios (antes de rodar o menu): sorteio antigo por profundidade.
     // Raso: carvão e veios simples. Meio: jade e ferro estelar.
     // Fundo: jade de qi, ouro e minério de relâmpago.
     private Sprite MinerioDaProfundidade(int andar)

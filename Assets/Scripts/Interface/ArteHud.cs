@@ -73,6 +73,22 @@ public static class ArteHud
         "....O....",
     }));
 
+    private static Sprite gotaQi;
+
+    // Qi de uso (gasto pela espada voadora): gota de energia azul-celeste.
+    public static Sprite GotaQi => gotaQi != null ? gotaQi : (gotaQi = Icone(new[]
+    {
+        "....O....",
+        "...ObO...",
+        "..ObbbO..",
+        ".ObcbbbO.",
+        ".ObcbbbO.",
+        "ObcbbbbdO",
+        "ObbbbbddO",
+        ".ObbbddO.",
+        "..OOOOO..",
+    }));
+
     public static Sprite Espiral => espiral != null ? espiral : (espiral = Icone(new[]
     {
         "..OOOOO..",
@@ -177,6 +193,9 @@ public static class ArteHud
                     'j' => new Color32(120, 210, 170, 255),
                     'k' => new Color32(205, 255, 225, 255),
                     'g' => new Color32(40, 120, 90, 255),
+                    'b' => new Color32(90, 170, 240, 255),
+                    'c' => new Color32(210, 240, 255, 255),
+                    'd' => new Color32(40, 90, 170, 255),
                     _ => Vazio,
                 };
             }

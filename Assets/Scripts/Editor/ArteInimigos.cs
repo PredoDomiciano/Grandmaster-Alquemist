@@ -612,6 +612,9 @@ public static partial class ArteInimigos
         ItemConsumivelQi cristalMaior = Item("Cristal de Qi Celeste Maior", "Cristal de Qi Celeste Maior", "cristal_qi_celeste_maior",
             Salvar("Icones", "Cristal_Maior", IconeCristal(true), 0.5f, 0.5f), 0f, 0.25f, 99, 0f);
 
+        // Material de cada bicho, vendável na loja (ArteMineriosFaixas.cs).
+        Dictionary<string, ItemData> materiais = MateriaisDosBichos();
+
         GameObject mole = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefab/Mole.prefab");
         int camada = mole != null ? mole.layer : 10;
         SpriteRenderer srMole = mole != null ? mole.GetComponentInChildren<SpriteRenderer>() : null;
@@ -630,6 +633,7 @@ public static partial class ArteInimigos
         cj.tonto = Quadros("Javali", "tonto", 2, f => Javali(PoseJavali.Tonto, f), 0.5f, pjY);
         cj.dano = 10; cj.raioDeteccao = 6f;
         cj.nucleo = nucleo; cj.chanceNucleo = 0.20f; cj.cristal = cristal; cj.chanceCristal = 0.005f;
+        cj.extra = materiais["Javali"]; cj.chanceExtra = 0.6f;
         srJ.sprite = cj.andando[0];
         SalvarPrefab(javali);
 
@@ -644,6 +648,7 @@ public static partial class ArteInimigos
         cm.mergulhando = new[] { Salvar("Morcego", "mergulho_0", Morcego(0, true), 0.5f, 0.35f) };
         cm.dano = 6; cm.raioDeteccao = 6.5f;
         cm.nucleo = nucleo; cm.chanceNucleo = 0.12f; cm.cristal = cristal; cm.chanceCristal = 0.005f;
+        cm.extra = materiais["Morcego"]; cm.chanceExtra = 0.5f;
         srM.sprite = cm.voando[0];
         var sombra = new GameObject("Sombra");
         sombra.transform.SetParent(morcego.transform, false);
@@ -665,6 +670,7 @@ public static partial class ArteInimigos
         cl.bote = Quadros("Lebre", "bote", 2, f => Lebre(PoseLebre.Bote, f), 0.5f, plY);
         cl.dano = 3; cl.raioDeteccao = 4f;
         cl.nucleo = nucleo; cl.chanceNucleo = 0.06f; cl.cristal = cristal; cl.chanceCristal = 0.002f;
+        cl.extra = materiais["Lebre"]; cl.chanceExtra = 0.7f;
         srL.sprite = cl.pastando[0];
         SalvarPrefab(lebre);
 
@@ -681,6 +687,7 @@ public static partial class ArteInimigos
         cc.bote = Quadros("Cervo", "bote", 2, f => Cervo(PoseCervo.Bote, f), 0.5f, pcY);
         cc.dano = 5; cc.raioDeteccao = 4.5f;
         cc.nucleo = nucleo; cc.chanceNucleo = 0.08f; cc.cristal = cristal; cc.chanceCristal = 0.002f;
+        cc.extra = materiais["Cervo"]; cc.chanceExtra = 0.7f;
         srC.sprite = cc.pastando[0];
         SalvarPrefab(cervo);
 
@@ -697,11 +704,12 @@ public static partial class ArteInimigos
         cp.tonto = Quadros("Pangolim", "tonto", 2, f => Pangolim(PosePangolim.Tonto, f), 0.5f, ppY);
         cp.dano = 15; cp.raioDeteccao = 9f; cp.resistenciaRecuo = 0.9f;
         cp.nucleo = nucleoMaior; cp.chanceNucleo = 1f; cp.cristal = cristalMaior; cp.chanceCristal = 0.05f;
+        cp.extra = materiais["Pangolim"]; cp.chanceExtra = 1f;
         srP.sprite = cp.andando[0];
         SalvarPrefab(pangolim);
 
         // Andares 11-20: Lobo da Névoa, Slime de Sangue e Escorpião Rei de Jade (ArteInimigosFaixa2.cs).
-        CriarFaixa2(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior);
+        CriarFaixa2(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
 
         AssetDatabase.SaveAssets();
         ConstruirRegistroItens.Construir();

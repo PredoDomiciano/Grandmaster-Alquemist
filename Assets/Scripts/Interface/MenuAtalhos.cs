@@ -52,6 +52,7 @@ public class MenuAtalhos : MonoBehaviour
         if (GameObject.FindGameObjectWithTag("Player") == null) return;
         // Outras janelas que pausam o jogo vêm primeiro.
         if (JanelaCaldeirao.Aberta || MinigameAlquimia.Aberto || BauUI.Aberto) return;
+        if (InventoryInputController.Aberta || PauseMenuController.Aberto) return;
 
         Canvas canvas = TemaUI.CriarCanvas("Menu de Atalhos", 480);
         aberto = canvas.gameObject.AddComponent<MenuAtalhos>();

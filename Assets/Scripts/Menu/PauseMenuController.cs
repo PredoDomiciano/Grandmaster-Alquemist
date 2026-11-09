@@ -7,6 +7,11 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private GameObject painelOpcoes; // Arraste o PainelOpcoes aqui
 
     public bool IsPauseOpen => isPauseOpen;
+
+    // O menu de pausa está aberto? (a mochila e o F10 não abrem por cima dele)
+    public static bool Aberto { get; private set; }
+
+    private void OnDestroy() => Aberto = false;
     private bool isPauseOpen = false;
 
     void Update()
@@ -31,6 +36,8 @@ public class PauseMenuController : MonoBehaviour
                 return;
             }
             if (MinigameAlquimia.Aberto) return;
+            // Com a mochila aberta, o Esc só fecha a mochila.
+            if (InventoryInputController.FecharSeAberta()) return;
 
             TogglePauseMenu();
         }
@@ -39,6 +46,7 @@ public class PauseMenuController : MonoBehaviour
     public void TogglePauseMenu()
     {
         isPauseOpen = !isPauseOpen;
+        Aberto = isPauseOpen;
 
         if (painelOpcoes != null)
         {
@@ -62,6 +70,7 @@ public class PauseMenuController : MonoBehaviour
     public void FecharPause()
     {
         isPauseOpen = false;
+        Aberto = false;
 
         if (painelOpcoes != null)
         {

@@ -13,7 +13,7 @@ using UnityEngine;
 public static partial class ArteInimigos
 {
     private static void CriarFaixa2(int camada, Material material, int ordem, ItemData nucleo, ItemData nucleoMaior,
-        ItemData cristal, ItemData cristalMaior)
+        ItemData cristal, ItemData cristalMaior, System.Collections.Generic.Dictionary<string, ItemData> materiais)
     {
         ItemData essencia = ItemSimples("Essencia de Sangue", "Essência de Sangue", "essencia_sangue",
             Salvar("Icones", "Essencia_Sangue", IconeEssencia(), 0.5f, 0.5f));
@@ -30,6 +30,7 @@ public static partial class ArteInimigos
         cl.uivando = Quadros("Lobo", "uivar", 2, f => Lobo(PoseLobo.Uivar, f), 0.5f, plY);
         cl.dano = 12; cl.raioDeteccao = 7f;
         cl.nucleo = nucleo; cl.chanceNucleo = 0.22f; cl.cristal = cristal; cl.chanceCristal = 0.006f;
+        cl.extra = materiais["Lobo"]; cl.chanceExtra = 0.55f;
         srL.sprite = cl.andando[0];
         SalvarPrefab(lobo);
 
@@ -87,6 +88,7 @@ public static partial class ArteInimigos
         ce.espinho = Salvar("Escorpiao", "espinho", EspinhoJade(), 0.5f, 3f / 24f);
         ce.dano = 18; ce.raioDeteccao = 10f; ce.resistenciaRecuo = 0.92f;
         ce.nucleo = nucleoMaior; ce.chanceNucleo = 1f; ce.cristal = cristalMaior; ce.chanceCristal = 0.06f;
+        ce.extra = materiais["Escorpiao"]; ce.chanceExtra = 1f;
         srE.sprite = ce.andando[0];
         SalvarPrefab(esc);
     }
