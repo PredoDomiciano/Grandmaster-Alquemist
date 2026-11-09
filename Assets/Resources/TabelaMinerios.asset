@@ -18,7 +18,6 @@ MonoBehaviour:
     - nome: Carvao
       sprites:
       - {fileID: -2753326684464403529, guid: e556d2bfe4965894a9b2fe0f2afc223a, type: 3}
-      - {fileID: -3147890685859340061, guid: 6b3ec21a73ff75947a95bbc541aeda46, type: 3}
       drop: {fileID: 3515778967546991906, guid: ebf81acc4d3ebf24eab0869d86990338, type: 3}
       peso: 50
       brilha: 0
@@ -49,7 +48,6 @@ MonoBehaviour:
     - nome: Jade
       sprites:
       - {fileID: -1046552495266956842, guid: 27e737179c823b5469425805b9974b60, type: 3}
-      - {fileID: 4947530274976239771, guid: 6911b0a2a5ad5d046803e7a732d8d631, type: 3}
       drop: {fileID: 3515778967546991906, guid: dee5d606c59f72f46ac3963b2eb65e43, type: 3}
       peso: 35
       brilha: 1

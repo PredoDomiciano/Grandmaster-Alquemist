@@ -90,14 +90,14 @@ public static partial class ArteInimigos
         {
             new TabelaMinerios.Faixa { ateAndar = 20, minerios = new[]
             {
-                M("Carvao", new[] { R("Raso/Minerio_Carvao"), R("Raso/Minerio_Carvao_Verde") }, carvao, 50),
+                M("Carvao", new[] { R("Raso/Minerio_Carvao") }, carvao, 50),   // um desenho por minério: outro desenho parecia outro minério
                 M("Cobre_Azul", new[] { R("Raso/Minerio_Veio_Azul") }, cobre, 35),
                 Gema(0),
             } },
             new TabelaMinerios.Faixa { ateAndar = 40, minerios = new[]
             {
                 M("Ferro_Estelar", new[] { R("Medio/Minerio_Ferro_Estelar") }, ferro, 50, true, azul),
-                M("Jade", new[] { R("Medio/Minerio_Jade"), R("Medio/Minerio_Jade_Musgo") }, seixoJade, 35, true, verde),
+                M("Jade", new[] { R("Medio/Minerio_Jade") }, seixoJade, 35, true, verde),
                 Gema(1),
             } },
             new TabelaMinerios.Faixa { ateAndar = 60, minerios = new[]
