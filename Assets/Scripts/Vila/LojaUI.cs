@@ -20,7 +20,13 @@ public class LojaUI : MonoBehaviour
     {
         { "Stone", 1 }, { "Wood", 2 }, { "Bambu", 2 },
         { "Carvao", 3 }, { "Cobre_Azul", 6 }, { "Seixo_Jade", 10 }, { "Lasca_Cristal", 15 },
-        { "Cristal_Roxo", 25 }, { "Bloco_Jade", 40 },
+        // Minérios por faixa da mina (quanto mais fundo, mais valem) e as gemas espirituais.
+        { "Ferro_Estelar", 12 }, { "Prata_Lunar", 25 }, { "Rubi_Jade", 32 }, { "Ouro_Espiritual", 55 },
+        { "Bloco_Jade", 45 }, { "Cristal_Roxo", 85 }, { "Meteorito_Celeste", 110 },
+        { "Gema_Baixo", 30 }, { "Gema_Medio", 80 }, { "Gema_Alto", 180 }, { "Gema_Superior", 400 }, { "Gema_Celestial", 900 },
+        // Materiais dos bichos.
+        { "Pele_Lebre", 5 }, { "Chifre_Cervo", 12 }, { "Presa_Javali", 8 }, { "Asa_Morcego", 6 },
+        { "Escama_Bronze", 90 }, { "Pelo_Nevoa", 18 }, { "Essencia de Sangue", 16 }, { "Ferrao_Jade", 220 },
         { "Nucleo de Fera 1 Grau", 20 }, { "Nucleo de Fera 2 Grau Maior", 120 },
         { "Cristal de Qi Celeste", 150 }, { "Cristal de Qi Celeste Maior", 400 },
         { "Item_ArrozJade", 5 }, { "Item_Ginseng", 9 }, { "Item_ErvaLua", 12 }, { "Item_LotusCarmesim", 15 }, { "Item_LingzhiPurpura", 12 },

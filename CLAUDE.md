@@ -80,10 +80,10 @@ Transformação de Tendões = os 3 primeiros dos 14 reinos do design, 9 camadas 
 fadiga 2 min→50%, 5 min→25%; +3%/andar na masmorra; toxicidade reduz), `ItemTomo` +
 `MinigameCultivo` (tomo de cultivo: minigame "Circulação do Qi" para aprender),
 `ItemConsumivelQi` (núcleos e cristais), `EspadaVoadora.cs` (**Z**: espada segue o mouse,
-gasta Qi), `HudCultivo` (barra de cultivo). Qi ×100 (teste/apresentação) fica no menu de atalhos (F10).
+gasta Qi), `HudCultivo` (barra de cultivo, com a % até a próxima camada). Barra de **Qi de uso** (azul, gasto pela espada voadora, aparece depois de aprender a cultivar) criada pela `HudNova`: ordem Vida, Estamina, Qi, Cultivo. Qi ×100 (teste/apresentação) fica no menu de atalhos (F10).
 
 **Masmorra** — `Masmorra/`: `GeradoresMasmorra` (Strategy: Caminhada, Autômato, BSP, Híbrido =
-o do jogo), `ConstrutorAndar`, `ParametrosAndar` (72×54 → 120×84), `GeradorArena` (andares
+o do jogo), **minérios por faixa de 20 andares** (`TabelaMinerios` em Resources, menu Ferramentas/Masmorra/Criar Minérios das Faixas = `Editor/ArteMineriosFaixas.cs`): 1–20 Carvão/Cobre Azul/Gema de Baixo Grau, 21–40 Ferro Estelar/Jade/Gema de Médio Grau, 41–60 Prata Lunar/Rubi de Jade/Gema de Alto Grau, 61–80 Ouro Espiritual/Jade de Qi/Gema de Grau Superior, 81–100 Meteorito Celeste/Cristal de Relâmpago/Gema Celestial (nenhum se repete entre faixas), `ConstrutorAndar`, `ParametrosAndar` (72×54 → 120×84), `GeradorArena` (andares
 10, 20, 30… viram arena com o guardião), `GerenciadorMasmorra` (monta o andar, inimigos,
 drops, tomo a partir do andar 5; **cada entrada reconstrói o andar** com semente nova —
 mapa, minérios, baús e inimigos novos; só ficam salvos andar mais fundo, checkpoints e o
@@ -101,6 +101,7 @@ pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` + `A
 Resources/Inimigos, Sprites/Inimigos, itens em Resources/Itens). Drops de minério:
 Ferramentas/Masmorra/Criar Drops de Minério (Carvão, Cobre Azul). Bestiário planejado
 (ainda não feito): andares 21–29 (Lesma de Cristal, Golem de Jade), Tigre Branco (andar 30).
+Cada bicho derruba um material vendável (`InimigoBase.extra`): Presa de Javali, Asa de Morcego de Jade, Escama de Bronze (pangolim), Pelo da Névoa (lobo), Essência de Sangue (slime), Ferrão de Jade (escorpião), Pele de Lebre, Chifre de Cervo. Preços de venda em `LojaUI.Precos` (pelo nome do asset).
 
 **Casa** — todo móvel é um `ItemMovel` (Items/Moveis, prefabs em Prefab/Moveis, gerados por `ArteMoveis` ao rodar Ferramentas/Interiores/Gerar Casa da Jogadora). Dentro da casa, botão direito pega e clique esquerdo coloca (`Interiores/DecoracaoCasa.cs`); posições no save. Baú: criado na aba Criar da mochila (`Inventory/PaginaCriar.cs`); E perto dele abre a janela ao lado da mochila (`Inventory/BauUI.cs`, 24 espaços por baú em `Interiores/BauCasa.cs`, conteúdo no save). Baú com itens não pode ser guardado. Baú e caldeirão (`ItemMovel.foraDeCasa`) também podem ficar na fazenda; E usa o mais perto (`Interiores/MovelUsavel.cs`).
 
@@ -110,7 +111,7 @@ Ferramentas/Masmorra/Criar Drops de Minério (Carvão, Cobre Azul). Bestiário p
 
 **Vila** — `Vila/`: 8 moradores (`BancoNpcs`: Mestre "???" no lago, Wang Fu lojista, Li Hua,
 Zhang Wei, Chen Bo, Mei Lin, Liu Yang, Zhao Xiu), rotina por hora numa FSM (`NpcVila`),
-caminhos pelas ruas (`CaminhosVila`, Tilemap "Road"), arte gerada (`ArteNpc`), diálogo com E
+caminhos pelas ruas (`CaminhosVila`, Tilemap "Road"), arte gerada (`ArteNpc`, no mesmo estilo chibi da jogadora; prévia de todos em Ferramentas/Vila/Previa dos Moradores → Prints/previa_moradores.png), diálogo com E
 (`DialogoNpc`), dicas do Mestre (`DicasMestre`), segredos liberados com 3/5/7 dias de
 conversa (`MemoriaNpcs`; história oculta: seita que selou algo sob a montanha / Grande
 Alquimista sumido na mina), loja (`LojaUI`, só compra do jogador por enquanto) e dinheiro

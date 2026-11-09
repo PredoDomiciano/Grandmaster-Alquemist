@@ -1,10 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Desenho dos moradores em pixel art, gerado em código a partir da Aparencia
-// (mesma escala da jogadora: 20x36 px a 16 px por unidade, pés embaixo).
+// Desenho dos moradores em pixel art, gerado em código a partir da Aparencia.
+// Mesmo formato da jogadora (20x36 px a 16 px por unidade) e as mesmas
+// proporções chibi dela: cabeça grande (quase metade da altura), olhos de
+// 2 px com íris e brilho, franja e mechas, roupa em camadas (túnica clara por
+// dentro, roupa aberta por fora, cinto), botas, e contorno escuro na cor de
+// cada parte (não preto chapado). Luz de cima/esquerda.
 // Para cada direção (0 baixo, 1 cima, 2 lado direito; o esquerdo é espelhado)
-// há 4 quadros de caminhada; o quadro 0 é o parado.
+// há 4 quadros de caminhada; o quadro 0 é o parado. Pés embaixo (pivô).
 public static class ArteNpc
 {
     private const int L = 20, A = 36, PPU = 16;
@@ -24,232 +28,348 @@ public static class ArteNpc
     }
 
     private static Color32 Mix(Color32 a, Color32 b, float t) => Color32.Lerp(a, b, t);
-    private static Color32 Escuro(Color32 c, float k) => new Color32((byte)(c.r * k), (byte)(c.g * k), (byte)(c.b * k), c.a);
+    private static Color32 Escuro(Color32 c, float k) => new Color32((byte)(c.r * k), (byte)(c.g * k), (byte)(c.b * k), 255);
+    private static Color32 Claro(Color32 c, float t) => Mix(c, new Color32(255, 255, 255, 255), t);
+
+    // Tela de pintura de um quadro.
+    private class Tela
+    {
+        public readonly Color32[] Px = new Color32[L * A];
+        public void P(int x, int y, Color32 c) { if (x >= 0 && y >= 0 && x < L && y < A) Px[y * L + x] = c; }
+        public bool Opaco(int x, int y) => x >= 0 && y >= 0 && x < L && y < A && Px[y * L + x].a > 0;
+        public Color32 Ler(int x, int y) => Px[y * L + x];
+
+        // Elipse com volume: claro à esquerda/em cima, escuro à direita/embaixo.
+        public void Volume(float cx, float cy, float rx, float ry, Color32 cor, System.Func<int, int, bool> filtro = null)
+        {
+            Color32 claro = Claro(cor, 0.18f), escuro = Escuro(cor, 0.78f);
+            for (int x = 0; x < L; x++)
+                for (int y = 0; y < A; y++)
+                {
+                    float nx = (x + 0.5f - cx) / rx, ny = (y + 0.5f - cy) / ry;
+                    if (nx * nx + ny * ny > 1f || (filtro != null && !filtro(x, y))) continue;
+                    float luz = -0.6f * nx + 0.5f * ny;
+                    P(x, y, luz > 0.45f ? claro : luz < -0.4f ? escuro : cor);
+                }
+        }
+
+        public void Ret(int x0, int y0, int x1, int y1, Color32 c)
+        {
+            for (int x = x0; x <= x1; x++) for (int y = y0; y <= y1; y++) P(x, y, c);
+        }
+    }
 
     private static Sprite Desenhar(Aparencia ap, int dir, int quadro)
     {
-        var px = new Color32[L * A];
-        void P(int x, int y, Color32 c) { if (x >= 0 && y >= 0 && x < L && y < A) px[y * L + x] = c; }
-        bool Opaco(int x, int y) => x >= 0 && y >= 0 && x < L && y < A && px[y * L + x].a > 0;
-
+        var t = new Tela();
         int passo = new[] { 0, 1, 0, -1 }[quadro];
-        int bob = passo != 0 ? 1 : 0;   // o corpo sobe 1 px no meio da passada
-        bool lado = dir == 2, costas = dir == 1;
-        Color32 sapato = new Color32(42, 32, 30, 255);
-        Color32 roupaClara = Mix(ap.Roupa, new Color32(255, 255, 255, 255), 0.18f), roupaEscura = Escuro(ap.Roupa, 0.72f);
+        int b = passo != 0 ? 1 : 0;   // o corpo sobe 1 px no meio da passada
+        bool lado = dir == 2, costas = dir == 1, frente = dir == 0;
 
-        // Espada nas costas: a bainha cruza o corpo e o punho sai pelo ombro.
-        void Espada()
-        {
-            if (!ap.Espada) return;
-            Color32 bainha = new Color32(58, 40, 30, 255), ouro = new Color32(224, 180, 82, 255), punho = new Color32(150, 40, 34, 255);
-            for (int i = 0; i <= 18; i++)
-            {
-                int x = 3 + i * 13 / 18, y = 6 + i + bob;
-                P(x, y, bainha); P(x + 1, y, Escuro(bainha, 0.7f));
-            }
-            P(3, 6 + bob, ouro); P(4, 6 + bob, ouro);
-            P(15, 25 + bob, ouro); P(16, 25 + bob, ouro); P(17, 24 + bob, ouro);
-            for (int i = 0; i < 4; i++) P(17 + i / 2, 26 + i + bob, punho);
-            P(19, 30 + bob, ouro);
-        }
+        Color32 bota = new Color32(64, 40, 34, 255);
+        Color32 calca = Escuro(ap.Faixa, 0.9f);
+        Color32 roupa = ap.Roupa, roupaClara = Claro(ap.Roupa, 0.2f), roupaEscura = Escuro(ap.Roupa, 0.72f);
+        Color32 dentro = ap.Barra;   // túnica de baixo / barra
+        Color32 pele = ap.Pele, peleSombra = Escuro(ap.Pele, 0.86f);
 
-        if (!costas) Espada();
+        if (!costas) Espada(t, ap, b, false);
 
-        // Sapatos.
+        // ---------------- Pernas e botas ----------------
         if (lado)
         {
-            for (int x = 8; x <= 10; x++) P(x + passo, 1 + (passo > 0 ? 1 : 0), sapato);
-            for (int x = 10; x <= 12; x++) P(x - passo, 1 + (passo < 0 ? 1 : 0), Escuro(sapato, 0.8f));
+            // Uma perna à frente, outra atrás.
+            int f = passo, tr = -passo;
+            t.Ret(9 + tr, 2, 10 + tr, 5, Escuro(calca, 0.8f));
+            t.Ret(8 + tr, 1 + (tr < 0 ? 1 : 0), 10 + tr, 2 + (tr < 0 ? 1 : 0), Escuro(bota, 0.8f));
+            t.Ret(10 + f, 2, 11 + f, 5, calca);
+            t.Ret(10 + f, 1 + (f < 0 ? 1 : 0), 12 + f, 2 + (f < 0 ? 1 : 0), bota);
         }
         else
         {
-            for (int x = 7; x <= 8; x++) { P(x, 1 + (passo > 0 ? 1 : 0), sapato); P(x, 2 + (passo > 0 ? 1 : 0), sapato); }
-            for (int x = 11; x <= 12; x++) { P(x, 1 + (passo < 0 ? 1 : 0), sapato); P(x, 2 + (passo < 0 ? 1 : 0), sapato); }
+            int sobeE = passo > 0 ? 1 : 0, sobeD = passo < 0 ? 1 : 0;
+            t.Ret(7, 2 + sobeE, 8, 5, calca);
+            t.Ret(11, 2 + sobeD, 12, 5, Escuro(calca, 0.85f));
+            t.Ret(6, 1 + sobeE, 8, 2 + sobeE, bota);
+            t.Ret(11, 1 + sobeD, 13, 2 + sobeD, Escuro(bota, 0.85f));
         }
 
-        // Hanfu (mais largo embaixo), com volume: luz à esquerda, sombra à direita.
-        for (int y = 3; y <= 17; y++)
+        // ---------------- Corpo (roupa em camadas) ----------------
+        int topoCorpo = 17 + b, baseCorpo = 5 + b;
+        if (lado)
         {
-            float t = (y - 3) / 14f;
-            int meia = lado ? 4 : Mathf.RoundToInt(Mathf.Lerp(6f, 5f, t));
-            int x0 = 10 - meia, x1 = 9 + meia;
-            for (int x = x0; x <= x1; x++)
+            for (int y = baseCorpo; y <= topoCorpo; y++)
             {
-                Color32 c = x <= x0 + 1 ? roupaClara : x >= x1 - 1 ? roupaEscura : ap.Roupa;
-                if (y == 3) c = ap.Barra;
-                P(x, y + bob, c);
+                int x0 = y < baseCorpo + 3 ? 6 : 7, x1 = y < baseCorpo + 3 ? 14 : 13;
+                for (int x = x0; x <= x1; x++)
+                {
+                    Color32 c = x == x0 ? roupaClara : x >= x1 - 1 ? roupaEscura : roupa;
+                    t.P(x, y, c);
+                }
             }
-        }
-        // Faixa na cintura.
-        for (int x = lado ? 6 : 5; x <= (lado ? 13 : 14); x++) { P(x, 10 + bob, ap.Faixa); P(x, 11 + bob, ap.Faixa); }
-        // Gola cruzada (frente) / gola alta (costas).
-        if (!costas && !lado)
-        {
-            for (int i = 0; i <= 5; i++) P(13 - i, 17 - i + bob, ap.Barra);
-            for (int x = 6; x <= 13; x++) P(x, 17 + bob, ap.Barra);
-        }
-        else if (lado)
-        {
-            for (int i = 0; i <= 4; i++) P(13 - (i / 2), 17 - i + bob, ap.Barra);
+            // Frente da túnica aparecendo na lateral e barra.
+            for (int y = baseCorpo; y <= topoCorpo - 2; y++) t.P(13, y, dentro);
+            t.Ret(6, baseCorpo, 14, baseCorpo, Escuro(dentro, 0.85f));
+            // Cinto.
+            t.Ret(7, 10 + b, 13, 11 + b, ap.Faixa);
+            t.P(13, 10 + b, Claro(ap.Faixa, 0.3f));
         }
         else
         {
-            for (int x = 7; x <= 12; x++) P(x, 17 + bob, ap.Barra);
+            for (int y = baseCorpo; y <= topoCorpo; y++)
+            {
+                int abre = y < baseCorpo + 3 ? 1 : 0;   // barra mais larga
+                int x0 = 5 - abre, x1 = 14 + abre;
+                for (int x = x0; x <= x1; x++)
+                {
+                    Color32 c = x <= x0 ? roupaClara : x >= x1 - 1 ? roupaEscura : roupa;
+                    t.P(x, y, c);
+                }
+            }
+            if (frente)
+            {
+                // Túnica clara no meio (a roupa de fora fica aberta) e gola em V.
+                for (int y = baseCorpo; y <= topoCorpo; y++)
+                    for (int x = 8; x <= 11; x++) t.P(x, y, x <= 9 ? dentro : Escuro(dentro, 0.9f));
+                t.P(8, topoCorpo, roupaClara); t.P(9, topoCorpo - 1, roupaClara);
+                t.P(11, topoCorpo, roupaEscura); t.P(10, topoCorpo - 1, roupaEscura);
+                t.P(9, topoCorpo, Escuro(pele, 0.9f)); t.P(10, topoCorpo, Escuro(pele, 0.9f));   // pescoço
+            }
+            else
+            {
+                // Costas: costura no meio e barra.
+                for (int y = baseCorpo + 1; y <= topoCorpo - 2; y++) t.P(10, y, Escuro(roupa, 0.85f));
+                t.Ret(7, topoCorpo, 12, topoCorpo, dentro);
+            }
+            t.Ret(4, baseCorpo, 15, baseCorpo, Escuro(dentro, 0.85f));   // barra
+            // Cinto com nó.
+            t.Ret(5, 10 + b, 14, 11 + b, ap.Faixa);
+            if (frente) { t.P(9, 10 + b, Claro(ap.Faixa, 0.35f)); t.P(10, 11 + b, Claro(ap.Faixa, 0.35f)); t.P(10, 9 + b, ap.Faixa); }
         }
 
-        // Mangas e mãos (balançam ao contrário das pernas).
-        Color32 manga = Escuro(ap.Roupa, 0.85f);
+        // ---------------- Mangas e mãos ----------------
         if (lado)
         {
             int dx = -passo;
-            for (int y = 10; y <= 16; y++) for (int x = 9; x <= 11; x++) P(x + dx, y + bob, manga);
-            P(10 + dx, 9 + bob, ap.Pele); P(11 + dx, 9 + bob, ap.Pele);
+            t.Ret(9 + dx, 9 + b, 11 + dx, 16 + b, Escuro(roupa, 0.88f));
+            t.Ret(9 + dx, 9 + b, 9 + dx, 16 + b, roupa);
+            t.Ret(9 + dx, 8 + b, 11 + dx, 8 + b, dentro);   // punho
+            t.P(10 + dx, 7 + b, pele); t.P(11 + dx, 7 + b, peleSombra);
         }
         else
         {
             int dyE = passo > 0 ? 1 : 0, dyD = passo < 0 ? 1 : 0;
-            for (int y = 9; y <= 16; y++) { P(3, y + bob + dyE, manga); P(4, y + bob + dyE, manga); P(15, y + bob + dyD, manga); P(16, y + bob + dyD, manga); }
-            if (!costas)
-            {
-                P(3, 8 + bob + dyE, ap.Pele); P(4, 8 + bob + dyE, ap.Pele);
-                P(15, 8 + bob + dyD, ap.Pele); P(16, 8 + bob + dyD, ap.Pele);
-            }
+            t.Ret(3, 9 + b + dyE, 4, 16 + b, roupaClara);
+            t.Ret(15, 9 + b + dyD, 16, 16 + b, roupaEscura);
+            t.Ret(3, 9 + b + dyE, 4, 9 + b + dyE, dentro);
+            t.Ret(15, 9 + b + dyD, 16, 9 + b + dyD, Escuro(dentro, 0.85f));
+            t.Ret(3, 7 + b + dyE, 4, 8 + b + dyE, pele);
+            t.Ret(15, 7 + b + dyD, 16, 8 + b + dyD, peleSombra);
         }
 
-        // Pescoço e cabeça.
-        P(9, 18 + bob, Escuro(ap.Pele, 0.85f)); P(10, 18 + bob, Escuro(ap.Pele, 0.85f));
-        float cx = lado ? 10.5f : 10f, cy = 24.5f + bob;
-        for (int x = 0; x < L; x++)
-            for (int y = 18; y < A; y++)
-            {
-                float nx = (x + 0.5f - cx) / 5.5f, ny = (y + 0.5f - cy) / 5.8f;
-                if (nx * nx + ny * ny <= 1f) P(x, y, nx < -0.45f ? Mix(ap.Pele, new Color32(255, 240, 230, 255), 0.25f) : nx > 0.5f ? Escuro(ap.Pele, 0.9f) : ap.Pele);
-            }
+        // ---------------- Cabeça ----------------
+        float cx = lado ? 10.5f : 10f, cy = 25.5f + b;
+        t.Volume(cx, cy, 7.2f, 7f, pele);
+        if (lado) t.P(16, 22 + b, peleSombra);   // nariz/queixo de perfil
 
-        int b = bob;
-        Color32 olho = new Color32(30, 22, 22, 255);
-        switch (ap.Penteado)
-        {
-            case Penteado.Capuz:
-                // Capuz cobrindo tudo, rosto na sombra, só os olhos brilhando.
-                for (int x = 0; x < L; x++)
-                    for (int y = 17; y < A; y++)
-                    {
-                        float nx = (x + 0.5f - cx) / 6.3f, ny = (y + 0.5f - (cy + 0.6f)) / 6.8f;
-                        if (nx * nx + ny * ny <= 1f) P(x, y, nx < -0.4f ? roupaClara : nx > 0.45f ? roupaEscura : ap.Roupa);
-                    }
-                if (!costas)
-                {
-                    int fx0 = lado ? 9 : 7, fx1 = lado ? 14 : 13;
-                    for (int x = fx0; x <= fx1; x++) for (int y = 20; y <= 25; y++) P(x, y + b, new Color32(30, 26, 32, 255));
-                    Color32 brilho = new Color32(190, 215, 255, 255);
-                    if (lado) P(13, 23 + b, brilho); else { P(8, 23 + b, brilho); P(12, 23 + b, brilho); }
-                }
-                break;
+        Color32 cabelo = ap.Cabelo, cabeloClaro = Claro(ap.Cabelo, 0.22f), cabeloEscuro = Escuro(ap.Cabelo, 0.7f);
+        if (ap.Penteado != Penteado.Capuz) Cabelo(t, ap, lado, costas, cx, cy, b, cabelo, cabeloClaro, cabeloEscuro);
 
-            case Penteado.ChapeuPalha:
-                Cabelo(costas, lado, ap, cx, cy, b, P);
-                Color32 palha = new Color32(214, 180, 100, 255), palhaEscura = new Color32(160, 126, 62, 255);
-                for (int y = 27; y <= 33; y++)
-                {
-                    int meia = Mathf.RoundToInt((33 - y) * 1.45f);
-                    for (int x = 10 - meia; x <= 9 + meia; x++) P(x, y + b, (x + y) % 3 == 0 ? palhaEscura : palha);
-                }
-                break;
-
-            default:
-                Cabelo(costas, lado, ap, cx, cy, b, P);
-                if (ap.Penteado == Penteado.Coque) Bola(10f, 31.5f + b, 2.2f, ap.Cabelo, P);
-                if (ap.Penteado == Penteado.CoqueDuplo) { Bola(5.5f, 30f + b, 1.9f, ap.Cabelo, P); Bola(14.5f, 30f + b, 1.9f, ap.Cabelo, P); }
-                if (ap.Penteado == Penteado.Topete) { for (int x = 9; x <= 11; x++) { P(x, 31 + b, ap.Cabelo); P(x, 32 + b, ap.Cabelo); } P(10, 30 + b, ap.Faixa); }
-                break;
-        }
-
-        // Rosto (de frente ou de lado).
+        // ---------------- Rosto ----------------
         if (!costas && ap.Penteado != Penteado.Capuz)
         {
+            Color32 iris = ap.Mulher ? new Color32(150, 86, 50, 255) : new Color32(96, 64, 46, 255);
+            Color32 cilio = Escuro(ap.Cabelo, 0.6f);
+            if (ap.Penteado == Penteado.Careca || ap.Cabelo.r > 150) cilio = new Color32(60, 44, 40, 255);
+            int ey = 22 + b;
             if (lado)
             {
-                P(13, 24 + b, olho); P(13, 23 + b, olho);
-                P(14, 21 + b, Escuro(ap.Pele, 0.8f));
+                Olho(t, 13, ey, iris, cilio, true);
+                t.P(14, 20 + b, Escuro(pele, 0.78f));   // boca
+                t.P(8, 23 + b, peleSombra); t.P(8, 22 + b, peleSombra);   // orelha
             }
             else
             {
-                P(8, 24 + b, olho); P(8, 23 + b, olho); P(12, 24 + b, olho); P(12, 23 + b, olho);
-                P(10, 21 + b, Escuro(ap.Pele, 0.75f));
-                if (ap.Mulher) { P(7, 22 + b, new Color32(240, 150, 150, 255)); P(13, 22 + b, new Color32(240, 150, 150, 255)); }
+                Olho(t, 6, ey, iris, cilio, false);
+                Olho(t, 12, ey, iris, cilio, false);
+                t.P(10, 20 + b, Escuro(pele, 0.75f));   // boca
+                if (ap.Mulher) { t.P(5, 21 + b, new Color32(240, 150, 150, 255)); t.P(14, 21 + b, new Color32(240, 150, 150, 255)); }
             }
         }
 
-        // Barba branca de ancião.
+        // Barba de ancião (por cima do queixo e do peito).
         if (ap.Barba && !costas)
         {
-            Color32 barba = ap.Penteado == Penteado.Capuz ? new Color32(230, 230, 224, 255) : ap.Cabelo;
-            int bx = lado ? 12 : 10;
-            for (int y = 16; y <= 20; y++)
+            Color32 barba = ap.Penteado == Penteado.Capuz ? new Color32(232, 232, 226, 255) : ap.Cabelo;
+            int bx = lado ? 13 : 10;
+            for (int y = 13; y <= 20; y++)
             {
-                int meia = Mathf.Max(0, (y - 16) / 2 + 1);
-                for (int x = bx - meia; x <= bx + meia - (lado ? 1 : 0); x++) P(x, y + b, barba);
+                int meia = Mathf.Clamp((y - 13) / 2 + 1, 1, 3);
+                for (int x = bx - meia; x <= bx + meia - (lado ? 1 : 0); x++)
+                    t.P(x, y + b, x < bx ? Claro(barba, 0.15f) : x > bx ? Escuro(barba, 0.85f) : barba);
             }
         }
 
-        if (costas) Espada();
+        if (ap.Penteado == Penteado.Capuz) Capuz(t, ap, lado, costas, cx, cy, b, roupa, roupaClara, roupaEscura);
+        if (costas) Espada(t, ap, b, true);
 
-        // Contorno e sombra no chão.
-        var contorno = new List<int>();
+        // ---------------- Contorno na cor escura de cada parte ----------------
+        var contorno = new List<(int, Color32)>();
         for (int x = 0; x < L; x++)
             for (int y = 0; y < A; y++)
-                if (!Opaco(x, y) && (Opaco(x - 1, y) || Opaco(x + 1, y) || Opaco(x, y - 1) || Opaco(x, y + 1))) contorno.Add(y * L + x);
-        foreach (int i in contorno) px[i] = new Color32(28, 18, 16, 255);
-        for (int x = 0; x < L; x++)
-            for (int y = 0; y < 4; y++)
             {
-                float nx = (x + 0.5f - 10f) / 5.5f, ny = (y + 0.5f - 1.5f) / 1.4f;
-                if (nx * nx + ny * ny <= 1f && !Opaco(x, y)) px[y * L + x] = new Color32(0, 0, 0, 80);
+                if (t.Opaco(x, y)) continue;
+                Color32? vizinho = null;
+                foreach (var (vx, vy) in new[] { (x, y + 1), (x - 1, y), (x + 1, y), (x, y - 1) })
+                    if (t.Opaco(vx, vy)) { vizinho = t.Ler(vx, vy); break; }
+                if (vizinho.HasValue) contorno.Add((y * L + x, Mix(Escuro(vizinho.Value, 0.32f), new Color32(20, 16, 30, 255), 0.35f)));
+            }
+        foreach (var (i, c) in contorno) t.Px[i] = c;
+
+        // Sombra de contato.
+        for (int x = 0; x < L; x++)
+            for (int y = 0; y < 3; y++)
+            {
+                float nx = (x + 0.5f - 10f) / 6f, ny = (y + 0.5f - 1.2f) / 1.4f;
+                if (nx * nx + ny * ny <= 1f && !t.Opaco(x, y)) t.P(x, y, new Color32(0, 0, 0, 80));
             }
 
         var tex = new Texture2D(L, A, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-        tex.SetPixels32(px);
+        tex.SetPixels32(t.Px);
         tex.Apply();
         return Sprite.Create(tex, new Rect(0, 0, L, A), new Vector2(0.5f, 1.5f / A), PPU);
     }
 
-    // Cabelo: cobre o topo da cabeça (de frente, franja nos lados; de costas,
-    // a cabeça toda; de lado, a parte de trás).
-    private static void Cabelo(bool costas, bool lado, Aparencia ap, float cx, float cy, int b, System.Action<int, int, Color32> P)
+    // Olho grande de 2x3 (de perfil, 1x3): cílio em cima, íris, brilho.
+    private static void Olho(Tela t, int x, int y, Color32 iris, Color32 cilio, bool perfil)
+    {
+        int largura = perfil ? 1 : 2;
+        for (int i = 0; i < largura; i++)
+        {
+            t.P(x + i, y + 2, cilio);
+            t.P(x + i, y + 1, Escuro(iris, 0.7f));
+            t.P(x + i, y, iris);
+        }
+        t.P(x, y + 1, new Color32(255, 250, 240, 255));   // brilho
+    }
+
+    // Cabelo: topo da cabeça, franja recortada, mechas dos lados (de frente),
+    // a parte de trás (de lado) ou a cabeça toda (de costas), e o penteado.
+    private static void Cabelo(Tela t, Aparencia ap, bool lado, bool costas, float cx, float cy, int b,
+        Color32 cor, Color32 claro, Color32 escuro)
     {
         if (ap.Penteado == Penteado.Careca)
         {
-            P(8, 29 + b, Mix(ap.Pele, new Color32(255, 255, 255, 255), 0.4f));
+            // Careca: brilho no topo e um pouco de cabelo nas têmporas.
+            t.P(7, 30 + b, Claro(ap.Pele, 0.45f)); t.P(8, 31 + b, Claro(ap.Pele, 0.45f));
+            // Um pouco de cabelo curto nas têmporas e na nuca.
+            if (lado) t.Ret(5, 22 + b, 6, 24 + b, cor);
+            else if (costas) for (int x = 5; x <= 14; x++) t.P(x, 21 + b, x % 2 == 0 ? cor : escuro);
+            else { t.Ret(3, 23 + b, 3, 25 + b, cor); t.Ret(16, 23 + b, 16, 25 + b, escuro); }
             return;
         }
-        Color32 claro = Mix(ap.Cabelo, new Color32(255, 255, 255, 255), 0.2f);
+
+        int linhaFranja = Mathf.RoundToInt(cy) + 1;   // até onde a franja desce
         for (int x = 0; x < L; x++)
-            for (int y = 18; y < A; y++)
+            for (int y = 17; y < A; y++)
             {
-                float nx = (x + 0.5f - cx) / 5.9f, ny = (y + 0.5f - cy) / 6.2f;
+                float nx = (x + 0.5f - cx) / 7.8f, ny = (y + 0.5f - (cy + 0.6f)) / 7.6f;
                 if (nx * nx + ny * ny > 1f) continue;
-                bool topo = y >= Mathf.RoundToInt(cy) + 2;
-                bool franja = !lado && !costas && y >= Mathf.RoundToInt(cy) && (x <= 6 || x >= 13);
-                bool atras = lado && x <= 9 && y >= Mathf.RoundToInt(cy) - 3;
-                if (costas || topo || franja || atras) P(x, y, ny > 0.6f && nx < 0f ? claro : ap.Cabelo);
+                bool pinta;
+                if (costas) pinta = y >= 19 + b;
+                else if (lado) pinta = y >= linhaFranja + 1 || (x <= 10 && y >= 19 + b);
+                else
+                {
+                    // Franja em pontas (como a da jogadora) e mechas que descem pelos lados.
+                    int ponta = (x % 3 == 0) ? 1 : 0;
+                    pinta = y >= linhaFranja - ponta || x <= 3 || x >= 16;
+                    if ((x == 4 || x == 15) && y >= 20 + b) pinta = true;
+                }
+                if (!pinta) continue;
+                float luz = -0.6f * nx + 0.6f * ny;
+                t.P(x, y, luz > 0.5f ? claro : luz < -0.35f ? escuro : cor);
             }
-        if (ap.Penteado == Penteado.Longo)
+        // Fios de brilho no topo.
+        t.P(7, 31 + b, Claro(cor, 0.4f)); t.P(8, 32 + b, Claro(cor, 0.4f));
+
+        switch (ap.Penteado)
         {
-            int[] colunas = costas ? new[] { 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 } : lado ? new[] { 6, 7, 8 } : new[] { 4, 15 };
-            foreach (int x in colunas)
-                for (int y = 16; y <= 24; y++) P(x, y + b, ap.Cabelo);
+            case Penteado.Coque:
+                t.Volume(10f, 33.6f + b, 2.6f, 2.2f, cor);
+                t.Ret(8, 32 + b, 12, 32 + b, ap.Faixa);   // fita do coque
+                break;
+            case Penteado.CoqueDuplo:
+                t.Volume(3.8f, 31.5f + b, 2.4f, 2.4f, cor);
+                t.Volume(16.2f, 31.5f + b, 2.4f, 2.4f, cor);
+                t.P(5, 30 + b, ap.Faixa); t.P(14, 30 + b, ap.Faixa);
+                break;
+            case Penteado.Topete:
+                t.Volume(10f, 33.8f + b, 1.8f, 1.8f, cor);
+                t.P(9, 32 + b, ap.Faixa); t.P(10, 32 + b, ap.Faixa); t.P(11, 32 + b, ap.Faixa);
+                break;
+            case Penteado.Longo:
+                // Cabelo solto descendo pelas costas/ombros.
+                if (costas) t.Ret(4, 11 + b, 15, 20 + b, cor);
+                else if (lado) t.Ret(4, 12 + b, 7, 20 + b, cor);
+                else { t.Ret(2, 13 + b, 4, 21 + b, cor); t.Ret(15, 13 + b, 17, 21 + b, escuro); }
+                break;
+            case Penteado.ChapeuPalha:
+                // Chapéu cônico largo de palha, com faixa e sombra no rosto.
+                Color32 palha = new Color32(222, 188, 108, 255), palhaClara = new Color32(246, 220, 150, 255), palhaEscura = new Color32(168, 130, 66, 255);
+                for (int y = 28; y <= 35; y++)
+                {
+                    int meia = Mathf.RoundToInt((35 - y) * 1.35f) + 1;
+                    for (int x = 10 - meia; x <= 9 + meia; x++)
+                    {
+                        Color32 c = x < 10 - meia / 2 ? palhaClara : x > 9 + meia / 2 ? palhaEscura : palha;
+                        if ((x + y) % 4 == 0) c = palhaEscura;
+                        t.P(x, y + b - 1, c);
+                    }
+                }
+                t.Ret(1, 27 + b, 18, 27 + b, palhaEscura);   // aba
+                t.Ret(4, 29 + b, 15, 29 + b, ap.Faixa);       // faixa do chapéu
+                break;
         }
     }
 
-    private static void Bola(float cx, float cy, float r, Color32 cor, System.Action<int, int, Color32> P)
+    // Capuz cobrindo a cabeça, rosto na sombra e só os olhos brilhando (o Mestre).
+    private static void Capuz(Tela t, Aparencia ap, bool lado, bool costas, float cx, float cy, int b,
+        Color32 roupa, Color32 claro, Color32 escuro)
     {
         for (int x = 0; x < L; x++)
-            for (int y = 0; y < A; y++)
+            for (int y = 16; y < A; y++)
             {
-                float dx = x + 0.5f - cx, dy = y + 0.5f - cy;
-                if (dx * dx + dy * dy <= r * r) P(x, y, cor);
+                float nx = (x + 0.5f - cx) / 8f, ny = (y + 0.5f - (cy + 0.8f)) / 8f;
+                if (nx * nx + ny * ny > 1f) continue;
+                float luz = -0.6f * nx + 0.5f * ny;
+                t.P(x, y, luz > 0.45f ? claro : luz < -0.35f ? escuro : roupa);
             }
+        t.P(10, 34 + b, escuro);   // ponta do capuz
+        if (costas) return;
+        int fx0 = lado ? 10 : 5, fx1 = lado ? 16 : 14;
+        for (int x = fx0; x <= fx1; x++)
+            for (int y = 19; y <= 26; y++)
+            {
+                float nx = (x + 0.5f - (fx0 + fx1 + 1) * 0.5f) / ((fx1 - fx0 + 1) * 0.5f), ny = (y + 0.5f - 22.5f) / 4f;
+                if (nx * nx + ny * ny <= 1f) t.P(x, y + b, new Color32(30, 26, 36, 255));
+            }
+        Color32 brilho = new Color32(190, 220, 255, 255);
+        if (lado) t.P(14, 23 + b, brilho);
+        else { t.P(7, 23 + b, brilho); t.P(12, 23 + b, brilho); }
+    }
+
+    // Espada nas costas: a bainha cruza o corpo e o punho sai pelo ombro.
+    private static void Espada(Tela t, Aparencia ap, int b, bool porCima)
+    {
+        if (!ap.Espada) return;
+        Color32 bainha = new Color32(58, 40, 30, 255), ouro = new Color32(224, 180, 82, 255), punho = new Color32(150, 40, 34, 255);
+        for (int i = 0; i <= 16; i++)
+        {
+            int x = 3 + i * 13 / 16, y = 5 + i + b;
+            t.P(x, y, bainha); t.P(x + 1, y, Escuro(bainha, 0.7f));
+        }
+        t.P(3, 5 + b, ouro); t.P(4, 5 + b, ouro);
+        t.P(15, 22 + b, ouro); t.P(16, 22 + b, ouro); t.P(17, 21 + b, ouro);
+        for (int i = 0; i < 4; i++) t.P(17 + i / 2, 23 + i + b, punho);
+        t.P(19, 27 + b, ouro);
     }
 }

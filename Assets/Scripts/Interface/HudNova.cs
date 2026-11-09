@@ -27,6 +27,9 @@ public class HudNova : MonoBehaviour
     private PlayerHealth vida;
     private TextMeshProUGUI textoVida;
     private TextMeshProUGUI textoEstamina;
+    private TextMeshProUGUI textoQi;
+    private Slider barraQi;
+    private TextMeshProUGUI textoCultivo;
     private Transform painelVital;
     private Image iconeCultivo;
     private TextMeshProUGUI textoPedras;
@@ -54,6 +57,13 @@ public class HudNova : MonoBehaviour
         {
             if (textoVida != null) textoVida.text = $"{vida.CurrentHealth}/{vida.MaxHealth}";
             if (textoEstamina != null) textoEstamina.text = $"{vida.CurrentStamina}/{vida.MaxStamina}";
+            if (barraQi != null)
+            {
+                // Qi de uso (espada voadora): só faz sentido depois de aprender a cultivar.
+                barraQi.gameObject.SetActive(Cultivo.Cultivador);
+                barraQi.value = vida.GetQiNormalized();
+                if (textoQi != null) textoQi.text = $"{vida.CurrentQi}/{vida.MaxQi}";
+            }
         }
 
         if (textoPedras != null) textoPedras.text = Dinheiro.Pedras.ToString();
@@ -72,7 +82,27 @@ public class HudNova : MonoBehaviour
                 iconeCultivo.sprite = ArteHud.Espiral;
             }
         }
-        AjustarAlturaPainel(cultivo != null && cultivo.gameObject.activeSelf ? 3 : 2);
+        int barras = 2;
+        bool qiVisivel = barraQi != null && barraQi.gameObject.activeSelf;
+        if (qiVisivel) barras++;
+        if (cultivo != null && cultivo.gameObject.activeSelf)
+        {
+            // Cultivo fica embaixo da barra de Qi, com a porcentagem até a próxima camada.
+            var rtCultivo = (RectTransform)cultivo;
+            rtCultivo.anchoredPosition = new Vector2(XBarras, -TopoBarras - PassoBarras * (qiVisivel ? 3 : 2));
+            if (textoCultivo == null)
+            {
+                Transform valor = cultivo.Find("Valor");
+                if (valor != null) textoCultivo = valor.GetComponent<TextMeshProUGUI>();
+            }
+            if (textoCultivo != null)
+            {
+                textoCultivo.gameObject.SetActive(true);
+                textoCultivo.text = Cultivo.NoMaximo ? "Cultivo: auge" : $"Cultivo {Mathf.FloorToInt(Cultivo.Progresso * 100f)}%";
+            }
+            barras++;
+        }
+        AjustarAlturaPainel(barras);
     }
 
     // ------------------------------------------------------------------
@@ -102,7 +132,17 @@ public class HudNova : MonoBehaviour
         // Barras presas no topo do painel; a de cultivo (cópia da estamina)
         // cai um passo abaixo, e o painel cresce só quando ela aparece.
         textoVida = EstilizarBarra(barraVida, painel.transform, -TopoBarras, new Color32(214, 58, 48, 255), ArteHud.Coracao);
+        // Barra de Qi: cópia da estamina antes de estilizar (o PlayerHUD não a conhece; o Update dela fica aqui).
+        GameObject copiaQi = Instantiate(barraEstamina.gameObject, barraEstamina.transform.parent);
+        copiaQi.name = "Barra de Qi";
+        foreach (TextMeshProUGUI t in copiaQi.GetComponentsInChildren<TextMeshProUGUI>(true)) t.gameObject.SetActive(false);
+        barraQi = copiaQi.GetComponent<Slider>();
+        barraQi.interactable = false;
+        barraQi.minValue = 0f;
+        barraQi.maxValue = 1f;
         textoEstamina = EstilizarBarra(barraEstamina, painel.transform, -TopoBarras - PassoBarras, new Color32(110, 196, 92, 255), ArteHud.Raio);
+        textoQi = EstilizarBarra(barraQi, painel.transform, -TopoBarras - PassoBarras * 2f, new Color32(80, 160, 240, 255), ArteHud.GotaQi);
+        barraQi.gameObject.SetActive(Cultivo.Cultivador);
         AjustarAlturaPainel(2);
     }
 

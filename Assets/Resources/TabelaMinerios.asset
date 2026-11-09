@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 769f1e152c5a1a6498e5efbdad6a1c96, type: 3}
+  m_Name: TabelaMinerios
+  m_EditorClassIdentifier: Assembly-CSharp::TabelaMinerios
+  faixas:
+  - ateAndar: 20
+    minerios:
+    - nome: Carvao
+      sprites:
+      - {fileID: -2753326684464403529, guid: e556d2bfe4965894a9b2fe0f2afc223a, type: 3}
+      - {fileID: -3147890685859340061, guid: 6b3ec21a73ff75947a95bbc541aeda46, type: 3}
+      drop: {fileID: 3515778967546991906, guid: ebf81acc4d3ebf24eab0869d86990338, type: 3}
+      peso: 50
+      brilha: 0
+      luz: {r: 0, g: 0, b: 0, a: 0}
+    - nome: Cobre_Azul
+      sprites:
+      - {fileID: -1702257392157534506, guid: 7d6dada46222d9647956706b36dcbb72, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 38a5ffca5956d3d4ca8049c550557d92, type: 3}
+      peso: 35
+      brilha: 0
+      luz: {r: 0, g: 0, b: 0, a: 0}
+    - nome: Gema_Baixo
+      sprites:
+      - {fileID: 21300000, guid: 980670a5b80ba61499c59173d1359e44, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 97a41270503800e42afe88fb8b2568ab, type: 3}
+      peso: 15
+      brilha: 1
+      luz: {r: 0.45, g: 1, b: 0.65, a: 1}
+  - ateAndar: 40
+    minerios:
+    - nome: Ferro_Estelar
+      sprites:
+      - {fileID: 238851346037713791, guid: ca3da244fcff9de439bbec08707a924e, type: 3}
+      drop: {fileID: 3515778967546991906, guid: e754e9cd1c17a5f44982ebbbb16b7d4a, type: 3}
+      peso: 50
+      brilha: 1
+      luz: {r: 0.45, g: 0.7, b: 1, a: 1}
+    - nome: Jade
+      sprites:
+      - {fileID: -1046552495266956842, guid: 27e737179c823b5469425805b9974b60, type: 3}
+      - {fileID: 4947530274976239771, guid: 6911b0a2a5ad5d046803e7a732d8d631, type: 3}
+      drop: {fileID: 3515778967546991906, guid: dee5d606c59f72f46ac3963b2eb65e43, type: 3}
+      peso: 35
+      brilha: 1
+      luz: {r: 0.45, g: 1, b: 0.65, a: 1}
+    - nome: Gema_Medio
+      sprites:
+      - {fileID: 21300000, guid: e1998794a42b0d746940ad49241fb869, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 5098f59a6660eb145998c89fa887c7f2, type: 3}
+      peso: 15
+      brilha: 1
+      luz: {r: 0.45, g: 0.7, b: 1, a: 1}
+  - ateAndar: 60
+    minerios:
+    - nome: Prata_Lunar
+      sprites:
+      - {fileID: 21300000, guid: 379bb0ce928f6964cb3e78790b339975, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 51e8c65f030be8148812eab50e2bb8c9, type: 3}
+      peso: 50
+      brilha: 1
+      luz: {r: 0.85, g: 0.9, b: 1, a: 1}
+    - nome: Rubi_Jade
+      sprites:
+      - {fileID: 8094810610955459565, guid: d2e629c0b793ea74093a1a16d39e3fb6, type: 3}
+      drop: {fileID: 3515778967546991906, guid: be0a1cd6b44716148bfb823b491a0b21, type: 3}
+      peso: 35
+      brilha: 1
+      luz: {r: 1, g: 0.45, b: 0.4, a: 1}
+    - nome: Gema_Alto
+      sprites:
+      - {fileID: 21300000, guid: d45c18f747c74664992d801d1c025c74, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 5324ed00387d628439ce9048d13721be, type: 3}
+      peso: 15
+      brilha: 1
+      luz: {r: 0.75, g: 0.45, b: 1, a: 1}
+  - ateAndar: 80
+    minerios:
+    - nome: Ouro_Espiritual
+      sprites:
+      - {fileID: -7764100415296425247, guid: 332aa32cbc6e6704bb4b76e04e0dddd5, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 0c3e28bba8683dc4e9b82d673e965c27, type: 3}
+      peso: 50
+      brilha: 1
+      luz: {r: 1, g: 0.85, b: 0.4, a: 1}
+    - nome: Jade_Qi
+      sprites:
+      - {fileID: 1321136130420095604, guid: 1e6ef420a9216ec4cbda269a2b13841c, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 6830fe89a68d95f4f873e30ac3ad5fa8, type: 3}
+      peso: 35
+      brilha: 1
+      luz: {r: 0.45, g: 1, b: 0.65, a: 1}
+    - nome: Gema_Superior
+      sprites:
+      - {fileID: 21300000, guid: 58454fce930da024e976d0740f36ed10, type: 3}
+      drop: {fileID: 3515778967546991906, guid: bb9bb0264327c3344b386a5812e96a17, type: 3}
+      peso: 15
+      brilha: 1
+      luz: {r: 1, g: 0.85, b: 0.4, a: 1}
+  - ateAndar: 100
+    minerios:
+    - nome: Meteorito_Celeste
+      sprites:
+      - {fileID: 21300000, guid: c4d5ddaca2593c64fbc44e6a21a997bf, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 95743c112685f4e418aa4d63fc053fff, type: 3}
+      peso: 50
+      brilha: 1
+      luz: {r: 0.5, g: 0.95, b: 1, a: 1}
+    - nome: Cristal_Relampago
+      sprites:
+      - {fileID: -8473169565363909519, guid: f25c9e379be43a945a737cc32437b0ab, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 0ff24bbdd8cfc39489831ff9bd5eb0c6, type: 3}
+      peso: 35
+      brilha: 1
+      luz: {r: 0.45, g: 0.7, b: 1, a: 1}
+    - nome: Gema_Celestial
+      sprites:
+      - {fileID: 21300000, guid: 347686b7b3ee9e245b54a9f49dd7033e, type: 3}
+      drop: {fileID: 3515778967546991906, guid: 3ef3392d61bddd545b872618214dd289, type: 3}
+      peso: 15
+      brilha: 1
+      luz: {r: 0.9, g: 0.97, b: 1, a: 1}

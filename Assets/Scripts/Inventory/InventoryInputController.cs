@@ -14,13 +14,25 @@ public class InventoryInputController : MonoBehaviour
     // O HudCultivo põe o quadro do reino em cima deste painel.
     public GameObject Painel => inventoryUI;
 
+    private static InventoryInputController instancia;
+
+    private void Awake() => instancia = this;
+
     private void OnDestroy() => Aberta = false;
+
+    // Usado pelo Esc (PauseMenuController): fecha a mochila se estiver aberta.
+    public static bool FecharSeAberta()
+    {
+        if (!Aberta || instancia == null) return false;
+        instancia.Definir(false);
+        return true;
+    }
 
     void Update()
     {
         // Verifica se o teclado atual existe e se a tecla 'I' foi pressionada
         if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame &&
-            !JanelaCaldeirao.Aberta && !MinigameAlquimia.Aberto)
+            !JanelaCaldeirao.Aberta && !MinigameAlquimia.Aberto && !PauseMenuController.Aberto && !MenuAtalhos.Aberto)
         {
             Definir(!isInventoryOpen);
         }
