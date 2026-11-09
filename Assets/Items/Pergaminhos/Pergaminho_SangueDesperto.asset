@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f1b302d1d6fd640869c703991aaecb, type: 3}
+  m_Name: Pergaminho_SangueDesperto
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPergaminho
+  id: pergaminho_sanguedesperto
+  itemName: "Pergaminho: P\xEDlula do Sangue Desperto"
+  icon: {fileID: 21300000, guid: 934bc0890f9630e49a3b227349b72ad5, type: 3}
+  isStackable: 1
+  maxStack: 5
+  receita: {fileID: 11400000, guid: dd9f32fb6f8e3304ea94661234ea9de7, type: 2}

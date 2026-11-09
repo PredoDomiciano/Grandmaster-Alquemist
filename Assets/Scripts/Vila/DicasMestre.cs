@@ -32,6 +32,23 @@ public static class DicasMestre
             return $"Você já passou do {GerenciadorMasmorra.AndarDoTomo}º andar. Continue caçando as feras de lá; uma delas guarda o tomo que você procura.";
         }
 
+        // Na barreira com o guardião vencido, ele ensina a receita baixa da
+        // pílula de avanço daquele reino (as outras vêm de pergaminhos da mina).
+        if (Cultivo.ProximoEhRompimento && Cultivo.RequisitoCumprido)
+        {
+            TabelaRompimento tabela = TabelaRompimento.Carregar();
+            TabelaRompimento.Conjunto c = tabela != null ? tabela.DoReino(Cultivo.ReinoDestino) : null;
+            ReceitaPilula baixa = c != null ? c.receitas[(int)CategoriaMaterial.Baixo] : null;
+            string reino = Cultivo.NomesReinos[Cultivo.ReinoDestino];
+            if (baixa != null && ReceitasConhecidas.Aprender(baixa))
+            {
+                AvisoTela.Mostrar("Receita aprendida!", $"{baixa.nome}: já aparece no caldeirão.", TemaUI.Jade, 3f);
+                return $"Você venceu o guardião. Agora a {reino} espera por você. Guarde isto: a {baixa.nome}. " +
+                       "Um minério e uma planta da mesma categoria, no caldeirão. Ou ofereça os dois crus... mas a fundação que você deitar agora não se desfaz.";
+            }
+            return "Um minério e uma planta. Quanto mais raros, mais firme a fundação. Dois tesouros supremos juntos... isso eu só vi uma vez.";
+        }
+
         if (Cultivo.ProximoEhRompimento && !Cultivo.RequisitoCumprido)
             return $"Seu Qi bate numa muralha que meditação nenhuma derruba. {Cultivo.DescricaoRequisito}... só assim ela se abre.";
 

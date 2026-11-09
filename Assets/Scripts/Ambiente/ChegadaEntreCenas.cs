@@ -95,7 +95,7 @@ public static class ChegadaEntreCenas
             }
         }
         // Vindo da masmorra: na frente do portal.
-        foreach (PassagemMasmorra portal in Object.FindObjectsByType<PassagemMasmorra>(FindObjectsSortMode.None))
+        foreach (PassagemMasmorra portal in Object.FindObjectsByType<PassagemMasmorra>())
         {
             if (!string.IsNullOrEmpty(portal.CenaDestino) && portal.CenaDestino == de)
             {
@@ -106,7 +106,7 @@ public static class ChegadaEntreCenas
         // andando 2,5 unidades na direção do ponto inicial da cena.
         if (destino == null)
         {
-            foreach (SceneTransition saida in Object.FindObjectsByType<SceneTransition>(FindObjectsSortMode.None))
+            foreach (SceneTransition saida in Object.FindObjectsByType<SceneTransition>())
             {
                 if (saida.sceneToLoad != de)
                 {

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f1b302d1d6fd640869c703991aaecb, type: 3}
+  m_Name: Pergaminho_NoveVeias
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPergaminho
+  id: pergaminho_noveveias
+  itemName: "Pergaminho: P\xEDlula das Nove Veias"
+  icon: {fileID: 21300000, guid: 90eab5f5ec43d4b46bce328b0389dac4, type: 3}
+  isStackable: 1
+  maxStack: 5
+  receita: {fileID: 11400000, guid: 0da69d2bfae68c1448f893712d9c9039, type: 2}

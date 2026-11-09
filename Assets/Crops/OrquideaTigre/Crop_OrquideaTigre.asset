@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a7fdf571461d62479352981c6fa3684, type: 3}
+  m_Name: Crop_OrquideaTigre
+  m_EditorClassIdentifier: Assembly-CSharp::CropData
+  cropName: "Orqu\xEDdea Garra-de-Tigre"
+  seedItem: {fileID: 11400000, guid: ec1ebd1785c5399459e9a4752364387b, type: 2}
+  harvestedItem: {fileID: 11400000, guid: d0033295ebfb7fe448050a2edbb20e6d, type: 2}
+  seedSprite: {fileID: 21300000, guid: 7a6dd98cbfcb4a74fbe708817927146f, type: 3}
+  youngSprite: {fileID: 21300000, guid: ebc909cdac9e4a94b9c50eb868035122, type: 3}
+  matureSprite: {fileID: 21300000, guid: 439dc9dc6c1dcdb419f86016a93d5318, type: 3}
+  wateredDaysToYoung: 2
+  wateredDaysToMature: 5
+  minimumHarvestAmount: 1
+  maximumHarvestAmount: 2

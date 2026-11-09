@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a7fdf571461d62479352981c6fa3684, type: 3}
+  m_Name: Crop_CogumeloPedra
+  m_EditorClassIdentifier: Assembly-CSharp::CropData
+  cropName: Cogumelo Osso-de-Pedra
+  seedItem: {fileID: 11400000, guid: 1905c2e806d40174ab766228df06d09a, type: 2}
+  harvestedItem: {fileID: 11400000, guid: 6ac38e3fe6f8ac3408db73b0752217b2, type: 2}
+  seedSprite: {fileID: 21300000, guid: 191f16b44df9e7e42b7d600718b49c4b, type: 3}
+  youngSprite: {fileID: 21300000, guid: fc63886ece9a1c444a93ddf0b587f13c, type: 3}
+  matureSprite: {fileID: 21300000, guid: 70eaa4ced1f004b41871f8639ef7a08a, type: 3}
+  wateredDaysToYoung: 1
+  wateredDaysToMature: 3
+  minimumHarvestAmount: 2
+  maximumHarvestAmount: 4

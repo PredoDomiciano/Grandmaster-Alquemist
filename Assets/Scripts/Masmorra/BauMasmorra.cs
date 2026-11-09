@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -10,6 +11,10 @@ public class BauMasmorra : MonoBehaviour
     public int Id;
     public ItemData[] Recompensas;
     public float Raio = 1.5f;
+
+    // Itens que este baú sempre entrega, além do sorteio (sementes e
+    // pergaminhos da faixa, minério supremo do guardião: GerenciadorMasmorra).
+    public readonly List<(ItemData item, int quantidade)> Garantidos = new List<(ItemData, int)>();
 
     private bool aberto;
     private Sprite spriteAberto;
@@ -66,6 +71,27 @@ public class BauMasmorra : MonoBehaviour
                 }
                 Debug.Log($"Caixa aberta: {quantidade}x {item.itemName}.");
             }
+        }
+
+        if (inventario != null)
+        {
+            foreach ((ItemData item, int quantidade) in Garantidos)
+            {
+                if (item == null) continue;
+                if (inventario.AddItem(item, quantidade))
+                {
+                    AvisoTela.Mostrar(item.itemName, quantidade > 1 ? $"{quantidade}x na mochila." : "Guardado na mochila.", TemaUI.Ouro, 2.6f);
+                }
+                else
+                {
+                    for (int i = 0; i < quantidade; i++)   // mochila cheia: cai no chão
+                    {
+                        GerenciadorMasmorra.ItemNoChao(item, transform.position + new Vector3(-0.4f + 0.4f * (i % 3), -0.6f, 0f),
+                            new Color(1f, 0.85f, 0.4f), transform.parent, null);
+                    }
+                }
+            }
+            Garantidos.Clear();
         }
 
         MarcarAberto();

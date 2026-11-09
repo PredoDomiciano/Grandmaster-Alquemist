@@ -46,6 +46,7 @@ public class PlayerHealth : MonoBehaviour
     private Rigidbody2D rb;
     private int vidaBase = -1;   // máximos sem o bônus do cultivo
     private int qiBase = -1;
+    private int estaminaBase = -1;
 
     public event Action OnVitalsChanged;
 
@@ -203,18 +204,22 @@ public class PlayerHealth : MonoBehaviour
 
     // Usado pelo Cultivo: o máximo de vida e de Qi = valor do Inspector x
     // poder do reino/camada. "curar" enche as duas barras (avanço de camada).
-    public void AplicarBonusCultivo(float poder, bool curar)
+    // Multiplicadores do cultivo (poder do reino x Fundação) sobre os máximos
+    // de base. A estamina só cresce com a Fundação (o minério do rompimento).
+    public void AplicarBonusCultivo(float multVida, float multEstamina, float multQi, bool curar)
     {
         if (vidaBase < 0) vidaBase = maxHealth;
+        if (estaminaBase < 0) estaminaBase = maxStamina;
         if (qiBase < 0) qiBase = maxQi;
 
-        poder = Mathf.Max(1f, poder);
-        maxHealth = Mathf.RoundToInt(vidaBase * poder);
-        maxQi = Mathf.RoundToInt(qiBase * poder);
+        maxHealth = Mathf.RoundToInt(vidaBase * Mathf.Max(1f, multVida));
+        maxStamina = Mathf.RoundToInt(estaminaBase * Mathf.Max(1f, multEstamina));
+        maxQi = Mathf.RoundToInt(qiBase * Mathf.Max(1f, multQi));
 
         if (curar)
         {
             currentHealth = maxHealth;
+            currentStamina = maxStamina;
             currentQi = maxQi;
         }
 

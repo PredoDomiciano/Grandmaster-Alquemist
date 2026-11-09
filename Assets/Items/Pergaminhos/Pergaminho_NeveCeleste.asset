@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f1b302d1d6fd640869c703991aaecb, type: 3}
+  m_Name: Pergaminho_NeveCeleste
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPergaminho
+  id: pergaminho_neveceleste
+  itemName: "Pergaminho: P\xEDlula da Neve Celeste"
+  icon: {fileID: 21300000, guid: 08746dca05e52254d8c40a93f3750de0, type: 3}
+  isStackable: 1
+  maxStack: 5
+  receita: {fileID: 11400000, guid: 33532c83e8d8ef0429ef2da9c506d981, type: 2}

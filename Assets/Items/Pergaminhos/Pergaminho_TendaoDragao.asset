@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f1b302d1d6fd640869c703991aaecb, type: 3}
+  m_Name: Pergaminho_TendaoDragao
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPergaminho
+  id: pergaminho_tendaodragao
+  itemName: "Pergaminho: P\xEDlula do Tend\xE3o de Drag\xE3o"
+  icon: {fileID: 21300000, guid: ed0876cc71ef2ee45a09dda197607810, type: 3}
+  isStackable: 1
+  maxStack: 5
+  receita: {fileID: 11400000, guid: f56406a04544b9e4f8236f384e8bb160, type: 2}

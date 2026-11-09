@@ -20,14 +20,14 @@ public static class OrdenarPelaBase
 
     public static void Aplicar()
     {
-        foreach (SpriteRenderer sr in Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (SpriteRenderer sr in Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include))
         {
             Ordenar(sr);
         }
 
         // A jogadora é ordenada pelos pés (o pivô dela fica no meio do corpo)
         // e ganha o marcador do quadrado que a enxada/regador vão atingir.
-        foreach (Player jogadora in Object.FindObjectsByType<Player>(FindObjectsSortMode.None))
+        foreach (Player jogadora in Object.FindObjectsByType<Player>())
         {
             if (jogadora.GetComponent<OrdemPelosPes>() == null) jogadora.gameObject.AddComponent<OrdemPelosPes>();
             if (jogadora.GetComponent<MarcadorAlvo>() == null) jogadora.gameObject.AddComponent<MarcadorAlvo>();

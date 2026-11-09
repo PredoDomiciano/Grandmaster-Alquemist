@@ -357,7 +357,9 @@ public class GerenciadorMasmorra : MonoBehaviour
         GameObject caixa = CriarObjeto("Bau do Desafio", spriteCaixaFechada, lugar, 5, true);
         caixa.transform.localScale = Vector3.one * 1.25f;
         AdicionarLuz(caixa.transform, new Color(1f, 0.8f, 0.35f), 3.5f, 1.1f);
-        caixa.AddComponent<BauMasmorra>().Configurar(IdBauDesafio, recompensasBau, aberta, spriteCaixaAberta);
+        BauMasmorra bau = caixa.AddComponent<BauMasmorra>();
+        bau.Configurar(IdBauDesafio, recompensasBau, aberta, spriteCaixaAberta);
+        if (!aberta) PremiosRompimento.BauDaArena(bau, AndarAtual);
     }
 
     private void AvisarChegada(int andar, int maisFundoAntes)
@@ -697,7 +699,29 @@ public class GerenciadorMasmorra : MonoBehaviour
             bool aberta = dadosAndar.bausAbertos.Contains(id);
             GameObject caixa = CriarObjeto("Caixa de Suprimentos " + id, spriteCaixaFechada, mapa.Baus[id], 5, true);
             AdicionarLuz(caixa.transform, new Color(1f, 0.85f, 0.4f), 2.5f, 0.7f);
-            caixa.AddComponent<BauMasmorra>().Configurar(id, recompensasBau, aberta, spriteCaixaAberta);
+            BauMasmorra bau = caixa.AddComponent<BauMasmorra>();
+            bau.Configurar(id, recompensasBau, aberta, spriteCaixaAberta);
+            if (!aberta) PremiosRompimento.CaixaDeSuprimento(bau, AndarAtual);
+        }
+
+        // Último estágio antes do guardião: às vezes uma caixa guarda o
+        // pergaminho da receita suprema (ela brilha em roxo).
+        ItemPergaminho suprema = PremiosRompimento.SortearReceitaSuprema(AndarAtual);
+        if (suprema != null)
+        {
+            int id = mapa.Baus.Count > 0 ? Random.Range(0, mapa.Baus.Count) : -1;
+            BauMasmorra alvo = null;
+            foreach (BauMasmorra b in raizObjetos.GetComponentsInChildren<BauMasmorra>()) if (b.Id == id) alvo = b;
+            if (alvo != null)
+            {
+                alvo.Garantidos.Add((suprema, 1));
+                AdicionarLuz(alvo.transform, new Color(0.75f, 0.45f, 1f), 4f, 1.4f);
+                AvisoTela.Mostrar("Um brilho estranho...", "Uma das caixas deste andar guarda algo raro.", new Color(0.75f, 0.45f, 1f), 3f);
+            }
+            else
+            {
+                ItemNoChao(suprema, new Vector3(mapa.Saida.x + 0.5f, mapa.Saida.y - 1.5f, 0f), new Color(0.75f, 0.45f, 1f), raizObjetos, materialSprites);
+            }
         }
     }
 

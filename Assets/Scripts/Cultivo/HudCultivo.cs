@@ -54,6 +54,12 @@ public class HudCultivo : MonoBehaviour
             float k = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 4f);
             preenchimento.color = Color.Lerp(Cultivo.CorReino, Color.white, k * 0.6f);
         }
+        // Pronta para romper: pisca dourado, mais rápido.
+        else if (preenchimento != null && Cultivo.ProntoParaRomper)
+        {
+            float k = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 7f);
+            preenchimento.color = Color.Lerp(Cultivo.CorReino, TemaUI.Ouro, k);
+        }
     }
 
     private void Atualizar(bool avancou)

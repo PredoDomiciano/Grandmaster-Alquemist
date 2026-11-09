@@ -74,13 +74,23 @@ Aviso de interação: `Interface/AvisoTecla.cs` (tecla E em pixel art sobre mora
 Gotcha: o `Icon` de cada slot tem um UISlot próprio — sua imagem não pode receber raycast.
 Gotcha TMP: não definir outline em texto dentro de painel desativado (dá erro).
 
-**Cultivo** — `Cultivo/`: `Cultivo.cs` (Humano Comum → Condensação de Qi → Condensação de Sangue →
-Transformação de Tendões = os 3 primeiros dos 14 reinos do design, 9 camadas cada; poder ×1,45 ao aprender, +6%/camada, ×1,5/reino; custo
-150·1,35^(n−1), romper reino ×5 e exige vencer o desafio do andar 10/20), `Meditacao.cs` (M;
+**Cultivo** — `Cultivo/`: `Cultivo.cs` (os 5 reinos do Houtian: Condensação de Qi → Condensação de Sangue →
+Transformação de Tendões → Forjamento de Ossos → Abertura de Meridianos, 9 camadas cada, nível máx. 45 = auge do Houtian; **1 reino a cada 20 andares da mina**;
+poder ×1,45 ao aprender, +6%/camada, ×1,5/reino; custo 150·1,22^(n−1), romper reino ×5 e exige o guardião do andar 20/40/60/80).
+**Rompimento** não é automático: barra cheia + guardião vencido = `ProntoParaRomper` (barra pisca dourada) → `JanelaRompimento`
+(botão Romper na aba Atributos ou M) oferece 1 minério + 1 planta da faixa crus (20/10/3/1 conforme a categoria baixa/média/alta/suprema)
+ou uma pílula de avanço. O resultado fica gravado para sempre na `Fundacao.cs` (vida/estamina pelo minério, Qi pela planta,
+×1,05/1,12/1,22/1,35; dois supremos = Fundação Celestial +8% em tudo; pílula soma Poder/dano). Dados em `TabelaRompimento`
+(Resources), montada pelo menu **Ferramentas/Cultivo/Criar Rompimentos** (`Editor/ArteRompimento.cs`; prévia sem criar nada em
+Ferramentas/Cultivo/Previa dos Rompimentos → Prints/previa_rompimento_*.png). Receitas de avanço precisam ser aprendidas
+(`ReceitasConhecidas`, no save): baixa com o Mestre na barreira, média/alta em pergaminhos (`ItemPergaminho`) das caixas da faixa,
+suprema nos andares 16–19 de cada faixa (10%/andar, garantida em 12 tentativas); minério supremo garantido no baú da arena 20/40/60/80
+(`Masmorra/PremiosRompimento.cs`). Pílulas de avanço = `Alquimia/ItemPilulaAvanco`; receitas supremas não explodem.
+A etapa seguinte (o que cada reino libera, biomas, Xiantian e tribulação) está em `Docs/Reinos_ProximaEtapa.md`. `Meditacao.cs` (M;
 fadiga 2 min→50%, 5 min→25%; +3%/andar na masmorra; toxicidade reduz), `ItemTomo` +
 `MinigameCultivo` (tomo de cultivo: minigame "Circulação do Qi" para aprender),
 `ItemConsumivelQi` (núcleos e cristais), `EspadaVoadora.cs` (**Z**: espada segue o mouse,
-gasta Qi), `HudCultivo` (barra de cultivo, com a % até a próxima camada). Barra de **Qi de uso** (azul, gasto pela espada voadora, aparece depois de aprender a cultivar) criada pela `HudNova`: ordem Vida, Estamina, Qi, Cultivo. Qi ×100 (teste/apresentação) fica no menu de atalhos (F10).
+gasta Qi), `HudCultivo` (barra de cultivo, com a % até a próxima camada). Barra de **Qi de uso** (azul, gasto pela espada voadora, aparece depois de aprender a cultivar) criada pela `HudNova`: ordem Vida, Estamina, Qi, Cultivo. Qi ×100 (teste/apresentação), "Kit de rompimento" e "Ir à barreira do reino" (`Cultivo/AtalhoRompimento.cs`) ficam no menu de atalhos (F10).
 
 **Masmorra** — `Masmorra/`: `GeradoresMasmorra` (Strategy: Caminhada, Autômato, BSP, Híbrido =
 o do jogo), paredes e chão em 3/4 desenhados em código por `Masmorra/ArteCaverna.cs` (topo, paredão de 2 células, chão com sombra; peças salvas em Resources/TilesCaverna.asset pelo menu Ferramentas/Pedreira/Gerar Pecas da Caverna e Repintar, que também repinta e salva a cena Mines — rodar de novo depois de usar Gerar Pedreira), **minérios por faixa de 20 andares** (`TabelaMinerios` em Resources, menu Ferramentas/Masmorra/Criar Minérios das Faixas = `Editor/ArteMineriosFaixas.cs`): 1–20 Carvão/Cobre Azul/Gema de Baixo Grau, 21–40 Ferro Estelar/Jade/Gema de Médio Grau, 41–60 Prata Lunar/Rubi de Jade/Gema de Alto Grau, 61–80 Ouro Espiritual/Jade de Qi/Gema de Grau Superior, 81–100 Meteorito Celeste/Cristal de Relâmpago/Gema Celestial (nenhum se repete entre faixas), `ConstrutorAndar`, `ParametrosAndar` (72×54 → 120×84), `GeradorArena` (andares
@@ -140,5 +150,6 @@ Tudo tocado pelo `BalancoRosa`, com a onda de vento vindo da posição no mundo.
   enquanto a masmorra salva sempre — inconsistente).
 - Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas). As sementes novas só vêm no kit inicial por enquanto.
 - Treino do Caminho da Espada na escola (hoje só diálogo); barraca antiga da praça ficou só de enfeite.
-- Inimigos dos andares 11+ e chefes 20/30 próprios.
+- Bestiário dos andares 21–100 e guardiões próprios 30+ (faixa 11–20 já pronta). Próxima etapa dos reinos: `Docs/Reinos_ProximaEtapa.md`.
+- Rompimento novo gerado e testado em 09/11 (Ferramentas/Cultivo/Testar Rompimentos: 181 ok; no jogo: barreira, baú da arena 20, Fundação Celestial, pílula suprema sem explodir; prints em `Prints/teste_jogo_*.png`). Falta: textos longos que se sobrepõem (título do AvisoTela, nomes na JanelaRompimento, linhas sob o botão Refinar no caldeirão) e a barra perde o item selecionado depois do refino.
 - Combate do javali/morcego pouco testado; balanceamento é primeira versão.

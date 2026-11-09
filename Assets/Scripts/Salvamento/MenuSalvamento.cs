@@ -23,7 +23,7 @@ public static class MenuSalvamento
         if (cena.name != "MainMenu") return;
 
         Button jogar = null;
-        foreach (Button b in Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (Button b in Object.FindObjectsByType<Button>(FindObjectsInactive.Include))
         {
             var texto = b.GetComponentInChildren<TextMeshProUGUI>(true);
             if (texto != null && texto.text.Trim().ToUpperInvariant() == "JOGAR") { jogar = b; break; }

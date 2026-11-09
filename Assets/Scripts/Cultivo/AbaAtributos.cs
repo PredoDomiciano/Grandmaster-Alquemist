@@ -40,6 +40,7 @@ public class AbaAtributos : MonoBehaviour
     private TextMeshProUGUI tituloRodape;
     private TextMeshProUGUI rodape;
     private TextMeshProUGUI[] valores;
+    private GameObject botaoRomper;
 
     private static readonly string[] Rotulos =
     {
@@ -120,7 +121,7 @@ public class AbaAtributos : MonoBehaviour
             barraProgresso.fillAmount = 1f;
             textoProgresso.text = "100%";
             tituloRodape.text = "Auge";
-            rodape.text = "Você chegou ao topo da Transformação de Tendões.";
+            rodape.text = "Auge do Houtian: o Xiantian ainda não se abre.";
         }
         else
         {
@@ -140,11 +141,22 @@ public class AbaAtributos : MonoBehaviour
             }
         }
 
+        if (botaoRomper != null) botaoRomper.SetActive(Cultivo.ProntoParaRomper);
+        if (Cultivo.Cultivador && Fundacao.Entradas.Count > 0)
+        {
+            string celestial = Fundacao.TemCelestial ? "  ·  <color=#ECC468>Celestial</color>" : "";
+            subtitulo.richText = true;
+            subtitulo.enableAutoSizing = true;
+            subtitulo.fontSizeMin = 18;
+            subtitulo.fontSizeMax = 30;
+            subtitulo.text += $"  ·  Fundação: corpo x{Fundacao.MultCorpo:0.00}, Qi x{Fundacao.MultQi:0.00}{celestial}";
+        }
+
         string Par(int atual, int max) => $"{atual} / {max}";
         valores[0].text = vida != null ? Par(vida.CurrentHealth, vida.MaxHealth) : "-";
         valores[1].text = combate != null ? combate.DanoAtual.ToString() : "-";
         valores[2].text = vida != null ? Par(vida.CurrentQi, vida.MaxQi) : "-";
-        valores[3].text = $"x{Cultivo.Poder:0.00}";
+        valores[3].text = $"x{Cultivo.MultiplicadorAtaqueTotal:0.00}";
         valores[4].text = vida != null ? Par(vida.CurrentStamina, vida.MaxStamina) : "-";
         valores[5].text = Cultivo.Cultivador ? $"{Cultivo.TaxaMeditacao(vida):0.0} Qi/s" : "-";
         valores[6].text = vida != null ? $"{vida.Toxicity:0}%" : "-";
@@ -219,6 +231,13 @@ public class AbaAtributos : MonoBehaviour
         tituloRodape.fontStyle = FontStyles.Bold;
         rodape = Texto("Texto", caixa.transform, 24, TemaUI.Creme, new Vector2(730f, 34f), new Vector2(0f, -18f));
         rodape.richText = true;
+
+        // Botão de romper, embaixo do rodapé (só aparece pronto para romper).
+        BotaoDialogo romper = TemaUI.CriarBotao("Romper", janela, new Vector2(260f, 56f), new Vector2(0f, -312f));
+        romper.Rotulo = "Romper reino";
+        romper.GetComponent<Button>().onClick.AddListener(() => JanelaRompimento.Abrir());
+        botaoRomper = romper.gameObject;
+        botaoRomper.SetActive(false);
 
         // Abas em cima do papel, e o reino à direita delas.
         paginaCriar = PaginaCriar.Criar(transform, tamanho);

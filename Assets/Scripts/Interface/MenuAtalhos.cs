@@ -8,7 +8,8 @@ using UnityEngine.UI;
 
 // Menu de atalhos de teste e apresentação: F10 abre e fecha (Esc também
 // fecha). Junta num lugar só o que antes ficava espalhado em várias teclas:
-//  - Qi x100 (liga/desliga), derrubar o Tomo de Cultivo, kit de alquimia;
+//  - Qi x100 (liga/desliga), derrubar o Tomo de Cultivo, kit de alquimia,
+//    kit de rompimento e ir à barreira do reino (AtalhoRompimento);
 //  - dentro da masmorra: descer, ir ao próximo andar de guardião, sair;
 //  - TPs: lista de lugares para teleportar (fazenda, vila, loja, floresta,
 //    escola, pedreira, portal e andares da masmorra).
@@ -51,7 +52,7 @@ public class MenuAtalhos : MonoBehaviour
         if (SceneManager.GetActiveScene().name == CenaMenu) return;
         if (GameObject.FindGameObjectWithTag("Player") == null) return;
         // Outras janelas que pausam o jogo vêm primeiro.
-        if (JanelaCaldeirao.Aberta || MinigameAlquimia.Aberto || BauUI.Aberto) return;
+        if (JanelaCaldeirao.Aberta || JanelaRompimento.Aberta || MinigameAlquimia.Aberto || BauUI.Aberto) return;
         if (InventoryInputController.Aberta || PauseMenuController.Aberto) return;
 
         Canvas canvas = TemaUI.CriarCanvas("Menu de Atalhos", 480);
@@ -88,6 +89,8 @@ public class MenuAtalhos : MonoBehaviour
             (Cultivo.MultiplicadorTeste > 1f ? "Qi x100: ligado" : "Qi x100: desligado", () => { Cultivo.AlternarModoTeste(); PaginaPrincipal(); }),
             ("Derrubar tomo de cultivo", () => { Fechar(); AtalhoTomoApresentacao.Derrubar(); }),
             ("Kit de alquimia", () => { Fechar(); AtalhoAlquimia.EntregarKit(); }),
+            ("Kit de rompimento", () => { Fechar(); AtalhoRompimento.EntregarKit(); }),
+            ("Ir à barreira do reino", () => { Fechar(); AtalhoRompimento.IrABarreira(); }),
             ("TPs (teleportes)", PaginaTps),
         };
 

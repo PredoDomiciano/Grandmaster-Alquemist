@@ -114,6 +114,13 @@ public class Meditacao : MonoBehaviour
             return;
         }
 
+        // Na barreira com o guardião vencido, o M abre o rompimento.
+        if (Cultivo.ProntoParaRomper)
+        {
+            JanelaRompimento.Abrir();
+            return;
+        }
+
         if (!player.TryBeginAction()) return;
         Meditando = true;
         acumuladoQi = 0f;

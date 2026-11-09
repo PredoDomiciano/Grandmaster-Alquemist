@@ -53,8 +53,7 @@ public class AnimacaoDrop : MonoBehaviour
     // Lugar sem parede, rocha ou água? (a jogadora e os bichos não contam)
     public static bool Livre(Vector2 ponto)
     {
-        var filtro = new ContactFilter2D { useTriggers = false };
-        filtro.NoFilter();
+        var filtro = ContactFilter2D.noFilter;
         filtro.useTriggers = false;
         int total = Physics2D.OverlapCircle(ponto, 0.25f, filtro, encontrados);
         for (int i = 0; i < total; i++)
