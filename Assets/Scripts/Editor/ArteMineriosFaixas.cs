@@ -151,6 +151,21 @@ public static partial class ArteInimigos
             { "Salamandra", ItemMaterial("Escama_Salamandra", "escama_salamandra", "Escama de Salamandra", IconeEscamaSalamandra()) },
             { "RatoBrasa", ItemMaterial("Cauda_Brasa", "cauda_brasa", "Cauda de Brasa", IconeCaudaBrasa()) },
             { "Taotie", ItemMaterial("Chifre_Taotie", "chifre_taotie", "Chifre do Taotie", IconeChifreTaotie()) },
+            { "Caranguejo", ItemMaterial("Pinca_Obsidiana", "pinca_obsidiana", "Pinça de Obsidiana", IconePincaObsidiana()) },
+            { "EspiritoChama", ItemMaterial("Centelha_Chama", "centelha_chama", "Centelha de Chama", IconeCentelhaChama()) },
+            { "PassaroVermelhao", ItemMaterial("Pena_Vermelhao", "pena_vermelhao", "Pena do Vermelhão", IconePenaVermelhao()) },
+            { "Sapo", ItemMaterial("Pele_Sapo", "pele_sapo", "Pele de Sapo Venenoso", IconePeleSapo()) },
+            { "Aranha", ItemMaterial("Seda_Pantano", "seda_pantano", "Seda do Pântano", IconeSedaPantano()) },
+            { "Centopeia", ItemMaterial("Mandibula_Centopeia", "mandibula_centopeia", "Mandíbula de Centopeia", IconeMandibulaCentopeia()) },
+            { "Afogado", ItemMaterial("Alga_Afogado", "alga_afogado", "Alga do Afogado", IconeAlgaAfogado()) },
+            { "FogoFatuo", ItemMaterial("Essencia_Fatuo", "essencia_fatuo", "Essência de Fogo-fátuo", IconeEssenciaFatuo()) },
+            { "Serpente", ItemMaterial("Presa_Serpente", "presa_serpente", "Presa da Serpente de Nove Cabeças", IconePresaSerpente()) },
+            { "Raposa", ItemMaterial("Cauda_Raposa", "cauda_raposa", "Cauda da Raposa Ilusória", IconeCaudaRaposa()) },
+            { "Pardal", ItemMaterial("Pena_Trovao", "pena_trovao", "Pena do Trovão", IconePenaTrovao()) },
+            { "Qilin", ItemMaterial("Chifre_Qilin", "chifre_qilin", "Chifre do Qilin", IconeChifreQilin()) },
+            { "Grou", ItemMaterial("Pena_Grou", "pena_grou", "Pena do Grou Celeste", IconePenaGrou()) },
+            { "Jiangshi", ItemMaterial("Talisma_Jiangshi", "talisma_jiangshi", "Talismã Rasgado", IconeTalismaRasgado()) },
+            { "Dragao", ItemMaterial("Escama_Dragao", "escama_dragao", "Escama do Dragão Azul", IconeEscamaDragao()) },
         };
     }
 

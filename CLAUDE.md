@@ -111,15 +111,38 @@ Garrada Dupla, Rugido em cone que atordoa 1 s, Salto com marca, fúria azul abai
 atravessam a jogadora e deixam lâminas de vento); andares 31+: `InimigoLouvaDeus` (Louva-a-deus de Jade, sozinho: Bote das Foices —
 fica quase invisível, só os olhos brilham, marca o chão, salta e corta em X — e Corte Duplo, o 2º mais forte), `InimigoVespa`
 (Vespa Esmeralda, bando de 3–4: zigue-zague, Roda do Enxame em volta da jogadora e Mergulho Ferroada com faixa de aviso e veneno leve)
-e `InimigoTartaruga` (Tartaruga Negra da Montanha, guardiã do 40 e, tingida, dos guardiões 60/80/100: demora 1 s para virar;
+e `InimigoTartaruga` (Tartaruga Negra da Montanha, guardiã do 40: demora 1 s para virar;
 Bote da Serpente atrás ou na frente com veneno, Casco Fechado em que só as costas levam dano, Pisão com marca, onda e pedras de jade,
 fúria abaixo de 50% com Casco Pião que gira, espalha lascas e depois fica tonta); andares 41+: `InimigoSalamandra` (Salamandra de Lava,
 sozinha: Bola de Fogo em arco com marca, deixa brasa no chão, e Rastro de Brasa — faixa de aviso, dispara e deixa brasa), `InimigoRatoBrasa`
 (Rato de Brasa, bando de 3–4: roda em volta da jogadora, um de cada vez marca, salta, morde e volta; ao morrer pisca, marca o chão e estoura
-em faíscas + brasa) e `InimigoTaotie` (Taotie, a Fera Devoradora, chefe do 50 e, tingido, dos chefes 70/90: Mordida com marca que empurra,
+em faíscas + brasa) e `InimigoTaotie` (Taotie, a Fera Devoradora, chefe do 50: Mordida com marca que empurra,
 Inspirar Devorador = cone que puxa para a boca (correr para trás resiste) e morde quem chegar, Cuspe de Lava = 3 marcas → 3 bolas → poças
 de lava, fúria abaixo de 50% Fome Insaciável: rochas de obsidiana voam para a boca, ele cresce e esquenta e solta um anel de lava de raio 4,5
-com 1,3 s de aviso). Andares 51+ ainda repetem salamandra/rato.
+com 1,3 s de aviso); andares 51+: `InimigoCaranguejo` (Caranguejo de Obsidiana, sozinho: anda de lado, vira devagar, Pinça Esmagadora
+com marca à frente; Carapaça = golpe de frente não dá dano, mostra faísca e "0" pelo evento `EnemyHealth.OnBloqueado`), `InimigoEspiritoChama`
+(Espírito de Chama, bando de 3–4, flutua: Toque Ardente pelas costas com queimadura, Explosão de Chama com marca que deixa brasa; um de cada vez)
+e `InimigoPassaroVermelhao` (Pássaro Vermelhão, guardião do 60: Bicada de Fogo com marca, Chuva de Penas = sobe e marca 7 pontos que viram
+fogo + brasa, Rasante Flamejante = faixa marcada, atravessa a jogadora e deixa linha de brasa, Renascer das Cinzas uma vez abaixo de 50%:
+vira cinzas invulnerável, explode em anel de raio 4 e volta com +25% da vida, mais rápido); andares 61+: `InimigoSapo` (Sapo Venenoso,
+sozinho, pula para ficar longe: Língua = faixa de aviso, a língua estica e puxa a jogadora com `Player.Arrastar`; Cusparada em arco
+com marca → veneno + poça tóxica), `InimigoAranha` (Aranha do Pântano, bando: uma de cada vez; Teia = faixa → bola de teia que prende
+com `TeiaMasmorra`; Salto Venenoso com marca) e `InimigoCentopeia` (Centopeia Gigante, chefe do 70: Mandíbula com marca, Corrida em S
+= 3 faixas marcadas, deixa poças tóxicas; Mergulho = some sob o chão, rachaduras seguem a jogadora, marca e sai por baixo; fúria abaixo
+de 50%: Anel que Aperta = os gomos formam um anel em volta dela e fecham; cruzar o anel machuca); andares 71+ (feitos em 11/11): `InimigoAfogado` (Afogado do Pântano, sozinho: Unhas da Lama com marca + lentidão;
+Mão da Lama = afunda invulnerável, bolhas seguem os pés dela, marca e sai agarrando com tontura), `InimigoFogoFatuo` (Fogo-fátuo, bando:
+Piscar = some e surge colado nela com marca; Dreno de Qi com `DrenoQiMasmorra`, fica mais forte quanto mais suga) e `InimigoSerpente`
+(Serpente de Nove Cabeças, guardiã do 80: Botes com veneno, Sopro Tóxico em cone + névoa, Chuva de Veneno = 4 poças tóxicas, fúria abaixo
+de 50%: Nove Botes = 9 faixas em leque com um vão); andares 81+: `InimigoRaposa` (Raposa Ilusória, sozinha: Ilusões = some e volta com 2
+cópias que somem ao apanhar; Fogo-de-Raposa = 3 chamas, a última persegue), `InimigoPardal` (Pardal do Trovão, bando: Mergulho com
+`RaioMasmorra.Cair`; Corrente = dois pardais ligam um fio elétrico e varrem por cima dela) e `InimigoQilin` (Qilin do Trovão, chefe do 90:
+Coice que empurra, Galope em faixa que deixa raios, Chifre = 3 raios, fúria: Tempestade = sala escura e raios seguindo os pés dela por 6 s);
+andares 91+: `InimigoGrou` (Grou Celeste, sozinho, fica longe: Penas-Lâmina em leque, Rajada de Asas que empurra, foge ao apanhar),
+`InimigoJiangshi` (Jiangshi, bando, só pula: Saltos em Linha com faixa; golpe de frente arranca o talismã e ele trava 3 s, `TalismaCaindo`)
+e `InimigoDragao` (Dragão Azul Celeste, guardião do 100: Garra com choque, Sopro de Trovão em faixa larga, Voo entre as Nuvens = some,
+sombra segue, cai com onda; fúria: solta a Pérola, que cura 1,5%/s e chama raios; 3 golpes na pérola a racham e ele fica tonto 3 s;
+a fúria não desliga quando a cura passa de 50%). `InimigoBase.Atravessar(bool)` = bicho passa através da jogadora. Cópias da raposa e
+pérola do dragão = objetos com `EnemyHealth.Invulneravel` + `OnBloqueado`.
 Veneno = `VenenoMasmorra.Aplicar(dano por tique, s)` e queimadura = `QueimaduraMasmorra.Aplicar(dano por tique, s)` (tique a cada 0,5 s,
 não acumulam com eles mesmos; usam `PlayerHealth.PerderVida`, que não interrompe a jogadora como o `TakeDamage`).
 `Player.Arrastar(velocidade, s)` = empurrão/puxão somado ao andar (a jogadora resiste andando para o outro lado). Cada faixa de 10 andares
@@ -127,7 +150,7 @@ tem bichos próprios (`GerenciadorMasmorra.CriarInimigos`). `EfeitoMasmorra` = a
 faixa e cone de aviso (`Faixa`/`Cone` + `NaFaixa`/`NoCone`). `ProjetilMasmorra` (projétil reto e em arco; `Ferir` dá uma folga
 de 0,4 s entre acertos de projétil/zona, porque a vida da jogadora não tem invencibilidade) e `ZonaMasmorra` (poça grudenta,
 lâmina de vento, brasa/poça de lava que queimam quem pisa, `PocaToxica` = veneno + toxina, `NevoaToxica` = só toxina). `Player.Lentidao(fator, s)` e `Player.Atordoar(s)`.
-Efeitos prontos para os andares 51–100 (feitos em 11/11; ainda nenhum bicho usa; como chamar em `Docs/Bestiario/README.md`, seção 5):
+Efeitos prontos para os andares 51–100 (feitos em 11/11; todos já usados: teia pela aranha, poça tóxica por sapo/centopeia/serpente, dreno pelo fogo-fátuo, raio por pardal/Qilin/dragão, corrente pelos pardais; como chamar em `Docs/Bestiario/README.md`, seção 5):
 - `TeiaMasmorra.Prender(s)`: usa `Player.Prender`/`Soltar`; mexer para os lados solta mais rápido.
 - `DrenoQiMasmorra.Sugar`: fio de luz que tira Qi de uso com `PlayerHealth.DrenarQi`.
 - `ToxinaMasmorra.Somar`: metade a partir do reino 4. As névoas do bioma Pântano têm `Enemy/NevoaToxica.cs`, que soma 1,5/s.
@@ -136,13 +159,13 @@ Efeitos prontos para os andares 51–100 (feitos em 11/11; ainda nenhum bicho us
 - O `ProjetilMasmorra.Reto` ganhou `aoAcertar`.
 - Desenhos em memória em `Enemy/ArteEfeitos.cs`: teia, bola de teia, poça tóxica, raio.
 `EnemyHealth.Invulneravel` (escorpião enterrado, lobo em névoa). `BichoNeutro` (lebre e cervo, bichos comuns da Floresta). `EnemyHealth` (eventos OnFerido/OnMorreu). Arte e prefabs gerados
-pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` + `ArteInimigosFaixa2.cs` + `ArteInimigosFaixa3.cs` + `ArteInimigosFaixa4.cs` + `ArteInimigosFaixa5.cs` →
+pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` + `ArteInimigosFaixa2.cs` + `ArteInimigosFaixa3.cs` + `ArteInimigosFaixa4.cs` + `ArteInimigosFaixa5.cs` + `ArteInimigosFaixa6.cs` + `ArteInimigosFaixa7.cs` + `ArteInimigosFaixa8.cs` + `ArteInimigosFaixa9.cs` + `ArteInimigosFaixa10.cs` →
 Resources/Inimigos, Sprites/Inimigos, itens em Resources/Itens). Drops de minério:
 Ferramentas/Masmorra/Criar Drops de Minério (Carvão, Cobre Azul). **Bestiário 21–100 aprovado
-pelo Pedro (10/11); faixas 21–30, 31–40 e 41–50 implementadas**: `Docs/Bestiario/` (README com bicho por faixa, papel sozinho/bando/chefe/guardião,
+pelo Pedro (10/11; materiais 71–100 em 11/11); faixas 21–100 todas implementadas (71–100 em 11/11)**: `Docs/Bestiario/` (README com bicho por faixa, papel sozinho/bando/chefe/guardião,
 tamanho e ataques; `sprites/` 1×, `previas/` folhas dos bichos e dos ataques em 3 quadros aviso→golpe→depois, `gerador/` scripts Node/PowerShell
 que desenharam tudo). Mobs têm 2 ataques; chefes e guardiões têm 4 (perto, 2 especiais com aviso, fúria abaixo de 50%), como pangolim e escorpião.
-Cada bicho derruba um material vendável (`InimigoBase.extra`): Presa de Javali, Asa de Morcego de Jade, Escama de Bronze (pangolim), Pelo da Névoa (lobo), Essência de Sangue (slime), Ferrão de Jade (escorpião), Coração de Jade (golem), Muco de Cristal (lesma), Garra do Tigre Branco, Foice de Louva-a-deus, Asa de Vespa Esmeralda, Placa do Casco Negro (tartaruga), Escama de Salamandra, Cauda de Brasa (rato), Chifre do Taotie, Pele de Lebre, Chifre de Cervo. Preços de venda em `LojaUI.Precos` (pelo nome do asset).
+Cada bicho derruba um material vendável (`InimigoBase.extra`): Presa de Javali, Asa de Morcego de Jade, Escama de Bronze (pangolim), Pelo da Névoa (lobo), Essência de Sangue (slime), Ferrão de Jade (escorpião), Coração de Jade (golem), Muco de Cristal (lesma), Garra do Tigre Branco, Foice de Louva-a-deus, Asa de Vespa Esmeralda, Placa do Casco Negro (tartaruga), Escama de Salamandra, Cauda de Brasa (rato), Chifre do Taotie, Pinça de Obsidiana (caranguejo), Centelha de Chama, Pena do Vermelhão, Pele de Sapo Venenoso, Seda do Pântano (aranha), Mandíbula de Centopeia, Alga do Afogado, Essência de Fogo-fátuo, Presa da Serpente de Nove Cabeças, Cauda da Raposa Ilusória, Pena do Trovão (pardal), Chifre do Qilin, Pena do Grou Celeste, Talismã Rasgado (jiangshi), Escama do Dragão Azul, Pele de Lebre, Chifre de Cervo. Preços de venda em `LojaUI.Precos` (pelo nome do asset).
 
 **Casa** — todo móvel é um `ItemMovel` (Items/Moveis, prefabs em Prefab/Moveis, gerados por `ArteMoveis` ao rodar Ferramentas/Interiores/Gerar Casa da Jogadora). Dentro da casa, botão direito pega e clique esquerdo coloca (`Interiores/DecoracaoCasa.cs`); posições no save. Baú: criado na aba Criar da mochila (`Inventory/PaginaCriar.cs`); E perto dele abre a janela ao lado da mochila (`Inventory/BauUI.cs`, 24 espaços por baú em `Interiores/BauCasa.cs`, conteúdo no save). Baú com itens não pode ser guardado. Baú e caldeirão (`ItemMovel.foraDeCasa`) também podem ficar na fazenda; E usa o mais perto (`Interiores/MovelUsavel.cs`).
 
@@ -181,7 +204,15 @@ Tudo tocado pelo `BalancoRosa`, com a onda de vento vindo da posição no mundo.
   enquanto a masmorra salva sempre — inconsistente).
 - Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas). As sementes novas só vêm no kit inicial por enquanto.
 - Treino do Caminho da Espada na escola (hoje só diálogo); barraca antiga da praça ficou só de enfeite.
-- Implementar o bestiário dos andares 51–100 e chefes/guardiões próprios 60+ (faixas 11–20, 21–30, 31–40 e 41–50 já prontas;
-  a 41–50 foi feita em 11/11; materiais Escama de Salamandra (48), Cauda de Brasa (28) e Chifre do Taotie (520) aprovados pelo Pedro em 11/11; desenhos e ataques aprovados em `Docs/Bestiario/`; testada em 11/11 com vida 600: mordida do rato 29, estouro 44, salamandra 63 + brasa 8/tique no andar 41; Taotie no 50 com 8944 de vida, golpes de 89 a 142, prints `Prints/teste_salamandra.png`, `teste_rato_estouro.png`, `teste_taotie_*.png`). Testado em 10/11 com vida ×4 (como quem chega no reino do Sangue): soco do golem ~55, garra do tigre ~66 no andar 30; jogadora sem cultivo morre em 2 golpes no 21. Materiais novos (Coração de Jade, Muco de Cristal, Garra do Tigre Branco) aprovados pelo Pedro em 10/11. Faixa 31–40 testada em 10/11 (prints `Prints/teste_louva_*`, `teste_vespa`, `teste_tartaruga_*`; quadros em `Prints/previa_faixa4_quadros.png`): golpes da tartaruga ~100 no andar 40 com vida 600; Casco Fechado conferido (de frente 0, pelas costas leva o dano); Corte Duplo do louva ~48+72 no andar 31 (jogadora parada com 600 de vida morre em ~7 s); materiais Foice de Louva-a-deus (40), Asa de Vespa Esmeralda (24) e Placa do Casco Negro (420) aprovados pelo Pedro em 10/11. Próxima etapa dos reinos: `Docs/Reinos_ProximaEtapa.md`.
+- Bestiário 11–100 completo; materiais 71–100 aprovados pelo Pedro em 11/11 (Alga do Afogado 70, Essência de Fogo-fátuo 42, Presa da
+  Serpente 820, Cauda da Raposa 80, Pena do Trovão 46, Chifre do Qilin 950, Pena do Grou 90, Talismã Rasgado 52, Escama do Dragão Azul
+  1500; prévias `Prints/previa_faixa8_quadros.png`, `previa_faixa9_quadros.png`, `previa_faixa10_quadros.png`). 71–100 testado em 11/11 com
+  vida 4000: unha do afogado 106, serpente 117–190, pardal 41–59, raposa 94–118, Qilin 146–178, jiangshi 74, grou 92, dragão 187–299
+  (números e prints em `Docs/Bestiario/README.md`, seção 6). Histórico das faixas anteriores ( 51–60 e 61–70 feitas
+  em 11/11 e testadas com vida 4000: pinça do caranguejo 104, bicada do pássaro 109 + queimadura 11/tique, língua do sapo 87, mordida da
+  aranha 46, saída do mergulho da centopeia 208, anel que aperta 260; prints `Prints/teste_caranguejo_*`, `teste_passaro_*`, `teste_sapo_*`,
+  `teste_aranha_*`, `teste_centopeia_*`; materiais aprovados pelo Pedro em 11/11: Pinça de Obsidiana 56, Centelha de Chama 32, Pena do
+  Vermelhão 620, Pele de Sapo Venenoso 64, Seda do Pântano 38, Mandíbula de Centopeia 720 — prévias em `Prints/previa_faixa6_quadros.png`
+  e `previa_faixa7_quadros.png`; a 41–50 foi feita em 11/11; materiais Escama de Salamandra (48), Cauda de Brasa (28) e Chifre do Taotie (520) aprovados pelo Pedro em 11/11; desenhos e ataques aprovados em `Docs/Bestiario/`; testada em 11/11 com vida 600: mordida do rato 29, estouro 44, salamandra 63 + brasa 8/tique no andar 41; Taotie no 50 com 8944 de vida, golpes de 89 a 142, prints `Prints/teste_salamandra.png`, `teste_rato_estouro.png`, `teste_taotie_*.png`). Testado em 10/11 com vida ×4 (como quem chega no reino do Sangue): soco do golem ~55, garra do tigre ~66 no andar 30; jogadora sem cultivo morre em 2 golpes no 21. Materiais novos (Coração de Jade, Muco de Cristal, Garra do Tigre Branco) aprovados pelo Pedro em 10/11. Faixa 31–40 testada em 10/11 (prints `Prints/teste_louva_*`, `teste_vespa`, `teste_tartaruga_*`; quadros em `Prints/previa_faixa4_quadros.png`): golpes da tartaruga ~100 no andar 40 com vida 600; Casco Fechado conferido (de frente 0, pelas costas leva o dano); Corte Duplo do louva ~48+72 no andar 31 (jogadora parada com 600 de vida morre em ~7 s); materiais Foice de Louva-a-deus (40), Asa de Vespa Esmeralda (24) e Placa do Casco Negro (420) aprovados pelo Pedro em 10/11. Próxima etapa dos reinos: `Docs/Reinos_ProximaEtapa.md`.
 - Rompimento novo gerado e testado em 09/11 (Ferramentas/Cultivo/Testar Rompimentos: 181 ok; no jogo: barreira, baú da arena 20, Fundação Celestial, pílula suprema sem explodir; prints em `Prints/teste_jogo_*.png`). Falta: textos longos que se sobrepõem (título do AvisoTela, nomes na JanelaRompimento, linhas sob o botão Refinar no caldeirão) e a barra perde o item selecionado depois do refino.
 - Combate do javali/morcego pouco testado; balanceamento é primeira versão.

@@ -9,14 +9,32 @@ lâminas de vento). Prints do teste: `Prints/teste_golem_*.png`,
 `teste_lesma.png`, `teste_tigre_*.png`; quadros: `Prints/previa_faixa3_quadros.png`.
 **Faixa 31–40 também (10/11/2026)** — Louva-a-deus de Jade, Vespa Esmeralda e Tartaruga Negra da Montanha (guardiã do 40).
 Arte em `Editor/ArteInimigosFaixa4.cs`, scripts `Enemy/InimigoLouvaDeus.cs`, `InimigoVespa.cs`, `InimigoTartaruga.cs` e o veneno
-em `Enemy/VenenoMasmorra.cs`. Os guardiões de 60/80/100 usam a tartaruga tingida até ganharem o próprio. Prints do teste:
+em `Enemy/VenenoMasmorra.cs`. Prints do teste:
 `Prints/teste_louva_*.png`, `teste_vespa.png`, `teste_tartaruga_*.png`; quadros: `Prints/previa_faixa4_quadros.png`.
 **Faixa 41–50 também (11/11/2026)** — Salamandra de Lava, Rato de Brasa e Taotie, a Fera Devoradora (chefe do 50).
 Arte em `Editor/ArteInimigosFaixa5.cs`, scripts `Enemy/InimigoSalamandra.cs`, `InimigoRatoBrasa.cs`, `InimigoTaotie.cs`, a
 queimadura em `Enemy/QueimaduraMasmorra.cs`, brasa/poça de lava em `ZonaMasmorra.Brasa` e o empurrão/puxão em `Player.Arrastar`.
-Os chefes de 70/90 usam o Taotie tingido (antes era o tigre) até ganharem o próprio. Quadros: `Prints/previa_faixa5_quadros.png`.
+Quadros: `Prints/previa_faixa5_quadros.png`.
 Materiais aprovados pelo Pedro em 11/11: Escama de Salamandra (48), Cauda de Brasa (28) e Chifre do Taotie (520).
-Os outros (51–100) ainda **não existem no jogo**.
+**Faixas 51–60 e 61–70 também (11/11/2026)** — Caranguejo de Obsidiana, Espírito de Chama e Pássaro Vermelhão (guardião do 60);
+Sapo Venenoso, Aranha do Pântano e Centopeia Gigante (chefe do 70). Arte em `Editor/ArteInimigosFaixa6.cs` e `ArteInimigosFaixa7.cs`,
+scripts `Enemy/InimigoCaranguejo.cs`, `InimigoEspiritoChama.cs`, `InimigoPassaroVermelhao.cs`, `InimigoSapo.cs`, `InimigoAranha.cs`,
+`InimigoCentopeia.cs`. A carapaça do caranguejo usa o evento novo `EnemyHealth.OnBloqueado` (faísca + "0" quando o golpe é de frente).
+Quadros: `Prints/previa_faixa6_quadros.png` e `previa_faixa7_quadros.png` (com os materiais, aprovados pelo Pedro em 11/11:
+Pinça de Obsidiana 56, Centelha de Chama 32, Pena do Vermelhão 620, Pele de Sapo Venenoso 64, Seda do Pântano 38,
+Mandíbula de Centopeia 720).
+**Faixas 71–80, 81–90 e 91–100 também (11/11/2026)** — o bestiário inteiro está no jogo. Afogado do Pântano, Fogo-fátuo e
+Serpente de Nove Cabeças (guardiã do 80); Raposa Ilusória, Pardal do Trovão e Qilin do Trovão (chefe do 90); Grou Celeste,
+Jiangshi e Dragão Azul Celeste (guardião do 100). Arte em `Editor/ArteInimigosFaixa8.cs`, `ArteInimigosFaixa9.cs` e
+`ArteInimigosFaixa10.cs`, scripts `Enemy/InimigoAfogado.cs`, `InimigoFogoFatuo.cs`, `InimigoSerpente.cs`, `InimigoRaposa.cs`,
+`InimigoPardal.cs`, `InimigoQilin.cs`, `InimigoGrou.cs`, `InimigoJiangshi.cs` (+ `TalismaCaindo.cs`) e `InimigoDragao.cs`.
+Novo na base: `InimigoBase.Atravessar(bool)` (o bicho passa através da jogadora: afogado submerso, galope do Qilin, voo do dragão).
+As cópias da raposa e a pérola do dragão são objetos com `EnemyHealth.Invulneravel` + `OnBloqueado` (o golpe da espada as acerta).
+Quadros: `Prints/previa_faixa8_quadros.png`, `previa_faixa9_quadros.png` e `previa_faixa10_quadros.png`, com os materiais
+aprovados pelo Pedro em 11/11: Alga do Afogado 70, Essência de Fogo-fátuo 42, Presa da Serpente de Nove Cabeças 820,
+Cauda da Raposa Ilusória 80, Pena do Trovão 46, Chifre do Qilin 950, Pena do Grou Celeste 90, Talismã Rasgado 52,
+Escama do Dragão Azul 1500.
+A tartaruga tingida e o Taotie tingido não são mais usados como guardiões (cada andar 10, 20 … 100 tem o seu).
 
 ## O que tem nesta pasta
 
@@ -66,7 +84,7 @@ Segue o padrão que já existe em `GerenciadorMasmorra.CriarInimigos`:
 - **Todo ataque que machuca de longe tem aviso antes** (marca vermelha no chão, faixa ou cone), igual ao ferrão do escorpião.
   Usar `EfeitoMasmorra` (marca de aviso, anel, espinho) e o tempo de aviso de ~0,8 s do escorpião.
 - Bichos que ficam imunes por um tempo usam `EnemyHealth.Invulneravel`, como o escorpião enterrado e o lobo em névoa.
-- Cada bicho derruba um material vendável (`InimigoBase.extra`), como os de hoje. **Os nomes dos materiais ainda não foram decididos.**
+- Cada bicho derruba um material vendável (`InimigoBase.extra`), como os de hoje. Nomes e preços no topo deste README e em `Vila/LojaUI.cs`.
 
 ---
 
@@ -118,7 +136,9 @@ Segue o padrão que já existe em `GerenciadorMasmorra.CriarInimigos`:
 1. ~~Faixa 21–30: Golem, Lesma e Tigre Branco.~~ Feito (o andar 30 já usa o tigre).
 2. ~~Faixa 31–40: Louva-a-deus, Vespa e Tartaruga Negra.~~ Feito (o andar 40 já usa a tartaruga).
 3. ~~Faixa 41–50: Salamandra, Rato de Brasa e Taotie.~~ Feito (o andar 50 já usa o Taotie).
-4. Seguir de 10 em 10 andares (51–60: Caranguejo, Espírito de Chama e Pássaro Vermelhão...).
+4. ~~Faixa 51–60: Caranguejo, Espírito de Chama e Pássaro Vermelhão.~~ Feito (o andar 60 já usa o pássaro).
+5. ~~Faixa 61–70: Sapo, Aranha do Pântano e Centopeia Gigante.~~ Feito (o andar 70 já usa a centopeia).
+6. ~~Faixas 71–80, 81–90 e 91–100.~~ Feito (80 serpente, 90 Qilin, 100 dragão). O bestiário 21–100 está completo.
 
 Mudar só os bichos **não altera** o gerador de mapa nem os números dos testes do TG.
 
@@ -158,15 +178,14 @@ faixa 41–50: `Editor/ArteInimigosFaixa5.cs` (arte) + `Enemy/InimigoSalamandra.
 
 ### 3. Pôr no jogo — `Masmorra/GerenciadorMasmorra.cs`
 
-- **Mobs** (`CriarInimigos`): hoje `int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 4);` para na faixa 41–50, e do 51 em
-  diante repete salamandra/rato. Para a faixa 51–60: trocar o `4` por `5` e acrescentar `faixa == 5 ? "Caranguejo" :` em
-  `nomeSozinho` e `faixa == 5 ? "EspiritoChama" :` em `nomeBando` (o tamanho do bando, 3 ou 4, já vale para as faixas 3+).
-  O nome é o do prefab em `Resources/Inimigos`. **Bando no máximo 4** (os ids do bando usam `IdMorcegos + id * 4 + n`).
-- **Chefes e guardiões** (`CriarGuardiao`): hoje os andares 70/90 usam o Taotie tingido e 60/80/100 a tartaruga tingida
-  (`ChefeMasmorra.Transformar`). Para o andar 60: carregar o prefab novo (`Resources.Load<GameObject>("Inimigos/PassaroVermelhao")`),
-  pôr na escolha do `prefab` antes da tartaruga (`andar == intervalo * 6 && passaro != null ? passaro :`) e acrescentar um
-  `else if (andar == intervalo * 6 && prefab == passaro) ChefeMasmorra.MostrarBarra(guardiao, "Pássaro Vermelhão", cor);`
-  antes do `else` do `Transformar` (o Taotie no andar 50 é o exemplo pronto).
+- **Mobs** (`CriarInimigos`): os nomes ficam em dois vetores, `sozinhos` e `bandos` (um por faixa de 10 andares), e
+  `int faixa = Mathf.Clamp(..., 0, 9)` vai até a faixa 91–100. Uma faixa nova (2ª mina) = subir o `9` e pôr o nome do prefab
+  novo no fim de cada vetor. O nome é o do prefab em `Resources/Inimigos`. **Bando no máximo 4** (os ids do bando usam
+  `IdMorcegos + id * 4 + n`).
+- **Chefes e guardiões** (`CriarGuardiao`): todos os andares 10–100 já têm bicho próprio; o `ChefeMasmorra.Transformar`
+  (tingir um bicho antigo) só sobra para andares além do 100. Para um guardião novo: carregar o prefab novo (`Resources.Load<GameObject>("Inimigos/...")`), pôr na
+  escolha do `prefab` antes da tartaruga e acrescentar um `else if (... prefab == novo) ChefeMasmorra.MostrarBarra(...)` antes
+  do `else` do `Transformar` (o Pássaro no 60 e a Centopeia no 70 são os exemplos prontos).
 
 ### 4. Material vendável
 
@@ -174,11 +193,11 @@ faixa 41–50: `Editor/ArteInimigosFaixa5.cs` (arte) + `Enemy/InimigoSalamandra.
   "Nome no jogo", IconeX()) }` com um ícone desenhado por código. No `CriarFaixaN`, ligar ao bicho com
   `script.extra = materiais["<Chave>"]; script.chanceExtra = 0.5f;` (ver `ArteInimigosFaixa4.cs`, linhas do `cl.extra`).
 - Preço em `Vila/LojaUI.cs`, `Precos` (pelo nome do asset).
-- **Nome, ícone e preço passam pela aprovação do Pedro** (mandar prévia antes). Os materiais dos bichos 51+ ainda não têm nome.
+- **Nome, ícone e preço passam pela aprovação do Pedro** (mandar prévia antes). Os materiais dos bichos 71–100 foram aprovados em 11/11 (ver o topo).
 
 ### 5. Efeitos prontos para os andares 51–100 (feitos e testados em 11/11)
 
-Todos já estão no jogo. Falta só os bichos chamarem. Desenhos novos em `Enemy/ArteEfeitos.cs`, feitos em memória:
+Todos já estão no jogo e todos já têm bicho que os usa. Desenhos novos em `Enemy/ArteEfeitos.cs`, feitos em memória:
 `Teia`, `BolaTeia`, `PocaToxica` e `Raio`.
 
 | Efeito | Quem usa | Como chamar |
@@ -191,7 +210,7 @@ Todos já estão no jogo. Falta só os bichos chamarem. Desenhos novos em `Enemy
 | **Névoa tóxica** | Sopro Tóxico da Serpente | `ZonaMasmorra.NevoaToxica(pos, duração, toxinaPorSegundo, raio)`. É a mesma nuvem do pântano; só soma toxina. |
 | **Toxina** (geral) | Bioma 61–80 e os dois acima | `ToxinaMasmorra.Somar(quanto)`. A partir do Forjamento de Ossos (reino 4) só soma metade. Mostra o aviso "Ar tóxico" no máximo a cada 2 min. As névoas do bioma Pântano já somam 1,5/s (`NevoaToxica`, posta pelo `GerenciadorMasmorra`). |
 | **Raio** | Pardal do Trovão, Qilin, Dragão Azul | `RaioMasmorra.Cair(pos, aviso, dano, raio, tontura)`: marca azul → raio do céu → dano e tontura curta. |
-| **Corrente elétrica** | Corrente de Faíscas (2 pardais), Pérola do Dragão | `RaioMasmorra.Corrente(transformA, transformB, s, dano)`: fio em ziguezague entre os dois. Encostar em qualquer parte dela dá choque, no máximo 1 a cada 0,8 s. `Parar()` desliga. |
+| **Corrente elétrica** | Corrente de Faíscas (2 pardais) | `RaioMasmorra.Corrente(transformA, transformB, s, dano)`: fio em ziguezague entre os dois. Encostar em qualquer parte dela dá choque, no máximo 1 a cada 0,8 s. `Parar()` desliga. |
 
 ### 6. Testar
 
@@ -212,4 +231,25 @@ Todos já estão no jogo. Falta só os bichos chamarem. Desenhos novos em `Enemy
   - Poça tóxica: veneno 6 por tique + toxina 1/s.
   - Névoa do pântano no andar 61: toxina 1,5/s.
   - Prints: `Prints/teste_teia.png`, `teste_dreno.png`, `teste_raio.png`, `teste_corrente.png`, `teste_toxina.png`, `teste_nevoa_pantano.png`.
+- Faixas 51–70, testadas em 11/11 (vida da jogadora 4000, para aguentar parada):
+  - Andar 51: pinça do caranguejo 104 a cada ~2,2 s (de frente, a espada mostra faísca e "0"); toque do espírito 35,
+    queimadura 4/tique, explosão 56.
+  - Andar 60 (Pássaro, ~12100 de vida): bicada 109, queimadura/brasa 11/tique (antes 22, matava rápido demais);
+    Renascer a 45%: cinzas, explosão e volta com +25% (5458 → 8481).
+  - Andar 61: língua do sapo 87 (puxa), cusparada + poça com veneno 9/tique; mordida da aranha 46 + veneno 7/tique, teia prende.
+  - Andar 70 (Centopeia): saída do mergulho 208, anel que aperta 260 + veneno 20/tique, veneno comum 13/tique.
+    Parada com 4000 de vida, a jogadora morreu em ~70 s.
+  - Prints: `Prints/teste_caranguejo_*.png`, `teste_passaro_*.png`, `teste_sapo_*.png`, `teste_aranha_*.png`, `teste_centopeia_*.png`.
+- Faixas 71–100, testadas em 11/11 (vida da jogadora 4000):
+  - Andar 71: unha do afogado 106 (+ lentidão); piscar do fogo-fátuo 53, que vira 70 depois de sugar Qi.
+  - Andar 80 (Serpente): botes 117 + veneno 12/tique, sopro 131 + névoa tóxica, chuva de veneno com 4 poças;
+    Nove Botes a 45%: leque de 9 faixas com um vão, 190 por cabeça.
+  - Andar 81: mergulho do pardal 59, corrente de dois pardais 41 (varre por cima dela); chamas da raposa 94 (a que persegue 118).
+  - Andar 90 (Qilin, 22192 de vida): coice/chifre 162–178; Tempestade a 45%: sala escurece e cai um raio de 146 nos pés
+    dela a cada 0,45 s (andando dá para fugir).
+  - Andar 91: pouso do jiangshi 74; golpe de frente arranca o talismã e ele trava 3 s; penas do grou 92.
+  - Andar 100 (Dragão, 27048 de vida): garra 187, sopro 280, queda do voo 299; pérola a 45%: raios de 150, cura 1,5%/s;
+    3 golpes na pérola a racham e o dragão fica tonto 3 s. Corrigido: a cura o levava acima de 50% e desligava a fúria.
+  - Prints: `Prints/teste_afogado_fatuo.png`, `teste_fatuo_dreno.png`, `teste_serpente_*.png`, `teste_pardal_corrente.png`,
+    `teste_raposa_ilusoes.png`, `teste_qilin*.png`, `teste_jiangshi*.png`, `teste_grou.png`, `teste_dragao*.png`.
 - Ao terminar: atualizar o topo deste README e a seção Inimigos do `CLAUDE.md`.

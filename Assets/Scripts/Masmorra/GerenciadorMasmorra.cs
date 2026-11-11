@@ -183,9 +183,10 @@ public class GerenciadorMasmorra : MonoBehaviour
 
     // Andar 10: Pangolim Couraça-de-Bronze. Andar 20: Escorpião Rei de Jade.
     // Andar 30: Tigre Branco. Andar 40: Tartaruga Negra da Montanha. Andar 50:
-    // Taotie, a Fera Devoradora. Os andares 60+ ainda não têm bicho próprio:
-    // o Taotie (chefes 70/90) ou a tartaruga (guardiões 60/80/100) tingidos e
-    // mais fortes fazem o papel.
+    // Taotie, a Fera Devoradora. Andar 60: Pássaro Vermelhão. Andar 70:
+    // Centopeia Gigante. Andar 80: Serpente de Nove Cabeças. Andar 90: Qilin do
+    // Trovão. Andar 100: Dragão Azul Celeste. Sem o prefab de algum deles, o
+    // Taotie (chefe) ou a tartaruga (guardião) tingidos e mais fortes fazem o papel.
     private void CriarGuardiao(int andar)
     {
         if (dadosAndar.inimigosDerrotados.Contains(IdChefe))
@@ -198,8 +199,18 @@ public class GerenciadorMasmorra : MonoBehaviour
         GameObject tigre = Resources.Load<GameObject>("Inimigos/Tigre");
         GameObject tartaruga = Resources.Load<GameObject>("Inimigos/Tartaruga");
         GameObject taotie = Resources.Load<GameObject>("Inimigos/Taotie");
+        GameObject passaro = Resources.Load<GameObject>("Inimigos/PassaroVermelhao");
+        GameObject centopeia = Resources.Load<GameObject>("Inimigos/Centopeia");
+        GameObject serpente = Resources.Load<GameObject>("Inimigos/Serpente");
+        GameObject qilin = Resources.Load<GameObject>("Inimigos/Qilin");
+        GameObject dragao = Resources.Load<GameObject>("Inimigos/Dragao");
         bool chefe = (andar / intervalo) % 2 == 1;   // 10, 30, 50...: chefe; 20, 40...: guardião do reino
         GameObject prefab = andar <= intervalo ? PrefabInimigo("Pangolim")
+            : andar == intervalo * 10 && dragao != null ? dragao
+            : andar == intervalo * 9 && qilin != null ? qilin
+            : andar == intervalo * 8 && serpente != null ? serpente
+            : andar == intervalo * 7 && centopeia != null ? centopeia
+            : andar == intervalo * 6 && passaro != null ? passaro
             : chefe && andar >= intervalo * 5 && taotie != null ? taotie
             : chefe && tigre != null ? tigre
             : andar >= intervalo * 4 && tartaruga != null ? tartaruga
@@ -231,6 +242,26 @@ public class GerenciadorMasmorra : MonoBehaviour
         else if (andar == intervalo * 5 && prefab == taotie)
         {
             ChefeMasmorra.MostrarBarra(guardiao, "Taotie, a Fera Devoradora", new Color32(255, 150, 60, 255));
+        }
+        else if (andar == intervalo * 6 && prefab == passaro)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Pássaro Vermelhão", new Color32(240, 90, 60, 255));
+        }
+        else if (andar == intervalo * 7 && prefab == centopeia)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Centopeia Gigante", new Color32(215, 130, 70, 255));
+        }
+        else if (andar == intervalo * 8 && prefab == serpente)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Serpente de Nove Cabeças", new Color32(150, 230, 70, 255));
+        }
+        else if (andar == intervalo * 9 && prefab == qilin)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Qilin do Trovão", new Color32(255, 230, 110, 255));
+        }
+        else if (andar == intervalo * 10 && prefab == dragao)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Dragão Azul Celeste", new Color32(110, 170, 240, 255));
         }
         else
         {
@@ -677,12 +708,16 @@ public class GerenciadorMasmorra : MonoBehaviour
         int andar = AndarAtual;
         int intervalo = PersistenciaMasmorra.IntervaloDesafio;
         // Faixa de 10 andares: 1-10 javali/morcego, 11-20 slime/lobo, 21-30
-        // golem/lesma, 31-40 louva-a-deus/vespa, 41+ salamandra/rato de brasa
-        // (os andares 51+ ainda usam os da faixa 41-50). No máximo 4 por bando
+        // golem/lesma, 31-40 louva-a-deus/vespa, 41-50 salamandra/rato de brasa,
+        // 51-60 caranguejo de obsidiana/espírito de chama, 61-70 sapo venenoso/
+        // aranha do pântano, 71-80 afogado/fogo-fátuo, 81-90 raposa ilusória/
+        // pardal do trovão, 91+ grou celeste/jiangshi. No máximo 4 por bando
         // (os ids do bando usam 4 vagas).
-        int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 4);
-        string nomeSozinho = faixa == 4 ? "Salamandra" : faixa == 3 ? "LouvaDeus" : faixa == 2 ? "Golem" : faixa == 1 ? "Slime" : "Javali";
-        string nomeBando = faixa == 4 ? "RatoBrasa" : faixa == 3 ? "Vespa" : faixa == 2 ? "Lesma" : faixa == 1 ? "Lobo" : "Morcego";
+        int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 9);
+        string[] sozinhos = { "Javali", "Slime", "Golem", "LouvaDeus", "Salamandra", "Caranguejo", "Sapo", "Afogado", "Raposa", "Grou" };
+        string[] bandos = { "Morcego", "Lobo", "Lesma", "Vespa", "RatoBrasa", "EspiritoChama", "Aranha", "FogoFatuo", "Pardal", "Jiangshi" };
+        string nomeSozinho = sozinhos[faixa];
+        string nomeBando = bandos[faixa];
         GameObject sozinho = PrefabInimigo(nomeSozinho);
         GameObject doBando = PrefabInimigo(nomeBando);
         double chanceBando = faixa == 0 ? 0.4 : 0.5;
