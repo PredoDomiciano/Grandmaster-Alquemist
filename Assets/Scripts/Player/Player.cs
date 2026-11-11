@@ -28,9 +28,15 @@ public class Player : MonoBehaviour
     public Transform AttackPoint => attackPoint;
     public Vector2 LastFacingVector => lastFacingVector;
 
+    // Efeitos dos bichos da masmorra: lentidão (rastro da lesma) e tontura
+    // (rugido do tigre). Os dois passam sozinhos com o tempo.
+    private float lentaAte, fatorLentidao = 1f, tontaAte;
+    public bool Atordoada => Time.time < tontaAte;
+
     public bool CanAct =>
         !IsDead &&
         !IsBusy &&
+        !Atordoada &&
         controlsEnabled &&
         (GamePauseManager.Instance == null || !GamePauseManager.Instance.IsPaused);
 
@@ -151,7 +157,23 @@ public class Player : MonoBehaviour
         bool isSprinting = Keyboard.current != null &&
             (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
 
-        return isSprinting ? sprintSpeed : speed;
+        float lenta = Time.time < lentaAte ? fatorLentidao : 1f;
+        return (isSprinting ? sprintSpeed : speed) * lenta;
+    }
+
+    // Anda mais devagar (fator 0,5 = metade) por alguns segundos. Vale o
+    // efeito mais forte enquanto durar.
+    public void Lentidao(float fator, float segundos)
+    {
+        fatorLentidao = Time.time < lentaAte ? Mathf.Min(fatorLentidao, fator) : fator;
+        lentaAte = Mathf.Max(lentaAte, Time.time + segundos);
+    }
+
+    // Fica tonta: não anda nem usa itens até passar.
+    public void Atordoar(float segundos)
+    {
+        tontaAte = Mathf.Max(tontaAte, Time.time + segundos);
+        movement = Vector2.zero;
     }
 
     private void AdjustPlayerFacingDirection()

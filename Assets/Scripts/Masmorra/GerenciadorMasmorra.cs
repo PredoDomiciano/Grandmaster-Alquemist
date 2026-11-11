@@ -62,6 +62,7 @@ public class GerenciadorMasmorra : MonoBehaviour
     private DadosAndar dadosAndar;
     private MapaMasmorra mapa;
     private Transform raizObjetos;
+    private int bioma;   // BiomaMasmorra: 1 a cada 20 andares (paleta e enfeites)
     private readonly HashSet<Vector2Int> ocupado = new HashSet<Vector2Int>();
     private readonly List<(int id, EnemyHealth vida)> inimigosVivos = new List<(int, EnemyHealth)>();
     private bool desafio;
@@ -115,6 +116,7 @@ public class GerenciadorMasmorra : MonoBehaviour
                   $"{resultado.Tentativas} tentativa(s), válido: {resultado.Valido}.");
 
         raizObjetos = new GameObject("Andar " + andar).transform;
+        bioma = BiomaMasmorra.DoAndar(andar);
         Random.InitState(dadosAndar.seed); // sorteios visuais também se repetem igual ao voltar
 
         PintarTilemaps();
@@ -180,8 +182,9 @@ public class GerenciadorMasmorra : MonoBehaviour
     }
 
     // Andar 10: Pangolim Couraça-de-Bronze. Andar 20: Escorpião Rei de Jade.
-    // Andares 30+ ainda não têm guardião próprio: o escorpião tingido e mais
-    // forte faz o papel.
+    // Andar 30: Tigre Branco. Andar 40: Tartaruga Negra da Montanha. Os andares
+    // 50+ ainda não têm bicho próprio: o tigre (chefes 50/70/90) ou a
+    // tartaruga (guardiões 60/80/100) tingidos e mais fortes fazem o papel.
     private void CriarGuardiao(int andar)
     {
         if (dadosAndar.inimigosDerrotados.Contains(IdChefe))
@@ -191,7 +194,13 @@ public class GerenciadorMasmorra : MonoBehaviour
 
         int intervalo = PersistenciaMasmorra.IntervaloDesafio;
         GameObject escorpiao = Resources.Load<GameObject>("Inimigos/Escorpiao");
-        GameObject prefab = andar > intervalo && escorpiao != null ? escorpiao : PrefabInimigo("Pangolim");
+        GameObject tigre = Resources.Load<GameObject>("Inimigos/Tigre");
+        GameObject tartaruga = Resources.Load<GameObject>("Inimigos/Tartaruga");
+        bool chefe = (andar / intervalo) % 2 == 1;   // 10, 30, 50...: chefe; 20, 40...: guardião do reino
+        GameObject prefab = andar <= intervalo ? PrefabInimigo("Pangolim")
+            : chefe && tigre != null ? tigre
+            : andar >= intervalo * 4 && tartaruga != null ? tartaruga
+            : escorpiao != null ? escorpiao : PrefabInimigo("Pangolim");
         if (prefab == null)
         {
             return;
@@ -207,6 +216,14 @@ public class GerenciadorMasmorra : MonoBehaviour
         else if (andar == intervalo * 2 && prefab == escorpiao)
         {
             ChefeMasmorra.MostrarBarra(guardiao, "Escorpião Rei de Jade", new Color32(120, 230, 170, 255));
+        }
+        else if (andar == intervalo * 3 && prefab == tigre)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Tigre Branco", new Color32(170, 215, 255, 255));
+        }
+        else if (andar == intervalo * 4 && prefab == tartaruga)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Tartaruga Negra da Montanha", new Color32(90, 225, 185, 255));
         }
         else
         {
@@ -501,7 +518,7 @@ public class GerenciadorMasmorra : MonoBehaviour
 
         // Paredes em 3/4 (topo, face e chão com sombra), desenhadas pelo ArteCaverna.
         ArteCaverna.Pintar(tilemapFundo, tilemapParedes, tilemapChao, mapa.EhChao,
-            -margem, -margem, mapa.Largura + margem, mapa.Altura + margem, Vector3Int.zero);
+            -margem, -margem, mapa.Largura + margem, mapa.Altura + margem, Vector3Int.zero, bioma);
 
         // Os pontos do gerador já são reservados para não receberem decoração.
         Reservar(mapa.Entrada, 2);
@@ -651,13 +668,17 @@ public class GerenciadorMasmorra : MonoBehaviour
     private void CriarInimigos()
     {
         int andar = AndarAtual;
-        bool faixa2 = andar > PersistenciaMasmorra.IntervaloDesafio;
-        GameObject sozinho = PrefabInimigo(faixa2 ? "Slime" : "Javali");
-        GameObject doBando = PrefabInimigo(faixa2 ? "Lobo" : "Morcego");
-        string nomeSozinho = faixa2 ? "Slime" : "Javali";
-        string nomeBando = faixa2 ? "Lobo" : "Morcego";
-        double chanceBando = faixa2 ? 0.5 : 0.4;
-        int tamanho = faixa2 ? (andar >= 15 ? 3 : 2) : (andar >= 5 ? 4 : 3);
+        int intervalo = PersistenciaMasmorra.IntervaloDesafio;
+        // Faixa de 10 andares: 1-10 javali/morcego, 11-20 slime/lobo, 21-30
+        // golem/lesma, 31+ louva-a-deus/vespa (os andares 41+ ainda usam os
+        // da faixa 31-40). No máximo 4 por bando (os ids do bando usam 4 vagas).
+        int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 3);
+        string nomeSozinho = faixa == 3 ? "LouvaDeus" : faixa == 2 ? "Golem" : faixa == 1 ? "Slime" : "Javali";
+        string nomeBando = faixa == 3 ? "Vespa" : faixa == 2 ? "Lesma" : faixa == 1 ? "Lobo" : "Morcego";
+        GameObject sozinho = PrefabInimigo(nomeSozinho);
+        GameObject doBando = PrefabInimigo(nomeBando);
+        double chanceBando = faixa == 0 ? 0.4 : 0.5;
+        int tamanho = faixa == 3 ? (andar >= 35 ? 4 : 3) : faixa == 2 ? (andar >= 25 ? 4 : 3) : faixa == 1 ? (andar >= 15 ? 3 : 2) : (andar >= 5 ? 4 : 3);
         if (sozinho == null)
         {
             return;
@@ -748,6 +769,12 @@ public class GerenciadorMasmorra : MonoBehaviour
     // parede, uma pequena ruína (2-3 peças juntas) ou um tufo de cogumelos.
     private void CriarDecoracao()
     {
+        if (bioma > 0)
+        {
+            CriarDecoracaoDoBioma();
+            return;
+        }
+
         foreach (Vector2Int c in mapa.Decoracoes)
         {
             if (ocupado.Contains(c))
@@ -804,6 +831,108 @@ public class GerenciadorMasmorra : MonoBehaviour
                 ocupado.Add(c);
             }
         }
+    }
+
+    // Biomas 21–100: os mesmos pontos de decoração do gerador, com os enfeites
+    // do bioma (BiomaMasmorra) no lugar das rochas e ruínas marrons da caverna.
+    // Mais alguns enfeites rasos (poças, fendas, constelações, névoa) espalhados
+    // pelo chão, que não bloqueiam a passagem.
+    private void CriarDecoracaoDoBioma()
+    {
+        foreach (Vector2Int c in mapa.Decoracoes)
+        {
+            if (ocupado.Contains(c)) continue;
+            float s = Random.value;
+            switch (bioma)
+            {
+                case 1: ColocarEnfeite(BiomaMasmorra.Tipo.Cristais, c); break;
+                case 2:
+                    if (s < 0.5f) ColocarEnfeite(BiomaMasmorra.Tipo.Cristais, c);
+                    else if (s < 0.75f) ColocarEnfeite(BiomaMasmorra.Tipo.PocaLava, c);
+                    else ColocarEnfeite(BiomaMasmorra.Tipo.FendaLava, c);
+                    break;
+                case 3:
+                    ColocarEnfeite(s < 0.5f ? BiomaMasmorra.Tipo.PocaToxica : BiomaMasmorra.Tipo.Cogumelos, c);
+                    break;
+                case 4:
+                    if (s < 0.55f) CriarCristalDoCeu(c);
+                    else ColocarEnfeite(BiomaMasmorra.Tipo.Constelacao, c);
+                    break;
+            }
+        }
+
+        // Enfeites rasos extras pelo chão.
+        int extras = mapa.Decoracoes.Count;
+        for (int i = 0, tentativas = 0; i < extras && tentativas < extras * 20; tentativas++)
+        {
+            var c = new Vector2Int(Random.Range(0, mapa.Largura), Random.Range(0, mapa.Altura));
+            if (!mapa.EhChao(c) || ocupado.Contains(c)) continue;
+            BiomaMasmorra.Tipo tipo = bioma switch
+            {
+                1 => BiomaMasmorra.Tipo.Cristais,
+                2 => BiomaMasmorra.Tipo.FendaLava,
+                3 => BiomaMasmorra.Tipo.PocaToxica,
+                _ => BiomaMasmorra.Tipo.Constelacao,
+            };
+            if (bioma == 1 && (mapa.Caminho.Contains(c) || ParedesProximas(c) < 2)) continue;   // cristais encostados nas paredes
+            if (ColocarEnfeite(tipo, c) != null) i++;
+        }
+
+        // Névoa do pântano: manchas grandes e transparentes, por cima de tudo.
+        if (bioma == 3)
+        {
+            int manchas = Mathf.Max(6, mapa.Largura * mapa.Altura / 220);
+            for (int i = 0; i < manchas; i++)
+            {
+                var c = new Vector2Int(Random.Range(0, mapa.Largura), Random.Range(0, mapa.Altura));
+                if (mapa.EhChao(c)) ColocarEnfeite(BiomaMasmorra.Tipo.Nevoa, c, false);
+            }
+        }
+    }
+
+    // Coloca um enfeite do bioma na célula. Os sólidos seguem as regras das
+    // rochas (fora do caminho principal, sem encostar em outro objeto); os
+    // rasos só precisam de chão livre.
+    private GameObject ColocarEnfeite(BiomaMasmorra.Tipo tipo, Vector2Int c, bool reservar = true)
+    {
+        BiomaMasmorra.Enfeite e = BiomaMasmorra.Achar(bioma, tipo, Random.Range(0, 100));
+        if (e == null || e.sprite == null) return null;
+        if (e.solido)
+        {
+            if (!ConstrutorAndar.Cabe(mapa, c) || mapa.Caminho.Contains(c) || OcupadoAoRedor(c)) return null;
+        }
+        else if (reservar && (!mapa.EhChao(c) || ocupado.Contains(c)))
+        {
+            return null;
+        }
+
+        GameObject go = CriarObjeto(e.sprite.name, e.sprite, c, e.ordem, e.solido);
+        if (!e.solido && e.sprite.pivot.y >= e.sprite.rect.height * 0.4f)
+        {
+            go.transform.position = new Vector3(c.x + 0.5f, c.y + 0.5f, 0f);   // peça rasa: centro da célula
+        }
+        if (e.temLuz) AdicionarLuz(go.transform, e.luz, e.raioLuz, e.intensidadeLuz);
+        if (tipo == BiomaMasmorra.Tipo.Nevoa) go.AddComponent<EnfeiteBioma>().modo = EnfeiteBioma.Modo.Derivar;
+        if (reservar)
+        {
+            if (e.solido) Reservar(c, 1);
+            else ocupado.Add(c);
+        }
+        return go;
+    }
+
+    // Cristal do céu: a sombra fica no chão e o cristal flutua por cima dela.
+    private void CriarCristalDoCeu(Vector2Int c)
+    {
+        GameObject cristal = ColocarEnfeite(BiomaMasmorra.Tipo.CristalFlutuante, c);
+        if (cristal == null) return;
+        BiomaMasmorra.Enfeite sombra = BiomaMasmorra.Achar(bioma, BiomaMasmorra.Tipo.SombraCristal);
+        if (sombra != null)
+        {
+            GameObject s = CriarObjeto(sombra.sprite.name, sombra.sprite, c, 3, false);
+            s.transform.position = new Vector3(c.x + 0.5f, c.y + 0.15f, 0f);
+        }
+        cristal.AddComponent<EnfeiteBioma>().modo = EnfeiteBioma.Modo.Flutuar;
     }
 
     private bool ColocarSolido(Sprite sprite, Vector2Int c)

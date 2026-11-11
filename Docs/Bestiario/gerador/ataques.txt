@@ -1,0 +1,64 @@
+﻿21a.png|Golem de Jade · Soco Rachador|1) ergue o punho e marca uma faixa no chão · 2) soca o chão · 3) a rachadura de jade corre pela faixa (sair da faixa evita)|jade
+21b.png|Golem de Jade · Arremesso de Rocha|1) arranca uma rocha e marca onde vai cair · 2) a rocha voa em arco · 3) cai na marca; dá tempo de sair|jade
+22a.png|Lesma de Cristal · Lascas de Cristal|1) encolhe e os cristais acendem · 2) dispara 3 lascas em leque · 3) as lascas acertam quem estiver no caminho|jade
+22b.png|Lesma de Cristal · Rastro Grudento|1) a lesma anda deixando um rastro brilhante · 2) a jogadora pisa no rastro · 3) fica lenta enquanto estiver nele|jade
+31a.png|Louva-a-deus de Jade · Bote das Foices|1) fica quase invisível, só os olhos brilham · 2) salta sobre a jogadora · 3) corta em X|jade
+31b.png|Louva-a-deus de Jade · Corte Duplo|1) de perto, recolhe as foices · 2) primeiro corte · 3) segundo corte, mais forte|jade
+32a.png|Vespa Esmeralda · Mergulho Ferroada|1) o enxame voa em zigue-zague · 2) uma vespa mergulha · 3) a ferroada deixa veneno leve (dano aos poucos)|jade
+32b.png|Vespa Esmeralda · Roda do Enxame|1) as vespas cercam a jogadora girando · 2) uma sai da roda · 3) e pica; a roda continua até a jogadora sair|jade
+41a.png|Salamandra de Lava · Bola de Fogo|1) abre a boca e a garganta acende · 2) cospe a bola de fogo · 3) onde cai, o chão fica em brasa por uns segundos|obs
+41b.png|Salamandra de Lava · Rastro de Brasa|1) dispara correndo · 2) deixa um rastro de brasa atrás · 3) o rastro queima quem passar|obs
+42a.png|Rato de Brasa · Mordida Veloz|1) o bando corre rápido em fila · 2) um salta · 3) morde e volta para o bando|obs
+42b.png|Rato de Brasa · Estouro de Faíscas|1) ao morrer, pisca e marca o chão em volta · 2) estoura em faíscas · 3) brasa no chão por um instante|obs
+51a.png|Caranguejo de Obsidiana · Pinça Esmagadora|1) anda de lado até perto · 2) ergue a pinça e marca o chão à frente · 3) esmaga|obs
+51b.png|Caranguejo de Obsidiana · Carapaça|1) a jogadora bate de frente · 2) a carapaça segura o golpe (não leva dano) · 3) batendo de lado ou por trás, ele leva dano|obs
+52a.png|Espírito de Chama · Toque Ardente|1) os espíritos flutuam atrás da jogadora · 2) encostam · 3) a jogadora pega fogo por um instante|obs
+52b.png|Espírito de Chama · Explosão de Chama|1) incha e marca um círculo · 2) explode num anel de fogo · 3) sobra brasa|obs
+61a.png|Sapo Venenoso · Língua Chicote|1) mira e marca uma linha fina · 2) a língua estica pela linha · 3) puxa a jogadora para perto|pan
+61b.png|Sapo Venenoso · Cusparada Tóxica|1) estufa a garganta e marca o chão · 2) cospe em arco · 3) vira uma poça tóxica que fica por alguns segundos|pan
+62a.png|Aranha do Pântano · Teia|1) ergue o corpo e mira · 2) atira a teia · 3) a jogadora fica presa um instante (sacudir para soltar)|pan
+62b.png|Aranha do Pântano · Salto Venenoso|1) agacha · 2) salta em arco · 3) morde e envenena|pan
+71a.png|Afogado do Pântano · Mão da Lama|1) afunda na lama · 2) bolhas e uma marca surgem sob a jogadora · 3) sai de baixo e agarra (prende um instante)|pan
+71b.png|Afogado do Pântano · Unhas da Lama|1) de perto, recolhe o braço · 2) arranha · 3) a lama gruda e deixa lenta|pan
+72a.png|Fogo-fátuo · Piscar|1) fogo-fátuo parado · 2) some num brilho · 3) reaparece colado na jogadora|pan
+72b.png|Fogo-fátuo · Dreno de Qi|1) encosta perto · 2) liga um fio de luz na jogadora · 3) suga o Qi de uso e fica mais forte|pan
+81a.png|Raposa Ilusória · Ilusões|1) a raposa para · 2) cria 2 cópias falsas · 3) só a de olho brilhante é real; acertar a falsa a desfaz em fumaça|ceu
+81b.png|Raposa Ilusória · Fogo-de-Raposa|1) três chamas roxas giram em volta dela · 2) lança uma por uma · 3) a última persegue a jogadora|ceu
+82a.png|Pardal do Trovão · Mergulho do Raio|1) voa alto e marca o chão · 2) mergulha · 3) um raio cai na marca|ceu
+82b.png|Pardal do Trovão · Corrente de Faíscas|1) dois pardais pousam um de cada lado · 2) liga uma corrente elétrica entre eles · 3) quem cruzar a corrente leva choque|ceu
+91a.png|Grou Celeste · Penas-Lâmina|1) levanta voo e plana · 2) solta um leque de penas · 3) as penas cravam no chão|ceu
+91b.png|Grou Celeste · Rajada de Asas|1) abre as asas · 2) bate e solta uma rajada · 3) empurra a jogadora para longe|ceu
+92a.png|Jiangshi · Saltos em Linha|1) marca uma linha reta · 2) pula pela linha, pulo atrás de pulo · 3) cai em cima de quem ficar na linha|ceu
+92b.png|Jiangshi · Talismã|1) a jogadora acerta o rosto · 2) o talismã voa · 3) ele trava parado (a hora de bater) até colar o talismã de novo|ceu
+30a.png|Tigre Branco (andar 30) · Garrada Dupla (perto)|1) de perto, recua o corpo · 2) primeira garrada · 3) segunda garrada|jade
+30b.png|Tigre Branco (andar 30) · Rugido do Tigre|1) ergue a cabeça e marca um cone à frente · 2) ruge · 3) quem estava no cone fica tonto 1 s|jade
+30c.png|Tigre Branco (andar 30) · Salto do Tigre|1) agacha e marca onde vai cair · 2) salta alto · 3) cai com as garras; sair da marca evita|jade
+30d.png|Tigre Branco (andar 30) · Fúria: Investida do Vento Branco (abaixo de 50%)|1) o pelo brilha azul e marca 3 linhas · 2) atravessa a arena 3 vezes seguidas · 3) deixa lâminas de vento no rastro|jade
+50a.png|Taotie (andar 50) · Mordida (perto)|1) de perto, abre a bocarra · 2) avança e morde · 3) a mordida joga a jogadora para trás|obs
+50b.png|Taotie (andar 50) · Inspirar Devorador|1) enche o peito · 2) inspira e puxa tudo na frente para a boca · 3) a jogadora é arrastada até ela (correr para trás resiste)|obs
+50c.png|Taotie (andar 50) · Cuspe de Lava|1) três marcas no chão · 2) cospe três bolas de lava em arco · 3) as marcas viram poças de lava por alguns segundos|obs
+50d.png|Taotie (andar 50) · Fúria: Fome Insaciável (abaixo de 50%)|1) devora as rochas da arena · 2) cresce e esquenta · 3) solta um anel de lava em volta (afastar-se a tempo)|obs
+70a.png|Centopeia Gigante (andar 70) · Mandíbulas (perto)|1) ergue a cabeça · 2) fecha as mandíbulas · 3) a mordida envenena|pan
+70b.png|Centopeia Gigante (andar 70) · Corrida em Curva|1) marca um caminho em S · 2) corre por ele · 3) deixa um rastro de veneno no chão|pan
+70c.png|Centopeia Gigante (andar 70) · Mergulho na Terra|1) cava e some · 2) o chão racha sob a jogadora · 3) sai de baixo dela; sair da marca evita|pan
+70d.png|Centopeia Gigante (andar 70) · Fúria: Anel que Aperta (abaixo de 50%)|1) corre em volta da jogadora · 2) fecha um anel com o corpo · 3) aperta; pular para fora antes de fechar|pan
+90a.png|Qilin do Trovão (andar 90) · Coice de Casco (perto)|1) de perto, ergue as patas · 2) dá o coice com faísca · 3) joga a jogadora longe|ceu
+90b.png|Qilin do Trovão (andar 90) · Galope nas Nuvens|1) sobe numa nuvem e marca uma linha · 2) galopa pelo ar por cima dela · 3) raios caem ao longo da linha|ceu
+90c.png|Qilin do Trovão (andar 90) · Chifre do Trovão|1) o chifre acende e marca 3 pontos · 2) os raios descem · 3) o chão fica chamuscado|ceu
+90d.png|Qilin do Trovão (andar 90) · Fúria: Tempestade (abaixo de 50%)|1) o céu da arena escurece · 2) raios marcam o chão atrás da jogadora, seguindo seus passos · 3) o último raio cai bem em cima (correr sem parar evita)|ceu
+40a.png|Tartaruga Negra (andar 40) · Bote da Serpente (perto, qualquer lado)|1) a jogadora vai por trás · 2) a serpente da cauda dá o bote sozinha · 3) a mordida envenena|jade
+40b.png|Tartaruga Negra (andar 40) · Casco Fechado|1) recolhe a cabeça e o casco acende · 2) golpe de frente não faz nada · 3) só a parte de trás do casco leva dano|jade
+40c.png|Tartaruga Negra (andar 40) · Pisão da Montanha|1) ergue a frente do corpo · 2) pisa e solta uma onda em anel · 3) pedras de jade brotam onde a onda passou|jade
+40d.png|Tartaruga Negra (andar 40) · Fúria: Casco Pião (abaixo de 50%)|1) entra no casco · 2) gira como pião pela arena · 3) espalha lascas de jade em volta|jade
+60a.png|Pássaro Vermelhão (andar 60) · Bicada de Fogo (perto)|1) de perto, recua o pescoço · 2) bica · 3) a jogadora pega fogo por um instante|obs
+60b.png|Pássaro Vermelhão (andar 60) · Chuva de Penas de Fogo|1) voa alto e marca vários pontos · 2) as penas de fogo caem · 3) cada ponto vira fogo no chão|obs
+60c.png|Pássaro Vermelhão (andar 60) · Rasante Flamejante|1) marca uma faixa reta · 2) passa rasante por ela · 3) deixa uma linha de fogo no chão|obs
+60d.png|Pássaro Vermelhão (andar 60) · Fúria: Renascer das Cinzas (abaixo de 50%, uma vez)|1) desaba em cinzas · 2) as cinzas explodem num anel de fogo · 3) renasce brilhando, com parte da vida de volta|obs
+80a.png|Serpente de Nove Cabeças (andar 80) · Botes (perto)|1) as cabeças da frente recuam · 2) duas dão o bote juntas · 3) a mordida envenena|pan
+80b.png|Serpente de Nove Cabeças (andar 80) · Sopro Tóxico|1) as cabeças brilham verde e marcam um cone · 2) sopram névoa tóxica · 3) a névoa fica no chão e soma toxina|pan
+80c.png|Serpente de Nove Cabeças (andar 80) · Chuva de Veneno|1) quatro marcas no chão · 2) as cabeças cospem em arco · 3) poças tóxicas ficam na arena|pan
+80d.png|Serpente de Nove Cabeças (andar 80) · Fúria: Nove Botes (abaixo de 50%)|1) as nove cabeças marcam nove linhas · 2) atacam uma depois da outra · 3) a última fecha o leque; achar o vão entre as linhas|pan
+100a.png|Dragão Azul Celeste (andar 100) · Garra e Mordida (perto)|1) de perto, ergue o corpo · 2) garrada · 3) mordida com faísca|ceu
+100b.png|Dragão Azul Celeste (andar 100) · Sopro de Trovão|1) enche a garganta de luz e marca uma faixa larga · 2) solta o sopro · 3) a faixa fica chamuscada|ceu
+100c.png|Dragão Azul Celeste (andar 100) · Voo entre as Nuvens|1) sobe e some nas nuvens · 2) uma sombra grande marca onde vai cair · 3) despenca e solta uma onda|ceu
+100d.png|Dragão Azul Celeste (andar 100) · Fúria: Pérola do Dragão (abaixo de 50%)|1) a pérola se solta e cura o dragão · 2) raios cercam a arena, só o meio fica seguro · 3) acertar a pérola a racha e o dragão fica tonto|ceu

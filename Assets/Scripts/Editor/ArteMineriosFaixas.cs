@@ -142,6 +142,12 @@ public static partial class ArteInimigos
             { "Escorpiao", ItemMaterial("Ferrao_Jade", "ferrao_jade", "Ferrão de Jade", IconeFerrao()) },
             { "Lebre", ItemMaterial("Pele_Lebre", "pele_lebre", "Pele de Lebre", IconePele()) },
             { "Cervo", ItemMaterial("Chifre_Cervo", "chifre_cervo", "Chifre de Cervo", IconeChifre()) },
+            { "Golem", ItemMaterial("Coracao_Jade", "coracao_jade", "Coração de Jade", IconeCoracaoJade()) },
+            { "Lesma", ItemMaterial("Muco_Cristal", "muco_cristal", "Muco de Cristal", IconeMucoCristal()) },
+            { "Tigre", ItemMaterial("Garra_Tigre", "garra_tigre", "Garra do Tigre Branco", IconeGarraTigre()) },
+            { "LouvaDeus", ItemMaterial("Foice_Louva", "foice_louva", "Foice de Louva-a-deus", IconeFoiceLouva()) },
+            { "Vespa", ItemMaterial("Asa_Vespa", "asa_vespa", "Asa de Vespa Esmeralda", IconeAsaVespa()) },
+            { "Tartaruga", ItemMaterial("Placa_Casco", "placa_casco", "Placa do Casco Negro", IconePlacaCasco()) },
         };
     }
 
