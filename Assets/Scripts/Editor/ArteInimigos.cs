@@ -711,9 +711,15 @@ public static partial class ArteInimigos
         // Andares 11-20: Lobo da Névoa, Slime de Sangue e Escorpião Rei de Jade (ArteInimigosFaixa2.cs).
         CriarFaixa2(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
 
+        // Andares 21-30: Golem de Jade, Lesma de Cristal e Tigre Branco (ArteInimigosFaixa3.cs).
+        CriarFaixa3(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+
+        // Andares 31-40: Louva-a-deus de Jade, Vespa Esmeralda e Tartaruga Negra da Montanha (ArteInimigosFaixa4.cs).
+        CriarFaixa4(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+
         AssetDatabase.SaveAssets();
         ConstruirRegistroItens.Construir();
-        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo, Pangolim, Lobo, Slime e Escorpião criados em " + PastaPrefabs + ".");
+        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo, Pangolim, Lobo, Slime, Escorpião, Golem, Lesma, Tigre, Louva-a-deus, Vespa e Tartaruga criados em " + PastaPrefabs + ".");
     }
 
     // Objeto base de um inimigo: Rigidbody (sem gravidade, sem girar),

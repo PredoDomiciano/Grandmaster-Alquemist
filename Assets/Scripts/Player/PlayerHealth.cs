@@ -123,6 +123,16 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    // Dano contínuo (veneno): tira vida sem interromper o que ela está
+    // fazendo nem tocar a animação de dano a cada tique.
+    public void PerderVida(int quanto)
+    {
+        if (IsDead || quanto <= 0) return;
+        currentHealth = Mathf.Max(0, currentHealth - quanto);
+        NotifyVitalsChanged();
+        if (currentHealth <= 0) Die();
+    }
+
     public void Heal(int amount)
     {
         if (IsDead || amount <= 0)
