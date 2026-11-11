@@ -112,13 +112,74 @@ Segue o padrão que já existe em `GerenciadorMasmorra.CriarInimigos`:
 
 1. ~~Faixa 21–30: Golem, Lesma e Tigre Branco.~~ Feito (o andar 30 já usa o tigre).
 2. ~~Faixa 31–40: Louva-a-deus, Vespa e Tartaruga Negra.~~ Feito (o andar 40 já usa a tartaruga).
-3. Seguir de 10 em 10 andares.
-
-Para cada bicho:
-
-- Arte com quadros em `Editor/ArteInimigos*.cs` (andar, ataque, dano, morte), com o sprite daqui como quadro base.
-- Script `Enemy/Inimigo<Nome>.cs` herdando de `InimigoBase`.
-- Entrada na faixa em `GerenciadorMasmorra.CriarInimigos`, ou no guardião da arena.
-- Material de drop e preço em `LojaUI.Precos`.
+3. Seguir de 10 em 10 andares (41–50: Salamandra, Rato de Brasa e Taotie; 51–60: Caranguejo, Espírito de Chama e Pássaro Vermelhão...).
 
 Mudar só os bichos **não altera** o gerador de mapa nem os números dos testes do TG.
+
+---
+
+## Como continuar (andares 41+)
+
+Passo a passo de uma faixa de 10 andares, no mesmo jeito que foi feita a 31–40. O melhor modelo para copiar é a faixa
+31–40: `Editor/ArteInimigosFaixa4.cs` (arte) + `Enemy/InimigoLouvaDeus.cs`, `InimigoVespa.cs` e `InimigoTartaruga.cs` (comportamento).
+
+### 1. Arte e prefabs
+
+- Criar `Editor/ArteInimigosFaixa5.cs` como `partial class ArteInimigos` (copiar o cabeçalho da Faixa4) com um método
+  `CriarFaixa5(...)` que desenha os quadros e monta os prefabs com `Montar`, `CaixaDeAcerto`, `Quadros` e `SalvarPrefab`.
+  O desenho usa a classe `Desenho` (em `ArteInimigosFaixa3.cs`: `Ell`, `Poly`, `Tubo`, `Peca`, `Contorno`, `Sombra`...),
+  copiando paleta e formas do `gerador/mobs.js` deste bicho.
+- Chamar `CriarFaixa5(...)` em `Editor/ArteInimigos.cs`, logo depois de `CriarFaixa4(...)`.
+- Rodar **Ferramentas/Masmorra/Criar Inimigos**. Ele grava os prefabs em `Resources/Inimigos/<Nome>.prefab`, os sprites em
+  `Sprites/Inimigos/<Nome>/` e já atualiza o Registro de Itens no fim.
+- Gotcha: não chamar uma variável de cor de `V` (esconde o método `V(x, y)` do desenho).
+
+### 2. Comportamento
+
+- `Enemy/Inimigo<Nome>.cs` herdando de `InimigoBase`. Tudo acontece no `Pensar()` com uma máquina de estados (`enum Estado`)
+  e um `timer`. Coisas que a base já dá: `Tocar(quadros, fps)`, `Olhar`, `VelocidadeDesejada`, `DirecaoJogador`,
+  `DistanciaJogador`, `PosicaoJogador`, `AcertarJogador(ponto, raio, dano)`, `corBase`, `vida` (com `vida.Invulneravel`).
+- Avisos no chão: `EfeitoMasmorra.Marca`, `Anel`, `Faixa`, `Cone`, `Brotar` (aviso de ~0,5–0,9 s antes de todo golpe de longe).
+- Projéteis: `ProjetilMasmorra.Reto` / em arco. Poças e lâminas: `ZonaMasmorra`.
+- Efeitos na jogadora que já existem: `VenenoMasmorra.Aplicar(danoPorTique, segundos)`, `Player.Lentidao(fator, s)`,
+  `Player.Atordoar(s)`.
+- `Tocar` compara o array: quadro único guardado num campo (`fechada`, `erguida`...), não `new[] { sprite }` a cada frame.
+
+### 3. Pôr no jogo — `Masmorra/GerenciadorMasmorra.cs`
+
+- **Mobs** (`CriarInimigos`): hoje `int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 3);` para na faixa 31–40, e do 41 em
+  diante repete louva/vespa. Para a faixa 41–50: trocar o `3` por `4` e acrescentar `faixa == 4 ? "Salamandra" :` em
+  `nomeSozinho`, `faixa == 4 ? "RatoBrasa" :` em `nomeBando` e o tamanho do bando em `tamanho`. O nome é o do prefab em
+  `Resources/Inimigos`. **Bando no máximo 4** (os ids do bando usam `IdMorcegos + id * 4 + n`).
+- **Chefes e guardiões** (`CriarGuardiao`): hoje os andares 50/70/90 usam o tigre tingido e 60/80/100 a tartaruga tingida
+  (`ChefeMasmorra.Transformar`). Para o andar 50: carregar o prefab novo (`Resources.Load<GameObject>("Inimigos/Taotie")`),
+  pôr na escolha do `prefab` antes do tigre (`andar == intervalo * 5 && taotie != null ? taotie :`) e acrescentar um
+  `else if (andar == intervalo * 5 && prefab == taotie) ChefeMasmorra.MostrarBarra(guardiao, "Taotie, a Fera Devoradora", cor);`
+  antes do `else` do `Transformar`.
+
+### 4. Material vendável
+
+- `Editor/ArteMineriosFaixas.cs`, `MateriaisDosBichos`: uma linha `{ "<NomeDoPrefab>", ItemMaterial("Asset", "arquivo",
+  "Nome no jogo", IconeX()) }` com um ícone desenhado por código. No `CriarFaixaN`, ligar ao bicho com
+  `script.extra = materiais["<Chave>"]; script.chanceExtra = 0.5f;` (ver `ArteInimigosFaixa4.cs`, linhas do `cl.extra`).
+- Preço em `Vila/LojaUI.cs`, `Precos` (pelo nome do asset).
+- **Nome, ícone e preço passam pela aprovação do Pedro** (mandar prévia antes). Os materiais dos bichos 41+ ainda não têm nome.
+
+### 5. O que ainda NÃO existe (precisa criar antes dos bichos que usam)
+
+| Efeito | Quem usa | Ideia de como fazer |
+|---|---|---|
+| **Queimadura** (dano aos poucos) | Salamandra (brasa), Espírito de Chama, Pássaro Vermelhão, Taotie (lava) | Igual ao `VenenoMasmorra` (usa `PlayerHealth.PerderVida`, que não interrompe a jogadora); dá para generalizar o veneno com cor e nome, ou um `QueimaduraMasmorra` |
+| **Puxar a jogadora** | Língua do Sapo, Inspirar Devorador do Taotie | Método novo no `Player` (como `Lentidao`/`Atordoar`) que soma uma velocidade na direção do bicho por alguns instantes |
+| **Empurrar a jogadora** | Mordida do Taotie, Rajada de Asas do Grou, Coice do Qilin | O mesmo método, com a direção ao contrário |
+| **Dreno de Qi** | Fogo-fátuo | `PlayerHealth.UseQi(n)` já gasta o Qi de uso (é o que a `EspadaVoadora` usa) |
+| **Prender** (teia) | Aranha do Pântano | Dá para usar `Player.Atordoar(s)` ou `Lentidao(0, s)` |
+| **Toxina da névoa** | Bioma tóxico 61–80 | Hoje a névoa (`BiomaMasmorra`) é só arte; ligar à toxina do cultivo |
+
+### 6. Testar
+
+- No Play: F10 → TPs → "Masmorra: andar 1" → "Próximo guardião" até o andar do chefe, ou "Descer" para os mobs.
+- Nos testes da faixa 31–40, um script de Editor temporário com atalhos ajudou (vida ×6 com
+  `PlayerHealth.AplicarBonusCultivo(6, 1, 1, true)`, levar a jogadora até o bicho, chefe a 45% para ver a fúria). Apagar depois.
+- Dano de referência: andar 31, Corte Duplo do louva 48 + 72; andar 40, golpes da tartaruga ~100 (vida da jogadora 600).
+- Ao terminar: atualizar o topo deste README e a seção Inimigos do `CLAUDE.md`.
