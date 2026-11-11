@@ -28,10 +28,16 @@ public class Player : MonoBehaviour
     public Transform AttackPoint => attackPoint;
     public Vector2 LastFacingVector => lastFacingVector;
 
-    // Efeitos dos bichos da masmorra: lentidão (rastro da lesma) e tontura
-    // (rugido do tigre). Os dois passam sozinhos com o tempo.
-    private float lentaAte, fatorLentidao = 1f, tontaAte;
+    // Efeitos dos bichos da masmorra: lentidão (rastro da lesma), tontura
+    // (rugido do tigre) e teia (presa no lugar, mas ainda golpeia). Todos
+    // passam sozinhos com o tempo.
+    private float lentaAte, fatorLentidao = 1f, tontaAte, arrastoAte, presaAte;
+    private Vector2 arrasto;
     public bool Atordoada => Time.time < tontaAte;
+    public bool Presa => Time.time < presaAte;
+
+    // Direção que ela está pedindo agora (a teia usa para contar o "debater-se").
+    public Vector2 MovimentoPedido => movement;
 
     public bool CanAct =>
         !IsDead &&
@@ -141,14 +147,18 @@ public class Player : MonoBehaviour
 
     private void Move()
     {
+        // Empurrão/puxão de bicho vale até com a jogadora ocupada ou tonta.
+        Vector2 deFora = Time.time < arrastoAte && !IsDead ? arrasto : Vector2.zero;
         if (!CanAct)
         {
             rb.linearVelocity = Vector2.zero;
+            if (deFora != Vector2.zero) rb.MovePosition(rb.position + deFora * Time.fixedDeltaTime);
             return;
         }
 
+        Vector2 andar = Presa ? Vector2.zero : movement * CurrentSpeed();   // na teia não sai do lugar
         rb.MovePosition(
-            rb.position + movement * CurrentSpeed() * Time.fixedDeltaTime
+            rb.position + (andar + deFora) * Time.fixedDeltaTime
         );
     }
 
@@ -169,11 +179,32 @@ public class Player : MonoBehaviour
         lentaAte = Mathf.Max(lentaAte, Time.time + segundos);
     }
 
+    // Empurrão ou puxão de bicho (mordida e Inspirar Devorador do Taotie):
+    // soma esta velocidade ao andar por alguns instantes. Vale o último
+    // pedido. Andando para o outro lado a jogadora resiste (anda a 5).
+    public void Arrastar(Vector2 velocidade, float segundos)
+    {
+        arrasto = velocidade;
+        arrastoAte = Time.time + segundos;
+    }
+
     // Fica tonta: não anda nem usa itens até passar.
     public void Atordoar(float segundos)
     {
         tontaAte = Mathf.Max(tontaAte, Time.time + segundos);
         movement = Vector2.zero;
+    }
+
+    // Presa na teia (TeiaMasmorra): não anda, mas pode golpear e usar itens.
+    // "Soltar" encurta o tempo (cada vez que ela se debate).
+    public void Prender(float segundos)
+    {
+        presaAte = Mathf.Max(presaAte, Time.time + segundos);
+    }
+
+    public void Soltar(float segundos)
+    {
+        presaAte -= segundos;
     }
 
     private void AdjustPlayerFacingDirection()

@@ -5,13 +5,18 @@ Desenhos e ataques **aprovados pelo Pedro em 10/11/2026**. Este é o material pa
 **Já no jogo (10/11/2026): faixa 21–30** — Golem de Jade, Lesma de Cristal e Tigre Branco (chefe do 30).
 Arte em `Editor/ArteInimigosFaixa3.cs` (menu Ferramentas/Masmorra/Criar Inimigos), scripts `Enemy/InimigoGolem.cs`,
 `InimigoLesma.cs`, `InimigoTigre.cs`, com `ProjetilMasmorra` (lascas e rocha em arco) e `ZonaMasmorra` (poça grudenta e
-lâminas de vento). Os chefes de 50/70/90 usam o tigre tingido até ganharem o próprio. Prints do teste: `Prints/teste_golem_*.png`,
+lâminas de vento). Prints do teste: `Prints/teste_golem_*.png`,
 `teste_lesma.png`, `teste_tigre_*.png`; quadros: `Prints/previa_faixa3_quadros.png`.
 **Faixa 31–40 também (10/11/2026)** — Louva-a-deus de Jade, Vespa Esmeralda e Tartaruga Negra da Montanha (guardiã do 40).
 Arte em `Editor/ArteInimigosFaixa4.cs`, scripts `Enemy/InimigoLouvaDeus.cs`, `InimigoVespa.cs`, `InimigoTartaruga.cs` e o veneno
 em `Enemy/VenenoMasmorra.cs`. Os guardiões de 60/80/100 usam a tartaruga tingida até ganharem o próprio. Prints do teste:
 `Prints/teste_louva_*.png`, `teste_vespa.png`, `teste_tartaruga_*.png`; quadros: `Prints/previa_faixa4_quadros.png`.
-Os outros (41–100) ainda **não existem no jogo**.
+**Faixa 41–50 também (11/11/2026)** — Salamandra de Lava, Rato de Brasa e Taotie, a Fera Devoradora (chefe do 50).
+Arte em `Editor/ArteInimigosFaixa5.cs`, scripts `Enemy/InimigoSalamandra.cs`, `InimigoRatoBrasa.cs`, `InimigoTaotie.cs`, a
+queimadura em `Enemy/QueimaduraMasmorra.cs`, brasa/poça de lava em `ZonaMasmorra.Brasa` e o empurrão/puxão em `Player.Arrastar`.
+Os chefes de 70/90 usam o Taotie tingido (antes era o tigre) até ganharem o próprio. Quadros: `Prints/previa_faixa5_quadros.png`.
+Materiais aprovados pelo Pedro em 11/11: Escama de Salamandra (48), Cauda de Brasa (28) e Chifre do Taotie (520).
+Os outros (51–100) ainda **não existem no jogo**.
 
 ## O que tem nesta pasta
 
@@ -112,24 +117,26 @@ Segue o padrão que já existe em `GerenciadorMasmorra.CriarInimigos`:
 
 1. ~~Faixa 21–30: Golem, Lesma e Tigre Branco.~~ Feito (o andar 30 já usa o tigre).
 2. ~~Faixa 31–40: Louva-a-deus, Vespa e Tartaruga Negra.~~ Feito (o andar 40 já usa a tartaruga).
-3. Seguir de 10 em 10 andares (41–50: Salamandra, Rato de Brasa e Taotie; 51–60: Caranguejo, Espírito de Chama e Pássaro Vermelhão...).
+3. ~~Faixa 41–50: Salamandra, Rato de Brasa e Taotie.~~ Feito (o andar 50 já usa o Taotie).
+4. Seguir de 10 em 10 andares (51–60: Caranguejo, Espírito de Chama e Pássaro Vermelhão...).
 
 Mudar só os bichos **não altera** o gerador de mapa nem os números dos testes do TG.
 
 ---
 
-## Como continuar (andares 41+)
+## Como continuar (andares 51+)
 
-Passo a passo de uma faixa de 10 andares, no mesmo jeito que foi feita a 31–40. O melhor modelo para copiar é a faixa
-31–40: `Editor/ArteInimigosFaixa4.cs` (arte) + `Enemy/InimigoLouvaDeus.cs`, `InimigoVespa.cs` e `InimigoTartaruga.cs` (comportamento).
+Passo a passo de uma faixa de 10 andares, no mesmo jeito que foram feitas a 31–40 e a 41–50. O melhor modelo para copiar é a
+faixa 41–50: `Editor/ArteInimigosFaixa5.cs` (arte) + `Enemy/InimigoSalamandra.cs`, `InimigoRatoBrasa.cs` e `InimigoTaotie.cs`
+(comportamento). A faixa 51–60 usa fogo de novo (Espírito de Chama, Pássaro Vermelhão): a queimadura e a brasa já existem.
 
 ### 1. Arte e prefabs
 
-- Criar `Editor/ArteInimigosFaixa5.cs` como `partial class ArteInimigos` (copiar o cabeçalho da Faixa4) com um método
-  `CriarFaixa5(...)` que desenha os quadros e monta os prefabs com `Montar`, `CaixaDeAcerto`, `Quadros` e `SalvarPrefab`.
+- Criar `Editor/ArteInimigosFaixa6.cs` como `partial class ArteInimigos` (copiar o cabeçalho da Faixa5) com um método
+  `CriarFaixa6(...)` que desenha os quadros e monta os prefabs com `Montar`, `CaixaDeAcerto`, `Quadros` e `SalvarPrefab`.
   O desenho usa a classe `Desenho` (em `ArteInimigosFaixa3.cs`: `Ell`, `Poly`, `Tubo`, `Peca`, `Contorno`, `Sombra`...),
   copiando paleta e formas do `gerador/mobs.js` deste bicho.
-- Chamar `CriarFaixa5(...)` em `Editor/ArteInimigos.cs`, logo depois de `CriarFaixa4(...)`.
+- Chamar `CriarFaixa6(...)` em `Editor/ArteInimigos.cs`, logo depois de `CriarFaixa5(...)`.
 - Rodar **Ferramentas/Masmorra/Criar Inimigos**. Ele grava os prefabs em `Resources/Inimigos/<Nome>.prefab`, os sprites em
   `Sprites/Inimigos/<Nome>/` e já atualiza o Registro de Itens no fim.
 - Gotcha: não chamar uma variável de cor de `V` (esconde o método `V(x, y)` do desenho).
@@ -141,21 +148,25 @@ Passo a passo de uma faixa de 10 andares, no mesmo jeito que foi feita a 31–40
   `DistanciaJogador`, `PosicaoJogador`, `AcertarJogador(ponto, raio, dano)`, `corBase`, `vida` (com `vida.Invulneravel`).
 - Avisos no chão: `EfeitoMasmorra.Marca`, `Anel`, `Faixa`, `Cone`, `Brotar` (aviso de ~0,5–0,9 s antes de todo golpe de longe).
 - Projéteis: `ProjetilMasmorra.Reto` / em arco. Poças e lâminas: `ZonaMasmorra`.
-- Efeitos na jogadora que já existem: `VenenoMasmorra.Aplicar(danoPorTique, segundos)`, `Player.Lentidao(fator, s)`,
-  `Player.Atordoar(s)`.
+- Efeitos na jogadora que já existem: `VenenoMasmorra.Aplicar(danoPorTique, segundos)`,
+  `QueimaduraMasmorra.Aplicar(danoPorTique, segundos)`, `Player.Lentidao(fator, s)`, `Player.Atordoar(s)` e
+  `Player.Arrastar(velocidade, s)` (empurrão/puxão; ela resiste andando para o outro lado). Chão que queima:
+  `ZonaMasmorra.Brasa(pos, sprite, material, duração, danoPorTique, raioX, raioY)`.
+- Bicho que faz algo ao morrer (estouro do rato): `override AoMorrer()`, chamar `base.AoMorrer()`, `StopAllCoroutines()`
+  (cancela o tombo) e começar a própria rotina, que no fim dá `Destroy(gameObject)`.
 - `Tocar` compara o array: quadro único guardado num campo (`fechada`, `erguida`...), não `new[] { sprite }` a cada frame.
 
 ### 3. Pôr no jogo — `Masmorra/GerenciadorMasmorra.cs`
 
-- **Mobs** (`CriarInimigos`): hoje `int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 3);` para na faixa 31–40, e do 41 em
-  diante repete louva/vespa. Para a faixa 41–50: trocar o `3` por `4` e acrescentar `faixa == 4 ? "Salamandra" :` em
-  `nomeSozinho`, `faixa == 4 ? "RatoBrasa" :` em `nomeBando` e o tamanho do bando em `tamanho`. O nome é o do prefab em
-  `Resources/Inimigos`. **Bando no máximo 4** (os ids do bando usam `IdMorcegos + id * 4 + n`).
-- **Chefes e guardiões** (`CriarGuardiao`): hoje os andares 50/70/90 usam o tigre tingido e 60/80/100 a tartaruga tingida
-  (`ChefeMasmorra.Transformar`). Para o andar 50: carregar o prefab novo (`Resources.Load<GameObject>("Inimigos/Taotie")`),
-  pôr na escolha do `prefab` antes do tigre (`andar == intervalo * 5 && taotie != null ? taotie :`) e acrescentar um
-  `else if (andar == intervalo * 5 && prefab == taotie) ChefeMasmorra.MostrarBarra(guardiao, "Taotie, a Fera Devoradora", cor);`
-  antes do `else` do `Transformar`.
+- **Mobs** (`CriarInimigos`): hoje `int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 4);` para na faixa 41–50, e do 51 em
+  diante repete salamandra/rato. Para a faixa 51–60: trocar o `4` por `5` e acrescentar `faixa == 5 ? "Caranguejo" :` em
+  `nomeSozinho` e `faixa == 5 ? "EspiritoChama" :` em `nomeBando` (o tamanho do bando, 3 ou 4, já vale para as faixas 3+).
+  O nome é o do prefab em `Resources/Inimigos`. **Bando no máximo 4** (os ids do bando usam `IdMorcegos + id * 4 + n`).
+- **Chefes e guardiões** (`CriarGuardiao`): hoje os andares 70/90 usam o Taotie tingido e 60/80/100 a tartaruga tingida
+  (`ChefeMasmorra.Transformar`). Para o andar 60: carregar o prefab novo (`Resources.Load<GameObject>("Inimigos/PassaroVermelhao")`),
+  pôr na escolha do `prefab` antes da tartaruga (`andar == intervalo * 6 && passaro != null ? passaro :`) e acrescentar um
+  `else if (andar == intervalo * 6 && prefab == passaro) ChefeMasmorra.MostrarBarra(guardiao, "Pássaro Vermelhão", cor);`
+  antes do `else` do `Transformar` (o Taotie no andar 50 é o exemplo pronto).
 
 ### 4. Material vendável
 
@@ -163,18 +174,24 @@ Passo a passo de uma faixa de 10 andares, no mesmo jeito que foi feita a 31–40
   "Nome no jogo", IconeX()) }` com um ícone desenhado por código. No `CriarFaixaN`, ligar ao bicho com
   `script.extra = materiais["<Chave>"]; script.chanceExtra = 0.5f;` (ver `ArteInimigosFaixa4.cs`, linhas do `cl.extra`).
 - Preço em `Vila/LojaUI.cs`, `Precos` (pelo nome do asset).
-- **Nome, ícone e preço passam pela aprovação do Pedro** (mandar prévia antes). Os materiais dos bichos 41+ ainda não têm nome.
+- **Nome, ícone e preço passam pela aprovação do Pedro** (mandar prévia antes). Os materiais dos bichos 51+ ainda não têm nome.
 
-### 5. O que ainda NÃO existe (precisa criar antes dos bichos que usam)
+### 5. Efeitos prontos para os andares 51–100 (feitos e testados em 11/11)
 
-| Efeito | Quem usa | Ideia de como fazer |
+Todos já estão no jogo. Falta só os bichos chamarem. Desenhos novos em `Enemy/ArteEfeitos.cs`, feitos em memória:
+`Teia`, `BolaTeia`, `PocaToxica` e `Raio`.
+
+| Efeito | Quem usa | Como chamar |
 |---|---|---|
-| **Queimadura** (dano aos poucos) | Salamandra (brasa), Espírito de Chama, Pássaro Vermelhão, Taotie (lava) | Igual ao `VenenoMasmorra` (usa `PlayerHealth.PerderVida`, que não interrompe a jogadora); dá para generalizar o veneno com cor e nome, ou um `QueimaduraMasmorra` |
-| **Puxar a jogadora** | Língua do Sapo, Inspirar Devorador do Taotie | Método novo no `Player` (como `Lentidao`/`Atordoar`) que soma uma velocidade na direção do bicho por alguns instantes |
-| **Empurrar a jogadora** | Mordida do Taotie, Rajada de Asas do Grou, Coice do Qilin | O mesmo método, com a direção ao contrário |
-| **Dreno de Qi** | Fogo-fátuo | `PlayerHealth.UseQi(n)` já gasta o Qi de uso (é o que a `EspadaVoadora` usa) |
-| **Prender** (teia) | Aranha do Pântano | Dá para usar `Player.Atordoar(s)` ou `Lentidao(0, s)` |
-| **Toxina da névoa** | Bioma tóxico 61–80 | Hoje a névoa (`BiomaMasmorra`) é só arte; ligar à toxina do cultivo |
+| Queimadura | Espírito de Chama, Pássaro Vermelhão | `QueimaduraMasmorra.Aplicar(danoPorTique, s)` e `ZonaMasmorra.Brasa(...)` |
+| Puxar / empurrar | Língua do Sapo, Rajada de Asas do Grou, Coice do Qilin | `Player.Arrastar(velocidade, s)` |
+| **Prender** (teia) | Aranha do Pântano | `ProjetilMasmorra.Reto(de, dir, vel, alcance, ArteEfeitos.BolaTeia, null, dano, 0.45f, () => TeiaMasmorra.Prender(2f))`. Ela fica parada com a teia nos pés e ainda pode atacar. Apertar direções diferentes solta mais rápido (0,15 s por troca). O `aoAcertar` do `Reto` serve para qualquer projétil com efeito. |
+| **Dreno de Qi** | Fogo-fátuo | `DrenoQiMasmorra.Sugar(transform, desvio, qiPorSegundo, s, alcance, n => { /* fica mais forte com n */ })`. Desenha um fio de luz com pontinhos indo da jogadora ao bicho. Para sozinho se acabar o tempo, se ela se afastar além do alcance ou se o bicho morrer (`Parar()` corta antes). Usa `PlayerHealth.DrenarQi`. |
+| **Poça tóxica** | Cusparada do Sapo, Chuva de Veneno da Serpente | `ZonaMasmorra.PocaToxica(pos, duração, venenoPorTique, toxinaPorSegundo)`. Envenena e soma toxina em quem pisa. |
+| **Névoa tóxica** | Sopro Tóxico da Serpente | `ZonaMasmorra.NevoaToxica(pos, duração, toxinaPorSegundo, raio)`. É a mesma nuvem do pântano; só soma toxina. |
+| **Toxina** (geral) | Bioma 61–80 e os dois acima | `ToxinaMasmorra.Somar(quanto)`. A partir do Forjamento de Ossos (reino 4) só soma metade. Mostra o aviso "Ar tóxico" no máximo a cada 2 min. As névoas do bioma Pântano já somam 1,5/s (`NevoaToxica`, posta pelo `GerenciadorMasmorra`). |
+| **Raio** | Pardal do Trovão, Qilin, Dragão Azul | `RaioMasmorra.Cair(pos, aviso, dano, raio, tontura)`: marca azul → raio do céu → dano e tontura curta. |
+| **Corrente elétrica** | Corrente de Faíscas (2 pardais), Pérola do Dragão | `RaioMasmorra.Corrente(transformA, transformB, s, dano)`: fio em ziguezague entre os dois. Encostar em qualquer parte dela dá choque, no máximo 1 a cada 0,8 s. `Parar()` desliga. |
 
 ### 6. Testar
 
@@ -182,4 +199,17 @@ Passo a passo de uma faixa de 10 andares, no mesmo jeito que foi feita a 31–40
 - Nos testes da faixa 31–40, um script de Editor temporário com atalhos ajudou (vida ×6 com
   `PlayerHealth.AplicarBonusCultivo(6, 1, 1, true)`, levar a jogadora até o bicho, chefe a 45% para ver a fúria). Apagar depois.
 - Dano de referência: andar 31, Corte Duplo do louva 48 + 72; andar 40, golpes da tartaruga ~100 (vida da jogadora 600).
+  Andar 41: mordida do rato 29, estouro do rato 44, bola de fogo e corrida da salamandra 63, brasa 8 por tique (0,5 s).
+  Andar 50 (Taotie, 8944 de vida): Cuspe 89 + poça 11/tique, Mordida 107, dentada do Inspirar 116, rocha do Devorar 44,
+  anel de lava 142 + queimadura. Parada com 600 de vida, a jogadora morre em ~25 s para os ratos, ~13 s para a salamandra
+  e ~15 s para o Taotie. Prints: `Prints/teste_salamandra.png`, `teste_rato_estouro.png`, `teste_taotie_ataques.png`,
+  `teste_taotie_furia.png`.
+- Efeitos novos, testados em 11/11:
+  - Teia: prende ~2 s.
+  - Dreno: 20 Qi/s levou 80 em 4 s.
+  - Raio: 30 de dano + tontura.
+  - Corrente: 20 a cada 0,8 s enquanto encosta.
+  - Poça tóxica: veneno 6 por tique + toxina 1/s.
+  - Névoa do pântano no andar 61: toxina 1,5/s.
+  - Prints: `Prints/teste_teia.png`, `teste_dreno.png`, `teste_raio.png`, `teste_corrente.png`, `teste_toxina.png`, `teste_nevoa_pantano.png`.
 - Ao terminar: atualizar o topo deste README e a seção Inimigos do `CLAUDE.md`.

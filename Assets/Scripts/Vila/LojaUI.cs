@@ -29,6 +29,7 @@ public class LojaUI : MonoBehaviour
         { "Escama_Bronze", 90 }, { "Pelo_Nevoa", 18 }, { "Essencia de Sangue", 16 }, { "Ferrao_Jade", 220 },
         { "Coracao_Jade", 30 }, { "Muco_Cristal", 22 }, { "Garra_Tigre", 320 },
         { "Foice_Louva", 40 }, { "Asa_Vespa", 24 }, { "Placa_Casco", 420 },
+        { "Escama_Salamandra", 48 }, { "Cauda_Brasa", 28 }, { "Chifre_Taotie", 520 },
         { "Nucleo de Fera 1 Grau", 20 }, { "Nucleo de Fera 2 Grau Maior", 120 },
         { "Cristal de Qi Celeste", 150 }, { "Cristal de Qi Celeste Maior", 400 },
         { "Item_ArrozJade", 5 }, { "Item_Ginseng", 9 }, { "Item_ErvaLua", 12 }, { "Item_LotusCarmesim", 15 }, { "Item_LingzhiPurpura", 12 },

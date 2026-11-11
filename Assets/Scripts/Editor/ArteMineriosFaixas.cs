@@ -148,6 +148,9 @@ public static partial class ArteInimigos
             { "LouvaDeus", ItemMaterial("Foice_Louva", "foice_louva", "Foice de Louva-a-deus", IconeFoiceLouva()) },
             { "Vespa", ItemMaterial("Asa_Vespa", "asa_vespa", "Asa de Vespa Esmeralda", IconeAsaVespa()) },
             { "Tartaruga", ItemMaterial("Placa_Casco", "placa_casco", "Placa do Casco Negro", IconePlacaCasco()) },
+            { "Salamandra", ItemMaterial("Escama_Salamandra", "escama_salamandra", "Escama de Salamandra", IconeEscamaSalamandra()) },
+            { "RatoBrasa", ItemMaterial("Cauda_Brasa", "cauda_brasa", "Cauda de Brasa", IconeCaudaBrasa()) },
+            { "Taotie", ItemMaterial("Chifre_Taotie", "chifre_taotie", "Chifre do Taotie", IconeChifreTaotie()) },
         };
     }
 

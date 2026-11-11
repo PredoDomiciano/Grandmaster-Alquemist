@@ -717,9 +717,12 @@ public static partial class ArteInimigos
         // Andares 31-40: Louva-a-deus de Jade, Vespa Esmeralda e Tartaruga Negra da Montanha (ArteInimigosFaixa4.cs).
         CriarFaixa4(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
 
+        // Andares 41-50: Salamandra de Lava, Rato de Brasa e Taotie (ArteInimigosFaixa5.cs).
+        CriarFaixa5(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+
         AssetDatabase.SaveAssets();
         ConstruirRegistroItens.Construir();
-        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo, Pangolim, Lobo, Slime, Escorpião, Golem, Lesma, Tigre, Louva-a-deus, Vespa e Tartaruga criados em " + PastaPrefabs + ".");
+        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo, Pangolim, Lobo, Slime, Escorpião, Golem, Lesma, Tigre, Louva-a-deus, Vespa, Tartaruga, Salamandra, Rato de Brasa e Taotie criados em " + PastaPrefabs + ".");
     }
 
     // Objeto base de um inimigo: Rigidbody (sem gravidade, sem girar),

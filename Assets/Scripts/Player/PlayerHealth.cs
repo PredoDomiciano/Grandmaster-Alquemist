@@ -168,6 +168,21 @@ public class PlayerHealth : MonoBehaviour
         return true;
     }
 
+    // Dreno de Qi (fogo-fátuo): tira até "amount" do Qi de uso, mesmo se não
+    // houver tudo isso, e devolve quanto tirou de verdade.
+    public int DrenarQi(int amount)
+    {
+        if (IsDead || amount <= 0 || currentQi <= 0)
+        {
+            return 0;
+        }
+
+        int tirado = Mathf.Min(amount, currentQi);
+        currentQi -= tirado;
+        NotifyVitalsChanged();
+        return tirado;
+    }
+
     public void RestoreStamina(int amount)
     {
         if (amount <= 0)

@@ -182,9 +182,10 @@ public class GerenciadorMasmorra : MonoBehaviour
     }
 
     // Andar 10: Pangolim Couraça-de-Bronze. Andar 20: Escorpião Rei de Jade.
-    // Andar 30: Tigre Branco. Andar 40: Tartaruga Negra da Montanha. Os andares
-    // 50+ ainda não têm bicho próprio: o tigre (chefes 50/70/90) ou a
-    // tartaruga (guardiões 60/80/100) tingidos e mais fortes fazem o papel.
+    // Andar 30: Tigre Branco. Andar 40: Tartaruga Negra da Montanha. Andar 50:
+    // Taotie, a Fera Devoradora. Os andares 60+ ainda não têm bicho próprio:
+    // o Taotie (chefes 70/90) ou a tartaruga (guardiões 60/80/100) tingidos e
+    // mais fortes fazem o papel.
     private void CriarGuardiao(int andar)
     {
         if (dadosAndar.inimigosDerrotados.Contains(IdChefe))
@@ -196,8 +197,10 @@ public class GerenciadorMasmorra : MonoBehaviour
         GameObject escorpiao = Resources.Load<GameObject>("Inimigos/Escorpiao");
         GameObject tigre = Resources.Load<GameObject>("Inimigos/Tigre");
         GameObject tartaruga = Resources.Load<GameObject>("Inimigos/Tartaruga");
+        GameObject taotie = Resources.Load<GameObject>("Inimigos/Taotie");
         bool chefe = (andar / intervalo) % 2 == 1;   // 10, 30, 50...: chefe; 20, 40...: guardião do reino
         GameObject prefab = andar <= intervalo ? PrefabInimigo("Pangolim")
+            : chefe && andar >= intervalo * 5 && taotie != null ? taotie
             : chefe && tigre != null ? tigre
             : andar >= intervalo * 4 && tartaruga != null ? tartaruga
             : escorpiao != null ? escorpiao : PrefabInimigo("Pangolim");
@@ -224,6 +227,10 @@ public class GerenciadorMasmorra : MonoBehaviour
         else if (andar == intervalo * 4 && prefab == tartaruga)
         {
             ChefeMasmorra.MostrarBarra(guardiao, "Tartaruga Negra da Montanha", new Color32(90, 225, 185, 255));
+        }
+        else if (andar == intervalo * 5 && prefab == taotie)
+        {
+            ChefeMasmorra.MostrarBarra(guardiao, "Taotie, a Fera Devoradora", new Color32(255, 150, 60, 255));
         }
         else
         {
@@ -670,15 +677,16 @@ public class GerenciadorMasmorra : MonoBehaviour
         int andar = AndarAtual;
         int intervalo = PersistenciaMasmorra.IntervaloDesafio;
         // Faixa de 10 andares: 1-10 javali/morcego, 11-20 slime/lobo, 21-30
-        // golem/lesma, 31+ louva-a-deus/vespa (os andares 41+ ainda usam os
-        // da faixa 31-40). No máximo 4 por bando (os ids do bando usam 4 vagas).
-        int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 3);
-        string nomeSozinho = faixa == 3 ? "LouvaDeus" : faixa == 2 ? "Golem" : faixa == 1 ? "Slime" : "Javali";
-        string nomeBando = faixa == 3 ? "Vespa" : faixa == 2 ? "Lesma" : faixa == 1 ? "Lobo" : "Morcego";
+        // golem/lesma, 31-40 louva-a-deus/vespa, 41+ salamandra/rato de brasa
+        // (os andares 51+ ainda usam os da faixa 41-50). No máximo 4 por bando
+        // (os ids do bando usam 4 vagas).
+        int faixa = Mathf.Clamp((andar - 1) / intervalo, 0, 4);
+        string nomeSozinho = faixa == 4 ? "Salamandra" : faixa == 3 ? "LouvaDeus" : faixa == 2 ? "Golem" : faixa == 1 ? "Slime" : "Javali";
+        string nomeBando = faixa == 4 ? "RatoBrasa" : faixa == 3 ? "Vespa" : faixa == 2 ? "Lesma" : faixa == 1 ? "Lobo" : "Morcego";
         GameObject sozinho = PrefabInimigo(nomeSozinho);
         GameObject doBando = PrefabInimigo(nomeBando);
         double chanceBando = faixa == 0 ? 0.4 : 0.5;
-        int tamanho = faixa == 3 ? (andar >= 35 ? 4 : 3) : faixa == 2 ? (andar >= 25 ? 4 : 3) : faixa == 1 ? (andar >= 15 ? 3 : 2) : (andar >= 5 ? 4 : 3);
+        int tamanho = faixa >= 3 ? (andar % intervalo >= 5 || andar % intervalo == 0 ? 4 : 3) : faixa == 2 ? (andar >= 25 ? 4 : 3) : faixa == 1 ? (andar >= 15 ? 3 : 2) : (andar >= 5 ? 4 : 3);
         if (sozinho == null)
         {
             return;
@@ -912,7 +920,11 @@ public class GerenciadorMasmorra : MonoBehaviour
             go.transform.position = new Vector3(c.x + 0.5f, c.y + 0.5f, 0f);   // peça rasa: centro da célula
         }
         if (e.temLuz) AdicionarLuz(go.transform, e.luz, e.raioLuz, e.intensidadeLuz);
-        if (tipo == BiomaMasmorra.Tipo.Nevoa) go.AddComponent<EnfeiteBioma>().modo = EnfeiteBioma.Modo.Derivar;
+        if (tipo == BiomaMasmorra.Tipo.Nevoa)
+        {
+            go.AddComponent<EnfeiteBioma>().modo = EnfeiteBioma.Modo.Derivar;
+            go.AddComponent<NevoaToxica>();   // respirar a névoa soma toxina (metade a partir do reino 4)
+        }
         if (reservar)
         {
             if (e.solido) Reservar(c, 1);

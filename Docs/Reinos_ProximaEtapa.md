@@ -23,7 +23,7 @@ Cada reino libera uma mecânica que serve para a faixa seguinte da mina ou para 
 
 ## Também fazem parte da próxima etapa
 
-- **5 biomas, 1 por faixa de 20 andares**: feitos em 10/11/2026 (`Masmorra/BiomaMasmorra.cs`): caverna (1–20), veios de jade (21–40), obsidiana (41–60), pântano tóxico (61–80) e céu estrelado e trovão (81–100). Por enquanto é só a arte: paleta e enfeites. A névoa tóxica (que soma toxina) entra com o reino 4. O tamanho dos andares (`ParametrosAndar`) não mudou.
+- **5 biomas, 1 por faixa de 20 andares**: feitos em 10/11/2026 (`Masmorra/BiomaMasmorra.cs`): caverna (1–20), veios de jade (21–40), obsidiana (41–60), pântano tóxico (61–80) e céu estrelado e trovão (81–100). Paleta e enfeites. Desde 11/11/2026 a névoa do pântano soma toxina (`Enemy/NevoaToxica.cs` + `ToxinaMasmorra`), e o reino 4 já corta isso pela metade. Falta a Pílula Purificadora. O tamanho dos andares (`ParametrosAndar`) não mudou.
 - **Bestiário 21–100** e guardiões próprios nos andares 30–100. Para 21–29: Lesma de Cristal e Golem de Jade. No andar 30: Tigre Branco.
 - **Ferramentas melhores por minério**: picareta e machado de Ferro Estelar, Prata Lunar etc., feitos com o minério da faixa + madeira, que quebram mais rápido. A ferramenta espiritual do reino 3 é a versão especial.
 - **Rompimento para o Xiantian** no andar 100, com o conjunto 5. Plantas: Pêssego da Longevidade, Ameixa do Céu Anterior, Flor da Origem Primordial e Fruto do Dao Primordial. Minérios: Meteorito Celeste, Cristal de Relâmpago, Gema Celestial e Núcleo do Trovão Celeste. A receita suprema cai nos andares 96–99. Esse rompimento tem a **tribulação** de 5 fases, e do Xiantian em diante todo avanço de reino tem tribulação. Hoje o nível 45 trava com "Auge do Houtian" (`Cultivo.NoMaximo`).

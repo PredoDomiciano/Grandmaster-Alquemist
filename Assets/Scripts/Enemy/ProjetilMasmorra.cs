@@ -13,14 +13,18 @@ public class ProjetilMasmorra : MonoBehaviour
     private int dano;
     private Transform desenho;
     private System.Action<Vector2> aoPousar;
+    private System.Action aoAcertar;
 
     private static Transform jogador;
     private static PlayerHealth vidaJogador;
 
+    // "aoAcertar" (opcional) roda quando acerta a jogadora: a bola de teia
+    // da aranha prende, por exemplo.
     public static void Reto(Vector2 de, Vector2 dir, float velocidade, float alcance, Sprite sprite, Material material,
-        int dano, float raio)
+        int dano, float raio, System.Action aoAcertar = null)
     {
         var p = Criar("Lasca", de, sprite, material, 5);
+        p.aoAcertar = aoAcertar;
         p.direcao = dir.normalized;
         p.velocidade = velocidade;
         p.alcance = alcance;
@@ -86,7 +90,8 @@ public class ProjetilMasmorra : MonoBehaviour
         transform.position = pos;
         if (AcertouJogadora(pos))
         {
-            Ferir(dano);
+            if (dano > 0) Ferir(dano);
+            aoAcertar?.Invoke();
             Destroy(gameObject);
             return;
         }

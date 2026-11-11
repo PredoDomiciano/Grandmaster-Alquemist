@@ -93,7 +93,7 @@ fadiga 2 min→50%, 5 min→25%; +3%/andar na masmorra; toxicidade reduz), `Item
 gasta Qi), `HudCultivo` (barra de cultivo, com a % até a próxima camada). Barra de **Qi de uso** (azul, gasto pela espada voadora, aparece depois de aprender a cultivar) criada pela `HudNova`: ordem Vida, Estamina, Qi, Cultivo. Qi ×100 (teste/apresentação), "Kit de rompimento" e "Ir à barreira do reino" (`Cultivo/AtalhoRompimento.cs`) ficam no menu de atalhos (F10).
 
 **Masmorra** — `Masmorra/`: `GeradoresMasmorra` (Strategy: Caminhada, Autômato, BSP, Híbrido =
-o do jogo), paredes e chão em 3/4 desenhados em código por `Masmorra/ArteCaverna.cs` (topo, paredão de 2 células, chão com sombra; peças salvas em Resources/TilesCaverna.asset pelo menu Ferramentas/Pedreira/Gerar Pecas da Caverna e Repintar, que também repinta e salva a cena Mines — rodar de novo depois de usar Gerar Pedreira), **5 biomas, 1 por faixa de 20 andares** (`Masmorra/BiomaMasmorra.cs`: Caverna, Veios de Jade, Obsidiana, Pântano Tóxico, Céu Estrelado; paleta das peças + enfeites gerados em memória — cristais, lava, poças e névoa tóxica, cristais flutuantes e constelações, com `EnfeiteBioma` para flutuar/derivar; só a Caverna fica no asset; prévia em Prints/previa_biomas.png; só arte, a névoa ainda não dá toxina), **minérios por faixa de 20 andares** (`TabelaMinerios` em Resources, menu Ferramentas/Masmorra/Criar Minérios das Faixas = `Editor/ArteMineriosFaixas.cs`): 1–20 Carvão/Cobre Azul/Gema de Baixo Grau, 21–40 Ferro Estelar/Jade/Gema de Médio Grau, 41–60 Prata Lunar/Rubi de Jade/Gema de Alto Grau, 61–80 Ouro Espiritual/Jade de Qi/Gema de Grau Superior, 81–100 Meteorito Celeste/Cristal de Relâmpago/Gema Celestial (nenhum se repete entre faixas), `ConstrutorAndar`, `ParametrosAndar` (72×54 → 120×84), `GeradorArena` (andares
+o do jogo), paredes e chão em 3/4 desenhados em código por `Masmorra/ArteCaverna.cs` (topo, paredão de 2 células, chão com sombra; peças salvas em Resources/TilesCaverna.asset pelo menu Ferramentas/Pedreira/Gerar Pecas da Caverna e Repintar, que também repinta e salva a cena Mines — rodar de novo depois de usar Gerar Pedreira), **5 biomas, 1 por faixa de 20 andares** (`Masmorra/BiomaMasmorra.cs`: Caverna, Veios de Jade, Obsidiana, Pântano Tóxico, Céu Estrelado; paleta das peças + enfeites gerados em memória — cristais, lava, poças e névoa tóxica, cristais flutuantes e constelações, com `EnfeiteBioma` para flutuar/derivar; só a Caverna fica no asset; prévia em Prints/previa_biomas.png; a névoa do Pântano soma toxina via `NevoaToxica`), **minérios por faixa de 20 andares** (`TabelaMinerios` em Resources, menu Ferramentas/Masmorra/Criar Minérios das Faixas = `Editor/ArteMineriosFaixas.cs`): 1–20 Carvão/Cobre Azul/Gema de Baixo Grau, 21–40 Ferro Estelar/Jade/Gema de Médio Grau, 41–60 Prata Lunar/Rubi de Jade/Gema de Alto Grau, 61–80 Ouro Espiritual/Jade de Qi/Gema de Grau Superior, 81–100 Meteorito Celeste/Cristal de Relâmpago/Gema Celestial (nenhum se repete entre faixas), `ConstrutorAndar`, `ParametrosAndar` (72×54 → 120×84), `GeradorArena` (andares
 10, 20, 30… viram arena com o guardião), `GerenciadorMasmorra` (monta o andar, inimigos,
 drops, tomo a partir do andar 5; **cada entrada reconstrói o andar** com semente nova —
 mapa, minérios, baús e inimigos novos; só ficam salvos andar mais fundo, checkpoints e o
@@ -106,28 +106,43 @@ barrinha de vida, números de dano) + `InimigoJavali`, `InimigoMorcego`, `Inimig
 `InimigoSlime` (Slime de Sangue, salto com marca no chão, divide em 2 filhotes, derruba Essência de Sangue) e
 `InimigoEscorpiao` (Escorpião Rei de Jade, guardião do 20); andares 21+: `InimigoGolem`
 (Golem de Jade, sozinho: Soco Rachador com faixa no chão + Arremesso de Rocha em arco), `InimigoLesma` (Lesma de Cristal, bando:
-3 lascas em leque + rastro de poças que deixa lenta) e `InimigoTigre` (Tigre Branco, chefe do 30 e, tingido, dos chefes 50/70/90:
+3 lascas em leque + rastro de poças que deixa lenta) e `InimigoTigre` (Tigre Branco, chefe do 30:
 Garrada Dupla, Rugido em cone que atordoa 1 s, Salto com marca, fúria azul abaixo de 50% com 3 investidas marcadas que
 atravessam a jogadora e deixam lâminas de vento); andares 31+: `InimigoLouvaDeus` (Louva-a-deus de Jade, sozinho: Bote das Foices —
 fica quase invisível, só os olhos brilham, marca o chão, salta e corta em X — e Corte Duplo, o 2º mais forte), `InimigoVespa`
 (Vespa Esmeralda, bando de 3–4: zigue-zague, Roda do Enxame em volta da jogadora e Mergulho Ferroada com faixa de aviso e veneno leve)
 e `InimigoTartaruga` (Tartaruga Negra da Montanha, guardiã do 40 e, tingida, dos guardiões 60/80/100: demora 1 s para virar;
 Bote da Serpente atrás ou na frente com veneno, Casco Fechado em que só as costas levam dano, Pisão com marca, onda e pedras de jade,
-fúria abaixo de 50% com Casco Pião que gira, espalha lascas e depois fica tonta). Andares 41+ ainda repetem louva/vespa.
-Veneno = `VenenoMasmorra.Aplicar(dano por tique, s)` (tique a cada 0,5 s, não acumula; usa `PlayerHealth.PerderVida`, que não
-interrompe a jogadora como o `TakeDamage`). Cada faixa de 10 andares
+fúria abaixo de 50% com Casco Pião que gira, espalha lascas e depois fica tonta); andares 41+: `InimigoSalamandra` (Salamandra de Lava,
+sozinha: Bola de Fogo em arco com marca, deixa brasa no chão, e Rastro de Brasa — faixa de aviso, dispara e deixa brasa), `InimigoRatoBrasa`
+(Rato de Brasa, bando de 3–4: roda em volta da jogadora, um de cada vez marca, salta, morde e volta; ao morrer pisca, marca o chão e estoura
+em faíscas + brasa) e `InimigoTaotie` (Taotie, a Fera Devoradora, chefe do 50 e, tingido, dos chefes 70/90: Mordida com marca que empurra,
+Inspirar Devorador = cone que puxa para a boca (correr para trás resiste) e morde quem chegar, Cuspe de Lava = 3 marcas → 3 bolas → poças
+de lava, fúria abaixo de 50% Fome Insaciável: rochas de obsidiana voam para a boca, ele cresce e esquenta e solta um anel de lava de raio 4,5
+com 1,3 s de aviso). Andares 51+ ainda repetem salamandra/rato.
+Veneno = `VenenoMasmorra.Aplicar(dano por tique, s)` e queimadura = `QueimaduraMasmorra.Aplicar(dano por tique, s)` (tique a cada 0,5 s,
+não acumulam com eles mesmos; usam `PlayerHealth.PerderVida`, que não interrompe a jogadora como o `TakeDamage`).
+`Player.Arrastar(velocidade, s)` = empurrão/puxão somado ao andar (a jogadora resiste andando para o outro lado). Cada faixa de 10 andares
 tem bichos próprios (`GerenciadorMasmorra.CriarInimigos`). `EfeitoMasmorra` = anel, marca de aviso no chão, espinho brotando,
 faixa e cone de aviso (`Faixa`/`Cone` + `NaFaixa`/`NoCone`). `ProjetilMasmorra` (projétil reto e em arco; `Ferir` dá uma folga
 de 0,4 s entre acertos de projétil/zona, porque a vida da jogadora não tem invencibilidade) e `ZonaMasmorra` (poça grudenta,
-lâmina de vento). `Player.Lentidao(fator, s)` e `Player.Atordoar(s)`.
+lâmina de vento, brasa/poça de lava que queimam quem pisa, `PocaToxica` = veneno + toxina, `NevoaToxica` = só toxina). `Player.Lentidao(fator, s)` e `Player.Atordoar(s)`.
+Efeitos prontos para os andares 51–100 (feitos em 11/11; ainda nenhum bicho usa; como chamar em `Docs/Bestiario/README.md`, seção 5):
+- `TeiaMasmorra.Prender(s)`: usa `Player.Prender`/`Soltar`; mexer para os lados solta mais rápido.
+- `DrenoQiMasmorra.Sugar`: fio de luz que tira Qi de uso com `PlayerHealth.DrenarQi`.
+- `ToxinaMasmorra.Somar`: metade a partir do reino 4. As névoas do bioma Pântano têm `Enemy/NevoaToxica.cs`, que soma 1,5/s.
+- `RaioMasmorra.Cair`: marca e depois raio, com dano + tontura.
+- `RaioMasmorra.Corrente`: fio elétrico entre dois Transforms; choque no máximo a cada 0,8 s.
+- O `ProjetilMasmorra.Reto` ganhou `aoAcertar`.
+- Desenhos em memória em `Enemy/ArteEfeitos.cs`: teia, bola de teia, poça tóxica, raio.
 `EnemyHealth.Invulneravel` (escorpião enterrado, lobo em névoa). `BichoNeutro` (lebre e cervo, bichos comuns da Floresta). `EnemyHealth` (eventos OnFerido/OnMorreu). Arte e prefabs gerados
-pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` + `ArteInimigosFaixa2.cs` + `ArteInimigosFaixa3.cs` + `ArteInimigosFaixa4.cs` →
+pelo menu **Ferramentas/Masmorra/Criar Inimigos** (`Editor/ArteInimigos.cs` + `ArteInimigosFaixa2.cs` + `ArteInimigosFaixa3.cs` + `ArteInimigosFaixa4.cs` + `ArteInimigosFaixa5.cs` →
 Resources/Inimigos, Sprites/Inimigos, itens em Resources/Itens). Drops de minério:
 Ferramentas/Masmorra/Criar Drops de Minério (Carvão, Cobre Azul). **Bestiário 21–100 aprovado
-pelo Pedro (10/11); faixas 21–30 e 31–40 implementadas**: `Docs/Bestiario/` (README com bicho por faixa, papel sozinho/bando/chefe/guardião,
+pelo Pedro (10/11); faixas 21–30, 31–40 e 41–50 implementadas**: `Docs/Bestiario/` (README com bicho por faixa, papel sozinho/bando/chefe/guardião,
 tamanho e ataques; `sprites/` 1×, `previas/` folhas dos bichos e dos ataques em 3 quadros aviso→golpe→depois, `gerador/` scripts Node/PowerShell
 que desenharam tudo). Mobs têm 2 ataques; chefes e guardiões têm 4 (perto, 2 especiais com aviso, fúria abaixo de 50%), como pangolim e escorpião.
-Cada bicho derruba um material vendável (`InimigoBase.extra`): Presa de Javali, Asa de Morcego de Jade, Escama de Bronze (pangolim), Pelo da Névoa (lobo), Essência de Sangue (slime), Ferrão de Jade (escorpião), Coração de Jade (golem), Muco de Cristal (lesma), Garra do Tigre Branco, Foice de Louva-a-deus, Asa de Vespa Esmeralda, Placa do Casco Negro (tartaruga), Pele de Lebre, Chifre de Cervo. Preços de venda em `LojaUI.Precos` (pelo nome do asset).
+Cada bicho derruba um material vendável (`InimigoBase.extra`): Presa de Javali, Asa de Morcego de Jade, Escama de Bronze (pangolim), Pelo da Névoa (lobo), Essência de Sangue (slime), Ferrão de Jade (escorpião), Coração de Jade (golem), Muco de Cristal (lesma), Garra do Tigre Branco, Foice de Louva-a-deus, Asa de Vespa Esmeralda, Placa do Casco Negro (tartaruga), Escama de Salamandra, Cauda de Brasa (rato), Chifre do Taotie, Pele de Lebre, Chifre de Cervo. Preços de venda em `LojaUI.Precos` (pelo nome do asset).
 
 **Casa** — todo móvel é um `ItemMovel` (Items/Moveis, prefabs em Prefab/Moveis, gerados por `ArteMoveis` ao rodar Ferramentas/Interiores/Gerar Casa da Jogadora). Dentro da casa, botão direito pega e clique esquerdo coloca (`Interiores/DecoracaoCasa.cs`); posições no save. Baú: criado na aba Criar da mochila (`Inventory/PaginaCriar.cs`); E perto dele abre a janela ao lado da mochila (`Inventory/BauUI.cs`, 24 espaços por baú em `Interiores/BauCasa.cs`, conteúdo no save). Baú com itens não pode ser guardado. Baú e caldeirão (`ItemMovel.foraDeCasa`) também podem ficar na fazenda; E usa o mais perto (`Interiores/MovelUsavel.cs`).
 
@@ -166,6 +181,7 @@ Tudo tocado pelo `BalancoRosa`, com a onda de vento vindo da posição no mundo.
   enquanto a masmorra salva sempre — inconsistente).
 - Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas). As sementes novas só vêm no kit inicial por enquanto.
 - Treino do Caminho da Espada na escola (hoje só diálogo); barraca antiga da praça ficou só de enfeite.
-- Implementar o bestiário dos andares 41–100 e chefes/guardiões próprios 50+ (faixas 11–20, 21–30 e 31–40 já prontas; desenhos e ataques aprovados em `Docs/Bestiario/`). Testado em 10/11 com vida ×4 (como quem chega no reino do Sangue): soco do golem ~55, garra do tigre ~66 no andar 30; jogadora sem cultivo morre em 2 golpes no 21. Materiais novos (Coração de Jade, Muco de Cristal, Garra do Tigre Branco) aprovados pelo Pedro em 10/11. Faixa 31–40 testada em 10/11 (prints `Prints/teste_louva_*`, `teste_vespa`, `teste_tartaruga_*`; quadros em `Prints/previa_faixa4_quadros.png`): golpes da tartaruga ~100 no andar 40 com vida 600; Casco Fechado conferido (de frente 0, pelas costas leva o dano); Corte Duplo do louva ~48+72 no andar 31 (jogadora parada com 600 de vida morre em ~7 s); materiais Foice de Louva-a-deus (40), Asa de Vespa Esmeralda (24) e Placa do Casco Negro (420) aprovados pelo Pedro em 10/11. Próxima etapa dos reinos: `Docs/Reinos_ProximaEtapa.md`.
+- Implementar o bestiário dos andares 51–100 e chefes/guardiões próprios 60+ (faixas 11–20, 21–30, 31–40 e 41–50 já prontas;
+  a 41–50 foi feita em 11/11; materiais Escama de Salamandra (48), Cauda de Brasa (28) e Chifre do Taotie (520) aprovados pelo Pedro em 11/11; desenhos e ataques aprovados em `Docs/Bestiario/`; testada em 11/11 com vida 600: mordida do rato 29, estouro 44, salamandra 63 + brasa 8/tique no andar 41; Taotie no 50 com 8944 de vida, golpes de 89 a 142, prints `Prints/teste_salamandra.png`, `teste_rato_estouro.png`, `teste_taotie_*.png`). Testado em 10/11 com vida ×4 (como quem chega no reino do Sangue): soco do golem ~55, garra do tigre ~66 no andar 30; jogadora sem cultivo morre em 2 golpes no 21. Materiais novos (Coração de Jade, Muco de Cristal, Garra do Tigre Branco) aprovados pelo Pedro em 10/11. Faixa 31–40 testada em 10/11 (prints `Prints/teste_louva_*`, `teste_vespa`, `teste_tartaruga_*`; quadros em `Prints/previa_faixa4_quadros.png`): golpes da tartaruga ~100 no andar 40 com vida 600; Casco Fechado conferido (de frente 0, pelas costas leva o dano); Corte Duplo do louva ~48+72 no andar 31 (jogadora parada com 600 de vida morre em ~7 s); materiais Foice de Louva-a-deus (40), Asa de Vespa Esmeralda (24) e Placa do Casco Negro (420) aprovados pelo Pedro em 10/11. Próxima etapa dos reinos: `Docs/Reinos_ProximaEtapa.md`.
 - Rompimento novo gerado e testado em 09/11 (Ferramentas/Cultivo/Testar Rompimentos: 181 ok; no jogo: barreira, baú da arena 20, Fundação Celestial, pílula suprema sem explodir; prints em `Prints/teste_jogo_*.png`). Falta: textos longos que se sobrepõem (título do AvisoTela, nomes na JanelaRompimento, linhas sob o botão Refinar no caldeirão) e a barra perde o item selecionado depois do refino.
 - Combate do javali/morcego pouco testado; balanceamento é primeira versão.
