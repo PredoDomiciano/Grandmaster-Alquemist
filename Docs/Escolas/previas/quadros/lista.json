@@ -1,0 +1,146 @@
+[
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\corpo_0.png",
+  "escola": "Corpo",
+  "titulo": "Básico · Soco, soco e chute",
+  "desc": "Clique esquerdo em sequência: 1) soco · 2) segundo soco · 3) chute que empurra o bicho. Não gasta nada.",
+  "chao": "patio",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\corpo_z.png",
+  "escola": "Corpo",
+  "titulo": "Z · Punho Trovejante",
+  "desc": "1) recua o braço e o punho acende · 2) avança 2 células num soco (rastro) · 3) estouro azul no bicho. 180% · 15 estamina · 3 s",
+  "chao": "patio",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\corpo_x.png",
+  "escola": "Corpo",
+  "titulo": "X · Chute Giratório",
+  "desc": "1) apoia o pé e gira · 2) a perna esticada faz um círculo e acerta todos em volta · 3) os bichos são empurrados para longe. 150% · 20 estamina · 6 s",
+  "chao": "patio",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\corpo_c.png",
+  "escola": "Corpo",
+  "titulo": "C · Palma da Montanha",
+  "desc": "1) puxa a palma para trás e firma os pés · 2) empurra a palma: uma onda de choque em cone · 3) quem estava no cone fica tonto 1 s. 220% · 25 estamina · 9 s",
+  "chao": "patio",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\corpo_v.png",
+  "escola": "Corpo",
+  "titulo": "V · Corpo de Ferro",
+  "desc": "1) firma a postura e a pele fica de ferro · 2) por 4 s toma metade do dano e não é interrompida · 3) devolve 30% do golpe ao bicho. 30 estamina · 18 s",
+  "chao": "patio",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\corpo_b.png",
+  "escola": "Corpo",
+  "titulo": "B · Cem Punhos do Dragão (ultimate)",
+  "desc": "1) aura de dragão azul em volta dela · 2) 2,5 s de socos sem parar (fica parada: risco) · 3) chute final que lança o bicho para cima. ~900% · 60 estamina · 45 s",
+  "chao": "caverna",
+  "tam": "g"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\espada_0.png",
+  "escola": "Espada",
+  "titulo": "Básico · Corte da espada",
+  "desc": "Clique esquerdo: 1) ergue a espada · 2) corte em arco · 3) termina o movimento. A lâmina já brilha azul com o Qi. Não gasta nada.",
+  "chao": "mata",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\espada_z.png",
+  "escola": "Espada",
+  "titulo": "Z · Espada Voadora",
+  "desc": "1) a espada sai da mão e flutua · 2) voa seguindo o mouse e corta quem toca · 3) volta para a mão quando o Qi acaba ou ao apertar Z. 80% por acerto · Qi por segundo · 2 s",
+  "chao": "mata",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\espada_x.png",
+  "escola": "Espada",
+  "titulo": "X · Corte Lua Crescente",
+  "desc": "1) recua a espada · 2) o corte solta uma meia-lua de Qi que voa 6 células · 3) a meia-lua atravessa e corta todos na linha. 200% · 12 Qi · 4 s",
+  "chao": "mata",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\espada_c.png",
+  "escola": "Espada",
+  "titulo": "C · Passo Relâmpago",
+  "desc": "1) some num risco de luz · 2) reaparece 4 células à frente, cortando quem estava no caminho (invencível no trajeto) · 3) os cortes aparecem depois. 250% · 15 Qi · 7 s",
+  "chao": "mata",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\espada_v.png",
+  "escola": "Espada",
+  "titulo": "V · Chuva de Espadas",
+  "desc": "1) ergue a espada e marca o chão (círculo azul) · 2) 12 espadas de Qi caem do céu na marca · 3) ficam cravadas um instante e somem. 600% no total · 30 Qi · 14 s",
+  "chao": "mata",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\espada_b.png",
+  "escola": "Espada",
+  "titulo": "B · Espada que Corta o Céu (ultimate)",
+  "desc": "1) carrega 1,2 s parada e vulnerável (a tela escurece) · 2) uma faixa de luz marca a linha do corte · 3) corte gigante de 10 células que atravessa tudo. 1500% · 50 Qi · 60 s",
+  "chao": "caverna",
+  "tam": "g"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\elem_0.png",
+  "escola": "Elementos",
+  "titulo": "Básico · Tirinho do cajado",
+  "desc": "Clique esquerdo: 1) aponta o cajado · 2) dispara uma bolinha de energia (alcance 7) · 3) a cor muda com o último elemento usado. 60% · sem custo · 0,35 s",
+  "chao": "templo",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\elem_z.png",
+  "escola": "Elementos",
+  "titulo": "Z · Terra: Espinhos da Terra",
+  "desc": "1) bate o cajado e a joia fica marrom · 2) uma fila de espinhos brota do chão até o mouse · 3) quem foi atingido fica lento. 160% · 8 Qi · 4 s",
+  "chao": "templo",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\elem_x.png",
+  "escola": "Elementos",
+  "titulo": "X · Metal: Lâminas de Metal",
+  "desc": "1) 5 lâminas de metal se formam na ponta do cajado · 2) saem em leque · 3) cada lâmina acerta um alvo. 5×60% · 10 Qi · 5 s",
+  "chao": "templo",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\elem_c.png",
+  "escola": "Elementos",
+  "titulo": "C · Água: Onda",
+  "desc": "1) a água se junta na joia · 2) uma onda em cone empurra os bichos · 3) eles ficam lentos 2 s (e a queimadura dela apaga). 140% · 12 Qi · 7 s",
+  "chao": "templo",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\elem_v.png",
+  "escola": "Elementos",
+  "titulo": "V · Madeira: Raízes",
+  "desc": "1) finca o cajado e raízes correm pelo chão · 2) as raízes prendem os bichos 2,5 s (chefes só ficam lentos) · 3) folhas curam um pouco a vida dela. 50%/s · 18 Qi · 12 s",
+  "chao": "templo",
+  "tam": "p"
+ },
+ {
+  "arq": "C:\\Users\\diogo\\Desktop\\Alquimst\\Grandmaster-Alquemist-2026-06-22_11-25-56\\Docs\\Escolas\\previas\\quadros\\elem_b.png",
+  "escola": "Elementos",
+  "titulo": "B · Fogo: Fênix do Grande Ciclo (ultimate)",
+  "desc": "1) ergue o cajado; se usou Z, X, C e V em ordem, os 5 elementos giram em volta dela · 2) a fênix de fogo desce sobre a marca · 3) explosão de fogo com os 5 elementos. 900% (×1,6 com o ciclo) + queimadura · 40 Qi · 40 s",
+  "chao": "caverna",
+  "tam": "g"
+ }
+]
