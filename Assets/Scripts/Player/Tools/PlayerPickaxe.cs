@@ -35,7 +35,7 @@ public class PlayerPickaxe : MonoBehaviour
 
             if (stone != null && damagedStones.Add(stone))
             {
-                stone.TakeHit(1);
+                stone.TakeHit(FerramentaNaMao.Dano(this, TipoFerramenta.Picareta));
             }
         }
     }

@@ -219,7 +219,8 @@ public class PlayerActionArea : MonoBehaviour
     // tilemap para tilemap (0.5 ou 1), então o WorldToCell sozinho pode
     // devolver a célula vizinha (o alvo ficava colado num lado e longe do
     // outro). Procura, em volta, a célula com o centro desenhado mais perto.
-    private static Vector3Int CelulaDesenhadaEm(Tilemap tilemap, Vector3 ponto)
+    // Também usada pelo canalizador de Qi e pelo encaixe dos móveis.
+    public static Vector3Int CelulaDesenhadaEm(Tilemap tilemap, Vector3 ponto)
     {
         Vector3Int inicial = tilemap.WorldToCell(ponto);
         Vector3Int melhor = inicial;

@@ -5,6 +5,8 @@ public class CollectibleItem : MonoBehaviour
     [SerializeField] private ItemData itemData; // Arraste o arquivo do item criado aqui
     [SerializeField] private int amount = 1;
 
+    public ItemData Item => itemData;
+
     private bool coletado;
 
     // Todo item ganha a animação de queda, flutuação e ímã (ver AnimacaoDrop).

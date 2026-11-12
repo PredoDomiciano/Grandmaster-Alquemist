@@ -129,9 +129,9 @@ public class JanelaCaldeirao : MonoBehaviour
 
     private static TextMeshProUGUI Texto(Transform pai, string nome, float tamanho, Color cor, float y, string conteudo)
     {
-        TextMeshProUGUI t = TemaUI.CriarTexto(nome, pai, tamanho, cor, new Vector2(540f, 32f), new Vector2(-40f, y));
+        TextMeshProUGUI t = TemaUI.CriarTexto(nome, pai, tamanho, cor, new Vector2(490f, 32f), new Vector2(-65f, y));
         t.alignment = TextAlignmentOptions.Left;
-        t.textWrappingMode = TextWrappingModes.NoWrap;
+        TemaUI.CaberNumaLinha(t, 14f);   // termina antes do botão Refinar (x 220)
         t.text = conteudo;
         return t;
     }
@@ -141,7 +141,7 @@ public class JanelaCaldeirao : MonoBehaviour
         var partes = new List<string>();
         foreach (KeyValuePair<ItemData, int> custo in receita.Custos())
         {
-            partes.Add($"{custo.Key.itemName}: {mochila.Contar(custo.Key)}/{custo.Value}");
+            partes.Add($"{custo.Key.itemName}: {Mutantes.Contar(mochila, custo.Key)}/{custo.Value}");
         }
         return string.Join("  ·  ", partes);
     }
@@ -152,7 +152,10 @@ public class JanelaCaldeirao : MonoBehaviour
 
         InventoryManager inventario = mochila;
         Fechar();
-        foreach (KeyValuePair<ItemData, int> custo in receita.Custos()) inventario.Remover(custo.Key, custo.Value);
-        MinigameAlquimia.Abrir(receita, inventario);
+        // As mutantes vão primeiro: cada uma dá pureza extra no refino.
+        int mutantes = 0;
+        foreach (KeyValuePair<ItemData, int> custo in receita.Custos()) mutantes += Mutantes.Remover(inventario, custo.Key, custo.Value, true);
+        float bonus = Mathf.Min(Mutantes.PurezaMaxima, mutantes * Mutantes.PurezaPorMutante);
+        MinigameAlquimia.Abrir(receita, inventario, bonus);
     }
 }

@@ -118,6 +118,7 @@ public class GerenciadorMasmorra : MonoBehaviour
         raizObjetos = new GameObject("Andar " + andar).transform;
         bioma = BiomaMasmorra.DoAndar(andar);
         Random.InitState(dadosAndar.seed); // sorteios visuais também se repetem igual ao voltar
+        EsculpirSalaObsidiana(andar);   // depois do gerador: os testes do TG não mudam
 
         PintarTilemaps();
         CriarSelos();
@@ -125,6 +126,7 @@ public class GerenciadorMasmorra : MonoBehaviour
         CriarInimigos();
         PrepararDesafio(andar);
         CriarCaixas();
+        CriarSalaObsidiana(andar);
         CriarLuzes();
         CriarDecoracao();
         EscurecerAmbiente();
@@ -153,6 +155,25 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
 
         VerificarDesafio();
+        TrovaoDoCeu();
+    }
+
+    // Céu Estrelado (81-100): fora das arenas, um raio cai perto dos pés da
+    // jogadora a cada 9-14 s (marca de 1 s antes: dá para sair).
+    private float proximoTrovao = -1f;
+
+    private void TrovaoDoCeu()
+    {
+        if (bioma != 4 || desafio || Time.timeScale == 0f) return;
+        if (proximoTrovao < 0f) proximoTrovao = Time.time + Random.Range(9f, 14f);
+        if (Time.time < proximoTrovao) return;
+        proximoTrovao = Time.time + Random.Range(9f, 14f);
+
+        Transform j = ProjetilMasmorra.Jogadora;
+        if (j == null) return;
+        Vector2 alvo = (Vector2)j.position + new Vector2(0f, -0.9f) + Random.insideUnitCircle * 1.2f;
+        int dano = Mathf.RoundToInt(30f + (AndarAtual - 80) * 1.5f);
+        RaioMasmorra.Cair(alvo, 1f, dano, 0.9f, 0.3f);
     }
 
     // ------------------------------------------------------------------
@@ -392,7 +413,15 @@ public class GerenciadorMasmorra : MonoBehaviour
         dadosAndar.desafioVencido = true;
         PersistenciaMasmorra.Salvar();
         CriarBauDoDesafio();
-        AvisoTela.Mostrar("Desafio vencido!", "O selo foi liberado e um baú de recompensa apareceu.", TemaUI.Jade);
+        if (AndarAtual >= ParametrosAndar.AndarMaximo)
+        {
+            // Dragão Azul Celeste vencido: fim da 1ª mina e auge do Houtian.
+            AvisoTela.Mostrar("Auge do Houtian", "A montanha se cala. O baú do dragão guarda o Núcleo do Trovão Celeste.", TemaUI.Ouro, 5f);
+        }
+        else
+        {
+            AvisoTela.Mostrar("Desafio vencido!", "O selo foi liberado e um baú de recompensa apareceu.", TemaUI.Jade);
+        }
     }
 
     // Baú de recompensa ao lado do selo de descida.
@@ -410,6 +439,7 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
         bool aberta = dadosAndar.bausAbertos.Contains(IdBauDesafio);
         GameObject caixa = CriarObjeto("Bau do Desafio", spriteCaixaFechada, lugar, 5, true);
+        Tingir(caixa);
         caixa.transform.localScale = Vector3.one * 1.25f;
         AdicionarLuz(caixa.transform, new Color(1f, 0.8f, 0.35f), 3.5f, 1.1f);
         BauMasmorra bau = caixa.AddComponent<BauMasmorra>();
@@ -437,8 +467,8 @@ public class GerenciadorMasmorra : MonoBehaviour
     {
         if (AndarAtual >= ParametrosAndar.AndarMaximo)
         {
-            DialogoMasmorra.Mostrar("Fim da masmorra",
-                $"O andar {ParametrosAndar.AndarMaximo} é o mais fundo.", "Ok", null, null);
+            DialogoMasmorra.Mostrar("Fim da 1ª mina",
+                $"O andar {ParametrosAndar.AndarMaximo} é o fundo desta montanha.\nO que vem depois do Houtian ainda está selado.", "Ok", null, null);
             return;
         }
 
@@ -595,7 +625,8 @@ public class GerenciadorMasmorra : MonoBehaviour
             if (mapa.EhChao(c) && mapa.EhChao(c.x, c.y + 1) && mapa.EhChao(c.x + System.Math.Sign(lado), c.y))
             {
                 GameObject go = CriarObjeto(lanterna.name, lanterna, c, 5, true);
-                AdicionarLuz(go.transform, new Color(1f, 0.75f, 0.45f), 4f, 0.9f);
+                Tingir(go);
+                AdicionarLuz(go.transform, BiomaMasmorra.CorLuz(bioma), 4f, 0.9f);
             }
         }
     }
@@ -665,6 +696,8 @@ public class GerenciadorMasmorra : MonoBehaviour
 
             Stone pedra = minerio.GetComponent<Stone>();
             if (pedra != null && tipo.drop != null) pedra.DefinirDrop(tipo.drop);
+            // Mais fundo, minério mais duro: 3 golpes na faixa 1-20, +1 por faixa de 20.
+            if (pedra != null) pedra.DefinirResistencia(3 + (andar - 1) / 20);
             if (tipo.brilha) AdicionarLuz(minerio.transform, tipo.luz, 2.5f, 0.6f);
         }
     }
@@ -762,7 +795,8 @@ public class GerenciadorMasmorra : MonoBehaviour
         {
             bool aberta = dadosAndar.bausAbertos.Contains(id);
             GameObject caixa = CriarObjeto("Caixa de Suprimentos " + id, spriteCaixaFechada, mapa.Baus[id], 5, true);
-            AdicionarLuz(caixa.transform, new Color(1f, 0.85f, 0.4f), 2.5f, 0.7f);
+            Tingir(caixa);
+            AdicionarLuz(caixa.transform, Color.Lerp(new Color(1f, 0.85f, 0.4f), BiomaMasmorra.CorLuz(bioma), 0.5f), 2.5f, 0.7f);
             BauMasmorra bau = caixa.AddComponent<BauMasmorra>();
             bau.Configurar(id, recompensasBau, aberta, spriteCaixaAberta);
             if (!aberta) PremiosRompimento.CaixaDeSuprimento(bau, AndarAtual);
@@ -804,7 +838,7 @@ public class GerenciadorMasmorra : MonoBehaviour
             }
 
             GameObject luz = CriarObjeto(sprite.name, sprite, c, 5, true);
-            AdicionarLuz(luz.transform, CorDoSprite(sprite.name), 4.5f, 1f);
+            AdicionarLuz(luz.transform, Color.Lerp(CorDoSprite(sprite.name), BiomaMasmorra.CorLuz(bioma), 0.4f), 4.5f, 1f);
         }
     }
 
@@ -960,6 +994,18 @@ public class GerenciadorMasmorra : MonoBehaviour
             go.AddComponent<EnfeiteBioma>().modo = EnfeiteBioma.Modo.Derivar;
             go.AddComponent<NevoaToxica>();   // respirar a névoa soma toxina (metade a partir do reino 4)
         }
+        else if (tipo == BiomaMasmorra.Tipo.PocaLava || tipo == BiomaMasmorra.Tipo.FendaLava)
+        {
+            PerigoBioma perigo = go.AddComponent<PerigoBioma>();   // a lava da Obsidiana queima
+            perigo.tipo = PerigoBioma.Tipo.Lava;
+            perigo.dano = Mathf.RoundToInt(4f + AndarAtual * 0.1f);
+        }
+        else if (tipo == BiomaMasmorra.Tipo.PocaToxica)
+        {
+            PerigoBioma perigo = go.AddComponent<PerigoBioma>();   // a poça do Pântano envenena
+            perigo.tipo = PerigoBioma.Tipo.PocaToxica;
+            perigo.dano = Mathf.RoundToInt(3f + AndarAtual * 0.06f);
+        }
         if (reservar)
         {
             if (e.solido) Reservar(c, 1);
@@ -1005,6 +1051,103 @@ public class GerenciadorMasmorra : MonoBehaviour
         }
     }
 
+    // ------------------------------------------------------------------
+    // Sala de obsidiana (reino 3): andares 41-60 sempre, 61-100 com 25%.
+    // Esculpida no mapa depois do gerador (o ConstrutorAndar não muda), atrás
+    // de uma parede com rocha maciça: corredor de 2 células lacrado pela
+    // ObsidianaSelada e uma salinha 3x3 com o baú selado.
+    // ------------------------------------------------------------------
+
+    private const int IdBauSelado = 2000;
+    private const float ChanceObsidianaFundo = 0.25f;
+    public static bool NascerNaObsidiana;   // atalho F10
+    private Vector2Int? entradaObsidiana;
+    private Vector2Int centroSalaObsidiana;
+
+    private void EsculpirSalaObsidiana(int andar)
+    {
+        entradaObsidiana = null;
+        if (andar < 41 || PersistenciaMasmorra.EhDesafio(andar)) return;
+        if (andar > 60 && Random.value >= ChanceObsidianaFundo && !NascerNaObsidiana) return;
+
+        var candidatos = new List<Vector2Int>();
+        for (int x = 4; x < mapa.Largura - 4; x++)
+        {
+            for (int y = 2; y < mapa.Altura - 10; y++)
+            {
+                var c = new Vector2Int(x, y);
+                if (!mapa.EhChao(c) || !mapa.EhChao(x - 1, y) || !mapa.EhChao(x + 1, y)) continue;
+                if (Vector2Int.Distance(c, mapa.Entrada) < 6f || Vector2Int.Distance(c, mapa.Saida) < 6f) continue;
+                if (RochaMacica(x - 2, y + 1, x + 2, y + 7)) candidatos.Add(c);
+            }
+        }
+        Debug.Log($"[Masmorra] Sala de obsidiana no andar {andar}: {candidatos.Count} lugares possíveis.");
+        if (candidatos.Count == 0) return;
+
+        Vector2Int frente = candidatos[Random.Range(0, candidatos.Count)];
+        mapa.Escavar(frente.x, frente.y + 1);
+        mapa.Escavar(frente.x, frente.y + 2);
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = 3; dy <= 5; dy++)
+                mapa.Escavar(frente.x + dx, frente.y + dy);
+
+        entradaObsidiana = new Vector2Int(frente.x, frente.y + 1);
+        centroSalaObsidiana = new Vector2Int(frente.x, frente.y + 4);
+    }
+
+    private bool RochaMacica(int x0, int y0, int x1, int y1)
+    {
+        for (int x = x0; x <= x1; x++)
+            for (int y = y0; y <= y1; y++)
+                if (!mapa.Dentro(x, y) || mapa.EhChao(x, y)) return false;
+        return true;
+    }
+
+    private void CriarSalaObsidiana(int andar)
+    {
+        if (!entradaObsidiana.HasValue) return;
+        Vector2Int entrada = entradaObsidiana.Value;
+        Reservar(entrada, 1);
+        Reservar(centroSalaObsidiana, 1);
+
+        // Bloco que lacra o corredor (a picareta só acerta a camada "Stone").
+        var bloco = new GameObject("Obsidiana Selada");
+        bloco.transform.SetParent(raizObjetos, false);
+        bloco.transform.position = PosicaoNoChao(entrada);
+        SpriteRenderer sr = bloco.AddComponent<SpriteRenderer>();
+        sr.sortingOrder = 5;
+        if (materialSprites != null) sr.sharedMaterial = materialSprites;
+        BoxCollider2D caixa = bloco.AddComponent<BoxCollider2D>();
+        caixa.size = new Vector2(1f, 1.1f);
+        caixa.offset = new Vector2(0f, 0.55f);
+        bloco.AddComponent<ObsidianaSelada>();
+        int camadaPedra = LayerMask.NameToLayer("Stone");
+        if (camadaPedra >= 0) bloco.layer = camadaPedra;
+        AdicionarLuz(bloco.transform, new Color(0.7f, 0.45f, 1f), 2f, 0.6f);
+
+        // Baú selado: 2 sorteios de suprimento (pergaminho em dobro) e 6 a 10 minérios da faixa.
+        GameObject bauGo = CriarObjeto("Bau Selado", spriteCaixaFechada, centroSalaObsidiana, 5, true);
+        AdicionarLuz(bauGo.transform, new Color(0.75f, 0.5f, 1f), 2.5f, 0.9f);
+        BauMasmorra bau = bauGo.AddComponent<BauMasmorra>();
+        bau.Configurar(IdBauSelado, recompensasBau, false, spriteCaixaAberta);
+        PremiosRompimento.CaixaDeSuprimento(bau, andar);
+        PremiosRompimento.CaixaDeSuprimento(bau, andar);
+
+        TabelaMinerios tabela = TabelaMinerios.Carregar();
+        if (tabela == null || tabela.FaixaDoAndar(andar) == null) return;
+        var contagem = new Dictionary<ItemData, int>();
+        int total = Random.Range(6, 11);
+        for (int i = 0; i < total; i++)
+        {
+            TabelaMinerios.Minerio tipo = tabela.Sortear(andar);
+            CollectibleItem coletavel = tipo != null && tipo.drop != null ? tipo.drop.GetComponent<CollectibleItem>() : null;
+            if (coletavel == null || coletavel.Item == null) continue;
+            contagem.TryGetValue(coletavel.Item, out int n);
+            contagem[coletavel.Item] = n + 1;
+        }
+        foreach (KeyValuePair<ItemData, int> par in contagem) bau.Garantidos.Add((par.Key, par.Value));
+    }
+
     private void PosicionarJogadora()
     {
         Player jogadora = FindAnyObjectByType<Player>();
@@ -1028,6 +1171,9 @@ public class GerenciadorMasmorra : MonoBehaviour
                 }
             }
         }
+        // Atalho F10 "Sala de obsidiana": nasce em frente ao bloco.
+        if (NascerNaObsidiana && entradaObsidiana.HasValue) nascimento = entradaObsidiana.Value + Vector2Int.down;
+        NascerNaObsidiana = false;
 
         Transform raiz = jogadora.transform.root;
         Vector3 deslocamento = raiz.position - jogadora.transform.position;
@@ -1134,6 +1280,13 @@ public class GerenciadorMasmorra : MonoBehaviour
         float altura = Mathf.Clamp(b.size.y * fracaoAltura, 0.4f, 0.9f);
         caixa.size = new Vector2(largura, altura);
         caixa.offset = new Vector2(b.center.x, b.min.y + altura / 2f);
+    }
+
+    // Baús e lanternas ganham a tinta do bioma (BiomaMasmorra.TintaObjetos).
+    private void Tingir(GameObject go)
+    {
+        var sr = go.GetComponent<SpriteRenderer>();
+        if (sr != null) sr.color = BiomaMasmorra.TintaObjetos(bioma);
     }
 
     private static void AdicionarLuz(Transform pai, Color cor, float raio, float intensidade)

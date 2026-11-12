@@ -16,6 +16,7 @@ public class CelulaSalva
 {
     public int x, y;
     public bool molhada;
+    public bool qi;          // molhada com água de Qi (reino 1)
 }
 
 [Serializable]
@@ -32,6 +33,14 @@ public class PlantaSalva
     public string planta;    // nome do asset do CropData
     public int x, y;
     public int diasRegados;
+    public bool adubada, mutante;   // Essência de Sangue (reino 2)
+}
+
+[Serializable]
+public class TroncoSalvo
+{
+    public string id;        // cena + nome do tronco antigo
+    public int diaCortado;
 }
 
 [Serializable]
@@ -40,6 +49,7 @@ public class MovelSalvo
     public string item;      // nome do asset do ItemMovel
     public float x, y;
     public List<SlotSalvo> conteudo = new List<SlotSalvo>();   // só o baú usa (ver BauCasa)
+    public int carga;        // dias de Qi do canalizador (ver CanalizadorQi)
 }
 
 [Serializable]
@@ -59,6 +69,7 @@ public class DadosJogo
     public List<PlantaSalva> plantas = new List<PlantaSalva>();
     public bool fazendaRegistrada;   // já guardou a fazenda alguma vez (senão não mexe no solo)
     public List<MovelSalvo> moveis = new List<MovelSalvo>();   // casa da jogadora (ver DecoracaoCasa)
+    public List<TroncoSalvo> troncosCortados = new List<TroncoSalvo>();   // troncos antigos (ver TroncoAntigo)
 }
 
 // Estado do mundo que precisa sobreviver às trocas de cena e ao fechar o jogo.
@@ -211,21 +222,45 @@ public static class EstadoMundo
         CapturarFazenda();
     }
 
+    // ------------------------------------------------------------------
+    // Troncos antigos (reino 3): cortado fica fora por alguns dias.
+    // ------------------------------------------------------------------
+
+    public static int DiaAtual => TimeManager.Instance != null ? TimeManager.Instance.day : (Atual != null ? Atual.dia : 1);
+
+    public static void MarcarTroncoCortado(string id)
+    {
+        if (Atual == null) Atual = new DadosJogo();
+        Atual.troncosCortados.RemoveAll(t => t.id == id);
+        Atual.troncosCortados.Add(new TroncoSalvo { id = id, diaCortado = DiaAtual });
+    }
+
+    // Ainda está cortado? Depois de "dias" dias ele volta (e sai da lista).
+    public static bool TroncoCortado(string id, int dias)
+    {
+        if (Atual == null) return false;
+        TroncoSalvo t = Atual.troncosCortados.Find(x => x.id == id);
+        if (t == null) return false;
+        if (DiaAtual - t.diaCortado < dias) return true;
+        Atual.troncosCortados.Remove(t);
+        return false;
+    }
+
     private static void CapturarFazenda()
     {
         FarmManager fazenda = UnityEngine.Object.FindAnyObjectByType<FarmManager>();
         if (fazenda == null || fazenda.GroundTilemap == null || !EhCenaDaFazenda(fazenda)) return;
 
         Atual.solo.Clear();
-        foreach (var (celula, molhada) in fazenda.ListarSolo())
+        foreach (var (celula, molhada, qi) in fazenda.ListarSolo())
         {
-            Atual.solo.Add(new CelulaSalva { x = celula.x, y = celula.y, molhada = molhada });
+            Atual.solo.Add(new CelulaSalva { x = celula.x, y = celula.y, molhada = molhada, qi = qi });
         }
         Atual.plantas.Clear();
         foreach (Crop planta in fazenda.ListarPlantas())
         {
             if (planta == null || planta.Data == null) continue;
-            Atual.plantas.Add(new PlantaSalva { planta = planta.Data.name, x = planta.CellPosition.x, y = planta.CellPosition.y, diasRegados = planta.WateredGrowthDays });
+            Atual.plantas.Add(new PlantaSalva { planta = planta.Data.name, x = planta.CellPosition.x, y = planta.CellPosition.y, diasRegados = planta.WateredGrowthDays, adubada = planta.Adubada, mutante = planta.Mutante });
         }
         Atual.moveis.Clear();
         foreach (MovelCasa movel in MovelCasa.Todos)
@@ -234,6 +269,8 @@ public static class EstadoMundo
             var salvo = new MovelSalvo { item = movel.item.name, x = p.x, y = p.y };
             BauCasa bau = movel.GetComponent<BauCasa>();
             if (bau != null) salvo.conteudo = bau.Exportar();
+            CanalizadorQi canal = movel.GetComponent<CanalizadorQi>();
+            if (canal != null) salvo.carga = canal.Carga;
             Atual.moveis.Add(salvo);
         }
         Atual.fazendaRegistrada = true;
@@ -268,10 +305,10 @@ public static class EstadoMundo
             {
                 // Solo: a terra arada que estiver na cena e não estiver no save
                 // volta a ser grama? Não: a cena já vem só com grama; basta pintar.
-                foreach (CelulaSalva c in Atual.solo) fazenda.RestaurarCelula(new Vector3Int(c.x, c.y, 0), c.molhada);
+                foreach (CelulaSalva c in Atual.solo) fazenda.RestaurarCelula(new Vector3Int(c.x, c.y, 0), c.molhada, c.qi);
                 foreach (PlantaSalva p in Atual.plantas)
                 {
-                    fazenda.RestaurarPlanta(RegistroItens.Planta(p.planta), new Vector3Int(p.x, p.y, 0), p.diasRegados);
+                    fazenda.RestaurarPlanta(RegistroItens.Planta(p.planta), new Vector3Int(p.x, p.y, 0), p.diasRegados, p.adubada, p.mutante);
                 }
                 if (Atual.moveis.Count > 0) DecoracaoCasa.Restaurar(Atual.moveis);
             }

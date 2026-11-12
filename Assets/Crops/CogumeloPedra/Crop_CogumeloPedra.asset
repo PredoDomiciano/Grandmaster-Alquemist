@@ -22,3 +22,5 @@ MonoBehaviour:
   wateredDaysToMature: 3
   minimumHarvestAmount: 2
   maximumHarvestAmount: 4
+  espiritual: 1
+  colheitaMutante: {fileID: 11400000, guid: 84214e2bb81904843bb582eae6ff5f9c, type: 2}

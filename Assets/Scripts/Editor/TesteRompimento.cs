@@ -71,7 +71,7 @@ public static class TesteRompimento
         TabelaRompimento tabela = Resources.Load<TabelaRompimento>("TabelaRompimento");
         Ok(tabela != null, "Resources/TabelaRompimento existe");
         if (tabela == null) return;
-        Ok(tabela.conjuntos != null && tabela.conjuntos.Length == 4, "4 conjuntos (reinos 2 a 5)");
+        Ok(tabela.conjuntos != null && tabela.conjuntos.Length == 5, "5 conjuntos (reinos 2 a 6; o 6 fica guardado para o Xiantian)");
 
         RegistroItens registro = Resources.Load<RegistroItens>("RegistroItens");
         var noRegistro = new HashSet<ItemData>(registro != null ? registro.itens : new ItemData[0]);
@@ -86,7 +86,7 @@ public static class TesteRompimento
             }
         }
 
-        for (int reino = 2; reino <= 5; reino++)
+        for (int reino = 2; reino <= 6; reino++)
         {
             TabelaRompimento.Conjunto c = tabela.DoReino(reino);
             Ok(c != null, $"Reino {reino}: conjunto existe");
@@ -143,7 +143,7 @@ public static class TesteRompimento
         if (minas == null || tabela == null) return;
 
         Random.InitState(1234);
-        for (int reino = 2; reino <= 5; reino++)
+        for (int reino = 2; reino <= 6; reino++)
         {
             TabelaRompimento.Conjunto c = tabela.DoReino(reino);
             if (c == null) continue;
@@ -170,7 +170,7 @@ public static class TesteRompimento
         }
 
         Secao("Prêmios dos baús");
-        for (int reino = 2; reino <= 5; reino++)
+        for (int reino = 2; reino <= 6; reino++)
         {
             TabelaRompimento.Conjunto c = tabela.DoReino(reino);
             if (c == null) continue;

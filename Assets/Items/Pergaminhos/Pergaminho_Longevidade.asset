@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f1b302d1d6fd640869c703991aaecb, type: 3}
+  m_Name: Pergaminho_Longevidade
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPergaminho
+  id: pergaminho_longevidade
+  itemName: "Pergaminho: P\xEDlula da Longevidade"
+  icon: {fileID: 21300000, guid: 1890a22e7497e3e45af4202a1674dd81, type: 3}
+  isStackable: 1
+  maxStack: 5
+  receita: {fileID: 11400000, guid: 52029fa12ea106e4fb803f13a6a7e420, type: 2}

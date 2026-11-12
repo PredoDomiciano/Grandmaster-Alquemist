@@ -73,6 +73,8 @@ Com a mochila aberta: nome do item ao passar o mouse (`Inventory/DicaItem.cs`) e
 Aviso de interação: `Interface/AvisoTecla.cs` (tecla E em pixel art sobre moradores e baús).
 Gotcha: o `Icon` de cada slot tem um UISlot próprio — sua imagem não pode receber raycast.
 Gotcha TMP: não definir outline em texto dentro de painel desativado (dá erro).
+Texto que precisa caber numa linha: `TemaUI.CaberNumaLinha(texto, tamanhoMinimo)` (auto-size + reticências).
+F10 também tem a página **Reinos** (`Cultivo/AtalhoReinos.cs`): kit fazenda (adubo, sementes espirituais, canalizador, baterias), kit ferramentas (níveis 1–5), sala de obsidiana (andar 41) e "Subir 1 reino" (só teste, sem fundação).
 
 **Cultivo** — `Cultivo/`: `Cultivo.cs` (os 5 reinos do Houtian: Condensação de Qi → Condensação de Sangue →
 Transformação de Tendões → Forjamento de Ossos → Abertura de Meridianos, 9 camadas cada, nível máx. 45 = auge do Houtian; **1 reino a cada 20 andares da mina**;
@@ -97,7 +99,10 @@ o do jogo), paredes e chão em 3/4 desenhados em código por `Masmorra/ArteCaver
 10, 20, 30… viram arena com o guardião), `GerenciadorMasmorra` (monta o andar, inimigos,
 drops, tomo a partir do andar 5; **cada entrada reconstrói o andar** com semente nova —
 mapa, minérios, baús e inimigos novos; só ficam salvos andar mais fundo, checkpoints e o
-guardião vencido), `ChefeMasmorra`
+guardião vencido), perigos dos biomas (`Masmorra/PerigoBioma.cs`: lava da Obsidiana queima, poças do Pântano envenenam; raios no Céu
+Estrelado a cada 9–14 s fora das arenas), luz e tinta dos objetos pela paleta do bioma (`BiomaMasmorra.CorLuz`/`TintaObjetos`),
+conjunto de rompimento 5 na faixa 81–100 (reino 6, guardado para o Xiantian: a janela não abre no auge) e fim do andar 100
+(Núcleo do Trovão Celeste + aviso "Auge do Houtian"), `ChefeMasmorra`
 (barra do guardião). Descer, sair e próximo andar de guardião ficam no menu de atalhos (F10). Checkpoints a cada 5 andares (`Interface/SeletorAndar`).
 
 **Inimigos** — `Enemy/`: `InimigoBase` (animação por quadros, dano, recuo, morte, drops,
@@ -173,12 +178,24 @@ Cada bicho derruba um material vendável (`InimigoBase.extra`): Presa de Javali,
 
 **Plantas** — 5 culturas em `Assets/Crops` (Ginseng Espiritual, Arroz de Jade, Lingzhi Púrpura, Lótus Carmesim, Erva da Lua), desenhadas por `Editor/ArteSementes.cs` (menu Ferramentas/Itens/Criar Sementes e Plantas). Plantar acha a cultura pelo `RegistroItens`.
 
+**O que cada reino libera** (feito em 12/11; plano e situação em `Docs/Plano_Reinos_Houtian.md`):
+- Reino 1: o regador com Qi ≥ 6 rega **3×3 com água de Qi** (`PlayerWateringCan`, `FarmManager.TryWaterCell(cell, comQi)`/`IsCellQi`, brilho azul num Tilemap criado em tempo de execução; `MarcadorAlvo` mostra o 3×3). Plantas com `CropData.espiritual` (as do rompimento) só contam o dia com Qi na célula.
+- Reino 2: `Farming/Adubo.cs` — Essência de Sangue na mão sobre a planta = `Crop.Adubar()` (pula 1 dia, 1×/dia). Planta adubada tem 15% de virar **mutante** ao amadurecer (aura vermelha/roxa) e dá `CropData.colheitaMutante` (18 itens em `Items/Mutantes`). `Farming/Mutantes.cs`: vale ×4 na loja, entra no caldeirão no lugar da comum (+15 de pureza cada) e conta como a comum no rompimento.
+- Reino 3: `ItemFerramenta.nivel`/`reinoExigido`, 5 níveis de machado e picareta (`Items/Ferramentas/Machado_1..5`, `Picareta_1..5`; Cobre Azul, Ferro Estelar, **Prata Lunar = espiritual**, Ouro Espiritual, Meteorito), feitos na aba Criar (`PaginaCriar`, agora paginada, receitas com vários itens e a ferramenta anterior, "Exige reino X" em cinza). Golpe = 1 + nível (`Player/Tools/FerramentaNaMao.cs`); sem o reino, funciona como a inicial e avisa "falta Qi". **Obsidiana selada** (`Masmorra/ObsidianaSelada.cs`): salinha com baú esculpida depois da geração (`GerenciadorMasmorra.EsculpirSalaObsidiana`, andares 41–60 e 25% em 61–100; não mexe no gerador do TG), só a picareta nível 3+ quebra (6 golpes). **Tronco Antigo** (`Breakable Objects/TroncoAntigo.cs`): machado 3+, 10 golpes, 3–5 Madeira Antiga, volta em 7 dias (`EstadoMundo.troncosCortados`); 3 na MainFarm e 4 na Floresta pelo menu Ferramentas/Fazenda/Colocar Troncos Antigos (só põe os troncos e salva essas cenas).
+- Reino 4: toxina com consequência (`PlayerHealth.LimiarToxina` 75, 90 no reino 4): "Intoxicada" perde vida devagar e recupera estamina pela metade; gota verde com a % na HUD.
+- Reino 5: **Canalizador de Qi** (`Farming/CanalizadorQi.cs`, móvel `foraDeCasa`): toda manhã rega com Qi o 5×5 e gasta 1 dia de carga (máx. 14); E recarrega com Bateria de Qi (+7) ou 50 de Qi (+1); carga em `MovelSalvo.carga`.
+- Gotcha do Tilemap da fazenda: `WorldToCell(GetCellCenterWorld(c))` devolve c+(1,1) por causa da âncora do tile; para "a célula desenhada aqui" usar `PlayerActionArea.CelulaDesenhadaEm(tilemap, pos)` (pública; usada pelo canalizador e pelo encaixe dos móveis). A planta mutante também fica levemente rosada, com a aura na frente dela.
+- Teste ao vivo de tudo isso: `Editor/TesteReinosAoVivo.cs` (menu Ferramentas/Testes; comandos fazenda, toxina, lava, pantano, ceu, andar100 no Play e tg fora do Play; disparo também por `Temp/teste_reinos.txt`; resultado em `Prints/teste_reinos_vivo.txt`). Tudo passou em 12/11 (prints `Prints/teste_fazenda_*`, `teste_toxina_intoxicada`, `teste_biomas_perigos`, `teste_andar100`, `teste_mutantes_aura`).
+- Arte de tudo isso: `Editor/ArteReinos.cs` (menu Ferramentas/Itens/Criar Itens dos Reinos; prévia em Ferramentas/Itens/Previa dos Itens dos Reinos → `Prints/previa_reinos.png`, **aguardando aprovação do Pedro**). Para rodar tudo pela linha de comando: `Editor/ExecutarMenusLote.cs` (`-executeMethod ExecutarMenusLote.Reinos`).
+
 **Vila** — `Vila/`: 8 moradores (`BancoNpcs`: Mestre "???" no lago, Wang Fu lojista, Li Hua,
 Zhang Wei, Chen Bo, Mei Lin, Liu Yang, Zhao Xiu), rotina por hora numa FSM (`NpcVila`),
 caminhos pelas ruas (`CaminhosVila`, Tilemap "Road"), arte gerada (`ArteNpc`, no mesmo estilo chibi da jogadora; prévia de todos em Ferramentas/Vila/Previa dos Moradores → Prints/previa_moradores.png), diálogo com E
 (`DialogoNpc`), dicas do Mestre (`DicasMestre`), segredos liberados com 3/5/7 dias de
 conversa (`MemoriaNpcs`; história oculta: seita que selou algo sob a montanha / Grande
-Alquimista sumido na mina), loja (`LojaUI`, só compra do jogador por enquanto) e dinheiro
+Alquimista sumido na mina), loja (`LojaUI`, abas Vender e Comprar, 6 linhas por página; vende as 5 sementes
+básicas por metade do preço da colheita e a semente baixa/média de cada faixa, 20·2^(faixa−1) e ×2,5,
+liberadas pelo andar mais fundo da mina) e dinheiro
 (`Dinheiro` = Pedras Espirituais). Tudo criado ao carregar a MainVillage (`PovoarVila`).
 Loja do Wang Fu: prédio ao norte da praça com interior em (400,300); ele entra pela porta às 7h
 e fica atrás do balcão (`DadosNpc.PontoEntrada`).
@@ -202,7 +219,7 @@ Tudo tocado pelo `BalancoRosa`, com a onda de vento vindo da posição no mundo.
 
 - Decidir se o save também acontece ao trocar de cena / fechar o jogo (hoje só ao dormir,
   enquanto a masmorra salva sempre — inconsistente).
-- Loja ainda não vende nada; definir o que vender (sementes, pílulas, ferramentas). As sementes novas só vêm no kit inicial por enquanto.
+- Loja vende sementes (12/11); pílulas e ferramentas não. Plano dos reinos todo testado em 12/11 (`Docs/Plano_Reinos_Houtian.md`).
 - Treino do Caminho da Espada na escola (hoje só diálogo); barraca antiga da praça ficou só de enfeite.
 - Bestiário 11–100 completo; materiais 71–100 aprovados pelo Pedro em 11/11 (Alga do Afogado 70, Essência de Fogo-fátuo 42, Presa da
   Serpente 820, Cauda da Raposa 80, Pena do Trovão 46, Chifre do Qilin 950, Pena do Grou 90, Talismã Rasgado 52, Escama do Dragão Azul
@@ -214,5 +231,5 @@ Tudo tocado pelo `BalancoRosa`, com a onda de vento vindo da posição no mundo.
   `teste_aranha_*`, `teste_centopeia_*`; materiais aprovados pelo Pedro em 11/11: Pinça de Obsidiana 56, Centelha de Chama 32, Pena do
   Vermelhão 620, Pele de Sapo Venenoso 64, Seda do Pântano 38, Mandíbula de Centopeia 720 — prévias em `Prints/previa_faixa6_quadros.png`
   e `previa_faixa7_quadros.png`; a 41–50 foi feita em 11/11; materiais Escama de Salamandra (48), Cauda de Brasa (28) e Chifre do Taotie (520) aprovados pelo Pedro em 11/11; desenhos e ataques aprovados em `Docs/Bestiario/`; testada em 11/11 com vida 600: mordida do rato 29, estouro 44, salamandra 63 + brasa 8/tique no andar 41; Taotie no 50 com 8944 de vida, golpes de 89 a 142, prints `Prints/teste_salamandra.png`, `teste_rato_estouro.png`, `teste_taotie_*.png`). Testado em 10/11 com vida ×4 (como quem chega no reino do Sangue): soco do golem ~55, garra do tigre ~66 no andar 30; jogadora sem cultivo morre em 2 golpes no 21. Materiais novos (Coração de Jade, Muco de Cristal, Garra do Tigre Branco) aprovados pelo Pedro em 10/11. Faixa 31–40 testada em 10/11 (prints `Prints/teste_louva_*`, `teste_vespa`, `teste_tartaruga_*`; quadros em `Prints/previa_faixa4_quadros.png`): golpes da tartaruga ~100 no andar 40 com vida 600; Casco Fechado conferido (de frente 0, pelas costas leva o dano); Corte Duplo do louva ~48+72 no andar 31 (jogadora parada com 600 de vida morre em ~7 s); materiais Foice de Louva-a-deus (40), Asa de Vespa Esmeralda (24) e Placa do Casco Negro (420) aprovados pelo Pedro em 10/11. Próxima etapa dos reinos: `Docs/Reinos_ProximaEtapa.md`.
-- Rompimento novo gerado e testado em 09/11 (Ferramentas/Cultivo/Testar Rompimentos: 181 ok; no jogo: barreira, baú da arena 20, Fundação Celestial, pílula suprema sem explodir; prints em `Prints/teste_jogo_*.png`). Falta: textos longos que se sobrepõem (título do AvisoTela, nomes na JanelaRompimento, linhas sob o botão Refinar no caldeirão) e a barra perde o item selecionado depois do refino.
+- Rompimento novo gerado e testado em 09/11 (Ferramentas/Cultivo/Testar Rompimentos: 181 ok; no jogo: barreira, baú da arena 20, Fundação Celestial, pílula suprema sem explodir; prints em `Prints/teste_jogo_*.png`). Textos sobrepostos, barra sem seleção depois do refino e relógio "21:60" corrigidos em 12/11 (`Docs/Pendencias_Rompimento.md`).
 - Combate do javali/morcego pouco testado; balanceamento é primeira versão.

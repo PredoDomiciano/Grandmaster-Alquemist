@@ -19,6 +19,13 @@ public class ItemPilulaAvanco : ItemPilula
             return;
         }
 
+        if (reinoDestino > Cultivo.ReinoMaximo)
+        {
+            // Conjunto 5 (andares 81-100): guardada para o rompimento ao Xiantian.
+            AvisoTela.Mostrar(itemName, "Guardada para o Xiantian: a tribulação ainda não chegou.", TemaUI.CremeApagado, 2.8f);
+            return;
+        }
+
         string reino = reinoDestino > 0 && reinoDestino < Cultivo.NomesReinos.Length ? Cultivo.NomesReinos[reinoDestino] : "?";
         string falta = Cultivo.ReinoDestino == reinoDestino && !Cultivo.RequisitoCumprido
             ? $" Antes, vença o guardião do andar {Cultivo.AndarDoRompimento(reinoDestino)}."

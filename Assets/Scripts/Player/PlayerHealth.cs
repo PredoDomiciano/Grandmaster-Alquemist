@@ -100,6 +100,40 @@ public class PlayerHealth : MonoBehaviour
         ClampValues();
     }
 
+    // Toxina com consequência: acima do limiar a jogadora fica "Intoxicada",
+    // perde 1 de vida a cada 2 s e recupera estamina pela metade. No reino 4
+    // (Forjamento de Ossos) o corpo aguenta mais: o limiar sobe de 75 para 90.
+    private const float IntervaloToxina = 2f;
+    private float relogioToxina;
+    private bool avisouToxina;
+
+    public float LimiarToxina => Cultivo.Reino >= 4 ? 90f : 75f;
+    public bool Intoxicada => toxicity >= LimiarToxina;
+
+    private void Update()
+    {
+        if (IsDead || Time.timeScale == 0f) return;
+        if (!Intoxicada)
+        {
+            relogioToxina = 0f;
+            if (toxicity < LimiarToxina - 10f) avisouToxina = false;
+            return;
+        }
+
+        if (!avisouToxina)
+        {
+            avisouToxina = true;
+            AvisoTela.Mostrar("Intoxicada", "A toxina passou do limite: tome uma Pílula Purificadora ou durma.", TemaUI.VermelhoAviso, 3f);
+        }
+
+        relogioToxina += Time.deltaTime;
+        if (relogioToxina >= IntervaloToxina)
+        {
+            relogioToxina -= IntervaloToxina;
+            PerderVida(1);
+        }
+    }
+
     public void TakeDamage(int damage)
     {
         if (IsDead || damage <= 0)
@@ -190,6 +224,8 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
+        // Intoxicada: o corpo aproveita só metade do que recupera.
+        if (Intoxicada) amount = Mathf.Max(1, amount / 2);
         currentStamina = Mathf.Min(maxStamina, currentStamina + amount);
         NotifyVitalsChanged();
     }

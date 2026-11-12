@@ -72,6 +72,10 @@ public class UsarItemDaMao : MonoBehaviour
         {
             pergaminho.Usar(inventario);
         }
+        else if (Adubo.EhAdubo(item) && Adubo.Usar(inventario, GetComponent<PlayerActionArea>()))
+        {
+            // Essência de Sangue em cima de uma planta (reino 2).
+        }
         else if (item != null && !(item is ItemMovel) && fazenda != null)
         {
             fazenda.Interagir();

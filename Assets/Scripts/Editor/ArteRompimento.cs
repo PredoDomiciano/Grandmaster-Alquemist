@@ -47,6 +47,11 @@ public static partial class ArteInimigos
     private static readonly Color32[] PVeias = { C(40, 30, 90), C(70, 56, 150), C(110, 96, 210), C(160, 150, 240), C(220, 214, 255) };
     private static readonly Color32[] PCeleste = { C(30, 80, 110), C(50, 130, 170), C(90, 180, 220), C(150, 220, 245), C(220, 248, 255) };
     private static readonly Color32[] PNeve = { C(100, 120, 150), C(150, 170, 200), C(200, 214, 236), C(232, 240, 252), C(255, 255, 255) };
+    // Conjunto 5 (faixa 81-100, guardado para o Xiantian).
+    private static readonly Color32[] PPessego = { C(150, 50, 70), C(210, 90, 100), C(244, 140, 140), C(255, 190, 176), C(255, 230, 214) };
+    private static readonly Color32[] PAmeixa = { C(50, 24, 80), C(84, 44, 130), C(124, 76, 180), C(170, 130, 224), C(220, 200, 250) };
+    private static readonly Color32[] POrigem = { C(120, 110, 150), C(176, 170, 210), C(220, 216, 245), C(244, 240, 255), C(255, 255, 255) };
+    private static readonly Color32[] PDao = { C(40, 40, 60), C(90, 80, 120), C(200, 170, 90), C(244, 220, 140), C(255, 250, 220) };
 
     // Cor de cada categoria (fita do pergaminho, marca da pílula): baixo, médio, alto, supremo.
     private static readonly Color32[][] PCategoria =
@@ -80,6 +85,7 @@ public static partial class ArteInimigos
         new Supremo { Arquivo = "Jade_Imperial", Id = "jade_imperial", Nome = "Jade Imperial", Rocha = () => RochaSuprema(1), Icone = IconeJadeImperial, Luz = new Color(0.4f, 1f, 0.6f) },
         new Supremo { Arquivo = "Perola_Lua", Id = "perola_lua", Nome = "Pérola da Lua Gelada", Rocha = () => RochaSuprema(2), Icone = IconePerolaLua, Luz = new Color(0.75f, 0.9f, 1f) },
         new Supremo { Arquivo = "Ambar_Sol", Id = "ambar_sol", Nome = "Âmbar do Sol Dourado", Rocha = () => RochaSuprema(3), Icone = IconeAmbarSol, Luz = new Color(1f, 0.8f, 0.35f) },
+        new Supremo { Arquivo = "Nucleo_Trovao", Id = "nucleo_trovao", Nome = "Núcleo do Trovão Celeste", Rocha = () => RochaSuprema(4), Icone = IconeNucleoTrovao, Luz = new Color(0.55f, 0.75f, 1f) },
     };
 
     private enum Forma { Raiz, Vinha, Bambu, Flor, Cogumelo, Junco, Lotus }
@@ -115,6 +121,12 @@ public static partial class ArteInimigos
         new PlantaRomp { Pasta = "LirioNoveVeias", Nome = "Lírio das Nove Veias", NomeSemente = "Bulbo do Lírio das Nove Veias", Forma = Forma.Flor, Folhas = PFolha, Corpo = PFolha, Destaque = PVeias, Categoria = 1, Petalas = 6, Manchas = true },
         new PlantaRomp { Pasta = "LotusFluxo", Nome = "Lótus do Fluxo Celeste", NomeSemente = "Semente de Lótus do Fluxo Celeste", Forma = Forma.Lotus, Folhas = PFolha, Corpo = PFolha, Destaque = PCeleste, Categoria = 2 },
         new PlantaRomp { Pasta = "LotusNeve", Nome = "Lótus da Neve Celeste", NomeSemente = "Semente de Lótus da Neve Celeste", Forma = Forma.Lotus, Folhas = PFolha, Corpo = PFolha, Destaque = PNeve, Categoria = 3 },
+        // Faixa 5 (andares 81-100): o conjunto do Xiantian. Por enquanto só se
+        // coleta e planta; o rompimento para o Xiantian vem depois.
+        new PlantaRomp { Pasta = "PessegoLongevidade", Nome = "Pêssego da Longevidade", NomeSemente = "Caroço do Pêssego da Longevidade", Forma = Forma.Vinha, Folhas = PFolha, Corpo = PMadeira, Destaque = PPessego, Categoria = 0 },
+        new PlantaRomp { Pasta = "AmeixaCeu", Nome = "Ameixa do Céu Anterior", NomeSemente = "Caroço da Ameixa do Céu Anterior", Forma = Forma.Vinha, Folhas = PJade, Corpo = PMadeira, Destaque = PAmeixa, Categoria = 1 },
+        new PlantaRomp { Pasta = "FlorOrigem", Nome = "Flor da Origem Primordial", NomeSemente = "Semente da Flor da Origem Primordial", Forma = Forma.Flor, Folhas = PFolha, Corpo = PFolha, Destaque = POrigem, Categoria = 2, Petalas = 7 },
+        new PlantaRomp { Pasta = "FrutoDao", Nome = "Fruto do Dao Primordial", NomeSemente = "Semente do Fruto do Dao Primordial", Forma = Forma.Lotus, Folhas = PJadeBranco, Corpo = PFolha, Destaque = PDao, Categoria = 3 },
     };
 
     // Dias regados até jovem / até madura e colheita mínima / máxima, por categoria.
@@ -165,7 +177,18 @@ public static partial class ArteInimigos
             Sementes = new[] { SementeNova(9), SementeNova(10), SementeNova(11), SementeNova(12) },
             Pilulas = new[] { "Pílula do Rio Corrente", "Pílula das Nove Veias", "Pílula do Fluxo Celeste", "Pílula da Neve Celeste" },
             Arquivos = new[] { "RioCorrente", "NoveVeias", "FluxoCeleste", "NeveCeleste" } },
+        // Reino 6 = Xiantian (andares 81-100). As pílulas ficam guardadas: o
+        // rompimento para o Xiantian (com a tribulação) ainda não existe.
+        new ReinoRomp { Reino = 6, Cor = PVeias,
+            Minerios = new[] { "Meteorito_Celeste", "Cristal_Roxo", "Gema_Celestial", "Nucleo_Trovao" },
+            Plantas = new[] { CropNova(13), CropNova(14), CropNova(15), CropNova(16) },
+            Sementes = new[] { SementeNova(13), SementeNova(14), SementeNova(15), SementeNova(16) },
+            Pilulas = new[] { "Pílula da Longevidade", "Pílula do Céu Anterior", "Pílula da Origem Primordial", "Pílula do Dao Primordial" },
+            Arquivos = new[] { "Longevidade", "CeuAnterior", "OrigemPrimordial", "DaoPrimordial" } },
     };
+
+    private static string NomeReinoRomp(int reino) =>
+        reino < Cultivo.NomesReinos.Length ? Cultivo.NomesReinos[reino] : "Xiantian";
 
     // ------------------------------------------------------------------
     // Menus
@@ -206,7 +229,7 @@ public static partial class ArteInimigos
         AssetDatabase.SaveAssets();
         ConstruirRegistroItens.Construir();
         SalvarPreviasRompimento();
-        Debug.Log("[Rompimento] 4 minérios supremos, 13 plantas, 16 receitas (64 pílulas) e 16 pergaminhos criados. Tabela em Resources/TabelaRompimento.");
+        Debug.Log($"[Rompimento] {Supremos.Length} minérios supremos, {PlantasRomp.Length} plantas espirituais, {Reinos().Length * 4} receitas ({Reinos().Length * 16} pílulas) e pergaminhos criados. Tabela em Resources/TabelaRompimento.");
     }
 
     // ------------------------------------------------------------------
@@ -289,6 +312,7 @@ public static partial class ArteInimigos
             so.FindProperty("wateredDaysToMature").intValue = DiasTotalCat[p.Categoria];
             so.FindProperty("minimumHarvestAmount").intValue = ColheitaMinCat[p.Categoria];
             so.FindProperty("maximumHarvestAmount").intValue = ColheitaMaxCat[p.Categoria];
+            so.FindProperty("espiritual").boolValue = true;   // só crescem com água de Qi (reino 1)
             so.ApplyModifiedPropertiesWithoutUndo();
         }
     }
@@ -296,7 +320,7 @@ public static partial class ArteInimigos
     private static TabelaRompimento.Conjunto CriarConjunto(ReinoRomp r)
     {
         var c = new TabelaRompimento.Conjunto { reinoDestino = r.Reino };
-        string reino = Cultivo.NomesReinos[r.Reino];
+        string reino = NomeReinoRomp(r.Reino);
         string pastaIcones = $"{PastaArteRomp}/Icones";
 
         for (int cat = 0; cat < 4; cat++)
@@ -838,6 +862,17 @@ public static partial class ArteInimigos
                 t.Contorno(C(22, 26, 44));
                 t.P(14, 19, C(255, 255, 255)); t.P(16, 22, C(200, 230, 255)); t.P(6, 20, C(236, 248, 255));
                 break;
+            case 4:   // Núcleo do Trovão Celeste: rocha escura de meteoro com a esfera de raio no meio
+                Rocha(t, C(70, 74, 96), C(48, 50, 70), C(30, 30, 46));
+                Cristal(t, 8.5f, 12f, 8f, 2.4f, C(220, 236, 255), C(110, 150, 240), C(50, 60, 150));
+                Cristal(t, 23.5f, 11f, 9f, 2.6f, C(220, 236, 255), C(110, 150, 240), C(50, 60, 150));
+                t.Volume(16f, 17f, 4.5f, 4.5f, C(240, 248, 255), C(130, 170, 255), C(60, 70, 170));
+                // Raiozinho em zigue-zague dentro da esfera.
+                t.P(15, 20, C(255, 255, 210)); t.P(16, 19, C(255, 255, 210)); t.P(15, 18, C(255, 255, 210));
+                t.P(16, 17, C(255, 255, 210)); t.P(17, 16, C(255, 255, 210)); t.P(16, 15, C(255, 255, 210));
+                t.Contorno(C(16, 16, 36));
+                t.P(14, 21, C(255, 255, 255)); t.P(7, 18, C(236, 244, 255)); t.P(25, 18, C(236, 244, 255));
+                break;
             default:  // Âmbar do Sol Dourado: blocos de âmbar com um sol preso dentro
                 Rocha(t, C(110, 96, 84), C(80, 68, 60), C(52, 44, 38));
                 t.Volume(10f, 15f, 4f, 4.5f, C(255, 222, 130), C(232, 150, 40), C(150, 76, 14));
@@ -898,6 +933,19 @@ public static partial class ArteInimigos
     }
 
     // Gota de âmbar com um sol pequeno dentro.
+    private static Tela IconeNucleoTrovao()
+    {
+        var t = new Tela(16, 16);
+        t.Volume(8f, 8f, 5.5f, 5.5f, C(236, 244, 255), C(120, 160, 250), C(54, 62, 160));
+        // Anel de nuvem escura em volta e o raio no meio.
+        t.Linha(3, 6, 13, 6, C(70, 76, 120));
+        t.P(8, 12, C(255, 255, 210)); t.P(7, 11, C(255, 255, 210)); t.P(8, 10, C(255, 255, 210));
+        t.P(9, 9, C(255, 255, 210)); t.P(8, 8, C(255, 255, 210)); t.P(7, 7, C(255, 255, 210)); t.P(8, 6, C(255, 255, 210));
+        t.P(5, 11, C(255, 255, 255));
+        t.Contorno(C(20, 20, 50));
+        return t;
+    }
+
     private static Tela IconeAmbarSol()
     {
         var t = new Tela(16, 16);

@@ -6,6 +6,13 @@ Gerado com Ferramentas/Cultivo/Criar Rompimentos e testado de duas formas:
 
 Prints do teste: `Prints/teste_jogo_1…10.png`. A pasta Prints não vai para o git, então os prints só existem no PC do Diogo.
 
+**Atualização 12/11/2026:** itens 1, 2, 3, 4 e 6 corrigidos.
+- 1 a 3: `TemaUI.CaberNumaLinha` diminui a fonte até caber, e os textos do caldeirão terminam antes do botão Refinar.
+- 4: a pílula refinada vai para a mão (`MinigameAlquimia`).
+- 6: o `TimeManager` avisa o minuto depois de virar a hora.
+
+O item 5 ficou como está. `Prints/teste_rompimento.txt` dá 221 ok, contando o conjunto 5.
+
 ## Interface (textos que se sobrepõem)
 
 1. **Aviso na tela (`Interface/AvisoTela`)**: título longo quebra em duas linhas e cobre o texto de baixo.

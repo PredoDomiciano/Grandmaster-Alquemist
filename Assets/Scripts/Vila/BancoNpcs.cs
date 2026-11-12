@@ -74,7 +74,7 @@ public static class BancoNpcs
             Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(7, Atividade.Trabalhar), new Rotina(19, Atividade.Casa) },
             Falas = new[]
             {
-                "Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina. Pago em Pedras Espirituais.",
+                "Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina e vendo sementes, até as espirituais de quem desce fundo. Tudo em Pedras Espirituais.",
                 "Carvão, cobre, jade... núcleos de fera então, esses valem ouro! Quer dizer, valem pedras.",
                 "Negócio é negócio. Mostre o que tem aí na mochila.",
             },

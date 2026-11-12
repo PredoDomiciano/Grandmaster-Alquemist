@@ -1,0 +1,7 @@
+﻿Data: 12/11/2026 07:34
+Unity: 6000.5.0f1
+Processador: 13th Gen Intel(R) Core(TM) i5-13420H (12 núcleos)
+Memória RAM: 16087 MB
+Placa de vídeo: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+Sistema: Windows 11  (10.0.26200)
+Obs.: testes executados no Editor da Unity, em uma única thread.

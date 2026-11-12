@@ -45,7 +45,8 @@ public class ReceitaPilula : ScriptableObject
     {
         foreach (KeyValuePair<ItemData, int> custo in Custos())
         {
-            if (mochila.Contar(custo.Key) < custo.Value) return false;
+            // A colheita mutante entra no lugar da comum (Mutantes).
+            if (Mutantes.Contar(mochila, custo.Key) < custo.Value) return false;
         }
         return true;
     }

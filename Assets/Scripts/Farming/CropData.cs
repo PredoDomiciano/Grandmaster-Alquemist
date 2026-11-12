@@ -37,6 +37,15 @@ public class CropData : ScriptableObject
     [Min(1)]
     [SerializeField] private int maximumHarvestAmount = 2;
 
+    [Header("Cultivo (reinos)")]
+    [Tooltip("Planta espiritual: só conta o dia se a terra foi molhada com água de Qi (reino 1).")]
+    [SerializeField] private bool espiritual;
+
+    [Tooltip("Colheita da versão mutante (planta adubada com Essência de Sangue, reino 2).")]
+    [SerializeField] private ItemData colheitaMutante;
+
+    public bool Espiritual => espiritual;
+    public ItemData ColheitaMutante => colheitaMutante;
     public string CropName => cropName;
     public ItemData SeedItem => seedItem;
     public ItemData HarvestedItem => harvestedItem;

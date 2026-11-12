@@ -117,6 +117,18 @@ public static class TemaUI
         return tmp;
     }
 
+    // Texto que não pode quebrar linha: encolhe a fonte (até "minimo") para caber
+    // na caixa, em vez de cair por cima da linha de baixo.
+    public static TextMeshProUGUI CaberNumaLinha(TextMeshProUGUI t, float minimo)
+    {
+        t.textWrappingMode = TextWrappingModes.NoWrap;
+        t.fontSizeMax = t.fontSize;
+        t.fontSizeMin = Mathf.Min(minimo, t.fontSize);
+        t.enableAutoSizing = true;
+        t.overflowMode = TextOverflowModes.Ellipsis;
+        return t;
+    }
+
     // Título dourado com sombra escura e o divisor logo abaixo.
     public static TextMeshProUGUI CriarTitulo(Transform pai, float largura, float y)
     {

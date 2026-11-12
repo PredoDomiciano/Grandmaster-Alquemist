@@ -61,11 +61,14 @@ public class MinigameAlquimia : MonoBehaviour
         {
             float tempo = decorrido > 0f ? tempoNaFaixa / decorrido : 0f;
             int faltando = terminou ? receita.ordem.Length - proximo : 0;
-            return Mathf.Clamp01(tempo - erros * PenalidadeErro - faltando * PenalidadeFalta);
+            return Mathf.Clamp01(tempo - erros * PenalidadeErro - faltando * PenalidadeFalta + bonusPureza);
         }
     }
 
-    public static void Abrir(ReceitaPilula receita, InventoryManager mochila)
+    // Pureza extra das colheitas mutantes gastas na fornada (reino 2).
+    private float bonusPureza;
+
+    public static void Abrir(ReceitaPilula receita, InventoryManager mochila, float bonusPureza = 0f)
     {
         if (aberto != null) return;
 
@@ -73,6 +76,7 @@ public class MinigameAlquimia : MonoBehaviour
         aberto = canvas.gameObject.AddComponent<MinigameAlquimia>();
         aberto.receita = receita;
         aberto.mochila = mochila;
+        aberto.bonusPureza = bonusPureza;
         aberto.Montar(canvas.transform);
         aberto.NovaFaixa();
         Time.timeScale = 0f;
@@ -192,6 +196,7 @@ public class MinigameAlquimia : MonoBehaviour
         if (mochila.AddItem(pilula, 1))
         {
             AvisoTela.Mostrar(pilula.itemName, $"Refinada com {Mathf.RoundToInt(pureza * 100f)}% de pureza.", TemaUI.Jade, 2.4f);
+            PegarNaMao(pilula);
         }
         else
         {
@@ -212,6 +217,22 @@ public class MinigameAlquimia : MonoBehaviour
         PlayerHealth corpo = FindAnyObjectByType<PlayerHealth>();
         if (corpo != null) corpo.TakeDamage(Mathf.Min(DanoExplosao, corpo.CurrentHealth - 1));
         AvisoTela.Mostrar("O caldeirão explodiu!", "Os ingredientes se perderam.", TemaUI.VermelhoAviso, 2.8f);
+    }
+
+    // Se o refino gastou o que estava na mão (o espaço ficou vazio), a pílula
+    // nova vai para a mão quando cai na barra; senão a jogadora clicava e nada
+    // acontecia até apertar o número do espaço (pendência do rompimento).
+    private void PegarNaMao(ItemPilula pilula)
+    {
+        if (mochila.SelectedItem != null) return;
+        for (int i = 0; i < InventoryManager.HotbarSize && i < mochila.slots.Count; i++)
+        {
+            if (mochila.slots[i] != null && mochila.slots[i].item == pilula && mochila.slots[i].amount > 0)
+            {
+                mochila.SelectSlot(i);
+                return;
+            }
+        }
     }
 
     private void Desistir()
