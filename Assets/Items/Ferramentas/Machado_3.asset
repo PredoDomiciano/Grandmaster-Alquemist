@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57a9647c45e6c2f4ab6d3f28e95e88ec, type: 3}
+  m_Name: Machado_3
+  m_EditorClassIdentifier: Assembly-CSharp::ItemFerramenta
+  id: ferramenta_machado_3
+  itemName: Machado Espiritual de Prata Lunar
+  icon: {fileID: 21300000, guid: 0d774ecf3a0ceb649aef20b500bf2021, type: 3}
+  isStackable: 0
+  maxStack: 1
+  tipo: 0
+  nivel: 3
+  reinoExigido: 3

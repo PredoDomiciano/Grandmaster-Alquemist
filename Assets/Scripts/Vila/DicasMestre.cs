@@ -55,6 +55,25 @@ public static class DicasMestre
         if (!PersistenciaMasmorra.DesafioVencido(PersistenciaMasmorra.IntervaloDesafio))
             return "No décimo andar, uma couraça de bronze rola como trovão. Não bata quando ela gira; espere que ela se choque contra a pedra.";
 
+        // Auge do Houtian (nível 45): o que vem depois.
+        if (Cultivo.NoMaximo)
+            return maisFundo >= ParametrosAndar.AndarMaximo
+                ? "O dragão caiu e a montanha se calou. Você chegou ao auge do Houtian. Além dele está o Xiantian... e o céu não deixa ninguém passar sem a tribulação dos raios. Guarde as pílulas do Céu Anterior. Ainda não é hora."
+                : "Seu corpo chegou ao auge do Houtian. O que falta está no fundo da mina: o centésimo andar, onde o trovão dorme.";
+
+        if (Random.value < 0.5f)
+        {
+            // O que cada reino liberou (Docs/Plano_Reinos_Houtian.md).
+            switch (Cultivo.Reino)
+            {
+                case 1: return "Regue com Qi, não só com água. Um balde guiado pela mente molha três por três... e as sementes da mina só brotam em terra com Qi.";
+                case 2: return "A Essência de Sangue das feras é adubo para quem já condensou o sangue. Às vezes a planta adubada muda... e vale muito mais.";
+                case 3: return "Seus tendões já aguentam o peso do minério espiritual. Forje machado e picareta de prata lunar: a obsidiana e os troncos antigos cedem a eles.";
+                case 4: return "Ossos forjados resistem ao veneno do pântano. Mesmo assim, não deixe a toxina passar do limite: a Pílula Purificadora limpa o corpo.";
+                case 5: return "Com os meridianos abertos, o Qi corre por fora do corpo. Um canalizador de jade rega a lavoura sozinho todas as manhãs.";
+            }
+        }
+
         if (Cultivo.MultiplicadorFadiga < 1f)
             return "Uma mente cansada não absorve nada. Lute, durma, ou consuma o núcleo de uma fera.";
 

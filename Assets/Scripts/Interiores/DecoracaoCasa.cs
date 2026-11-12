@@ -53,8 +53,11 @@ public class DecoracaoCasa : MonoBehaviour
         foreach (MovelSalvo m in moveis)
         {
             if (!(RegistroItens.Item(m.item) is ItemMovel item)) continue;
-            BauCasa bau = Criar(item, new Vector2(m.x, m.y)).GetComponent<BauCasa>();
+            GameObject novo = Criar(item, new Vector2(m.x, m.y));
+            BauCasa bau = novo.GetComponent<BauCasa>();
             if (bau != null) bau.Importar(m.conteudo);
+            CanalizadorQi canal = novo.GetComponent<CanalizadorQi>();
+            if (canal != null) canal.DefinirCarga(m.carga);
         }
     }
 
@@ -64,6 +67,7 @@ public class DecoracaoCasa : MonoBehaviour
         GameObject novo = Instantiate(item.prefab, posicao, Quaternion.identity, raiz != null ? raiz.transform : null);
         if (item.name == BauCasa.NomeItem) novo.AddComponent<BauCasa>();
         else if (item.name == CaldeiraoCasa.NomeItem) novo.AddComponent<CaldeiraoCasa>();
+        else if (item.name == CanalizadorQi.NomeItem) novo.AddComponent<CanalizadorQi>();
         OrdenarPelaBase.Ajustar(novo);
         return novo;
     }
@@ -79,6 +83,23 @@ public class DecoracaoCasa : MonoBehaviour
         previa.transform.SetParent(transform, false);
         previa.sortingOrder = 30;
         previa.enabled = false;
+
+        // Área 5x5 que o canalizador de Qi vai regar (aparece ao posicioná-lo).
+        areaPrevia = new GameObject("Area do Canalizador").AddComponent<SpriteRenderer>();
+        areaPrevia.transform.SetParent(previa.transform, false);
+        areaPrevia.sprite = CanalizadorQi.SpriteArea();
+        areaPrevia.sortingOrder = 29;
+        areaPrevia.enabled = false;
+    }
+
+    private SpriteRenderer areaPrevia;
+
+    // Centro da célula do chão sob a base do canalizador (a rega usa essa célula).
+    private static Vector3 CentroDaCelula(Vector2 posicao)
+    {
+        FarmManager fazenda = FindAnyObjectByType<FarmManager>();
+        if (fazenda == null || fazenda.GroundTilemap == null) return posicao;
+        return fazenda.GroundTilemap.GetCellCenterWorld(PlayerActionArea.CelulaDesenhadaEm(fazenda.GroundTilemap, posicao));
     }
 
     private void Update()
@@ -188,6 +209,7 @@ public class DecoracaoCasa : MonoBehaviour
         if (item == null || item.prefab == null || Mouse.current == null)
         {
             previa.enabled = false;
+            if (areaPrevia != null) areaPrevia.enabled = false;
             return;
         }
 
@@ -209,6 +231,13 @@ public class DecoracaoCasa : MonoBehaviour
         previa.transform.position = posicaoPrevia;
         previa.color = podeColocar ? CorPode : CorNaoPode;
         previa.enabled = true;
+
+        bool canal = item.name == CanalizadorQi.NomeItem && !dentro;
+        if (areaPrevia != null)
+        {
+            areaPrevia.enabled = canal;
+            if (canal) areaPrevia.transform.position = CentroDaCelula(posicaoPrevia);
+        }
     }
 
     private bool ParedeLivre(ItemMovel item)

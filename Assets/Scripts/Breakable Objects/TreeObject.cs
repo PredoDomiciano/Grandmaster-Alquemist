@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class TreeObject : MonoBehaviour
 {
-    [SerializeField] private int durability = 5;
+    [SerializeField] protected int durability = 5;
 
     // 1. Variável para guardar o Prefab da madeira
-    [SerializeField] private GameObject dropItemPrefab;
-    [Min(1)] [SerializeField] private int minimoDrops = 7;
-    [Min(1)] [SerializeField] private int maximoDrops = 10;
+    [SerializeField] protected GameObject dropItemPrefab;
+    [Min(1)] [SerializeField] protected int minimoDrops = 7;
+    [Min(1)] [SerializeField] protected int maximoDrops = 10;
 
     [Header("Efeito da machadada")]
     [SerializeField] private float grausBalanco = 1.5f;   // a copa só estremece de leve
@@ -21,9 +21,9 @@ public class TreeObject : MonoBehaviour
     [SerializeField] private float grausAntesDeCair = 3f;
 
     private Coroutine balanco;
-    private bool caindo;
+    protected bool caindo;
 
-    public void TakeHit(int damage)
+    public virtual void TakeHit(int damage)
     {
         if (caindo) return;
 

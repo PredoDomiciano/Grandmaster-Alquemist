@@ -207,6 +207,19 @@ public abstract class InimigoBase : MonoBehaviour
         return true;
     }
 
+    // Liga/desliga a colisão com a jogadora (para passar por ela num bote,
+    // num galope ou andando por baixo da lama).
+    private Collider2D[] meusColisoresBase, colisoresDaJogadora;
+    protected void Atravessar(bool sim)
+    {
+        if (jogador == null) return;
+        if (meusColisoresBase == null) meusColisoresBase = GetComponentsInChildren<Collider2D>();
+        if (colisoresDaJogadora == null) colisoresDaJogadora = jogador.GetComponentsInChildren<Collider2D>();
+        foreach (Collider2D a in meusColisoresBase)
+            foreach (Collider2D b in colisoresDaJogadora)
+                if (a != null && b != null) Physics2D.IgnoreCollision(a, b, sim);
+    }
+
     protected virtual void AoSerFerido(int quanto)
     {
         piscar = 0.12f;

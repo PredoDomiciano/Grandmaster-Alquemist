@@ -175,3 +175,11 @@ MonoBehaviour:
       brilha: 1
       luz: {r: 0.9, g: 0.97, b: 1, a: 1}
       aPartirDoAndar: 0
+    - nome: Nucleo_Trovao
+      sprites:
+      - {fileID: 21300000, guid: 75700e5c77b07d443aa567215d6dc49e, type: 3}
+      drop: {fileID: 3515778967546991906, guid: c7d1198e9a350f040b815823bb14654a, type: 3}
+      peso: 4
+      brilha: 1
+      luz: {r: 0.55, g: 0.75, b: 1, a: 1}
+      aPartirDoAndar: 98

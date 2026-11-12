@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class Stone : MonoBehaviour
 {
-    [SerializeField] private int durability = 3; 
+    [SerializeField] protected int durability = 3;
     
     // 1. Variável para guardar o Prefab do minério/pedra quebrada
-    [SerializeField] private GameObject dropItemPrefab; 
+    [SerializeField] protected GameObject dropItemPrefab;
 
     // Usado pela masmorra: cada tipo de minério solta o seu próprio item.
     public void DefinirDrop(GameObject novoDrop)
@@ -24,10 +24,10 @@ public class Stone : MonoBehaviour
 
     private Coroutine tremor;
 
-    public void TakeHit(int damage)
+    public virtual void TakeHit(int damage)
     {
         durability -= damage;
-        Debug.Log("Pedra atingida! Durabilidade: " + durability);
+
 
         bool quebrou = durability <= 0;
         SoltarLascas(quebrou);
@@ -40,7 +40,7 @@ public class Stone : MonoBehaviour
 
     // Lascas de pedra pulam do lado em que a picareta bateu, sobe um pouco de
     // poeira e a pedra treme 1 px (sem girar: pedra não balança).
-    private void SoltarLascas(bool quebrou)
+    protected void SoltarLascas(bool quebrou)
     {
         SpriteRenderer desenho = GetComponentInChildren<SpriteRenderer>();
         Material material = desenho != null ? desenho.sharedMaterial : null;
@@ -75,7 +75,7 @@ public class Stone : MonoBehaviour
         tremor = null;
     }
 
-    private void BreakStone()
+    protected virtual void BreakStone()
     {
         Debug.Log("Pedra destruída!");
         

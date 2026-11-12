@@ -76,12 +76,48 @@ public static class BiomaMasmorra
     // Detalhes próprios de cada bioma nas peças (px de baixo para cima, como no Texture2D)
     // ------------------------------------------------------------------
 
+    // Luz das lanternas e das caixas em cada bioma (a Caverna fica com o
+    // laranja de sempre).
+    public static Color CorLuz(int bioma)
+    {
+        switch (bioma)
+        {
+            case 1: return new Color(0.55f, 1f, 0.7f);     // jade
+            case 2: return new Color(1f, 0.5f, 0.3f);      // brasa
+            case 3: return new Color(0.7f, 1f, 0.45f);     // limo
+            case 4: return new Color(0.65f, 0.75f, 1f);    // luar
+            default: return new Color(1f, 0.75f, 0.45f);
+        }
+    }
+
+    // Tinta leve por cima de baús e lanternas, para não destoarem da pedra.
+    public static Color TintaObjetos(int bioma)
+    {
+        switch (bioma)
+        {
+            case 1: return new Color(0.88f, 1f, 0.92f);
+            case 2: return new Color(0.85f, 0.75f, 0.8f);
+            case 3: return new Color(0.88f, 0.95f, 0.8f);
+            case 4: return new Color(0.85f, 0.88f, 1f);
+            default: return Color.white;
+        }
+    }
+
     public static void DetalheTopo(int bioma, Color32[] px, int v, int T)
     {
         switch (bioma)
         {
             case 1:   // veio de jade aflorando no topo
                 if (v == 2) for (int i = 0; i < 4; i++) px[(4 + i) * T + 3 + i] = Cor(70, 180, 130);
+                break;
+            case 2:   // lascas de vidro vulcânico refletindo + uma fresta de brasa
+                for (int i = 0; i < 3; i++)
+                {
+                    int x = Hash(i, v + 7) % 13 + 1, y = Hash(v + 3, i) % 12 + 2;
+                    px[y * T + x] = Cor(120, 96, 150);
+                    px[y * T + x + 1] = Cor(170, 150, 210);
+                }
+                if (v % 2 == 1) for (int i = 0; i < 3; i++) px[(3 + i) * T + 9 + i % 2] = Cor(230, 110, 50);
                 break;
             case 3:   // pontinhos de limo
                 for (int i = 0; i < 6; i++) px[((v * 5 + i * 3) % 12 + 2) * T + (i * 5 + v) % 14 + 1] = Cor(130, 180, 60);

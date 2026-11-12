@@ -31,6 +31,9 @@ public class EnemyHealth : MonoBehaviour
     // destruir o objeto; sem ninguém ouvindo, vale o Animator/Destroy antigo.
     public event Action<int> OnFerido;
     public event Action OnMorreu;
+    // Golpe que bateu enquanto estava Invulneravel (carapaça do caranguejo
+    // mostra a faísca de bloqueio).
+    public event Action<int> OnBloqueado;
 
     private void Awake()
     {
@@ -67,8 +70,13 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (IsDead || damage <= 0 || Invulneravel)
+        if (IsDead || damage <= 0)
         {
+            return;
+        }
+        if (Invulneravel)
+        {
+            OnBloqueado?.Invoke(damage);
             return;
         }
 

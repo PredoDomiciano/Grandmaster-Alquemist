@@ -67,6 +67,7 @@ public class HudNova : MonoBehaviour
         }
 
         if (textoPedras != null) textoPedras.text = Dinheiro.Pedras.ToString();
+        AtualizarToxina();
 
         if (painelVital == null) return;
 
@@ -144,6 +145,42 @@ public class HudNova : MonoBehaviour
         textoQi = EstilizarBarra(barraQi, painel.transform, -TopoBarras - PassoBarras * 2f, new Color32(80, 160, 240, 255), ArteHud.GotaQi);
         barraQi.gameObject.SetActive(Cultivo.Cultivador);
         AjustarAlturaPainel(2);
+        CriarToxina(painel.transform);
+    }
+
+    // Gota verde com a % de toxina, à direita do painel; só aparece com toxina
+    // acima de 0 e fica vermelha quando passa do limiar (PlayerHealth.Intoxicada).
+    private Image iconeToxina;
+    private TextMeshProUGUI textoToxina;
+
+    private void CriarToxina(Transform painel)
+    {
+        iconeToxina = TemaUI.CriarImagem("Toxina", painel, ArteHud.GotaQi, new Color(0.45f, 0.9f, 0.35f), new Vector2(27f, 27f), false);
+        var rt = (RectTransform)iconeToxina.transform;
+        rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
+        rt.pivot = new Vector2(0f, 0.5f);
+        rt.anchoredPosition = new Vector2(10f, -TopoBarras);
+        iconeToxina.raycastTarget = false;
+
+        textoToxina = TemaUI.CriarTexto("Valor", iconeToxina.transform, 19, TemaUI.Creme, new Vector2(80f, 28f), new Vector2(54f, 0f));
+        textoToxina.fontStyle = FontStyles.Bold;
+        textoToxina.alignment = TextAlignmentOptions.Left;
+        textoToxina.textWrappingMode = TextWrappingModes.NoWrap;
+        iconeToxina.gameObject.SetActive(false);
+    }
+
+    private void AtualizarToxina()
+    {
+        if (iconeToxina == null || vida == null) return;
+        bool mostrar = vida.Toxicity > 0.5f;
+        if (iconeToxina.gameObject.activeSelf != mostrar) iconeToxina.gameObject.SetActive(mostrar);
+        if (!mostrar) return;
+
+        bool forte = vida.Intoxicada;
+        float pisca = forte ? 0.75f + 0.25f * Mathf.Sin(Time.unscaledTime * 6f) : 1f;
+        iconeToxina.color = forte ? new Color(0.95f, 0.35f, 0.3f, pisca) : new Color(0.45f, 0.9f, 0.35f);
+        textoToxina.text = $"{Mathf.FloorToInt(vida.Toxicity)}%";
+        textoToxina.color = forte ? TemaUI.VermelhoAviso : TemaUI.Creme;
     }
 
     // Altura do painel para a quantidade de barras visíveis.

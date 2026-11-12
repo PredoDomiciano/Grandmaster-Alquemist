@@ -75,7 +75,11 @@ public class AvisoTela : MonoBehaviour
         aviso.titulo.fontStyle = FontStyles.Bold;
         aviso.titulo.outlineWidth = 0.18f;
         aviso.titulo.outlineColor = new Color32(40, 14, 10, 255);
+        TemaUI.CaberNumaLinha(aviso.titulo, 24f);   // nomes longos de pílula não cobrem a linha de baixo
         aviso.linha = TemaUI.CriarTexto("Linha", moldura, 28, TemaUI.Creme, new Vector2(700f, 50f), new Vector2(0f, -30f));
+        aviso.linha.enableAutoSizing = true;
+        aviso.linha.fontSizeMin = 18f;
+        aviso.linha.fontSizeMax = 28f;
         return aviso;
     }
 }

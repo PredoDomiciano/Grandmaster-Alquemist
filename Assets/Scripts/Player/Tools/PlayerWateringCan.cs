@@ -36,7 +36,7 @@ public class PlayerWateringCan : MonoBehaviour
         FarmManager fazenda = FindAnyObjectByType<FarmManager>();
         if (fazenda != null && fazenda.GroundTilemap == groundTilemap)
         {
-            fazenda.TryWaterCell(cell);
+            Regar(fazenda, cell);
             return;
         }
 
@@ -54,6 +54,40 @@ public class PlayerWateringCan : MonoBehaviour
             ];
 
         groundTilemap.SetTile(cell, wateredTile);
+    }
+
+    // Reino 1 (rega por Qi): quem cultiva e tem Qi molha 3x3 em volta do alvo
+    // com água de Qi (as plantas espirituais só crescem com ela). Sem Qi, molha
+    // só a célula alvo com água comum, como antes.
+    public const int CustoQi = 6;
+
+    public static bool PodeRegarComQi(PlayerHealth vida) =>
+        Cultivo.Cultivador && vida != null && vida.CurrentQi >= CustoQi;
+
+    private void Regar(FarmManager fazenda, Vector3Int alvo)
+    {
+        PlayerHealth vida = GetComponentInParent<PlayerHealth>();
+        if (PodeRegarComQi(vida))
+        {
+            int molhadas = 0;
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                {
+                    if (fazenda.TryWaterCell(alvo + new Vector3Int(dx, dy, 0), true)) molhadas++;
+                }
+            if (molhadas > 0)
+            {
+                vida.UseQi(CustoQi);
+                return;
+            }
+        }
+
+        fazenda.TryWaterCell(alvo);
+        Crop planta = fazenda.PlantaEm(alvo);
+        if (planta != null && planta.Data != null && planta.Data.Espiritual && !fazenda.IsCellQi(alvo))
+        {
+            NumeroDano.DicaJogadora(Cultivo.Cultivador ? "Falta Qi: planta espiritual precisa de água de Qi" : "Planta espiritual: precisa de água de Qi", new Color(0.55f, 0.8f, 1f));
+        }
     }
 
     private bool ResolveReferences()

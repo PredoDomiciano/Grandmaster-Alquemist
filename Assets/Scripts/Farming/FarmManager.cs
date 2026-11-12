@@ -31,7 +31,19 @@ public class FarmManager : MonoBehaviour
 
     private bool subscribedToTime;
 
+    // Reino 1: terra molhada com água de Qi (as plantas espirituais só crescem
+    // nela). O brilho azul fica num Tilemap próprio por cima do chão, criado
+    // ao rodar (a cena não muda).
+    private readonly HashSet<Vector3Int> celulasComQi = new HashSet<Vector3Int>();
+    private Tilemap soloQi;
+    private static Tile tileQi;
+
+    // Toda manhã, depois de secar a terra (os canalizadores de Qi regam aqui).
+    public static event System.Action<FarmManager> OnAmanheceu;
+
     public Tilemap GroundTilemap => groundTilemap;
+
+    public Crop PlantaEm(Vector3Int cell) => cropsByCell.TryGetValue(cell, out Crop c) ? c : null;
 
     private void Start()
     {
@@ -210,11 +222,12 @@ public class FarmManager : MonoBehaviour
         }
 
         int harvestAmount = crop.RollHarvestAmount();
+        ItemData colhido = crop.ItemColhido;   // a mutante dá a colheita mutante
 
         bool added =
             InventoryCropBridge.TryAddItemAllOrNothing(
                 inventory,
-                crop.Data.HarvestedItem,
+                colhido,
                 harvestAmount
             );
 
@@ -228,8 +241,12 @@ public class FarmManager : MonoBehaviour
 
         Debug.Log(
             $"Você colheu {harvestAmount}x " +
-            $"{crop.Data.HarvestedItem.itemName}."
+            $"{colhido.itemName}."
         );
+        if (crop.Mutante)
+        {
+            NumeroDano.MostrarTexto(GetCellCenterFixed(cell) + new Vector3(0f, 1f, 0f), "Colheita mutante!", new Color(0.95f, 0.45f, 0.75f));
+        }
 
         crop.RemoveAfterHarvest();
         return true;
@@ -282,6 +299,65 @@ public class FarmManager : MonoBehaviour
         ];
 
         groundTilemap.SetTile(cell, dryTile);
+        MarcarQi(cell, false);
+    }
+
+    public bool IsCellQi(Vector3Int cell) => celulasComQi.Contains(cell);
+
+    private void MarcarQi(Vector3Int cell, bool comQi)
+    {
+        if (comQi) celulasComQi.Add(cell);
+        else if (!celulasComQi.Remove(cell)) return;
+        GarantirSoloQi();
+        if (soloQi != null) soloQi.SetTile(cell, comQi ? tileQi : null);
+    }
+
+    private void GarantirSoloQi()
+    {
+        if (soloQi != null || groundTilemap == null) return;
+        var go = new GameObject("Solo Qi");
+        go.transform.SetParent(groundTilemap.transform.parent, false);
+        go.transform.localPosition = groundTilemap.transform.localPosition;
+        soloQi = go.AddComponent<Tilemap>();
+        soloQi.tileAnchor = groundTilemap.tileAnchor;
+        var r = go.AddComponent<TilemapRenderer>();
+        var chao = groundTilemap.GetComponent<TilemapRenderer>();
+        if (chao != null)
+        {
+            r.sortingLayerID = chao.sortingLayerID;
+            r.sortingOrder = chao.sortingOrder + 1;
+        }
+        go.AddComponent<BrilhoSoloQi>();
+        if (tileQi == null)
+        {
+            tileQi = ScriptableObject.CreateInstance<Tile>();
+            tileQi.sprite = CriarBrilhoQi();
+        }
+    }
+
+    // Terra molhada de Qi: véu azul com faíscas claras (16x16, por cima do tile).
+    private static Sprite CriarBrilhoQi()
+    {
+        var tex = new Texture2D(16, 16) { filterMode = FilterMode.Point };
+        var px = new Color32[256];
+        for (int x = 0; x < 16; x++)
+            for (int y = 0; y < 16; y++)
+            {
+                bool borda = x == 0 || y == 0 || x == 15 || y == 15;
+                bool faisca = (x * 7 + y * 13) % 23 == 0;
+                px[y * 16 + x] = faisca ? new Color32(200, 240, 255, 200)
+                    : borda ? new Color32(90, 170, 255, 70) : new Color32(70, 150, 255, 45);
+            }
+        tex.SetPixels32(px);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, 16, 16), new Vector2(0.5f, 0.5f), 16f);
+    }
+
+    private class BrilhoSoloQi : MonoBehaviour
+    {
+        private Tilemap mapa;
+        private void Awake() { mapa = GetComponent<Tilemap>(); }
+        private void Update() { mapa.color = new Color(1f, 1f, 1f, 0.75f + 0.25f * Mathf.Sin(Time.time * 2.2f)); }
     }
 
     // ------------------------------------------------------------------
@@ -332,14 +408,21 @@ public class FarmManager : MonoBehaviour
         }
     }
 
-    // Regador: só molha terra arada seca.
-    public bool TryWaterCell(Vector3Int cell)
+    // Regador: só molha terra arada seca. Com água de Qi também "acende" a
+    // terra que já estava molhada com água comum.
+    public bool TryWaterCell(Vector3Int cell, bool comQi = false)
     {
+        if (comQi && IsCellWatered(cell) && !IsCellQi(cell))
+        {
+            MarcarQi(cell, true);
+            return true;
+        }
         if (!IsCellDry(cell) || wateredDirtTiles == null || wateredDirtTiles.Length == 0)
         {
             return false;
         }
         groundTilemap.SetTile(cell, wateredDirtTiles[Random.Range(0, wateredDirtTiles.Length)]);
+        if (comQi) MarcarQi(cell, true);
         return true;
     }
 
@@ -365,37 +448,38 @@ public class FarmManager : MonoBehaviour
     // Estado salvo (EstadoMundo): terra arada/molhada e plantas.
     // ------------------------------------------------------------------
 
-    public List<(Vector3Int celula, bool molhada)> ListarSolo()
+    public List<(Vector3Int celula, bool molhada, bool qi)> ListarSolo()
     {
-        var lista = new List<(Vector3Int, bool)>();
+        var lista = new List<(Vector3Int, bool, bool)>();
         if (groundTilemap == null) return lista;
         foreach (Vector3Int cell in groundTilemap.cellBounds.allPositionsWithin)
         {
             TileBase tile = groundTilemap.GetTile(cell);
-            if (ContainsTile(wateredDirtTiles, tile)) lista.Add((cell, true));
-            else if (ContainsTile(dryDirtTiles, tile)) lista.Add((cell, false));
+            if (ContainsTile(wateredDirtTiles, tile)) lista.Add((cell, true, IsCellQi(cell)));
+            else if (ContainsTile(dryDirtTiles, tile)) lista.Add((cell, false, false));
         }
         return lista;
     }
 
     public IEnumerable<Crop> ListarPlantas() => cropsByCell.Values;
 
-    public void RestaurarCelula(Vector3Int cell, bool molhada)
+    public void RestaurarCelula(Vector3Int cell, bool molhada, bool qi = false)
     {
         if (groundTilemap == null) return;
         TileBase[] tiles = molhada ? wateredDirtTiles : dryDirtTiles;
         if (tiles == null || tiles.Length == 0) return;
         groundTilemap.SetTile(cell, tiles[Mathf.Abs(cell.x * 31 + cell.y * 17) % tiles.Length]);
         LimparDecoracao(cell);   // a cena recria os enfeites ao carregar
+        if (molhada && qi) MarcarQi(cell, true);
     }
 
-    public void RestaurarPlanta(CropData dados, Vector3Int cell, int diasRegados)
+    public void RestaurarPlanta(CropData dados, Vector3Int cell, int diasRegados, bool adubada = false, bool mutante = false)
     {
         if (groundTilemap == null || cropPrefab == null || dados == null || cropsByCell.ContainsKey(cell)) return;
         Crop planta = Instantiate(cropPrefab, GetCellCenterFixed(cell) + cropPositionOffset, Quaternion.identity, cropsParent);
         OrdenarPelaBase.Ajustar(planta.gameObject);
         planta.Initialize(dados, this, groundTilemap, cell);
-        planta.Restaurar(diasRegados);
+        planta.Restaurar(diasRegados, adubada, mutante);
         cropsByCell.Add(cell, planta);
     }
 
@@ -438,6 +522,7 @@ public class FarmManager : MonoBehaviour
 
         // Depois das plantas (que leem se a terra estava molhada), seca o resto.
         DryAllWateredCells();
+        OnAmanheceu?.Invoke(this);
     }
 
     private void SubscribeToTimeManager()

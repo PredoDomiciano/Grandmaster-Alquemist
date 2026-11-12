@@ -717,9 +717,21 @@ public static partial class ArteInimigos
         // Andares 31-40: Louva-a-deus de Jade, Vespa Esmeralda e Tartaruga Negra da Montanha (ArteInimigosFaixa4.cs).
         CriarFaixa4(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
 
+        // Andares 41-50: Salamandra de Lava, Rato de Brasa e Taotie (ArteInimigosFaixa5.cs).
+        CriarFaixa5(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+        CriarFaixa6(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+        CriarFaixa7(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+
+        // Andares 71-80: Afogado, Fogo-fátuo e Serpente de Nove Cabeças (ArteInimigosFaixa8.cs).
+        CriarFaixa8(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+        // Andares 81-90: Raposa Ilusória, Pardal do Trovão e Qilin do Trovão (ArteInimigosFaixa9.cs).
+        CriarFaixa9(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+        // Andares 91-100: Grou Celeste, Jiangshi e Dragão Azul Celeste (ArteInimigosFaixa10.cs).
+        CriarFaixa10(camada, material, ordem, nucleo, nucleoMaior, cristal, cristalMaior, materiais);
+
         AssetDatabase.SaveAssets();
         ConstruirRegistroItens.Construir();
-        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo, Pangolim, Lobo, Slime, Escorpião, Golem, Lesma, Tigre, Louva-a-deus, Vespa e Tartaruga criados em " + PastaPrefabs + ".");
+        Debug.Log("[Inimigos] Javali, Morcego, Lebre, Cervo, Pangolim, Lobo, Slime, Escorpião, Golem, Lesma, Tigre, Louva-a-deus, Vespa, Tartaruga, Salamandra, Rato de Brasa, Taotie, Caranguejo, Espírito de Chama, Pássaro Vermelhão, Sapo, Aranha, Centopeia, Afogado, Fogo-fátuo, Serpente, Raposa, Pardal, Qilin, Grou, Jiangshi e Dragão criados em " + PastaPrefabs + ".");
     }
 
     // Objeto base de um inimigo: Rigidbody (sem gravidade, sem girar),

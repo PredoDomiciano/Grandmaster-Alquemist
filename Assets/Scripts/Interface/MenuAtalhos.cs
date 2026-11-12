@@ -10,6 +10,7 @@ using UnityEngine.UI;
 // fecha). Junta num lugar só o que antes ficava espalhado em várias teclas:
 //  - Qi x100 (liga/desliga), derrubar o Tomo de Cultivo, kit de alquimia,
 //    kit de rompimento e ir à barreira do reino (AtalhoRompimento);
+//  - Reinos: kit fazenda, kit ferramentas e a sala de obsidiana (AtalhoReinos);
 //  - dentro da masmorra: descer, ir ao próximo andar de guardião, sair;
 //  - TPs: lista de lugares para teleportar (fazenda, vila, loja, floresta,
 //    escola, pedreira, portal e andares da masmorra).
@@ -91,6 +92,7 @@ public class MenuAtalhos : MonoBehaviour
             ("Kit de alquimia", () => { Fechar(); AtalhoAlquimia.EntregarKit(); }),
             ("Kit de rompimento", () => { Fechar(); AtalhoRompimento.EntregarKit(); }),
             ("Ir à barreira do reino", () => { Fechar(); AtalhoRompimento.IrABarreira(); }),
+            ("Reinos (kits e obsidiana)", PaginaReinos),
             ("TPs (teleportes)", PaginaTps),
         };
 
@@ -103,6 +105,20 @@ public class MenuAtalhos : MonoBehaviour
         }
         Grade(botoes);
         Botao("Fechar", new Vector2(0f, -340f), Fechar);
+    }
+
+    // O que cada reino libera (AtalhoReinos).
+    private void PaginaReinos()
+    {
+        Limpar("Reinos", "Testes do que cada reino libera");
+        Grade(new List<(string, Action)>
+        {
+            ("Kit fazenda (adubo, sementes)", () => { Fechar(); AtalhoReinos.EntregarKitFazenda(); }),
+            ("Kit ferramentas (níveis 1-5)", () => { Fechar(); AtalhoReinos.EntregarKitFerramentas(); }),
+            ("Sala de obsidiana (41)", () => { Fechar(); AtalhoReinos.IrSalaObsidiana(CenaMasmorra); }),
+            ("Subir 1 reino (teste)", () => { AtalhoReinos.SubirReino(); PaginaReinos(); }),
+        });
+        Botao("Voltar", new Vector2(0f, -340f), PaginaPrincipal);
     }
 
     private void PaginaTps()
@@ -118,6 +134,7 @@ public class MenuAtalhos : MonoBehaviour
             ("Pedreira (entrada)", () => Teleportar("Mines", "MainVillage", null)),
             ("Portal da masmorra", () => Teleportar("Mines", CenaMasmorra, null)),
             ("Masmorra: andar 1", () => { Fechar(); GerenciadorMasmorra.EntrarNoAndar(CenaMasmorra, 1); }),
+            ("Sala de obsidiana (41)", () => { Fechar(); AtalhoReinos.IrSalaObsidiana(CenaMasmorra); }),
         };
         int checkpoint = PersistenciaMasmorra.UltimoCheckpoint;
         if (checkpoint > 1)

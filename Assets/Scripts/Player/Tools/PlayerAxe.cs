@@ -35,7 +35,7 @@ public class PlayerAxe : MonoBehaviour
 
             if (tree != null && damagedTrees.Add(tree))
             {
-                tree.TakeHit(1);
+                tree.TakeHit(FerramentaNaMao.Dano(this, TipoFerramenta.Machado));
             }
         }
     }

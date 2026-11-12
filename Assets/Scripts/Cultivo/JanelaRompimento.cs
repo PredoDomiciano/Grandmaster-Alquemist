@@ -167,7 +167,7 @@ public class JanelaRompimento : MonoBehaviour
             int m = minerioEscolhido, p = plantaEscolhida;
             if (!Tem(conjunto.minerios[m], m) || !Tem(conjunto.plantas[p], p)) return;
             mochila.Remover(conjunto.minerios[m], Fundacao.QuantidadePedida[m]);
-            mochila.Remover(conjunto.plantas[p], Fundacao.QuantidadePedida[p]);
+            Mutantes.Remover(mochila, conjunto.plantas[p], Fundacao.QuantidadePedida[p], false);
             Concluir((CategoriaMaterial)m, (CategoriaMaterial)p, 0f, null);
         }));
     }
@@ -180,7 +180,7 @@ public class JanelaRompimento : MonoBehaviour
         Adicionar(faixa.gameObject);
 
         int pedido = Fundacao.QuantidadePedida[categoria];
-        int tem = item != null ? mochila.Contar(item) : 0;
+        int tem = Mutantes.Contar(mochila, item);   // a mutante conta como a planta comum
         bool basta = item != null && tem >= pedido;
 
         if (item != null && item.icon != null)
@@ -195,9 +195,11 @@ public class JanelaRompimento : MonoBehaviour
             $"{Fundacao.NomeCategoria(categoria)}: {(item != null ? item.itemName : "?")}");
         nome.alignment = TextAlignmentOptions.Left;
         nome.fontStyle = FontStyles.Bold;
+        TemaUI.CaberNumaLinha(nome, 14f);
         TextMeshProUGUI qtd = Texto(faixa.transform, "Quantidade", 20, basta ? TemaUI.Jade : TemaUI.VermelhoAviso, new Vector2(380f, 28f), new Vector2(30f, -16f),
             $"{tem}/{pedido}  ·  x{Fundacao.Fator(categoria):0.00}");
         qtd.alignment = TextAlignmentOptions.Left;
+        TemaUI.CaberNumaLinha(qtd, 14f);
 
         if (!basta) return;
         faixa.raycastTarget = true;
@@ -212,7 +214,7 @@ public class JanelaRompimento : MonoBehaviour
     }
 
     private bool Tem(ItemData item, int categoria) =>
-        item != null && mochila.Contar(item) >= Fundacao.QuantidadePedida[categoria];
+        item != null && Mutantes.Contar(mochila, item) >= Fundacao.QuantidadePedida[categoria];
 
     // --- Pílula ---------------------------------------------------------
 

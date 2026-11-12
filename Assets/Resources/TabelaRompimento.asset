@@ -117,3 +117,29 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 52c139b223cee93448373c0602b888e3, type: 2}
     - {fileID: 11400000, guid: a9e37e1e4187e4046b3c6422ff87b392, type: 2}
     - {fileID: 11400000, guid: d8fab651c27137d4db221946bc2031b2, type: 2}
+  - reinoDestino: 6
+    minerios:
+    - {fileID: 11400000, guid: c9df26e28635d1e4e87845daa266b1cf, type: 2}
+    - {fileID: 11400000, guid: d005d859313d60a4192c77cb6feab71b, type: 2}
+    - {fileID: 11400000, guid: c45f8cf801fc39b42a15829168789f18, type: 2}
+    - {fileID: 11400000, guid: e88be857abd64094e9ed6e8707e2c7b3, type: 2}
+    plantas:
+    - {fileID: 11400000, guid: 9b64c39fe0b3b774c9b0d3534480675d, type: 2}
+    - {fileID: 11400000, guid: d46d918329497e64491824cb43fac6ce, type: 2}
+    - {fileID: 11400000, guid: 9932de791a079a74b9d0a6a9a2fbaf64, type: 2}
+    - {fileID: 11400000, guid: e37e03bc724e18347bad9cd7a714c6e1, type: 2}
+    sementes:
+    - {fileID: 11400000, guid: 86d0d6ccd48b50c41b98f88ae0cc67ed, type: 2}
+    - {fileID: 11400000, guid: a77f42b4a28d4e043bfda849d0919483, type: 2}
+    - {fileID: 11400000, guid: c4cd318c6e537c34da07275a4e0000f8, type: 2}
+    - {fileID: 11400000, guid: da8e56263bf7e7c44ae92869ce57a782, type: 2}
+    receitas:
+    - {fileID: 11400000, guid: 52029fa12ea106e4fb803f13a6a7e420, type: 2}
+    - {fileID: 11400000, guid: 1ab6a989926ebbc4689e324264d6db99, type: 2}
+    - {fileID: 11400000, guid: 3cc617dec96205f44815cd09a9caef6c, type: 2}
+    - {fileID: 11400000, guid: 24545ef0a4ce8c04e99a48bab1d2e6c2, type: 2}
+    pergaminhos:
+    - {fileID: 11400000, guid: d97b737ea6b7a214abc9f5a848f586fe, type: 2}
+    - {fileID: 11400000, guid: 1f2febb7e6ca6a047940a985ad51d373, type: 2}
+    - {fileID: 11400000, guid: d6cae4bf3c679f24d896d2f652992a25, type: 2}
+    - {fileID: 11400000, guid: 449a719a3ede50843b4cea65cbce4e29, type: 2}

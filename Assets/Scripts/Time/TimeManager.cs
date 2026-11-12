@@ -55,7 +55,6 @@ public class TimeManager : MonoBehaviour
         {
             timer -= realSecondsPerGameMinute;
             minute++;
-            OnMinuteChanged?.Invoke();
 
             // Lógica de virada de hora
             if (minute >= 60)
@@ -72,6 +71,9 @@ public class TimeManager : MonoBehaviour
                     OnDayChanged?.Invoke();
                 }
             }
+
+            // Avisa o minuto só depois da virada da hora (antes o relógio chegava a mostrar 21:60).
+            OnMinuteChanged?.Invoke();
 
             // Atualiza a iluminação a cada minuto que passa
             AtualizarLuz();
