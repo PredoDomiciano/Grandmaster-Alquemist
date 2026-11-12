@@ -63,6 +63,7 @@ Ordem de desenho: uma só sorting layer; quase tudo do mundo na ordem 5, ordenad
 `Ambiente/OrdenarPelaBase` aplica isso ao carregar a cena; objeto criado depois chama `OrdenarPelaBase.Ajustar(go)`.
 Casas/loja/escola (colisor começa acima da base do desenho) ganham `OrdemPelaParede` (ordem decidida no meio da parede).
 Arte dela: 16×32 px em células 20×36 (a mesma dos moradores), pivô no meio do corpo, pés 1 unidade abaixo. Hitbox só na base; ritmo da caminhada, respiração parada e quadros de dano/queda em `Editor/ArtePersonagem.cs` (menu Ferramentas/Itens/Ajustar Personagem).
+**Personagem masculino** (modelo aprovado em 12/11, **só parado, sem animações e ainda não ligado ao jogo**): cabelo prateado com rabo de cavalo alto e fita vermelha, olhos verdes, manto vermelho com dourado; mesma célula 20×36 dela. Desenhado pixel a pixel em `Docs/Personagem/gerador/masculino.js` (`node` nele regera `Docs/Personagem/modelo/MCM Modelo.png`, `Assets/Sprites/MCMasc/MCM Modelo.png` — 4 sprites: frente, direita, costas, esquerda — e `Prints/previa_personagem_masculino.png`). Faltam: animações, prefab e a escolha do personagem no menu.
 
 **HUD** — `Interface/HudNova.cs` + `ArteHud.cs` reestilizam em tempo de execução o prefab
 `HudsGameplay` (barras de vida/estamina/cultivo, hotbar, mochila 6×4, placa do relógio e
