@@ -41,6 +41,9 @@ public class LojaUI : MonoBehaviour
         { "Alga_Afogado", 70 }, { "Essencia_Fatuo", 42 }, { "Presa_Serpente", 820 },
         { "Cauda_Raposa", 80 }, { "Pena_Trovao", 46 }, { "Chifre_Qilin", 950 },
         { "Pena_Grou", 90 }, { "Talisma_Jiangshi", 52 }, { "Escama_Dragao", 1500 },
+        // Peixes.
+        { "Carpa_Prateada", 8 }, { "Bagre_Lodo", 12 }, { "Perca_Jade", 18 }, { "Enguia_Lago", 30 },
+        { "Carpa_Arrozal", 14 }, { "Carpa_Dourada", 45 }, { "Peixe_Lua", 60 }, { "Koi_Espiritual", 200 },
         { "Nucleo de Fera 1 Grau", 20 }, { "Nucleo de Fera 2 Grau Maior", 120 },
         { "Cristal de Qi Celeste", 150 }, { "Cristal de Qi Celeste Maior", 400 },
         { "Item_ArrozJade", 5 }, { "Item_Ginseng", 9 }, { "Item_ErvaLua", 12 }, { "Item_LotusCarmesim", 15 }, { "Item_LingzhiPurpura", 12 },

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5f54fd6817256246996503b764521ea, type: 3}
+  m_Name: Carpa_Dourada
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPeixe
+  id: peixe_carpa_dourada
+  itemName: Carpa Dourada
+  icon: {fileID: 21300000, guid: 36b0b1d608ab6f744876be9788a67c05, type: 3}
+  isStackable: 1
+  maxStack: 99
+  cenas: []
+  horaInicio: 6
+  horaFim: 18
+  peso: 12
+  dificuldade: 0.65
+  descricao: Rara. Dizem que traz boa sorte.

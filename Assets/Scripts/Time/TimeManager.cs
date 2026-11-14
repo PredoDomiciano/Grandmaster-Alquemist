@@ -13,7 +13,7 @@ public class TimeManager : MonoBehaviour
 
     [Header("Configurações de Tempo")]
     [Tooltip("Quanto tempo em segundos da vida real leva para passar 1 MINUTO no jogo")]
-    public float realSecondsPerGameMinute = 0.5f; // Ex: 0.5s = 1 min no jogo (dia dura 12 min reais)
+    public float realSecondsPerGameMinute = 0.7f; // Igual ao Stardew Valley: 0,7 s = 1 min no jogo (das 6h às 2h ≈ 14 min reais; 24h ≈ 16,8 min)
 
     [Header("Relógio Atual")]
     public int minute = 0;

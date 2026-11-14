@@ -137,3 +137,45 @@ machado/enxada/picareta 480×96 (5), regador 288×96 (3).
   parâmetro `Ritmo`, em `Assets/Scripts/Editor/ArtePersonagem.cs`); para ele usar a corrida
   desenhada é preciso um estado de corrida no Animator.
 - A escolha do personagem no menu.
+
+## Personagem feminina de cabelo prateado (prévia do Diogo, 14/11)
+
+Versão feminina no mesmo conceito (cabelo prateado, rabo de cavalo alto com fita vermelha,
+olhos de jade, manto carmesim com dourado). **É só prévia: nada dela está em `Assets`** e
+ainda não foi aprovada para entrar no jogo.
+
+| Arquivo | O que faz |
+| --- | --- |
+| `gerador/feminina.js` | Modelo parado: frente, costas e lado (20×36, o lado esquerdo é o espelho). Grava `Prints/previa_feminina.png`, ampliado 10× com a jogadora ao lado. |
+| `gerador/feminina_animacoes.js` | Parada (2 quadros), andar e correr (4 quadros × frente, costas, lado). Grava `Prints/previa_feminina_animacoes.png` (folha) e `.gif` (as 7 animações lado a lado). |
+
+Rodar na raiz do projeto, só com o Node (sem pacotes; não dependem do `base.js`):
+
+```bash
+node Docs/Personagem/gerador/feminina.js
+```
+
+```bash
+node Docs/Personagem/gerador/feminina_animacoes.js
+```
+
+Como funciona:
+
+- **Modelo:** três listas de 36 textos de 20 letras (`FRENTE`, `COSTAS`, `LADO`), uma letra por
+  pixel, `.` vazio. As cores estão na tabela `NOVA` (cabelo `A B C D`, fita `R r`, pele
+  `j k l t`, contornos `i m`, olhos `G g`, manto `O X Y Z`, dourado `u U`, túnica `p q w`,
+  cinto e sapatos `n v`, jade `e`). O script recusa linha com tamanho errado ou letra sem cor.
+- **Animações:** não são redesenhadas quadro a quadro. O `feminina_animacoes.js` lê o modelo do
+  `feminina.js` e desloca partes: `levantarPerna` (frente/costas), `abaixar` (corpo afunda no
+  apoio), `descerColunas` (braço), `moverBloco` (braço de lado, rabo de cavalo, inclinação).
+  De lado, as pernas são desenhos próprios: `PERNAS_PASSO`, `PERNAS_CORRIDA`, `PERNAS_NO_AR`.
+- **Para mudar:** o desenho dela → letras no `feminina.js`; um movimento → as funções
+  `andarFrenteCostas`, `andarLado`, `parada` ou os desenhos de pernas; o ritmo → `ms` na lista
+  `anim`. Depois rode os dois scripts e olhe o GIF.
+- **Para criar outra personagem no mesmo molde:** copie o `feminina.js`, troque a paleta e as
+  letras, e aponte o `feminina_animacoes.js` para a cópia (linha que lê `feminina.js`).
+
+Limites conhecidos: a corrida de frente e de costas é quase o andar com a perna mais alta
+(fraca); de lado o braço balança só 1 px. O jeito do Pedro para o masculino (peças remontadas
+e desenhos próprios por quadro, em célula 32×40) dá resultado melhor: se ela for para o jogo,
+vale refazer as animações dela nesse formato.

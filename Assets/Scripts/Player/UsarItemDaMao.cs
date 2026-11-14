@@ -47,7 +47,14 @@ public class UsarItemDaMao : MonoBehaviour
         ItemData item = inventario.SelectedItem;
         if (item is ItemFerramenta ferramenta)
         {
-            if (ferramenta.tipo != TipoFerramenta.Espada && ferramentas != null)
+            if (ferramenta.tipo == TipoFerramenta.Pesca)
+            {
+                // Vara de pesca: lança, fisga ou recolhe (Pesca/Pescaria.cs).
+                Pescaria pescaria = GetComponent<Pescaria>();
+                if (pescaria == null) pescaria = gameObject.AddComponent<Pescaria>();
+                pescaria.Usar(ferramenta);
+            }
+            else if (ferramenta.tipo != TipoFerramenta.Espada && ferramentas != null)
             {
                 ferramentas.UsarFerramenta(ferramenta.tipo);
             }
