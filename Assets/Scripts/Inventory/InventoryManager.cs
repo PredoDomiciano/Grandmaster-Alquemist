@@ -90,29 +90,22 @@ public class InventoryManager : MonoBehaviour
             proximoSlot++;
         }
 
-        // --- Dá a semente inicial logo depois das ferramentas ---
-        if (sementeInicial != null && proximoSlot < slots.Count)
-        {
-            slots[proximoSlot].item = sementeInicial; //[cite: 13, 16]
-            slots[proximoSlot].amount = quantidadeInicial; //[cite: 13]
-
-            // Avisa a interface gráfica (UIInventory) para desenhar o ícone da semente no primeiro slot[cite: 15, 17]
-            OnInventoryChanged?.Invoke(); //[cite: 15]
-            Debug.Log($"[InventoryManager] Jogador começou com {quantidadeInicial}x {sementeInicial.itemName} no Slot {proximoSlot + 1}!"); //[cite: 16]
-        }
-
-        // --- Um pouco de cada semente espiritual nos espaços seguintes ---
-        foreach (string nome in SementesExtras)
-        {
-            ItemData semente = RegistroItens.Item(nome);
-            proximoSlot++;
-            if (semente == null || proximoSlot >= slots.Count) continue;
-            slots[proximoSlot].item = semente;
-            slots[proximoSlot].amount = QuantidadeExtra;
-        }
+        // As sementes não vêm mais no começo: pegam-se no menu F10 (DarSementesIniciais).
         OnInventoryChanged?.Invoke();
 
         OnSelectionChanged?.Invoke();
+    }
+
+    // Menu de atalhos (F10): a semente inicial (15) e um pouco de cada semente espiritual (5).
+    public void DarSementesIniciais()
+    {
+        if (sementeInicial != null) AddItem(sementeInicial, quantidadeInicial);
+        foreach (string nome in SementesExtras)
+        {
+            ItemData semente = RegistroItens.Item(nome);
+            if (semente != null) AddItem(semente, QuantidadeExtra);
+        }
+        OnInventoryChanged?.Invoke();
     }
 
     private void Update()

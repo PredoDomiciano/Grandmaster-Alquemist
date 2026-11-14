@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5f54fd6817256246996503b764521ea, type: 3}
+  m_Name: Carpa_Arrozal
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPeixe
+  id: peixe_carpa_arrozal
+  itemName: Carpa do Arrozal
+  icon: {fileID: 21300000, guid: 6a07d8b50e5edc14090fd20b386521b4, type: 3}
+  isStackable: 1
+  maxStack: 99
+  cenas:
+  - MainFarm
+  horaInicio: 6
+  horaFim: 18
+  peso: 30
+  dificuldade: 0.35
+  descricao: Vive nos canais da fazenda.

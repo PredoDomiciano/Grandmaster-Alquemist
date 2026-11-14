@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0db0509a8d48fa949ab32024818259f6, type: 3}
+  m_Name: PosesPesca
+  m_EditorClassIdentifier: Assembly-CSharp::PosesPesca
+  lado:
+  - {fileID: 21300000, guid: 053aa4b2760b60d44a3724e68ad1c019, type: 3}
+  - {fileID: 21300000, guid: d07721203323cec4681ffa78ce24a536, type: 3}
+  - {fileID: 21300000, guid: a676d0a095cdd794dbd61c421471f247, type: 3}
+  - {fileID: 21300000, guid: 45b85f37e8a357042a26c2af8d91c94d, type: 3}
+  - {fileID: 21300000, guid: 5be66efa558e10d49bb614a815eeed53, type: 3}
+  - {fileID: 21300000, guid: 3332a71233d89da469cb8fa16caadfbd, type: 3}
+  baixo:
+  - {fileID: 21300000, guid: a4f52291078380e40b49279e527a74e0, type: 3}
+  - {fileID: 21300000, guid: 9dcd7f2eb33e345479d17ed1001c2d36, type: 3}
+  - {fileID: 21300000, guid: 1ea5ca0d81e8b924f92fdbf2834b364d, type: 3}
+  - {fileID: 21300000, guid: e347f369a43fcc84089327216a76ea75, type: 3}
+  - {fileID: 21300000, guid: 1ef31e678d48bb844a9462180c15b518, type: 3}
+  cima:
+  - {fileID: 21300000, guid: c692d186171444c4a9e01817c9942b33, type: 3}
+  - {fileID: 21300000, guid: 90ce38224ca56b34e96bc2e93880ea38, type: 3}
+  - {fileID: 21300000, guid: 83bcf3e059e996740aab48376c332859, type: 3}
+  - {fileID: 21300000, guid: 17b619786ebaee4419845026c077dffd, type: 3}
+  - {fileID: 21300000, guid: e61238383bc07e841956686de78f71dc, type: 3}
+  maoLado:
+  - {x: 0.34375, y: 0.84375}
+  - {x: 0.34375, y: 0.84375}
+  - {x: 0.90625, y: 0.34375}
+  - {x: 0.84375, y: -0.28125}
+  - {x: 0.84375, y: -0.28125}
+  - {x: 0.84375, y: -0.28125}
+  maoBaixo:
+  - {x: 0.03125, y: 0.5}
+  - {x: 0.03125, y: 0.5}
+  - {x: 0.15625, y: 0.46875}
+  - {x: 0.03125, y: -0.34375}
+  - {x: -0.03125, y: -0.34375}
+  maoCima:
+  - {x: -0.03125, y: 0.78125}
+  - {x: -0.03125, y: 0.78125}
+  - {x: -0.03125, y: 0.96875}
+  - {x: -0.03125, y: 0.84375}
+  - {x: -0.03125, y: 0.84375}

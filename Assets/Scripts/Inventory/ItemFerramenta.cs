@@ -7,6 +7,7 @@ public enum TipoFerramenta
     Picareta,
     Regador,
     Espada,
+    Pesca,      // vara de pesca (Pesca/Pescaria.cs); sempre no fim, para não mudar os assets salvos
 }
 
 // Ferramenta que fica na hotbar como qualquer item. Com ela selecionada, o

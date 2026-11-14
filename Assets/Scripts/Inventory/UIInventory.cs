@@ -61,11 +61,10 @@ public class UIInventory : MonoBehaviour
             hideSelectionRoutine = null;
         }
 
-        // Só dá para rodar corrotina se o objeto estiver ativo na cena.
-        if (isActiveAndEnabled)
-        {
-            hideSelectionRoutine = StartCoroutine(HideSelectionAfterDelay());
-        }
+        // A moldura fica sempre acesa: sumindo depois de 2 s, a barra parecia
+        // sem item na mão (o item continuava selecionado) e confundia.
+        // Para voltar a esconder, ponha selectionVisibleDuration > 0 e reative abaixo.
+        // if (isActiveAndEnabled) hideSelectionRoutine = StartCoroutine(HideSelectionAfterDelay());
     }
 
     private IEnumerator HideSelectionAfterDelay()

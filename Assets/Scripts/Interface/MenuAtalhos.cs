@@ -91,6 +91,8 @@ public class MenuAtalhos : MonoBehaviour
             ("Derrubar tomo de cultivo", () => { Fechar(); AtalhoTomoApresentacao.Derrubar(); }),
             ("Kit de alquimia", () => { Fechar(); AtalhoAlquimia.EntregarKit(); }),
             ("Kit de rompimento", () => { Fechar(); AtalhoRompimento.EntregarKit(); }),
+            ("Vara de pesca", () => { Fechar(); EntregarVara(); }),
+            ("Sementes", () => { Fechar(); EntregarSementes(); }),
             ("Ir à barreira do reino", () => { Fechar(); AtalhoRompimento.IrABarreira(); }),
             ("Reinos (kits e obsidiana)", PaginaReinos),
             ("TPs (teleportes)", PaginaTps),
@@ -104,7 +106,7 @@ public class MenuAtalhos : MonoBehaviour
             botoes.Add(("Sair da masmorra", () => { Fechar(); masmorra.Sair(); }));
         }
         Grade(botoes);
-        Botao("Fechar", new Vector2(0f, -340f), Fechar);
+        Botao("Fechar", new Vector2(0f, -385f), Fechar);
     }
 
     // O que cada reino libera (AtalhoReinos).
@@ -153,6 +155,30 @@ public class MenuAtalhos : MonoBehaviour
         if (!string.IsNullOrEmpty(origem)) ChegadaEntreCenas.AnotarOrigem(origem);
         if (!string.IsNullOrEmpty(alvo)) ChegadaEntreCenas.AnotarAlvo(alvo);
         TransicaoTela.TrocarCena(cena);
+    }
+
+    // As sementes não vêm mais no começo do jogo: pegam-se aqui.
+    private static void EntregarSementes()
+    {
+        InventoryManager mochila = FindAnyObjectByType<InventoryManager>();
+        if (mochila == null) return;
+        mochila.DarSementesIniciais();
+        AvisoTela.Mostrar("Sementes", "15 de Ginseng e 5 de cada semente espiritual.", TemaUI.Jade, 2.4f);
+    }
+
+    // Jogos salvos antes da pesca não têm a vara (ela vem no kit de novo jogo).
+    private static void EntregarVara()
+    {
+        InventoryManager mochila = FindAnyObjectByType<InventoryManager>();
+        ItemFerramenta vara = Resources.Load<ItemFerramenta>("Ferramentas/VaraPesca");
+        if (mochila == null || vara == null)
+        {
+            AvisoTela.Mostrar("Vara de pesca", "Rode o menu Ferramentas/Itens/Criar Vara e Peixes.", TemaUI.VermelhoAviso, 2.4f);
+            return;
+        }
+        if (mochila.Contar(vara) > 0) { AvisoTela.Mostrar("Vara de pesca", "Você já tem uma vara.", TemaUI.CremeApagado, 2f); return; }
+        mochila.AddItem(vara, 1);
+        AvisoTela.Mostrar("Vara de pesca", "Fique de frente para a água e clique.", TemaUI.Jade, 2.4f);
     }
 
     // ------------------------------------------------------------------
