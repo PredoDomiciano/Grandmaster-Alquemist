@@ -216,3 +216,67 @@ Limites conhecidos: a corrida de frente e de costas é quase o andar com a perna
 (fraca); de lado o braço balança só 1 px. O jeito do Pedro para o masculino (peças remontadas
 e desenhos próprios por quadro, em célula 32×40) dá resultado melhor: se ela for para o jogo,
 vale refazer as animações dela nesse formato.
+
+### Todas as animações dela (`gerador/feminina_acoes.js`, 14/11)
+
+**Atualizado em 14/11 (noite), a pedido do Diogo, seguindo o Pedro:**
+- **Machado, enxada, picareta, regador e espada** agora usam o método do `animacoes_acoes.js`: a folha da jogadora
+  (`Assets/Sprites/MCFem`) guia cada quadro (faixa da cabeça = quanto o corpo desce/inclina; pele perto da ferramenta =
+  mãos) e a ferramenta, o regador, a espada e os riscos brancos são copiados dela como estão. Função `quadroGuiado()`.
+  As tabelas antigas (`golpe()`, `ESPADA`, `REGAR`, `FERR_PE`/`FERR_DIAG`/`FERR_FRENTE`) ficaram no arquivo, sem uso.
+- **Correr** usa os desenhos da corrida do masculino (pernas `P_JOELHO`/`P_PISA`, manto e pernas de lado `CORRE_*`,
+  braços `BRACO_SOCO`/`BR_DOBRA_*`), com as letras trocadas pelas dela em `DO_PEDRO`; o rabo de cavalo é o dela.
+
+Gera **todas** as animações da personagem feminina, nas vistas frente (Down), lado (Right) e
+costas (Up); a esquerda (Left) é o lado espelhado. Substitui o andar/correr do
+`feminina_animacoes.js` (a corrida foi refeita com braços dobrados indo e vindo).
+
+| Animação | Quadros | Célula (como a da jogadora) |
+| --- | --- | --- |
+| parada (`idle`), andar (`walking`) | 2, 4 | 24×46 |
+| correr (`running`; célula larga por causa do rabo de cavalo esticado) | 4 | 48×46 |
+| segurando item parada / andando (`holding idle`, `holding walking`) | 2, 4 | 24×46 |
+| dano (`damage`: olhos fechados + piscar branco) | 5 | 24×46 |
+| queda (`die`: pisca, encolhe, tomba e fica deitada) | 10 | 56×46 |
+| machado, enxada, picareta (`axe`, `hoe`, `pick`) | 5 | 96×96 |
+| regador (`watering`) | 3 | 96×96 |
+| espada (`attack`) | 6 | 96×96 |
+
+```bash
+node Docs/Personagem/gerador/feminina_acoes.js
+```
+
+Saídas: `Docs/Personagem/feminina/FEM <animação> <Down|Right|Up|Left>.png` (48 folhas) e as
+prévias `Prints/previa_feminina_movimento.gif|.png` e `Prints/previa_feminina_ferramentas.gif|.png`.
+**Não grava nada em `Assets`**: só depois de aprovado, copiar as folhas e criar os `.meta`
+(do jeito do `noJogo` do `animacoes.js`), clipes e Animator.
+
+Como funciona (para mudar ou criar uma pose):
+
+- O modelo do `feminina.js` vira peças: `cabeca` (com o cabelo), `tronco` sem braços, braços do
+  modelo e pernas (`PECAS`). De lado, `LADO_SEM_BRACO` é o tronco que fica por baixo do braço.
+- **Cada quadro é uma lista de números** passada para `quadro(vista, opções)`:
+  `dy` (corpo sobe/desce), `cdx`/`cdy` (só a cabeça), `olhos: 'fechados'`, `pe`/`pd` (perna da
+  esquerda/direita sobe, frente/costas), `pernas` (lado: desenho das linhas 29–33).
+- **Cabelo que reage:** `rabo: graus` (lado: o rabo de cavalo é redesenhado numa curva para trás, `curvar()`;
+  andar 3–7, golpes 10–30, correr 50–66), `abre: n` (frente: as mechas abrem n px), `balanco: n` (costas: o
+  cabelo comprido vai n px para o lado, a ponta mais). `inclina: n` (lado): cabeça n px à frente e peito a metade.
+- **Braços:** `e`/`d` (frente/costas) ou `f`/`t` (lado: o de cá e o de lá). Um número desloca o
+  braço do modelo; uma lista de pontos `[ombro, cotovelo, mão]` desenha o braço por código
+  (`braco()`: manga com luz de cima/esquerda, punho dourado, mão). Use `OMBRO.e/d/f/t` como
+  primeiro ponto. `maos: 'sobre'` põe as mangas atrás da cabeça e só as mãos por cima (braços
+  erguidos); `maos: 'escondidas'` esconde as mãos também.
+- **Ferramenta:** `ferr: { tipo, mao, dir, lado, curto }`; tipos `machado`, `enxada`, `picareta`, `espada`.
+  Cada uma é desenhada pixel a pixel em duas posições (`FERR_PE` = ponta para cima, `FERR_DIAG` = diagonal);
+  `dir` vai para a mais próxima das 8 direções e o desenho é girado de 90 em 90 graus (não deforma). Para mudar
+  o desenho de uma ferramenta, edite as letras nessas duas tabelas. **Ao sul e ao norte** o golpe usa `frente: true`
+  (tabela `FERR_FRENTE`: machado pelo fio, picareta pela ponta, enxada pela face, centradas no cabo) e o regador
+  usa `REGADOR_FRENTE`/`REGADOR_COSTAS`. Ferramenta de perfil nessas vistas foi recusada: parece bater para o lado. Girar por conta em qualquer ângulo foi
+  recusado (virava borrão). `atras: true` desenha atrás da cabeça. Regador:
+  `regador: { mao, graus, agua }`. Rastro branco do golpe: `rastro: { cx, cy, r0, r1, a0, a1 }`
+  (arco em volta de cx,cy; ângulos em graus, 0 = direita, −90 = cima; a1 é a ponta grossa).
+- As tabelas de quadros são `ANDAR`, `CORRER`, `ERGUIDOS`, `golpe(tipo)`, `ESPADA`, `REGAR`,
+  `queda()` e `dano()`; o ritmo de cada animação está em `ticks` (tiques de 50 ms) na lista `ANIM`.
+- As pernas ficam presas ao corpo: `esticar()` continua a perna por baixo do manto quando o corpo sobe e
+  `ar: true` (lado) faz as pernas subirem junto no pulo. Sem isso o corpo "solta" das pernas na corrida.
+- Rodou, olhe o GIF. Para conferir pixel a pixel, amplie a folha em `Docs/Personagem/feminina`.
