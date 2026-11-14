@@ -27,6 +27,14 @@ public class QueimaduraMasmorra : MonoBehaviour
         if (!ativa) q.proximo = Time.time + Intervalo;
     }
 
+    // Apaga a queimadura (Onda da Escola dos Cinco Elementos).
+    public static void Apagar()
+    {
+        Transform j = ProjetilMasmorra.Jogadora;
+        QueimaduraMasmorra q = j != null ? j.GetComponent<QueimaduraMasmorra>() : null;
+        if (q != null) q.ate = 0f;
+    }
+
     public static bool Queimando
     {
         get

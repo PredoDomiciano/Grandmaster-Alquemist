@@ -20,6 +20,11 @@ public static class ChegadaEntreCenas
     // esse nome na cena nova. Aceita alternativas separadas por "|".
     public static void AnotarAlvo(string nomes) => alvo = nomes;
 
+    // Teleporte para um ponto fixo da cena nova (mestres das escolas, que nascem
+    // junto com a cena e podem ainda não existir quando isto roda).
+    private static Vector2? posicaoFixa;
+    public static void AnotarPosicao(Vector2 pivoJogadora) => posicaoFixa = pivoJogadora;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Iniciar()
     {
@@ -67,9 +72,11 @@ public static class ChegadaEntreCenas
     {
         string de = origem;
         string nomesAlvo = alvo;
+        Vector2? fixa = posicaoFixa;
         origem = null;
         alvo = null;
-        if (string.IsNullOrEmpty(de) && string.IsNullOrEmpty(nomesAlvo))
+        posicaoFixa = null;
+        if (string.IsNullOrEmpty(de) && string.IsNullOrEmpty(nomesAlvo) && fixa == null)
         {
             return;
         }
@@ -81,7 +88,7 @@ public static class ChegadaEntreCenas
         }
         Vector3 inicial = jogadora.transform.position;
 
-        Vector3? destino = null;
+        Vector3? destino = fixa.HasValue ? (Vector3?)new Vector3(fixa.Value.x, fixa.Value.y, 0f) : null;
         // Teleporte: na frente do objeto pedido (prefere o lado de baixo, onde fica a porta).
         if (!string.IsNullOrEmpty(nomesAlvo))
         {
@@ -104,7 +111,7 @@ public static class ChegadaEntreCenas
         }
         // Vindo de outra cena: logo depois da saída que volta para lá,
         // andando 2,5 unidades na direção do ponto inicial da cena.
-        if (destino == null)
+        if (destino == null && !string.IsNullOrEmpty(de))
         {
             foreach (SceneTransition saida in Object.FindObjectsByType<SceneTransition>())
             {

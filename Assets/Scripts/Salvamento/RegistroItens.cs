@@ -17,7 +17,7 @@ public class RegistroItens : ScriptableObject
     {
         if (string.IsNullOrEmpty(nome) || Instancia == null) return null;
         foreach (ItemData i in Instancia.itens) if (i != null && i.name == nome) return i;
-        return null;
+        return ArmasEscola.PorNome(nome);   // armas das escolas são criadas em tempo de execução
     }
 
     public static CropData Planta(string nome)

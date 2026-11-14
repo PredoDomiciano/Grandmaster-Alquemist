@@ -293,11 +293,13 @@ public static class Cultivo
     {
         if (vida == null) return;
         float poder = Poder;
-        vida.AplicarBonusCultivo(poder * Fundacao.MultCorpo, Fundacao.MultCorpo, poder * Fundacao.MultQi, curar);
+        // A escola também mexe: a da Espada tem menos vida e Qi; a do Corpo, mais estamina.
+        vida.AplicarBonusCultivo(poder * Fundacao.MultCorpo * Escolas.MultVida, Fundacao.MultCorpo * Escolas.MultEstamina,
+            poder * Fundacao.MultQi * Escolas.MultQi, curar);
     }
 
-    // Dano: o poder do reino vezes o que as pílulas de avanço somaram.
-    public static float MultiplicadorAtaqueTotal => Poder * Fundacao.MultPoder;
+    // Dano: o poder do reino vezes o que as pílulas de avanço somaram (e +40% na escola da Espada).
+    public static float MultiplicadorAtaqueTotal => Poder * Fundacao.MultPoder * Escolas.MultDano;
 
     public static string DescricaoNivel()
     {
@@ -344,8 +346,11 @@ public static class Cultivo
 
         if (jogador.GetComponent<Meditacao>() == null) jogador.AddComponent<Meditacao>();
         if (jogador.GetComponent<EspadaVoadora>() == null) jogador.AddComponent<EspadaVoadora>();
+        if (jogador.GetComponent<PoseJogador>() == null) jogador.AddComponent<PoseJogador>();
+        if (jogador.GetComponent<TecnicasJogador>() == null) jogador.AddComponent<TecnicasJogador>();
         AplicarNoJogador(jogador.GetComponent<PlayerHealth>(), false);
         HudNova.Aplicar();       // antes: a barra de cultivo é copiada da estamina já no estilo novo
         HudCultivo.Garantir();
+        HudTecnicas.Garantir();
     }
 }

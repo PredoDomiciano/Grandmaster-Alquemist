@@ -5,7 +5,9 @@ using UnityEngine.SceneManagement;
 // Quando a MainVillage carrega, cria os moradores (BancoNpcs) sem precisar
 // mexer na cena: cada um ganha uma casa (a porta de uma das casas da vila),
 // as ruas para andar e o mesmo material da jogadora (luz do dia e da noite).
-// Na Floresta, cria o mestre da escola.
+// Na Floresta, cria o mestre da escola. Os mestres das outras duas escolas
+// (Corpo na barraca da praça, Cinco Elementos no templo do lago) e o cenário
+// delas (Escolas/CenarioEscolas) também nascem aqui.
 public static class PovoarVila
 {
     private const string CenaVila = "MainVillage";
@@ -52,6 +54,16 @@ public static class PovoarVila
             go.transform.SetParent(raiz, false);
             go.AddComponent<Rigidbody2D>();
             go.AddComponent<NpcVila>().Iniciar(dados, ruas, casa, material);
+        }
+
+        // Escolas do Corpo e dos Cinco Elementos: os mestres ficam sempre no posto.
+        CenarioEscolas.Montar(material);
+        foreach (DadosNpc dados in new[] { BancoNpcs.MestreCorpo, BancoNpcs.MestreElementos })
+        {
+            var go = new GameObject("NPC");
+            go.transform.SetParent(raiz, false);
+            go.AddComponent<Rigidbody2D>();
+            go.AddComponent<NpcVila>().Iniciar(dados, ruas, dados.PontoTrabalho, material);
         }
     }
 

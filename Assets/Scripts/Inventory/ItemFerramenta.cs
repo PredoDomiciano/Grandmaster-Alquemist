@@ -8,6 +8,8 @@ public enum TipoFerramenta
     Regador,
     Espada,
     Pesca,      // vara de pesca (Pesca/Pescaria.cs); sempre no fim, para não mudar os assets salvos
+    Punhos,     // faixas de punho da Escola do Corpo (Escolas/ArmasEscola.cs)
+    Cajado,     // cajado da Escola dos Cinco Elementos
 }
 
 // Ferramenta que fica na hotbar como qualquer item. Com ela selecionada, o

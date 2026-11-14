@@ -260,7 +260,7 @@ public class NpcVila : MonoBehaviour
             maisPerto = null;
         }
 
-        bool podeFalar = maisPerto == this && !DialogoNpc.Aberto && !LojaUI.Aberta;
+        bool podeFalar = maisPerto == this && !DialogoNpc.Aberto && !LojaUI.Aberta && !JanelaEscola.Aberta;
         if (aviso != null) aviso.Mostrar(podeFalar && estado != Estado.Conversando);
 
         if (podeFalar && Time.timeScale > 0f && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
@@ -285,6 +285,8 @@ public class NpcVila : MonoBehaviour
         {
             estado = estadoAntesDeConversar;
             if (abreLoja) LojaUI.Abrir(Dados.Nome);
+            // Mestre de escola: depois da conversa abre a janela da escola (entrar / aprender técnicas).
+            if (Dados.Papel == PapelNpc.MestreEscola) JanelaEscola.Abrir(Dados.Escola, Dados.Nome);
         });
     }
 

@@ -222,3 +222,32 @@ function pintar(tela, larg, quadro, x0, y0, z) {
   fs.writeFileSync(RAIZ + '/Prints/previa_feminina_animacoes.gif', Buffer.concat(partes));
 }
 console.log('ok');
+
+// Folhas de andar para a tela de criação de personagem (só a prévia dela no menu; no jogo ela
+// ainda usa a arte da jogadora atual). Saem em Assets/Sprites/MCFemPrata/MCFP walking
+// Down|Right|Up|Left.png (80x36, 4 sprites de 20x36). O .meta copia o da folha de andar da
+// jogadora atual (PPU 16, Point, sem compressão, pivô no meio) e só é criado na primeira vez.
+{
+  const path = require('path'), crypto = require('crypto');
+  const sprites = path.join(RAIZ, 'Assets', 'Sprites'), destino = path.join(sprites, 'MCFemPrata');
+  const novoGuid = () => crypto.randomBytes(16).toString('hex');
+  fs.mkdirSync(destino, { recursive: true });
+  if (!fs.existsSync(destino + '.meta')) fs.writeFileSync(destino + '.meta', fs.readFileSync(path.join(sprites, 'MCFem', 'Walking.meta'), 'utf8').replace(/^guid: .*$/m, 'guid: ' + novoGuid()));
+  const espelhar = q => q.map(l => l.slice().reverse());
+  const vistas = { Down: anim[1].quadros, Up: anim[2].quadros, Right: anim[3].quadros, Left: anim[3].quadros.map(espelhar) };
+  const chunk = (t, d) => { const tt = Buffer.from(t, 'ascii'), len = Buffer.alloc(4), crc = Buffer.alloc(4); len.writeUInt32BE(d.length); crc.writeUInt32BE(zlib.crc32(Buffer.concat([tt, d])) >>> 0); return Buffer.concat([len, tt, d, crc]); };
+  for (const [vista, quadros] of Object.entries(vistas)) {
+    const larg = L * 4, linhas = Buffer.alloc((larg * 4 + 1) * A);
+    quadros.forEach((q, j) => { for (let y = 0; y < A; y++) for (let x = 0; x < L; x++) {
+      const ch = q[y][x]; if (ch === '.') continue;
+      const c = NOVA[ch], o = y * (larg * 4 + 1) + 1 + (j * L + x) * 4;
+      linhas[o] = c[0]; linhas[o + 1] = c[1]; linhas[o + 2] = c[2]; linhas[o + 3] = 255;
+    } });
+    const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(larg, 0); ihdr.writeUInt32BE(A, 4); ihdr[8] = 8; ihdr[9] = 6;
+    const arquivo = path.join(destino, `MCFP walking ${vista}.png`);
+    fs.writeFileSync(arquivo, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(linhas)), chunk('IEND', Buffer.alloc(0))]));
+    if (!fs.existsSync(arquivo + '.meta')) fs.writeFileSync(arquivo + '.meta', fs.readFileSync(path.join(sprites, 'MCFem', 'Walking', 'MCF walking Down.png.meta'), 'utf8')
+      .replace(/^guid: .*$/m, 'guid: ' + novoGuid()).replace(/MCF walking Down/g, `MCFP walking ${vista}`));
+  }
+  console.log('ok: Assets/Sprites/MCFemPrata (4 folhas de andar para a tela de criação)');
+}

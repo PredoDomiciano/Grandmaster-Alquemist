@@ -208,6 +208,13 @@ function confere(nome, g, linhas) {
 }
 confere('frente', quadroFC(false, {}), M.FRENTE); confere('costas', quadroFC(true, {}), M.COSTAS); confere('direita', quadroLado({}), M.DIREITA);
 
+// As peças e as funções de montar quadros também servem ao animacoes_acoes.js (parado, dano,
+// queda, segurando item, ferramentas e ataque); daqui para baixo só roda chamando este arquivo direto.
+module.exports = { B, M, COR, L, A, OX, OY, RAIZ, nova, por, trocar, espelharGrade, F, C, C_RABO, quadroFC, quadroLado,
+  P_PARADO, P_PARADO_COSTAS, P_PASSO, PL_PARADO, PL_PASSO_A, PL_PASSO_B, D_CABECA, D_TRONCO, D_RABO,
+  BR_CAIDO, BR_FRENTE, BR_TRAS, MAO_FRENTE, MAO_TRAS, gif };
+if (require.main !== module) return;
+
 // ---------- saídas ----------
 const pixels = g => g.map(l => l.map(ch => { if (ch === '.') return null; if (!COR[ch]) throw new Error(`letra '${ch}' sem cor`); return COR[ch]; }));
 const ANIM = {

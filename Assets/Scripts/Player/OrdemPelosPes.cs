@@ -11,7 +11,10 @@ using UnityEngine.Rendering;
 // animado, mas fica invisível; uma cópia dele é desenhada dentro de um
 // SortingGroup posicionado nos pés, e é essa posição que decide quem fica
 // na frente.
+//
+// Roda depois da AparenciaJogador (ordem 1000), para copiar o quadro já trocado pela skin.
 [RequireComponent(typeof(SpriteRenderer))]
+[DefaultExecutionOrder(1100)]
 public class OrdemPelosPes : MonoBehaviour
 {
     [Tooltip("Do pivô até a sola das botas (o mesmo valor do feetOffset do PlayerActionArea).")]

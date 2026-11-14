@@ -26,6 +26,8 @@ public class Player : MonoBehaviour
     public bool IsDead { get; private set; }
     public bool IsBusy { get; private set; }
     public Transform AttackPoint => attackPoint;
+    // O desenho do corpo (a AparenciaJogador troca os quadros pelos da skin escolhida).
+    public SpriteRenderer Corpo => spriteRenderer != null ? spriteRenderer : (spriteRenderer = GetComponentInChildren<SpriteRenderer>());
     public Vector2 LastFacingVector => lastFacingVector;
 
     // Efeitos dos bichos da masmorra: lentidão (rastro da lesma), tontura
@@ -222,6 +224,16 @@ public class Player : MonoBehaviour
         }
 
         // O controle da posição do AttackPoint agora é feito 100% pelo PlayerActionArea.
+    }
+
+    // Vira para uma direção sem andar (técnicas que miram no mouse).
+    public void Olhar(Vector2 direcao)
+    {
+        if (direcao.sqrMagnitude < 0.0001f) return;
+        lastFacingVector = direcao.normalized;
+        animator.SetFloat("lastMoveX", lastFacingVector.x);
+        animator.SetFloat("lastMoveY", lastFacingVector.y);
+        if (spriteRenderer != null && Mathf.Abs(lastFacingVector.x) > 0.1f) spriteRenderer.flipX = lastFacingVector.x < 0f;
     }
 
     public bool TryBeginAction()

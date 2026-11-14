@@ -25,6 +25,11 @@ public class PauseMenuController : MonoBehaviour
                 BauUI.Fechar();
                 return;
             }
+            if (JanelaEscola.Aberta)
+            {
+                JanelaEscola.Fechar();
+                return;
+            }
             if (JanelaRompimento.Aberta)
             {
                 JanelaRompimento.Fechar();

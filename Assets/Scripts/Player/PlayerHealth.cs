@@ -59,6 +59,13 @@ public class PlayerHealth : MonoBehaviour
     public int CurrentQi => currentQi;
     public float Toxicity => toxicity;
 
+    // Escolas: invulnerável por um instante (Passo Relâmpago) e Corpo de Ferro.
+    private float invulneravelAte, ferroAte;
+    public bool CorpoDeFerro => Time.time < ferroAte;
+    public event Action<int> OnGolpeRecebido;   // dano antes da redução (para devolver 30%)
+    public void Invulneravel(float segundos) => invulneravelAte = Mathf.Max(invulneravelAte, Time.time + segundos);
+    public void AtivarCorpoDeFerro(float segundos) => ferroAte = Time.time + segundos;
+
     private void Awake()
     {
         player = GetComponent<Player>();
@@ -141,7 +148,17 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
-        player.EndAction();
+        // Técnicas das escolas: Passo Relâmpago (invulnerável) e Corpo de Ferro
+        // (metade do dano, sem interromper, devolve parte ao bicho).
+        if (Time.time < invulneravelAte) return;
+        if (Time.time < ferroAte)
+        {
+            OnGolpeRecebido?.Invoke(damage);
+            damage = Mathf.Max(1, Mathf.RoundToInt(damage * 0.5f));
+        }
+        bool interromper = Time.time >= ferroAte;
+
+        if (interromper) player.EndAction();
         currentHealth = Mathf.Max(0, currentHealth - damage);
         NotifyVitalsChanged();
 
@@ -151,7 +168,7 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
-        if (animator != null)
+        if (animator != null && interromper)
         {
             animator.SetTrigger("Hurt");
         }
