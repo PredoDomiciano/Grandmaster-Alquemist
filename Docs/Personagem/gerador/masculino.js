@@ -153,6 +153,10 @@ function desenhar(linhas, nome) {
 const celula = (arq, i) => { const im = B.lerPNG(path.join(FEM, arq)), c = { w: 20, h: im.h, p: new Array(20 * im.h) }; for (let y = 0; y < im.h; y++) for (let x = 0; x < 20; x++) c.p[y * 20 + x] = im.p[y * im.w + i * 20 + x] || null; return c; };
 const espelhar = c => { const r = { w: c.w, h: c.h, p: new Array(c.w * c.h) }; for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) r.p[y * c.w + x] = c.p[y * c.w + c.w - 1 - x]; return r; };
 
+// Os moldes também servem ao gerador das animações (animacoes.js); o resto só roda direto.
+module.exports = { COR, FRENTE, DIREITA, COSTAS, espelhar };
+if (require.main !== module) return;
+
 // Ele (frente, direita, costas, esquerda) e os mesmos quadros parados dela, para comparar.
 const direita = desenhar(DIREITA, 'DIREITA');
 const ele = [desenhar(FRENTE, 'FRENTE'), direita, desenhar(COSTAS, 'COSTAS'), espelhar(direita)];
