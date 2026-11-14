@@ -70,6 +70,14 @@ public class DadosJogo
     public bool fazendaRegistrada;   // já guardou a fazenda alguma vez (senão não mexe no solo)
     public List<MovelSalvo> moveis = new List<MovelSalvo>();   // casa da jogadora (ver DecoracaoCasa)
     public List<TroncoSalvo> troncosCortados = new List<TroncoSalvo>();   // troncos antigos (ver TroncoAntigo)
+
+    // Tela de criação de personagem (ver TelaCriarPersonagem). Save antigo vem vazio:
+    // sem skin, a jogadora fica com a arte de sempre.
+    public string nome = "", nomeFazenda = "", favorito = "";
+    public string skin = "";   // id da SkinJogador (Resources/Skins)
+
+    // Escola de técnicas (ver Escolas): 0 = nenhuma; técnicas = um bit por tecla (Z = bit 0).
+    public int escola, tecnicas;
 }
 
 // Estado do mundo que precisa sobreviver às trocas de cena e ao fechar o jogo.
@@ -114,6 +122,7 @@ public static class EstadoMundo
     public static void NovoJogo()
     {
         Atual = null;
+        Escolas.Resetar();
         Cultivo.Resetar();
         ReceitasConhecidas.Carregar(null);
         Dinheiro.Carregar(0);
@@ -121,6 +130,16 @@ public static class EstadoMundo
         InventoryPersistente.slotsSalvos = null;
         PersistenciaMasmorra.Resetar();
         try { if (File.Exists(Caminho)) File.Delete(Caminho); } catch (Exception e) { Debug.LogWarning("[Save] " + e.Message); }
+    }
+
+    // Chamado pela tela de criação logo depois do NovoJogo.
+    public static void DefinirPersonagem(string nome, string fazenda, string favorito, string skin)
+    {
+        if (Atual == null) Atual = new DadosJogo();
+        Atual.nome = nome ?? "";
+        Atual.nomeFazenda = fazenda ?? "";
+        Atual.favorito = favorito ?? "";
+        Atual.skin = skin ?? "";
     }
 
     public static bool CarregarDoDisco()
@@ -138,6 +157,7 @@ public static class EstadoMundo
 
         Fundacao.Carregar(Atual.fundacao);
         ReceitasConhecidas.Carregar(Atual.receitasConhecidas);
+        Escolas.Carregar(Atual.escola, Atual.tecnicas);
         Cultivo.Carregar(Atual.nivelCultivo, Atual.qiCultivo);
         Dinheiro.Carregar(Atual.pedrasEspirituais);
         MemoriaNpcs.Importar(Atual.npcs);
@@ -202,6 +222,8 @@ public static class EstadoMundo
         Atual.qiCultivo = Cultivo.Qi;
         Atual.fundacao = Fundacao.Exportar();
         Atual.receitasConhecidas = ReceitasConhecidas.Exportar();
+        Atual.escola = (int)Escolas.Atual;
+        Atual.tecnicas = Escolas.Mascara;
         Atual.pedrasEspirituais = Dinheiro.Pedras;
         Atual.npcs = MemoriaNpcs.Exportar();
 

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum PapelNpc { Morador, Lojista, Mestre }
+public enum PapelNpc { Morador, Lojista, Mestre, MestreEscola }
 public enum Penteado { Coque, CoqueDuplo, Topete, Longo, Careca, ChapeuPalha, Capuz }
 public enum Atividade { Casa, Trabalhar, Passear }
 
@@ -10,7 +10,7 @@ public struct Aparencia
 {
     public Color32 Roupa, Barra, Faixa, Cabelo, Pele;
     public Penteado Penteado;
-    public bool Barba, Mulher, Espada;
+    public bool Barba, Mulher, Espada, Cajado;
 }
 
 // Um trecho da rotina: a partir de "hora", o morador faz "atividade".
@@ -30,6 +30,7 @@ public class DadosNpc
     public Vector2? PontoEntrada;          // se trabalha num interior: onde entra, na rua (some aqui e aparece no PontoTrabalho)
     public Vector2 OlharTrabalho = Vector2.down;
     public Rotina[] Rotina;
+    public EscolaMarcial Escola;            // mestre de escola: qual ensina (Escolas/JanelaEscola)
     public string[] Apresentacao;          // só na primeira conversa de todas (opcional)
     public string[] Falas;                 // falas do dia a dia (uma por conversa, em sequência)
     public string[] Segredos;              // liberadas com 3, 5 e 7 dias de conversa
@@ -212,7 +213,7 @@ public static class BancoNpcs
     // (PovoarVila). Trabalha o tempo todo, então nunca precisa das ruas.
     public static readonly DadosNpc MestreEspada = new DadosNpc
     {
-        Id = "yun_feng", Nome = "Yun Feng", Titulo = "Mestre da Espada", Papel = PapelNpc.Morador,
+        Id = "yun_feng", Nome = "Yun Feng", Titulo = "Mestre da Espada", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Espada,
         Aparencia = new Aparencia { Roupa = C(226, 228, 224), Barra = C(52, 84, 136), Faixa = C(36, 46, 76), Cabelo = C(128, 130, 140), Pele = PeleClara, Penteado = Penteado.Coque, Barba = true, Espada = true },
         PontoTrabalho = new Vector2(310f, 310.6f), OlharTrabalho = Vector2.down,
         Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
@@ -221,7 +222,8 @@ public static class BancoNpcs
             "Então alguém ainda sobe até aqui. Sou Yun Feng, o último mestre desta escola.",
             "Vejo uma espada na sua mão, mas você a segura como quem segura uma enxada.",
             "O Caminho da Espada não começa na lâmina. Começa no passo, na respiração e na paciência.",
-            "Treine nos bonecos, todos os dias. Quando o golpe parar de pensar, volte para conversarmos.",
+            "Se quiser seguir a espada, é comigo. Mas saiba: quem anda o Caminho da Espada larga o escudo.",
+            "Menos vida, menos Qi guardado, e golpes que nenhuma outra escola alcança.",
         },
         Falas = new[]
         {
@@ -238,5 +240,73 @@ public static class BancoNpcs
             "Existe uma técnica que não ensino a ninguém: a que corta selos. Reze para nunca precisar dela.",
         },
         HistoriaOculta = "Foi espadachim da guarda da Seita do Caldeirão Celeste. Ficou na escola esperando alguém capaz de herdar a técnica que corta o selo da montanha, e teme que esse dia chegue.",
+    };
+
+    // Escola do Corpo: o velho lutador que tomou conta da barraca abandonada
+    // da praça (lado leste). Fica ali o dia todo; à noite também (dorme lá).
+    public static readonly Vector2 BarracaCorpo = new Vector2(10.4f, 18.0f);
+
+    public static readonly DadosNpc MestreCorpo = new DadosNpc
+    {
+        Id = "tie_shan", Nome = "Tie Shan", Titulo = "Mestre do Punho", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Corpo,
+        Aparencia = new Aparencia { Roupa = C(150, 92, 52), Barra = C(214, 132, 52), Faixa = C(70, 44, 30), Cabelo = C(168, 168, 162), Pele = PeleMorena, Penteado = Penteado.Careca, Barba = true },
+        PontoTrabalho = BarracaCorpo, OlharTrabalho = Vector2.down,
+        Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
+        Apresentacao = new[]
+        {
+            "Hã? Uma menina da fazenda olhando para os meus punhos. Sou Tie Shan. Esta barraca agora é minha escola.",
+            "Espada quebra, cajado racha. O corpo, se for bem forjado, só fica mais duro.",
+            "Na Escola do Corpo não se gasta Qi para bater: gasta-se fôlego. Quem treina comigo aguenta mais.",
+            "Se quiser aprender, já sabe onde me achar.",
+        },
+        Falas = new[]
+        {
+            "Soco, soco, chute. Repete até as pernas pararem de reclamar.",
+            "Fôlego é tudo. Quem cansa primeiro, cai primeiro.",
+            "Os mineiros riam de mim. Hoje carregam as pedras que eu quebro com a mão.",
+            "Pele de ferro não nasce pronta: nasce de mil pancadas.",
+            "Um bom chute empurra o problema para longe. Literalmente.",
+        },
+        Segredos = new[]
+        {
+            "Já fui guarda da seita, como o espadachim da mata. Ele ficou com a lâmina; eu fiquei com as cicatrizes.",
+            "Quando a montanha tremeu, segurei a porta da mina com as costas para os outros saírem.",
+            "O Grande Alquimista me pediu para não seguir ninguém lá para baixo. Até hoje não sei se obedeci por medo ou por respeito.",
+        },
+        HistoriaOculta = "Guarda da Seita do Caldeirão Celeste que segurou a entrada da mina no dia do selamento. Quebrou o corpo e o reconstruiu com as técnicas do Corpo de Ferro; sente culpa por não ter descido atrás do Grande Alquimista.",
+    };
+
+    // Escola dos Cinco Elementos: o templo entre os pinheiros, logo ao norte do
+    // acampamento de pesca do lago (o velho encapuzado fica na frente dele).
+    public static readonly Vector2 TemploElementos = new Vector2(-35.4f, -12.4f);
+
+    public static readonly DadosNpc MestreElementos = new DadosNpc
+    {
+        Id = "lan_yue", Nome = "Lan Yue", Titulo = "Mestra dos Cinco Elementos", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Elementos,
+        Aparencia = new Aparencia { Roupa = C(40, 96, 104), Barra = C(214, 178, 82), Faixa = C(200, 160, 60), Cabelo = C(236, 236, 232), Pele = PeleClara, Penteado = Penteado.Longo, Mulher = true, Cajado = true },
+        PontoTrabalho = TemploElementos + new Vector2(0f, -0.6f), OlharTrabalho = Vector2.down,
+        Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
+        Apresentacao = new[]
+        {
+            "A água do lago me contou que você viria. Sou Lan Yue, guardiã deste templo.",
+            "Terra, metal, água, madeira e fogo. Um gera o outro, e o ciclo nunca para.",
+            "Quem segue os Cinco Elementos luta de longe, com um cajado e paciência.",
+            "Use os elementos na ordem do ciclo e a fênix do fogo descerá mais forte.",
+        },
+        Falas = new[]
+        {
+            "A terra gera o metal, o metal leva a água, a água nutre a madeira, a madeira alimenta o fogo.",
+            "Não lute perto. Um cajado não é uma espada.",
+            "Quando estiver queimando, chame a água. Ela sempre atende.",
+            "As raízes seguram o inimigo e devolvem a vida para quem as chamou.",
+            "O fogo é o último. Ele só chega forte se os outros abrirem caminho.",
+        },
+        Segredos = new[]
+        {
+            "O selo da montanha foi feito com os cinco elementos. Eu desenhei o círculo de madeira.",
+            "O velho encapuzado do lago e eu não nos falamos há vinte anos. Ele sabe por quê.",
+            "Se o selo romper, o fogo vem primeiro. Por isso guardo a fênix comigo.",
+        },
+        HistoriaOculta = "Uma das cinco alquimistas que desenharam o círculo do selo. Construiu o templo ao lado do lago para vigiar a nascente que alimenta a montanha, e brigou com o ancião por ele ter deixado o Grande Alquimista descer sozinho.",
     };
 }

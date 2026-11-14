@@ -53,12 +53,9 @@ public static class MenuSalvamento
         jogar.onClick = new Button.ButtonClickedEvent();
         jogar.onClick.AddListener(() =>
         {
-            System.Action comecar = () =>
-            {
-                Time.timeScale = 1f;
-                EstadoMundo.NovoJogo();
-                TransicaoTela.TrocarCena(cenaJogo);
-            };
+            // Antes de entrar no jogo, a tela de criação de personagem (nome, fazenda e
+            // aparência); é ela que apaga o jogo antigo, ao clicar em Começar.
+            System.Action comecar = () => TelaCriarPersonagem.Abrir(cenaJogo);
             if (EstadoMundo.ExisteSave)
             {
                 DialogoMasmorra.Mostrar("Começar um novo jogo?",

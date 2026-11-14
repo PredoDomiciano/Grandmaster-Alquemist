@@ -57,6 +57,34 @@ public abstract class InimigoBase : MonoBehaviour
     protected Vector2 DirecaoJogador => (PosicaoJogador - (Vector2)transform.position).normalized;
     protected bool JogadorVivo => vidaJogador != null && !vidaJogador.IsDead;
 
+    // ------------------------------------------------------------------
+    // Efeitos das técnicas das escolas (Escolas/TecnicasJogador)
+    // ------------------------------------------------------------------
+
+    private float tontoAte, lentoAte, fatorLento = 1f;
+    public bool Chefe => GetComponent<ChefeMasmorra>() != null;
+
+    // Empurrão (chute, onda): o recuo soma, menos em quem resiste.
+    public void Empurrar(Vector2 velocidade)
+    {
+        recuo += velocidade * (1f - resistenciaRecuo);
+    }
+
+    // Tonto: para de pensar (não começa ataque novo nem anda). Chefe fica a metade do tempo.
+    public void Atordoar(float segundos)
+    {
+        if (Chefe) segundos *= 0.5f;
+        tontoAte = Mathf.Max(tontoAte, Time.time + segundos);
+    }
+
+    // Lento (fator 0,5 = metade). Fator 0 = preso no lugar (raízes); chefe preso só fica lento.
+    public void Lentidao(float fator, float segundos)
+    {
+        if (Chefe && fator < 0.4f) fator = 0.4f;
+        fatorLento = Time.time < lentoAte ? Mathf.Min(fatorLento, fator) : fator;
+        lentoAte = Mathf.Max(lentoAte, Time.time + segundos);
+    }
+
     // Usado pela masmorra: andares mais fundos e chefes batem mais forte.
     public void MultiplicarDano(float fator)
     {
@@ -95,7 +123,9 @@ public abstract class InimigoBase : MonoBehaviour
             }
         }
 
-        Pensar();
+        // Tonto (Palma da Montanha) ou preso (raízes): não pensa nem anda.
+        if (Time.time < tontoAte || (Time.time < lentoAte && fatorLento <= 0f)) VelocidadeDesejada = Vector2.zero;
+        else Pensar();
         Animar();
 
         piscar -= Time.deltaTime;
@@ -155,7 +185,8 @@ public abstract class InimigoBase : MonoBehaviour
     private void FixedUpdate()
     {
         if (Morrendo) return;
-        rb.MovePosition(rb.position + (VelocidadeDesejada + recuo) * Time.fixedDeltaTime);
+        float lento = Time.time < lentoAte ? fatorLento : 1f;
+        rb.MovePosition(rb.position + (VelocidadeDesejada * lento + recuo) * Time.fixedDeltaTime);
         recuo = Vector2.Lerp(recuo, Vector2.zero, 10f * Time.fixedDeltaTime);
     }
 

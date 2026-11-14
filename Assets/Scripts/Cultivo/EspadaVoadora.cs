@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
-// Espada voadora (técnica de artista marcial): com Z, a espada sai da mão e
+// Espada voadora (Z da Escola da Espada, Escolas/TecnicasJogador): a espada sai da mão e
 // segue o cursor do mouse, como telecinese, cortando inimigos e mato por onde
 // passa. Z de novo (ou o Qi acabar) e ela volta, e o golpe normal da espada
 // volta a funcionar. Só para quem já cultiva; gasta Qi de uso enquanto voa.
@@ -16,7 +16,7 @@ public class EspadaVoadora : MonoBehaviour
     private const float RaioCorte = 0.6f;
     private const float RecargaPorInimigo = 0.35f;
     private const float QiPorSegundo = 4f;
-    private const float FracaoDano = 0.6f;      // do dano da espada na mão
+    private const float FracaoDano = 0.8f;      // do dano da espada na mão
 
     private enum Estado { NaMao, Voando, Voltando }
 
@@ -51,13 +51,6 @@ public class EspadaVoadora : MonoBehaviour
 
     private void Update()
     {
-        Keyboard teclado = Keyboard.current;
-        if (teclado != null && Time.timeScale > 0f && teclado.zKey.wasPressedThisFrame)
-        {
-            if (estado == Estado.NaMao) Lancar();
-            else if (estado == Estado.Voando) estado = Estado.Voltando;
-        }
-
         if (estado == Estado.NaMao || espada == null) return;
         if (vida != null && vida.IsDead)
         {
@@ -80,23 +73,33 @@ public class EspadaVoadora : MonoBehaviour
         }
     }
 
-    private void Lancar()
+    // Z da Escola da Espada (TecnicasJogador): lança ou chama de volta.
+    // Devolve true se a espada saiu agora (aí conta a recarga).
+    public bool Alternar()
+    {
+        if (estado == Estado.NaMao) return Lancar();
+        if (estado == Estado.Voando) estado = Estado.Voltando;
+        return false;
+    }
+
+    private bool Lancar()
     {
         if (!Cultivo.Cultivador)
         {
             AvisoTela.Mostrar("Espada voadora", "Só quem cultiva o Qi consegue guiar a espada com a mente.", TemaUI.CremeApagado, 2.4f);
-            return;
+            return false;
         }
         if (vida != null && vida.CurrentQi < 5)
         {
             AvisoTela.Mostrar("Qi insuficiente", "Medite para recuperar o Qi.", TemaUI.VermelhoAviso, 2f);
-            return;
+            return false;
         }
 
         estado = Estado.Voando;
         velocidade = Vector2.zero;
         proximoCorte.Clear();
         CriarEspada();
+        return true;
     }
 
     private void Recolher()
@@ -108,6 +111,7 @@ public class EspadaVoadora : MonoBehaviour
 
     private Vector2 AlvoDoMouse(Vector2 origem)
     {
+        if (TecnicasJogador.MiraTeste.HasValue) return origem + Vector2.ClampMagnitude(TecnicasJogador.MiraTeste.Value - origem, Alcance);
         Camera cam = Camera.main;
         if (cam == null || Mouse.current == null) return origem;
         Vector3 tela = Mouse.current.position.ReadValue();

@@ -10,6 +10,7 @@ animação, edita-se o gerador e roda-se de novo.
 | --- | --- |
 | `gerador/masculino.js` | O **modelo parado** nas 4 vistas (frente, direita, costas; a esquerda é o espelho). Aprovado em 12/11. |
 | `gerador/animacoes.js` | **Andar e correr**, 4 quadros por vista. Usa os moldes do `masculino.js`. Aprovado em 14/11. |
+| `gerador/animacoes_acoes.js` | **Todas as outras animações** (o mesmo conjunto da jogadora) e as poses de pesca. Aguardando aprovação. |
 | `gerador/ampliar.js` | Ferramenta para ampliar quadros e conferir pixel a pixel. |
 | `modelo/MCM Modelo.png` | Folha do modelo (80×36). |
 | `animacoes/MCM walking\|running Down\|Right\|Up\|Left.png` | Folhas de andar e correr (128×40 cada). |
@@ -129,14 +130,50 @@ machado/enxada/picareta 480×96 (5), regador 288×96 (3).
 - Ao editar o gerador por script de terminal, cuidado com barras invertidas (`\s`, `\d`, `\r`):
   elas podem se perder no caminho. Prefira editar o arquivo diretamente.
 
+## As outras animações dele (`gerador/animacoes_acoes.js`, feitas em 14/11, aguardando aprovação)
+
+O mesmo conjunto da jogadora, nenhuma a mais: parado (respirando), dano, queda, segurando item
+(parado e andando), machado, enxada, picareta, regador, ataque e as poses de pesca.
+
+```bash
+node Docs/Personagem/gerador/animacoes_acoes.js
+```
+
+- Usa as peças do `animacoes.js` (que agora exporta tudo pelo `module.exports`; rodá-lo sozinho
+  continua igual).
+- **Mesmas folhas, recortes e pivôs dela**: cada folha `MCF …` de `Assets/Sprites/MCFem` ganha a
+  `MCM …` de mesmo nome em `Assets/Sprites/MCMasc/<pasta>`. O `.meta` é a cópia do dela (guid novo,
+  recorte aumentado quando a célula muda). Células dele: parado e dano 32×40, segurando 32×50,
+  queda 56×46, ferramentas, regador e ataque 96×96 (as mesmas dela nesses três últimos casos).
+- **Parado, dano, segurando e queda:** montados com as peças (olhos fechados de dor em
+  `olhosFechados`, queda de frente afundando com `afundar`, de lado dobrando no quadril e
+  deitando com `girar`).
+- **Ferramentas, regador e ataque:** cada quadro é guiado pelo quadro dela (`quadroGuiado`): a
+  faixa da testa dela diz onde fica o tronco, as mãos e a ferramenta dela são copiadas como
+  estão, e os braços dele (`manga`) vão do ombro até a mão. Assim a ferramenta bate com a dela
+  e o jogo (alvo, golpe) continua certo.
+- **Poses de pesca:** os quadros do machado dele sem a ferramenta, em
+  `Assets/Resources/Pesca/PosesMasc` (mesmos nomes e pivôs de `Resources/Pesca/Poses`).
+- **Esquerda** = espelho da direita, só onde a dela existe (a respiração de lado só tem direita).
+- Prévias: `Prints/previa_masculino_parado_dano_segurando.png`, `_queda.png`,
+  `_ferramentas.png`, `_ataque.png` e `_pesca.png`.
+
+## Como ele entra no jogo (skins)
+
+O Animator, os clipes e o prefab continuam os dela. A `AparenciaJogador` (no `LateUpdate`)
+troca cada quadro dela pelo par dele, conforme a skin escolhida na tela de criação
+(`Interface/TelaCriarPersonagem.cs`, salva em `EstadoMundo.Atual.skin`). Os pares ficam em
+`Assets/Resources/Skins/masculino.asset`, montado pelo menu **Ferramentas/Itens/Montar Skins do
+Personagem** (`Assets/Scripts/Editor/ArteSkins.cs`): rodar de novo sempre que regerar as folhas.
+No andar, o quadro k dela vira o (k+1)%4 dele (o passo dele começa um quadro adiante).
+
 ## O que falta
 
-- As outras animações: parado respirando, dano, queda, segurando item, machado, enxada,
-  picareta, regador e ataque.
-- Prefab e Animator dele. A jogadora não tem corrida própria (o jogo só acelera o andar pelo
-  parâmetro `Ritmo`, em `Assets/Scripts/Editor/ArtePersonagem.cs`); para ele usar a corrida
-  desenhada é preciso um estado de corrida no Animator.
-- A escolha do personagem no menu.
+- Aprovação do Pedro das animações novas (prévias acima).
+- Abrir o Unity, rodar Montar Skins do Personagem e testar um jogo novo com ele.
+- A corrida desenhada dele não é usada: a jogadora não tem corrida própria (o jogo só acelera
+  o andar pelo parâmetro `Ritmo`, em `Assets/Scripts/Editor/ArtePersonagem.cs`).
+- A feminina de cabelo prateado só tem andar; escolhida, o jogo usa a arte atual da jogadora.
 
 ## Personagem feminina de cabelo prateado (prévia do Diogo, 14/11)
 

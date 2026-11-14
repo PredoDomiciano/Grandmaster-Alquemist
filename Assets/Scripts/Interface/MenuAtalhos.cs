@@ -53,7 +53,7 @@ public class MenuAtalhos : MonoBehaviour
         if (SceneManager.GetActiveScene().name == CenaMenu) return;
         if (GameObject.FindGameObjectWithTag("Player") == null) return;
         // Outras janelas que pausam o jogo vêm primeiro.
-        if (JanelaCaldeirao.Aberta || JanelaRompimento.Aberta || MinigameAlquimia.Aberto || BauUI.Aberto) return;
+        if (JanelaCaldeirao.Aberta || JanelaRompimento.Aberta || JanelaEscola.Aberta || MinigameAlquimia.Aberto || BauUI.Aberto) return;
         if (InventoryInputController.Aberta || PauseMenuController.Aberto) return;
 
         Canvas canvas = TemaUI.CriarCanvas("Menu de Atalhos", 480);
@@ -93,7 +93,7 @@ public class MenuAtalhos : MonoBehaviour
             ("Kit de rompimento", () => { Fechar(); AtalhoRompimento.EntregarKit(); }),
             ("Vara de pesca", () => { Fechar(); EntregarVara(); }),
             ("Sementes", () => { Fechar(); EntregarSementes(); }),
-            ("Ir à barreira do reino", () => { Fechar(); AtalhoRompimento.IrABarreira(); }),
+            ("Escolas (técnicas)", PaginaEscolas),
             ("Reinos (kits e obsidiana)", PaginaReinos),
             ("TPs (teleportes)", PaginaTps),
         };
@@ -119,8 +119,44 @@ public class MenuAtalhos : MonoBehaviour
             ("Kit ferramentas (níveis 1-5)", () => { Fechar(); AtalhoReinos.EntregarKitFerramentas(); }),
             ("Sala de obsidiana (41)", () => { Fechar(); AtalhoReinos.IrSalaObsidiana(CenaMasmorra); }),
             ("Subir 1 reino (teste)", () => { AtalhoReinos.SubirReino(); PaginaReinos(); }),
+            ("Ir à barreira do reino", () => { Fechar(); AtalhoRompimento.IrABarreira(); }),
         });
         Botao("Voltar", new Vector2(0f, -340f), PaginaPrincipal);
+    }
+
+    // As 3 escolas (Escolas/): entrar à força, aprender tudo, pedras e TPs dos mestres.
+    private void PaginaEscolas()
+    {
+        string agora = Escolas.TemEscola ? Escolas.Nome(Escolas.Atual) : "sem escola";
+        Limpar("Escolas", $"Agora: {agora} · técnicas Z X C V B");
+        Grade(new List<(string, Action)>
+        {
+            ("Entrar: Corpo", () => EntrarEscola(EscolaMarcial.Corpo)),
+            ("Entrar: Espada", () => EntrarEscola(EscolaMarcial.Espada)),
+            ("Entrar: Cinco Elementos", () => EntrarEscola(EscolaMarcial.Elementos)),
+            ("Aprender as 5 técnicas", () => { Escolas.AprenderTodas(); TecnicasJogador.Instancia?.ZerarRecargas(); PaginaEscolas(); }),
+            ("+5000 Pedras Espirituais", () => { Dinheiro.Adicionar(5000); PaginaEscolas(); }),
+            ("Sair da escola (teste)", () => { Escolas.Sair(); PaginaEscolas(); }),
+            ("TP: Tie Shan (Corpo)", () => TeleportarPara("MainVillage", BancoNpcs.MestreCorpo.PontoTrabalho + new Vector2(0f, -1.3f))),
+            ("TP: Lan Yue (Elementos)", () => TeleportarPara("MainVillage", BancoNpcs.MestreElementos.PontoTrabalho + new Vector2(0f, -1.3f))),
+            ("TP: Yun Feng (Espada)", () => TeleportarPara("Floresta", BancoNpcs.MestreEspada.PontoTrabalho + new Vector2(0f, -1.3f))),
+        });
+        Botao("Voltar", new Vector2(0f, -340f), PaginaPrincipal);
+    }
+
+    private void EntrarEscola(EscolaMarcial e)
+    {
+        if (!Cultivo.Cultivador) Cultivo.AprenderCultivo();   // técnicas pedem o reino 1
+        Escolas.Entrar(e, true);
+        ArmasEscola.Entregar(e);
+        PaginaEscolas();
+    }
+
+    private static void TeleportarPara(string cena, Vector2 pivo)
+    {
+        Fechar();
+        ChegadaEntreCenas.AnotarPosicao(pivo);
+        TransicaoTela.TrocarCena(cena);
     }
 
     private void PaginaTps()

@@ -73,6 +73,7 @@ public static class ArteNpc
         Color32 pele = ap.Pele, peleSombra = Escuro(ap.Pele, 0.86f);
 
         if (!costas) Espada(t, ap, b, false);
+        if (costas) Cajado(t, ap, b);
 
         // ---------------- Pernas e botas ----------------
         if (lado)
@@ -211,6 +212,7 @@ public static class ArteNpc
 
         if (ap.Penteado == Penteado.Capuz) Capuz(t, ap, lado, costas, cx, cy, b, roupa, roupaClara, roupaEscura);
         if (costas) Espada(t, ap, b, true);
+        if (!costas) Cajado(t, ap, b);
 
         // ---------------- Contorno na cor escura de cada parte ----------------
         var contorno = new List<(int, Color32)>();
@@ -371,5 +373,21 @@ public static class ArteNpc
         t.P(15, 22 + b, ouro); t.P(16, 22 + b, ouro); t.P(17, 21 + b, ouro);
         for (int i = 0; i < 4; i++) t.P(17 + i / 2, 23 + i + b, punho);
         t.P(19, 27 + b, ouro);
+    }
+
+    // Cajado em pé ao lado do corpo (mestra dos Cinco Elementos): madeira com a
+    // joia azul no topo, segura pela mão do lado direito do desenho.
+    private static void Cajado(Tela t, Aparencia ap, int b)
+    {
+        if (!ap.Cajado) return;
+        Color32 madeira = new Color32(122, 80, 42, 255), clara = new Color32(168, 116, 64, 255), escura = new Color32(64, 38, 20, 255);
+        Color32 joia = new Color32(150, 205, 255, 255), joiaEsc = new Color32(52, 92, 160, 255), contorno = new Color32(30, 20, 30, 255);
+        for (int y = 1; y <= 29; y++)
+        {
+            t.P(17, y + b, escura); t.P(18, y + b, clara); t.P(19, y + b, madeira);
+        }
+        t.P(17, 30 + b, escura); t.P(19, 30 + b, escura);
+        for (int x = 16; x <= 19; x++) for (int y = 31; y <= 34; y++) t.P(x, y + b, contorno);
+        t.P(17, 32 + b, joia); t.P(18, 32 + b, joiaEsc); t.P(17, 33 + b, new Color32(255, 255, 255, 255)); t.P(18, 33 + b, joia);
     }
 }
