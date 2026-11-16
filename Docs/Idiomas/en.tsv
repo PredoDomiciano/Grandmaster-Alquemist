@@ -1,0 +1,200 @@
+34900159|Alchemy kit
+0610a786|Cauldron, chest and ingredients in the backpack.
+14a54df0|You already know this recipe. Sell the scroll or keep it.
+32ef8b85|Recipe learned!
+87c3499e|{0}: now shows up in the cauldron.
+f412d959|It would have no effect now.
+f024c69f|+{0} health
+30bb32ed|+{0} stamina
+3bbdba57|+{0} Qi
+84e701a9|-{0} toxicity
+f27a3ed3|Saved for the Xiantian: the tribulation has not come yet.
+4e8659d1| First, defeat the guardian of floor {0}.
+39488fe5| Fill the cultivation bar first.
+8446a4d2|Only works to break through to {0}.{1}
+07ac235b|=
+50cb5946|=
+f374c966|Cauldron
+6ea13ea7|=
+c7cf32b8|Page {0} of {1}
+7f5df705|Previous
+15b7d664|Next
+fe1d58f8|Recipe
+9852492f|=
+20569a90|Name
+55c0dfbd|Effect
+931fda97|Cost
+ce5bfb22|Refine
+fd31651f|Inferior
+81a29b74|Common
+65b17f9e|Superior
+2fe578f7|Perfect
+eaf5985a|=
+38784e2b|The flame hit the top! Supreme treasures hold out, but the purity drops.
+6fbf6758|Last ingredient! Hold the flame until the end.
+96be0401|Purity: {0}%
+ac315520|{0} Pill!
+c7f9cc31|Refined with {0}% purity.
+d383f6b2|Backpack full
+d2948ab6|The pill was lost: there was nowhere to keep it.
+bf018320|The flame got out of control!
+6e2d888a|The cauldron exploded!
+d833950c|The ingredients were lost.
+c8935a42|Tip
+cc54996d|Hold <color=#ECC468>Space</color> to stoke the flame and keep the marker inside the golden band.
+24f4d6a6|Give up
+6980fbeb|Give up (lose everything)
+ebd5fe89|Temperature
+5dbc5750|=
+a21126ed|Danger
+8298d1dc|=
+1d28f228|=
+d7d3f577|=
+b96a2718|Time
+14d81f23|=
+6e8d43ee|Purity
+7bdc95e7|=
+5cc82815|=
+85675a1d|=
+bc381092|Recipe order
+853ccc4f|Step
+184312e3|Ingredient
+6c5903b9|=
+e1cb0641|=
+2c8860c0|=
+9e65dc3f|=
+a24aee81|=
+2f319c76|=
+626c9127|=
+f1f0f392|Heartwood too hard: it needs a spiritual axe
+50495577|Health
+23a7b368|Sword damage
+63fc878f|Qi
+71c870e4|Cultivation power
+87a60ae5|Stamina
+5f37d3d4|Qi absorption
+74b4c1cb|Toxicity
+d1efc705|Deepest floor
+a69b8b71|You don't know how to cultivate yet
+82d9b110|How to start
+6151d0de|Dungeon enemies may be carrying a Cultivation Tome.
+ea38e6d2|Layer 9 (peak)
+088c33a3|Peak
+fb34ead5|Peak of the Houtian: the Xiantian does not open yet.
+267fea1a|Layer {0}
+f5cfc2bb|{0} / {1} Qi
+578080d4|Realm breakthrough
+66ddf7cd|Next layer
+98b476c3|Press M to meditate
+d07211ba|  ·  <color=#ECC468>Celestial</color>
+1cdec859|  ·  Foundation: body x{0}, Qi x{1}{2}
+99333647|{0} Qi/s
+58442fee|Backpack
+fb9e6118|=
+60e6c900|Realm
+757ddd78|Layer
+ada4d62f|=
+80d0b63b|=
+fa085026|=
+9d6303fd|=
+ff7da550|Tier
+dc61a2a1|=
+48212ae3|=
+c6449c98|=
+eac32423|=
+8d3bb3a8|Break through
+22aeb0d7|Break through realm
+a6746e1e|Attributes
+2f804e84|Craft
+76c50cfe|=
+9665b463|=
+92dbeadf|=
+dcc55ae8|=
+4b5dfac6|Farm kit
+220969ae|Blood Essence, spirit seeds, channeler and batteries in the backpack.
+02ffae77|Some item is missing: run Ferramentas/Itens/Criar Itens dos Reinos and Atualizar Registro.
+299f14d3|Tool kit
+a36cc3a7|Axe and pickaxe of all 5 levels in the backpack. Level 3+ needs the right realm.
+5787f7e7|Some tool is missing: run Ferramentas/Itens/Criar Itens dos Reinos.
+494929a4|Peak of the Houtian
+27913afc|There is no realm above for now.
+0093e78e|Test: realm raised
+7c363e9c|Breakthrough kit
+e4ad48ea|Table not found: run Ferramentas/Cultivo/Criar Rompimentos.
+8b7eb3a5|{0} materials and scrolls in the backpack.
+17cba2d5|There is no other barrier to reach for now.
+e0367a3e|At the barrier
+70072b1d|Ready to break through!
+8236cc9f|=
+2066dafb|Cultivation Tome
+7da19029|An ancient tome glows on the ground.
+8da50eac|Common Mortal
+b58bd7a8|Qi Condensation
+ad2850ff|Blood Condensation
+ba362d23|Tendon Transformation
+3baeba98|Bone Forging
+015e626b|Meridian Opening
+e261a8c1|Presentation mode: Qi x100
+e92e2600|Presentation mode off
+02f18839|Meditation and cores yield 100 times more. Turn it off in the shortcut menu (F10).
+348f9a35|Qi is back to normal.
+4f6a9d3d|Tired mind
+0f8bc796|Meditation yields half. Fight, sleep or consume a core.
+ada616e7|Exhausted mind
+c8e15f31|Meditation barely yields anything now.
+2578ea9e|Offer an ore and a plant from this tier (Attributes tab or M)
+25491f64|Defeat the guardian of dungeon floor {0}
+1b40d3e2|You learned to cultivate!
+5a3dca60|Qi Condensation, layer 1. Press M to meditate.
+f12f0e1f|Realm barrier
+87db1fca|To break through to {0}: {1}.
+ae3abe20|Offer an ore and a plant to enter {0}: Attributes tab of the backpack or M.
+a5018cc4|{0} · Layer {1}
+49d325e7|Celestial Foundation!
+d1df77cd|Two supreme treasures: you broke through to {0} with a perfect foundation.
+4d2a29b2| Foundation: {0}.
+0b820f9b|Realm Breakthrough!
+eeb01619|You broke through to: {0}, layer 1.{1}
+e32c5c5f|Peak of the Houtian!
+16bbbe44|You reached layer 9 of {0}. The Xiantian does not open yet.
+446446a7|Advance!
+e77a2abd|{0}, layer {1}.
+de0cdedb|Flying sword
+7c254fa4|Only those who cultivate Qi can guide the sword with the mind.
+14ca7ea7|Not enough Qi
+ba713cc1|Meditate to recover Qi.
+431a6e81|Qi depleted
+57694224|The sword returns to your hand.
+64af467b|Flying Sword
+3ab1b5a9|body {0}, Qi {1}
+87bda862|, +{0}% damage
+bb9b5cbe|Low
+203dfdb8|Mid
+6ef62469|High
+aa7ab36a|Supreme
+75d877be|=
+43fa565f|You don't know how to absorb Qi yet. Find a Cultivation Tome.
+734ef099|Your cultivation is already at its peak.
+fa29423d|Your Qi is already full. Offer the materials to break through (Attributes tab or M).
+3e5cd785|Your Qi is already full. Meet the requirement to break through.
+4fbfc269|+{0} cultivation Qi
+0be58168|=
+dbe9daf0|You already know these techniques.
+b9b1cade|Select the tome in the hotbar and click to study it.
+7d92cb2b|Breakthrough
+c478e905|Fill the cultivation bar up to layer 9 first.
+e360742f|=
+2666adb3|Destination
+f9ffb48a|To {0}
+1a18d154|Raw
+6a56bccf|Pill
+24e95dfd|=
+c08b0a3b|The breakthrough materials have not been created yet (menu Ferramentas/Cultivo/Criar Rompimentos).
+5f1b6bcf|Break through (low foundation)
+beacdfef|=
+eabd6104|Ore: health and stamina
+e15ee330|=
+4f54fbe5|Plant: Qi
+82d7cd5e|Choose an ore and a plant.
+3a9d8fca|Health and stamina x{0}  ·  Qi x{1}
+c495b219|\nCelestial Foundation: +{0}% to everything!

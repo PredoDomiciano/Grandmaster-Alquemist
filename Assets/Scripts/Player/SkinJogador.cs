@@ -23,7 +23,11 @@ public class SkinJogador : ScriptableObject
 
     public const string Masculino = "masculino";
     public const string Feminina = "feminina";
-    public static readonly string[] Todas = { Masculino, Feminina };
+    public const string Classica = "classica";   // a jogadora de sempre (sem trocas)
+    public static readonly string[] Todas = { Masculino, Feminina, Classica };
+
+    // Pasta das poses (pesca e escolas) de cada skin dentro de Resources/<Pesca|Escolas>/.
+    public static string PastaPoses(string id) => id == Masculino ? "PosesMasc" : id == Feminina ? "PosesFemPrata" : "Poses";
 
     private static readonly Dictionary<string, SkinJogador> carregadas = new Dictionary<string, SkinJogador>();
 

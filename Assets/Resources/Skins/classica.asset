@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa65812c80a16a40937a680ca130756, type: 3}
+  m_Name: classica
+  m_EditorClassIdentifier: Assembly-CSharp::SkinJogador
+  id: classica
+  nome: Andarilha
+  descricao: "Cabelo negro com coroa de flores e veste azul. A forasteira que chegou
+    \xE0 fazenda primeiro."
+  retrato: {fileID: -462398724360536185, guid: 45143a5d499860443a87805c88a14793, type: 3}
+  previaFrente:
+  - {fileID: -462398724360536185, guid: 45143a5d499860443a87805c88a14793, type: 3}
+  - {fileID: 8913899714301504126, guid: 45143a5d499860443a87805c88a14793, type: 3}
+  - {fileID: -8994526924905897079, guid: 45143a5d499860443a87805c88a14793, type: 3}
+  - {fileID: 3164328323465796470, guid: 45143a5d499860443a87805c88a14793, type: 3}
+  previaDireita:
+  - {fileID: -1950492346770459051, guid: a779e1fed31b90e4baafb3ad775a129a, type: 3}
+  - {fileID: -1452349632538116179, guid: a779e1fed31b90e4baafb3ad775a129a, type: 3}
+  - {fileID: 9034428018200194626, guid: a779e1fed31b90e4baafb3ad775a129a, type: 3}
+  - {fileID: -8376171914084327273, guid: a779e1fed31b90e4baafb3ad775a129a, type: 3}
+  previaCostas:
+  - {fileID: 5225052307142013191, guid: c7941bcfe17edec4c8dbc2b47a3425b1, type: 3}
+  - {fileID: -2174445401639474904, guid: c7941bcfe17edec4c8dbc2b47a3425b1, type: 3}
+  - {fileID: 8195961651577101906, guid: c7941bcfe17edec4c8dbc2b47a3425b1, type: 3}
+  - {fileID: 6462185410359806720, guid: c7941bcfe17edec4c8dbc2b47a3425b1, type: 3}
+  previaEsquerda:
+  - {fileID: 2953415825114396190, guid: b0ec03faee4f0f1488320ea577c766e5, type: 3}
+  - {fileID: -5508630898124184369, guid: b0ec03faee4f0f1488320ea577c766e5, type: 3}
+  - {fileID: 2373085706057066278, guid: b0ec03faee4f0f1488320ea577c766e5, type: 3}
+  - {fileID: -5064319309468891951, guid: b0ec03faee4f0f1488320ea577c766e5, type: 3}
+  originais: []
+  trocas: []

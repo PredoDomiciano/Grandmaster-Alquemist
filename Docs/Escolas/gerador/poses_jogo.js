@@ -10,7 +10,7 @@
 // (0,5; 0,4896) e ela não "pula" ao trocar de animação.
 //
 // Uso (na raiz do projeto):  node Docs/Escolas/gerador/poses_jogo.js
-// Saída: Assets/Resources/Escolas/Poses/<Vista>_<Pose>.png (dela), .../PosesMasc/ (dele)
+// Saída: Assets/Resources/Escolas/Poses/<Vista>_<Pose>.png (dela), .../PosesMasc/ (dele), .../PosesFemPrata/ (feminina nova)
 //        e a prévia Prints/previa_poses_escolas.png (linha de cima ela, de baixo ele;
 //        em cada vista: Soco1, Soco2, Palma, Chute, Cajado).
 // O .meta de cada quadro só é criado na primeira vez (não apagar: o guid é a ligação).
@@ -22,6 +22,7 @@ const SPR = path.join(RAIZ, 'Assets', 'Sprites');
 const PERSONAGENS = [
   { pasta: 'MCFem', pre: 'MCF', saida: 'Poses' },
   { pasta: 'MCMasc', pre: 'MCM', saida: 'PosesMasc' },
+  { pasta: 'MCFemPrata', pre: 'MCFP', saida: 'PosesFemPrata' },   // feminina de cabelo prateado (folhas do feminina_acoes.js)
 ];
 // Vista do jogo -> folha de ataque e quadros com o braço esticado (soco 1 e soco 2).
 const VISTAS = {

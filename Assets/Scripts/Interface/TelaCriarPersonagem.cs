@@ -194,7 +194,7 @@ public class TelaCriarPersonagem : MonoBehaviour
         for (int i = 0; i < skins.Length; i++)
         {
             int indice = i;
-            var pos = new Vector2(200f + i * 190f, -75f);
+            var pos = new Vector2(175f + i * 165f, -75f);   // cabem 3 retratos (masculino, feminina e a clássica)
             Image moldura = TemaUI.CriarImagem("Retrato " + skins[i].id, janela, TemaUI.PlacaPequena, Color.white, new Vector2(150f, 170f), true);
             ((RectTransform)moldura.transform).anchoredPosition = pos;
             moldura.gameObject.AddComponent<Button>().onClick.AddListener(() => EscolherSkin(indice));

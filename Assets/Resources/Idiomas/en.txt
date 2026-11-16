@@ -1,0 +1,848 @@
+# Gerado por Docs/Idiomas/montar.js: não editar à mão (editar Docs/Idiomas/en.tsv)
+Kit de alquimia	Alchemy kit
+Caldeirão, baú e ingredientes na mochila.	Cauldron, chest and ingredients in the backpack.
+Você já conhece esta receita. Venda o pergaminho ou guarde-o.	You already know this recipe. Sell the scroll or keep it.
+Receita aprendida!	Recipe learned!
+{0}: já aparece no caldeirão.	{0}: now shows up in the cauldron.
+Agora ela não faria efeito.	It would have no effect now.
++{0} de vida	+{0} health
++{0} de estamina	+{0} stamina
++{0} de Qi	+{0} Qi
+-{0} de toxicidade	-{0} toxicity
+Guardada para o Xiantian: a tribulação ainda não chegou.	Saved for the Xiantian: the tribulation has not come yet.
+ Antes, vença o guardião do andar {0}.	 First, defeat the guardian of floor {0}.
+ Encha a barra de cultivo primeiro.	 Fill the cultivation bar first.
+Só serve para romper para a {0}.{1}	Only works to break through to {0}.{1}
+Caldeirão	Cauldron
+Página {0} de {1}	Page {0} of {1}
+Anterior	Previous
+Próxima	Next
+Receita 	Recipe
+Nome	Name
+Efeito	Effect
+Custo	Cost
+Refinar	Refine
+Comum	Common
+Perfeita	Perfect
+A chama bateu no topo! Os tesouros supremos resistem, mas a pureza cai.	The flame hit the top! Supreme treasures hold out, but the purity drops.
+Último ingrediente! Segure a chama até o fim.	Last ingredient! Hold the flame until the end.
+Pureza: {0}%	Purity: {0}%
+Pílula {0}!	{0} Pill!
+Refinada com {0}% de pureza.	Refined with {0}% purity.
+Mochila cheia	Backpack full
+A pílula se perdeu: não havia onde guardá-la.	The pill was lost: there was nowhere to keep it.
+A chama saiu do controle!	The flame got out of control!
+O caldeirão explodiu!	The cauldron exploded!
+Os ingredientes se perderam.	The ingredients were lost.
+Dica	Tip
+Segure <color=#ECC468>Espaço</color> para avivar a chama e mantenha o marcador na faixa dourada.	Hold <color=#ECC468>Space</color> to stoke the flame and keep the marker inside the golden band.
+Desistir	Give up
+Desistir (perde tudo)	Give up (lose everything)
+Temperatura	Temperature
+Perigo	Danger
+Tempo	Time
+Pureza	Purity
+Ordem da receita	Recipe order
+Passo 	Step
+Ingrediente 	Ingredient
+Cerne duro demais: precisa de um machado espiritual	Heartwood too hard: it needs a spiritual axe
+Vida	Health
+Dano da espada	Sword damage
+Poder do cultivo	Cultivation power
+Estamina	Stamina
+Absorção de Qi	Qi absorption
+Toxicidade	Toxicity
+Andar mais fundo	Deepest floor
+Você ainda não sabe cultivar	You don't know how to cultivate yet
+Como começar	How to start
+Os inimigos da masmorra podem guardar um Tomo de Cultivo.	Dungeon enemies may be carrying a Cultivation Tome.
+9ª camada (auge)	Layer 9 (peak)
+Auge	Peak
+Auge do Houtian: o Xiantian ainda não se abre.	Peak of the Houtian: the Xiantian does not open yet.
+{0}ª camada	Layer {0}
+Romper de reino	Realm breakthrough
+Próxima camada	Next layer
+Aperte M para meditar	Press M to meditate
+  ·  Fundação: corpo x{0}, Qi x{1}{2}	  ·  Foundation: body x{0}, Qi x{1}{2}
+Mochila	Backpack
+Reino	Realm
+Camada	Layer
+Faixa 	Tier
+Romper	Break through
+Romper reino	Break through realm
+Atributos	Attributes
+Criar	Craft
+Kit fazenda	Farm kit
+Essência de Sangue, sementes espirituais, canalizador e baterias na mochila.	Blood Essence, spirit seeds, channeler and batteries in the backpack.
+Faltou algum item: rode Ferramentas/Itens/Criar Itens dos Reinos e Atualizar Registro.	Some item is missing: run Ferramentas/Itens/Criar Itens dos Reinos and Atualizar Registro.
+Kit ferramentas	Tool kit
+Machado e picareta dos 5 níveis na mochila. O nível 3+ pede o reino certo.	Axe and pickaxe of all 5 levels in the backpack. Level 3+ needs the right realm.
+Faltou alguma ferramenta: rode Ferramentas/Itens/Criar Itens dos Reinos.	Some tool is missing: run Ferramentas/Itens/Criar Itens dos Reinos.
+Auge do Houtian	Peak of the Houtian
+Não há reino acima por enquanto.	There is no realm above for now.
+Teste: subiu de reino	Test: realm raised
+Kit de rompimento	Breakthrough kit
+Tabela não encontrada: rode Ferramentas/Cultivo/Criar Rompimentos.	Table not found: run Ferramentas/Cultivo/Criar Rompimentos.
+Materiais e pergaminhos da {0} na mochila.	{0} materials and scrolls in the backpack.
+Não há mais barreira a alcançar por enquanto.	There is no other barrier to reach for now.
+Na barreira	At the barrier
+Pronta para romper!	Ready to break through!
+Tomo de Cultivo	Cultivation Tome
+Um tomo antigo brilha no chão.	An ancient tome glows on the ground.
+Humano Comum	Common Mortal
+Condensação de Qi	Qi Condensation
+Condensação de Sangue	Blood Condensation
+Transformação de Tendões	Tendon Transformation
+Forjamento de Ossos	Bone Forging
+Abertura de Meridianos	Meridian Opening
+Modo apresentação: Qi x100	Presentation mode: Qi x100
+Modo apresentação desligado	Presentation mode off
+Meditação e núcleos rendem 100 vezes mais. Desliga no menu de atalhos (F10).	Meditation and cores yield 100 times more. Turn it off in the shortcut menu (F10).
+O Qi volta ao normal.	Qi is back to normal.
+Mente cansada	Tired mind
+A meditação rende metade. Lute, durma ou consuma um núcleo.	Meditation yields half. Fight, sleep or consume a core.
+Mente exausta	Exhausted mind
+A meditação quase não rende mais.	Meditation barely yields anything now.
+Ofereça um minério e uma planta da faixa (aba Atributos ou M)	Offer an ore and a plant from this tier (Attributes tab or M)
+Vencer o guardião do andar {0} da masmorra	Defeat the guardian of dungeon floor {0}
+Você aprendeu a cultivar!	You learned to cultivate!
+Condensação de Qi, 1ª camada. Aperte M para meditar.	Qi Condensation, layer 1. Press M to meditate.
+Barreira do reino	Realm barrier
+Para romper para a {0}: {1}.	To break through to {0}: {1}.
+Ofereça um minério e uma planta para entrar na {0}: aba Atributos da mochila ou M.	Offer an ore and a plant to enter {0}: Attributes tab of the backpack or M.
+{0} · {1}ª camada	{0} · Layer {1}
+Fundação Celestial!	Celestial Foundation!
+Dois tesouros supremos: você rompeu para a {0} com uma fundação perfeita.	Two supreme treasures: you broke through to {0} with a perfect foundation.
+ Fundação: {0}.	 Foundation: {0}.
+Avanço de Reino!	Realm Breakthrough!
+Você rompeu para: {0}, 1ª camada.{1}	You broke through to: {0}, layer 1.{1}
+Auge do Houtian!	Peak of the Houtian!
+Você chegou à 9ª camada da {0}. O Xiantian ainda não se abre.	You reached layer 9 of {0}. The Xiantian does not open yet.
+Avanço!	Advance!
+{0}, {1}ª camada.	{0}, layer {1}.
+Espada voadora	Flying sword
+Só quem cultiva o Qi consegue guiar a espada com a mente.	Only those who cultivate Qi can guide the sword with the mind.
+Qi insuficiente	Not enough Qi
+Medite para recuperar o Qi.	Meditate to recover Qi.
+Qi esgotado	Qi depleted
+A espada volta para a sua mão.	The sword returns to your hand.
+Espada Voadora	Flying Sword
+corpo {0}, Qi {1}	body {0}, Qi {1}
+, +{0}% de dano	, +{0}% damage
+Baixo	Low
+Médio	Mid
+Alto	High
+Supremo	Supreme
+Você ainda não sabe absorver Qi. Encontre um Tomo de Cultivo.	You don't know how to absorb Qi yet. Find a Cultivation Tome.
+Seu cultivo já está no auge.	Your cultivation is already at its peak.
+Seu Qi já está cheio. Ofereça os materiais para romper (aba Atributos ou M).	Your Qi is already full. Offer the materials to break through (Attributes tab or M).
+Seu Qi já está cheio. Cumpra o requisito para romper.	Your Qi is already full. Meet the requirement to break through.
++{0} Qi de cultivo	+{0} cultivation Qi
+Você já conhece estas técnicas.	You already know these techniques.
+Selecione o tomo na hotbar e clique para estudá-lo.	Select the tome in the hotbar and click to study it.
+Rompimento	Breakthrough
+Encha a barra de cultivo até a 9ª camada primeiro.	Fill the cultivation bar up to layer 9 first.
+Destino	Destination
+Para a {0}	To {0}
+Crus	Raw
+Pílula	Pill
+Os materiais de rompimento ainda não foram criados (menu Ferramentas/Cultivo/Criar Rompimentos).	The breakthrough materials have not been created yet (menu Ferramentas/Cultivo/Criar Rompimentos).
+Romper (fundação baixa)	Break through (low foundation)
+Minério: vida e estamina	Ore: health and stamina
+Planta: Qi	Plant: Qi
+Escolha um minério e uma planta.	Choose an ore and a plant.
+Vida e estamina x{0}  ·  Qi x{1}	Health and stamina x{0}  ·  Qi x{1}
+\nFundação Celestial: +{0}% em tudo!	\nCelestial Foundation: +{0}% to everything!
+Aviso	Warning
+A fundação fica gravada para sempre: escolha com calma.	The foundation is recorded forever: choose carefully.
+Quantidade	Amount
+Você não tem pílula de avanço deste reino.\nRefine uma no caldeirão: um minério e uma planta da mesma categoria.	You don't have an advancement pill for this realm.\nRefine one in the cauldron: an ore and a plant of the same category.
+<b>{0}</b>  ({1})\n<color=#F0E4C8>Vida e estamina x{2}  ·  Qi x{3}  ·  dano +{4}%</color>	<b>{0}</b>  ({1})\n<color=#F0E4C8>Health and stamina x{2}  ·  Qi x{3}  ·  damage +{4}%</color>
+Pílula suprema: Fundação Celestial!	Supreme pill: Celestial Foundation!
+A fundação fica gravada para sempre.	The foundation is recorded forever.
+Tomar e romper	Take it and break through
+Procure um Tomo de Cultivo com os inimigos da masmorra.	Look for a Cultivation Tome among the dungeon enemies.
+Meditação	Meditation
+Você está no auge. Medite para recuperar o Qi.	You are at the peak. Meditate to recover Qi.
+Falhas restantes: {0}	Misses left: {0}
+O Qi circulou por todo o corpo!	The Qi flowed through the whole body!
+O Qi se dispersou...	The Qi scattered...
+O Qi se dispersou	The Qi scattered
+O tomo continua com você. Respire e tente de novo.	You still have the tome. Breathe and try again.
+Circulação do Qi	Qi Circulation
+Aperte <color=#ECC468>Espaço</color> (ou clique) quando o Qi passar pela marca dourada.	Press <color=#ECC468>Space</color> (or click) when the Qi passes the golden mark.
+Meridiano	Meridian
+Erros	Misses
+ (filhote)	 (cub)
+O corpo forjado resiste: soma só metade da toxina.	The forged body resists: it takes only half the toxin.
+Respirar aqui soma toxina (atrapalha a meditação).	Breathing here adds toxin (it hinders meditation).
+Ar tóxico	Toxic air
+Faixas de Punho	Fist Wraps
+Cajado dos Cinco Elementos	Five Elements Staff
+Templo dos Cinco Elementos	Temple of the Five Elements
+Boneco de Treino	Training Dummy
+Escola do Corpo	School of the Body
+Escola da Espada	School of the Sword
+Escola dos Cinco Elementos	School of the Five Elements
+Sem escola	No school
+Punhos e pernas, sem arma. As técnicas gastam estamina, não Qi. +20% de estamina.	Fists and legs, no weapon. Techniques spend stamina, not Qi. +20% stamina.
+Canhão de vidro: -20% de vida e -15% de Qi, mas +40% de dano em tudo.	Glass cannon: -20% health and -15% Qi, but +40% damage to everything.
+Cajado: o clique solta um tirinho de Qi. Uma técnica por elemento; usadas na ordem, a Fênix fica mais forte.	Staff: clicking fires a small Qi shot. One technique per element; used in order, the Phoenix grows stronger.
+Punho Trovejante	Thundering Fist
+Avança 2 passos num soco que estoura em trovão.	Dashes 2 steps with a punch that bursts into thunder.
+Chute Giratório	Spinning Kick
+Gira com a perna esticada: acerta todos em volta e empurra para longe.	Spins with the leg stretched out: hits everyone around and pushes them away.
+Palma da Montanha	Mountain Palm
+Onda de choque em cone à frente; quem for pego fica tonto 1 s.	Shockwave in a cone ahead; anyone caught is stunned for 1 s.
+Corpo de Ferro	Iron Body
+Por 4 s: metade do dano, golpes não interrompem e 30% volta para o bicho.	For 4 s: half damage, hits don't interrupt and 30% goes back to the beast.
+Cem Punhos do Dragão	Hundred Dragon Fists
+2,5 s de socos sem parar (fica parada) e um chute final que lança o bicho.	2.5 s of nonstop punches (standing still) and a final kick that launches the beast.
+A espada sai da mão e segue o mouse, cortando o que tocar. Z de novo e ela volta. Gasta Qi enquanto voa.	The sword leaves your hand and follows the mouse, cutting whatever it touches. Z again and it returns. Spends Qi while flying.
+80%/corte	80%/cut
+Corte Lua Crescente	Crescent Moon Slash
+Uma lua de Qi voa 6 passos na direção do mouse e atravessa todos.	A moon of Qi flies 6 steps toward the mouse and pierces everyone.
+Passo Relâmpago	Lightning Step
+Some e aparece 4 passos à frente, sem levar dano, cortando quem estava no caminho.	Vanishes and appears 4 steps ahead, taking no damage, cutting whoever was in the way.
+Chuva de Espadas	Rain of Swords
+12 espadas caem do céu no círculo marcado no mouse.	12 swords fall from the sky in the circle marked at the mouse.
+Espada que Corta o Céu	Sky-Splitting Sword
+Carrega 1,2 s parada e solta um corte em linha de 10 passos.	Charges for 1.2 s standing still and releases a 10-step line slash.
+Terra: Espinhos da Terra	Earth: Earth Spikes
+Linha de espinhos até o mouse; quem for furado anda devagar.	A line of spikes to the mouse; whoever is pierced moves slowly.
+Metal: Lâminas de Metal	Metal: Metal Blades
+5 lâminas em leque na direção do mouse.	5 blades in a fan toward the mouse.
+Água: Onda	Water: Wave
+Onda em cone que empurra, deixa lento 2 s e apaga a queimadura dela.	A cone-shaped wave that pushes, slows for 2 s and puts out your burning.
+Madeira: Raízes	Wood: Roots
+Raízes prendem 2,5 s quem estiver no círculo (chefes só ficam lentos) e curam você.	Roots hold anyone in the circle for 2.5 s (bosses are only slowed) and heal you.
+Fogo: Fênix do Grande Ciclo	Fire: Phoenix of the Great Cycle
+Uma fênix cai na marca e explode em fogo. Se Z, X, C e V vierem antes, na ordem, o dano é x1,6.	A phoenix falls on the mark and explodes in fire. If Z, X, C and V come before it, in order, the damage is x1.6.
+Aprendida	Learned
+Exige reino {0}	Requires realm {0}
+Pedras insuficientes	Not enough stones
+Escola	School
+Ciclo	Cycle
+Grande Ciclo pronto: B!	Great Cycle ready: B!
+Ciclo dos elementos {0}/4	Cycle of the elements {0}/4
+Fechar	Close
+Mestre	Master
+reino {0} · {1} pedras	realm {0} · {1} stones
+Entrar numa escola é para sempre: depois não dá para trocar.	Joining a school is forever: you can't switch later.
+Antes, aprenda a cultivar o Qi (os tomos caem na mina).	First, learn to cultivate Qi (the tomes drop in the mine).
+Entrar	Join
+Entrar na escola	Join the school
+Tem certeza?	Are you sure?
+Você vai seguir a {0} para sempre. As outras duas escolas não vão mais te ensinar.	You will follow the {0} forever. The other two schools will no longer teach you.
+Sim	Yes
+Sim, entrar	Yes, join
+Ganhou as Faixas de Punho.	You got the Fist Wraps.
+Ganhou o Cajado dos Cinco Elementos.	You got the Five Elements Staff.
+A espada de sempre basta.	Your usual sword is enough.
+Agora você é discípula. 	You are now a disciple.
+Voltar	Back
+Você já segue a {0}. Um discípulo não serve a dois mestres.	You already follow the {0}. A disciple does not serve two masters.
+Pedras	Stones
+Pedras Espirituais: {0}     ·     {1}	Spirit Stones: {0}     ·     {1}
+{0} de {1}{2} · recarga {3} s · dano {4}	{0} {1}{2} · cooldown {3} s · damage {4}
+Aprender · {0}	Learn · {0}
+Técnica aprendida	Technique learned
+{0} — tecla {1}.	{0} — key {1}.
+Ainda não	Not yet
+{0}: técnica ainda não aprendida	{0}: technique not learned yet
+Estamina insuficiente	Not enough stamina
+Ciclo {0}/4	Cycle {0}/4
+Só a Escola do Corpo luta com as faixas	Only the School of the Body fights with the wraps
+Só a Escola dos Cinco Elementos usa o cajado	Only the School of the Five Elements uses the staff
+Grande Ciclo!	Great Cycle!
+O corpo ainda não entende a Essência ({0})	The body does not understand the Essence yet ({0})
+Já está madura	It is already ripe
+Já foi adubada hoje	It was already fertilized today
++1 dia	+1 day
+Carga cheia ({0} dias)	Full charge ({0} days)
+Bateria: {0} dias de Qi	Battery: {0} days of Qi
+-{0} Qi: {1} dias de Qi	-{0} Qi: {1} days of Qi
+Precisa de Bateria de Qi ou {0} de Qi ({1} dias)	Needs a Qi Battery or {0} Qi ({1} days)
+Você não possui sementes de {0}.	You don't have {0} seeds.
+{0} ainda não está madura.	{0} is not ripe yet.
+Inventário cheio. Libere espaço antes de colher.	Inventory full. Free up space before harvesting.
+Você colheu {0}x 	You harvested {0}x
+Colheita mutante!	Mutant harvest!
+Cultivo: auge	Cultivation: peak
+Cultivo {0}%	Cultivation {0}%
+Toxina	Toxin
+Menu de Atalhos	Shortcut Menu
+Atalhos	Shortcuts
+F10 abre e fecha este menu	F10 opens and closes this menu
+Qi x100: ligado	Qi x100: on
+Qi x100: desligado	Qi x100: off
+Derrubar tomo de cultivo	Drop cultivation tome
+Vara de pesca	Fishing rod
+Sementes	Seeds
+Escolas (técnicas)	Schools (techniques)
+Reinos (kits e obsidiana)	Realms (kits and obsidian)
+TPs (teleportes)	TPs (teleports)
+Descer um andar	Go down one floor
+Próximo guardião	Next guardian
+Sair da masmorra	Leave the dungeon
+Reinos	Realms
+Testes do que cada reino libera	Tests of what each realm unlocks
+Kit fazenda (adubo, sementes)	Farm kit (fertilizer, seeds)
+Kit ferramentas (níveis 1-5)	Tool kit (levels 1-5)
+Sala de obsidiana (41)	Obsidian room (41)
+Subir 1 reino (teste)	Raise 1 realm (test)
+Ir à barreira do reino	Go to the realm barrier
+sem escola	no school
+Escolas	Schools
+Agora: {0} · técnicas Z X C V B	Now: {0} · techniques Z X C V B
+Entrar: Corpo	Join: Body
+Entrar: Espada	Join: Sword
+Entrar: Cinco Elementos	Join: Five Elements
+Aprender as 5 técnicas	Learn the 5 techniques
++5000 Pedras Espirituais	+5000 Spirit Stones
+Sair da escola (teste)	Leave the school (test)
+TP: Tie Shan (Corpo)	TP: Tie Shan (Body)
+TP: Lan Yue (Elementos)	TP: Lan Yue (Elements)
+TP: Yun Feng (Espada)	TP: Yun Feng (Sword)
+Escolha para onde ir	Choose where to go
+Fazenda (casa)	Farm (house)
+Vila (praça)	Village (square)
+Loja do Wang Fu	Wang Fu's Shop
+Floresta (entrada)	Forest (entrance)
+Escola de artes marciais	Martial arts school
+Pedreira (entrada)	Quarry (entrance)
+Portal da masmorra	Dungeon portal
+Masmorra: andar 1	Dungeon: floor 1
+Masmorra: andar {0}	Dungeon: floor {0}
+15 de Ginseng e 5 de cada semente espiritual.	15 Ginseng and 5 of each spirit seed.
+Rode o menu Ferramentas/Itens/Criar Vara e Peixes.	Run the menu Ferramentas/Itens/Criar Vara e Peixes.
+Você já tem uma vara.	You already have a rod.
+Fique de frente para a água e clique.	Face the water and click.
+Andar {0}	Floor {0}
+Entrada da masmorra	Dungeon entrance
+Andar de desafio  (vencido)	Challenge floor  (cleared)
+Andar de desafio	Challenge floor
+Andar conquistado	Conquered floor
+Desafio	Challenge
+Portal da Masmorra	Dungeon Portal
+Escolha um andar já conquistado para começar	Choose a floor you already conquered to start
+Andar	Floor
+Cancelar	Cancel
+Ficar	Stay
+Vale do Orvalho	Dew Valley
+Colina da Névoa	Mist Hill
+Terraço de Jade	Jade Terrace
+Pomar da Lua	Moon Orchard
+Campo das Garças	Heron Field
+Sítio do Pinheiro	Pine Homestead
+Chá de jasmim	Jasmine tea
+Pêssegos	Peaches
+Chuva de verão	Summer rain
+Flor de lótus	Lotus flower
+Bolinho de arroz	Rice dumpling
+Lua cheia	Full moon
+Frente	Front
+Direita	Right
+Costas	Back
+Esquerda	Left
+Novo Cultivador	New Cultivator
+Começar	Start
+Nenhuma aparência encontrada (Ferramentas/Itens/Montar Skins do Personagem).	No appearance found (Ferramentas/Itens/Montar Skins do Personagem).
+Seu nome	Your name
+Fazenda	Farm
+Nome da fazenda	Farm name
+Coisa favorita	Favorite thing
+O que mais ama	What you love most
+Aparência	Appearance
+Escreva o nome do seu cultivador.	Write your cultivator's name.
+Dormir?	Sleep?
+A noite passa e começa um novo dia.\nAs plantas regadas crescem.	The night passes and a new day begins.\nWatered plants grow.
+Dormir	Sleep
+Baú com itens	Chest with items
+Esvazie o baú antes de guardá-lo.	Empty the chest before putting it away.
+Abra espaço para guardar este móvel.	Make room to store this furniture.
+Botão direito ou Shift + clique manda o item para o outro lado	Right click or Shift + click sends the item to the other side
+Machado	Axe
+Picareta	Pickaxe
+Exige o reino {0}	Requires realm {0}
+Abra espaço para o que vai criar.	Make room for what you will craft.
+{0}x na mochila.	{0}x in the backpack.
+Guardado na mochila.	Stored in the backpack.
+Caverna	Cave
+Veios de Jade	Jade Veins
+Obsidiana	Obsidian
+Pântano Tóxico	Toxic Swamp
+Céu Estrelado	Starry Sky
+Guardião do Andar {0}	Guardian of Floor {0}
+{0} tentativa(s), válido: {1}.	{0} attempt(s), valid: {1}.
+Andar 	Floor
+Pangolim	Pangolin
+Pangolim Couraça-de-Bronze	Bronze-Armored Pangolin
+Escorpião Rei de Jade	Jade Scorpion King
+Tigre Branco	White Tiger
+Tartaruga Negra da Montanha	Black Mountain Tortoise
+Taotie, a Fera Devoradora	Taotie, the Devouring Beast
+Pássaro Vermelhão	Vermilion Bird
+Centopeia Gigante	Giant Centipede
+Serpente de Nove Cabeças	Nine-Headed Serpent
+Qilin do Trovão	Thunder Qilin
+Dragão Azul Celeste	Azure Celestial Dragon
+Cristal de Qi Celeste!	Celestial Qi Crystal!
+Um cristal raro brilha no chão.	A rare crystal glows on the ground.
+Algo caiu do inimigo!	Something dropped from the enemy!
+A montanha se cala. O baú do dragão guarda o Núcleo do Trovão Celeste.	The mountain falls silent. The dragon's chest holds the Celestial Thunder Core.
+Desafio vencido!	Challenge cleared!
+O selo foi liberado e um baú de recompensa apareceu.	The seal was released and a reward chest appeared.
+Andar {0}: Arena	Floor {0}: Arena
+Derrote o guardião da arena para liberar o selo de descida.	Defeat the arena guardian to release the descent seal.
+Checkpoint conquistado!	Checkpoint conquered!
+Agora o portal da pedreira pode te trazer direto ao andar {0}.	Now the quarry portal can take you straight to floor {0}.
+Fim da 1ª mina	End of the 1st mine
+O andar {0} é o fundo desta montanha.\nO que vem depois do Houtian ainda está selado.	Floor {0} is the bottom of this mountain.\nWhat comes after the Houtian is still sealed.
+O selo está lacrado	The seal is closed
+Este andar é uma arena.\nDerrote o guardião para descer.	This floor is an arena.\nDefeat the guardian to go down.
+Entendi	Got it
+\nO próximo andar é um desafio!	\nThe next floor is a challenge!
+\nO próximo andar é um checkpoint.	\nThe next floor is a checkpoint.
+Deseja descer mais?	Go further down?
+Andar {0}  >  Andar {1}{2}	Floor {0}  >  Floor {1}{2}
+Descer	Go down
+Sair da masmorra?	Leave the dungeon?
+Você volta direto para a mina.\nO que já fez nos andares fica salvo.	You go straight back to the mine.\nWhat you did on the floors stays saved.
+Sair	Leave
+Javali	Boar
+Salamandra	Salamander
+Caranguejo	Crab
+Sapo	Frog
+Afogado	Drowned
+Raposa	Fox
+Grou	Crane
+Morcego	Bat
+Lobo	Wolf
+Lesma	Slug
+Vespa	Wasp
+Aranha	Spider
+Pardal	Sparrow
+Caixa de Suprimentos 	Supply Crate
+Um brilho estranho...	A strange glow...
+Uma das caixas deste andar guarda algo raro.	One of the crates on this floor holds something rare.
+Obsidiana Selada	Sealed Obsidian
+Obsidiana selada: precisa de uma picareta espiritual	Sealed obsidian: it needs a spiritual pickaxe
+O selo cedeu	The seal gave way
+Uma câmara antiga se abre atrás da obsidiana.	An ancient chamber opens behind the obsidian.
+Entrar na masmorra?	Enter the dungeon?
+O portal leva ao andar 1.\nA cada 5 andares você ganha um checkpoint.	The portal leads to floor 1.\nEvery 5 floors you earn a checkpoint.
+Muito baixa	Very low
+Baixa	Low
+Média	Medium
+Alta	High
+Muito alta	Very high
+Leve	Light
+Padrão	Standard
+Jogar	Play
+W A S D<pos=235>Andar\n	W A S D<pos=235>Walk\n
+Shift<pos=235>Correr (segurando)\n	Shift<pos=235>Run (hold)\n
+\n<b>AÇÕES</b>\n	\n<b>ACTIONS</b>\n
+Clique esquerdo<pos=235>Usar o item na mão\n	Left click<pos=235>Use the item in hand\n
+1 a 9<pos=235>Escolher item da barra\n	1 to 9<pos=235>Choose a hotbar item\n
+E<pos=235>Conversar e interagir\n	E<pos=235>Talk and interact\n
+I<pos=235>Mochila	I<pos=235>Backpack
+<b>CULTIVO E COMBATE</b>\n	<b>CULTIVATION AND COMBAT</b>\n
+M<pos=235>Meditar\n	M<pos=235>Meditate\n
+Z X C V B<pos=235>Técnicas da escola\n	Z X C V B<pos=235>School techniques\n
+Esc<pos=235>Pausar / fechar janela	Esc<pos=235>Pause / close window
+Tela Inicial	Title Screen
+Puxe o peixe!	Reel in the fish!
+Segure o <color=#ECC468>clique</color> ou <color=#ECC468>Espaço</color> para subir a rede e mantenha o peixe dentro dela.	Hold <color=#ECC468>click</color> or <color=#ECC468>Space</color> to raise the net and keep the fish inside it.
+Soltar	Release
+Soltar a linha	Release the line
+Você recolheu a linha.	You reeled in the line.
+Pesca	Fishing
+Fique de frente para a água para lançar a linha.	Face the water to cast the line.
+Cansada demais	Too tired
+Descanse um pouco antes de pescar.	Rest a little before fishing.
+Nada morde por aqui. Tente outra água ou outra hora.	Nothing bites around here. Try other water or another time.
+O peixe escapou... Clique assim que aparecer o "!".	The fish got away... Click as soon as the "!" shows up.
+Pescou: {0}!	Caught: {0}!
+O {0} voltou para a água.	The {0} went back into the water.
+O peixe se soltou da linha.	The fish slipped off the line.
+Água	Water
+Vara de Pesca	Fishing Rod
+Intoxicada	Intoxicated
+A toxina passou do limite: tome uma Pílula Purificadora ou durma.	The toxin went over the limit: take a Purifying Pill or sleep.
+Falta Qi para empunhar ({0})	Not enough Qi to wield it ({0})
+Falta Qi: planta espiritual precisa de água de Qi	Not enough Qi: a spirit plant needs Qi water
+Planta espiritual: precisa de água de Qi	Spirit plant: needs Qi water
+Continuar	Continue
+NOVO JOGO	NEW GAME
+Começar um novo jogo?	Start a new game?
+O jogo salvo será apagado\ne você começará do primeiro dia.	The saved game will be erased\nand you will start from the first day.
+Novo jogo	New game
+Dia {0}	Day {0}
+Velho encapuzado	Hooded old man
+Esse brilho nos seus olhos... eu já vi antes. Há muito tempo, em alguém que também desceu aquela mina.	That glint in your eyes... I've seen it before. Long ago, in someone who also went down that mine.
+A mina não foi cavada por mineiros. Foi selada. E selos, com o tempo, enfraquecem.	The mine was not dug by miners. It was sealed. And seals weaken over time.
+Pergunte ao erudito pelas páginas arrancadas. Ele finge que não sabe.	Ask the scholar about the torn-out pages. He pretends he doesn't know.
+Último ancião da Seita do Caldeirão Celeste, que selou uma fera ancestral sob a montanha. Vigia o selo há décadas e reconhece no jogador o sangue do Grande Alquimista que desapareceu na mina.	Last elder of the Celestial Cauldron Sect, which sealed an ancestral beast under the mountain. He has watched over the seal for decades and recognizes in the player the blood of the Grand Alchemist who vanished in the mine.
+Lojista	Shopkeeper
+Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina e vendo sementes, até as espirituais de quem desce fundo. Tudo em Pedras Espirituais.	Welcome to Wang Fu's shop! I buy everything you bring from the mine and sell seeds, even spirit ones for those who go deep. All in Spirit Stones.
+Carvão, cobre, jade... núcleos de fera então, esses valem ouro! Quer dizer, valem pedras.	Coal, copper, jade... and beast cores, those are worth gold! I mean, worth stones.
+Negócio é negócio. Mostre o que tem aí na mochila.	Business is business. Show me what you've got in that backpack.
+Você pergunta demais para quem só vende pedra... Digamos que o jade não fica comigo por muito tempo.	You ask a lot for someone who only sells rocks... Let's say the jade doesn't stay with me for long.
+Toda lua cheia, alguém sem rosto vem buscar o jade que eu junto. Paga bem. Não faço perguntas.	Every full moon, someone without a face comes to fetch the jade I gather. Pays well. I ask no questions.
+Ouvi o comprador dizer que o jade "reforça a tampa". Tampa de quê, eu não quero saber.	I heard the buyer say the jade "reinforces the lid". Lid of what, I don't want to know.
+Revende o jade da mina para um mensageiro misterioso que o usa para reforçar o selo da montanha. Não sabe disso, mas sente que é perigoso perguntar.	He resells the mine's jade to a mysterious messenger who uses it to reinforce the mountain's seal. He doesn't know it, but he feels it is dangerous to ask.
+Vovó	Granny
+Ah, mocinha... sente aqui um pouco. O sol da praça faz bem para os ossos.	Ah, dear... sit here for a bit. The sun in the square is good for the bones.
+Quando eu era jovem, essa vila era cheia de cultivadores. Hoje só restou o silêncio.	When I was young, this village was full of cultivators. Today only silence is left.
+Cuidado na mina, viu? Leve comida e volte antes do anoitecer.	Be careful in the mine, alright? Take food and come back before nightfall.
+Meu filho também desceu a mina. Faz trinta anos. Disse que voltava antes do anoitecer.	My son went down the mine too. Thirty years ago. He said he'd be back before nightfall.
+Às vezes, à noite, ouço a voz dele vindo de dentro do poço. Ninguém acredita em mim.	Sometimes, at night, I hear his voice coming from inside the well. Nobody believes me.
+Deixo bolinhos de arroz na beira do poço toda semana. E toda semana eles somem.	I leave rice dumplings at the edge of the well every week. And every week they disappear.
+O filho de Li Hua era discípulo do Grande Alquimista e sumiu na mina junto com ele. O poço da praça se liga aos túneis profundos.	Li Hua's son was a disciple of the Grand Alchemist and vanished in the mine with him. The well in the square connects to the deep tunnels.
+Ferreiro	Blacksmith
+Ferramenta boa é ferramenta cuidada. Essa sua picareta já viu dias melhores.	A good tool is a well-kept tool. That pickaxe of yours has seen better days.
+Traga minério da mina. Um dia eu forjo algo que preste para você.	Bring ore from the mine. Someday I'll forge you something decent.
+Calor de forja e cheiro de carvão. Melhor coisa do mundo.	Forge heat and the smell of coal. Best thing in the world.
+Meu martelo foi forjado com uma pedra que caiu do céu. Perto da mina, ele... sussurra.	My hammer was forged from a stone that fell from the sky. Near the mine, it... whispers.
+Ontem ele sussurrou um nome. "Bai". Não conheço nenhum Bai.	Yesterday it whispered a name. "Bai". I don't know any Bai.
+O metal da mina responde ao Qi. Se você cultiva, talvez consiga ouvir também.	The mine's metal answers to Qi. If you cultivate, maybe you can hear it too.
+O martelo de meteorito de Zhang Wei é um fragmento do caldeirão da antiga seita; ele ecoa o nome do Mestre (Bai) e reage ao selo.	Zhang Wei's meteorite hammer is a fragment of the old sect's cauldron; it echoes the Master's name (Bai) and reacts to the seal.
+Pescador	Fisherman
+Shhh... vai espantar os peixes.	Shhh... you'll scare the fish away.
+O lago está calmo hoje. Calmo demais.	The lake is calm today. Too calm.
+Pesca é paciência. Igual a meditar, dizem os cultivadores.	Fishing is patience. Same as meditating, the cultivators say.
+Semana passada pesquei um peixe que brilhava por dentro. Soltei. Ele me olhou como gente.	Last week I caught a fish that glowed from the inside. I let it go. It looked at me like a person.
+O lago não tem fundo. Já desci uma corda de cem braças e ela voltou molhada de... água quente.	The lake has no bottom. I once lowered a rope of a hundred fathoms and it came back wet with... hot water.
+Acho que o lago e a mina são a mesma coisa, só que por baixo.	I think the lake and the mine are the same thing, only underneath.
+O lago é alimentado pelas fontes termais do coração da mina; criaturas tocadas pelo Qi do selo sobem por ele.	The lake is fed by the hot springs at the heart of the mine; creatures touched by the seal's Qi rise through it.
+Menina	Little girl
+Oi! Você é a moça que foi na mina? Uau! Tinha monstro?	Hi! Are you the one who went into the mine? Wow! Were there monsters?
+Quando eu crescer vou ser cultivadora e voar numa espada!	When I grow up I'm going to be a cultivator and fly on a sword!
+Brinca de pega-pega comigo? Não? Tá bom...	Will you play tag with me? No? Okay...
+Promete não contar? À noite, umas luzinhas dançam em volta do poço.	Promise you won't tell? At night, little lights dance around the well.
+Desenhei um mapa da vila. Tem uma porta escondida atrás da casa do erudito!	I drew a map of the village. There's a hidden door behind the scholar's house!
+As luzinhas cantam. Uma delas disse que está com fome. Eu levo bolinho pra ela.	The little lights sing. One of them said it's hungry. I bring it a dumpling.
+As luzes do poço são espíritos dos discípulos perdidos; Mei Lin consegue vê-los por ter uma raiz espiritual rara. A porta escondida leva à antiga biblioteca da seita.	The lights in the well are spirits of the lost disciples; Mei Lin can see them because she has a rare spiritual root. The hidden door leads to the sect's old library.
+Erudito	Scholar
+Estou escrevendo a história desta vila. Coisa séria, não é conto de vovó.	I'm writing the history of this village. Serious work, not granny's tales.
+Antigamente aqui havia uma seita inteira de alquimistas. Os registros dizem que eles... partiram.	Long ago there was a whole sect of alchemists here. The records say they... departed.
+Você lê? Os clássicos dizem que o Qi flui como água: força demais e a represa rompe.	Do you read? The classics say Qi flows like water: too much force and the dam breaks.
+Há páginas arrancadas no livro da vila. Todas sobre o mesmo homem: o "Grande Alquimista".	There are pages torn out of the village book. All about the same man: the "Grand Alchemist".
+Quem arrancou as páginas escreveu na margem: "para que ninguém o siga".	Whoever tore out the pages wrote in the margin: "so that no one follows him".
+Achei um pedaço de uma página no fundo de uma gaveta. Fala de um caldeirão e de um selo sob a montanha.	I found a piece of a page at the bottom of a drawer. It speaks of a cauldron and a seal under the mountain.
+Liu Yang é descendente do escriba da seita. As páginas foram arrancadas pelo próprio Mestre, para que ninguém seguisse o Grande Alquimista para dentro do selo.	Liu Yang descends from the sect's scribe. The pages were torn out by the Master himself, so that no one would follow the Grand Alchemist into the seal.
+Fazendeira	Farmer
+Bom dia, vizinha! Como vai a sua fazenda? Regue todo dia, viu?	Good morning, neighbor! How's your farm going? Water it every day, alright?
+Ginseng gosta de paciência. E de água. Muita água.	Ginseng likes patience. And water. Lots of water.
+Se precisar de dica de plantio, é só chamar a Zhao!	If you need planting tips, just call Zhao!
+Tem um canto do meu campo onde nada nasce. Nada. Nem mato.	There's a corner of my field where nothing grows. Nothing. Not even weeds.
+Cavei lá uma vez. Achei uma placa de pedra com runas que esquentavam a mão.	I dug there once. Found a stone tablet with runes that warmed my hand.
+Enterrei de volta. Desde então sonho com um caldeirão fervendo debaixo da terra.	I buried it again. Since then I dream of a cauldron boiling under the ground.
+No campo de Zhao Xiu está enterrada uma das pedras-âncora do selo; a terra morta é o Qi sendo drenado para mantê-lo.	One of the seal's anchor stones is buried in Zhao Xiu's field; the dead soil is Qi being drained to keep it.
+Mestra da Espada	Sword Mistress
+Então alguém ainda sobe até aqui. Sou Yun Feng, a última mestra desta escola.	So someone still climbs up here. I am Yun Feng, the last mistress of this school.
+Vejo uma espada na sua mão, mas você a segura como quem segura uma enxada.	I see a sword in your hand, but you hold it like someone holding a hoe.
+O Caminho da Espada não começa na lâmina. Começa no passo, na respiração e na paciência.	The Way of the Sword does not begin at the blade. It begins in the step, in the breath and in patience.
+Se quiser seguir a espada, é comigo. Mas saiba: quem anda o Caminho da Espada larga o escudo.	If you want to follow the sword, come to me. But know this: whoever walks the Way of the Sword lets go of the shield.
+Menos vida, menos Qi guardado, e golpes que nenhuma outra escola alcança.	Less health, less stored Qi, and strikes that no other school can reach.
+Mil golpes no boneco valem mais que um golpe de sorte na mina. Treine antes de o sol subir.	A thousand strikes on the dummy are worth more than one lucky strike in the mine. Train before the sun rises.
+A lâmina segue o Qi e o Qi segue a intenção. Sem intenção, sua espada é só ferro afiado.	The blade follows the Qi and the Qi follows the intent. Without intent, your sword is just sharp iron.
+Quem corre atrás da força tropeça nela. Ande o Caminho da Espada um passo por dia.	Whoever chases strength trips over it. Walk the Way of the Sword one step a day.
+Os bichos da mata não são seus inimigos. Uma espada que corta sem motivo já perdeu o Caminho.	The beasts of the forest are not your enemies. A sword that cuts for no reason has already lost the Way.
+Sente-se nas almofadas e medite antes de empunhar. Uma mente parada vê o golpe antes que ele nasça.	Sit on the cushions and meditate before you wield. A still mind sees the strike before it is born.
+Esta escola não nasceu para vencer torneios. Nasceu para guardar a montanha.	This school was not born to win tournaments. It was born to guard the mountain.
+Vi a seita descer a mina com o Grande Alquimista. Os outros voltaram. Ele, nem morto.	I saw the sect go down the mine with the Grand Alchemist. The others came back. He didn't, not even dead.
+Existe uma técnica que não ensino a ninguém: a que corta selos. Reze para nunca precisar dela.	There is a technique I teach no one: the one that cuts seals. Pray you never need it.
+Foi espadachim da guarda da Seita do Caldeirão Celeste. Ficou na escola esperando alguém capaz de herdar a técnica que corta o selo da montanha, e teme que esse dia chegue.	She was a swordswoman of the Celestial Cauldron Sect's guard. She stayed at the school waiting for someone able to inherit the technique that cuts the mountain's seal, and fears that day will come.
+Mestre do Punho	Fist Master
+Hã? Gente da fazenda olhando para os meus punhos. Sou Tie Shan. Esta barraca agora é minha escola.	Huh? Farm folk staring at my fists. I'm Tie Shan. This stall is my school now.
+Espada quebra, cajado racha. O corpo, se for bem forjado, só fica mais duro.	A sword breaks, a staff cracks. The body, if well forged, only gets harder.
+Na Escola do Corpo não se gasta Qi para bater: gasta-se fôlego. Quem treina comigo aguenta mais.	In the School of the Body you don't spend Qi to strike: you spend breath. Whoever trains with me lasts longer.
+Se quiser aprender, já sabe onde me achar.	If you want to learn, you know where to find me.
+Soco, soco, chute. Repete até as pernas pararem de reclamar.	Punch, punch, kick. Repeat until your legs stop complaining.
+Fôlego é tudo. Quem cansa primeiro, cai primeiro.	Breath is everything. Whoever tires first, falls first.
+Os mineiros riam de mim. Hoje carregam as pedras que eu quebro com a mão.	The miners used to laugh at me. Today they carry the stones I break with my hand.
+Pele de ferro não nasce pronta: nasce de mil pancadas.	Iron skin isn't born ready: it's born from a thousand blows.
+Um bom chute empurra o problema para longe. Literalmente.	A good kick pushes the problem far away. Literally.
+Já fui guarda da seita, como a espadachim da mata. Ela ficou com a lâmina; eu fiquei com as cicatrizes.	I was a sect guard once, like the swordswoman in the forest. She kept the blade; I kept the scars.
+Quando a montanha tremeu, segurei a porta da mina com as costas para os outros saírem.	When the mountain shook, I held the mine door with my back so the others could get out.
+O Grande Alquimista me pediu para não seguir ninguém lá para baixo. Até hoje não sei se obedeci por medo ou por respeito.	The Grand Alchemist asked me not to follow anyone down there. To this day I don't know if I obeyed out of fear or out of respect.
+Guarda da Seita do Caldeirão Celeste que segurou a entrada da mina no dia do selamento. Quebrou o corpo e o reconstruiu com as técnicas do Corpo de Ferro; sente culpa por não ter descido atrás do Grande Alquimista.	Guard of the Celestial Cauldron Sect who held the mine entrance on the day of the sealing. He broke his body and rebuilt it with the Iron Body techniques; he feels guilty for not going down after the Grand Alchemist.
+Mestre dos Cinco Elementos	Master of the Five Elements
+A água do lago me contou que você viria. Sou Lan Yue, guardião deste templo.	The lake's water told me you would come. I am Lan Yue, guardian of this temple.
+Terra, metal, água, madeira e fogo. Um gera o outro, e o ciclo nunca para.	Earth, metal, water, wood and fire. One creates the other, and the cycle never stops.
+Quem segue os Cinco Elementos luta de longe, com um cajado e paciência.	Those who follow the Five Elements fight from afar, with a staff and patience.
+Use os elementos na ordem do ciclo e a fênix do fogo descerá mais forte.	Use the elements in the order of the cycle and the fire phoenix will come down stronger.
+A terra gera o metal, o metal leva a água, a água nutre a madeira, a madeira alimenta o fogo.	Earth creates metal, metal carries water, water nourishes wood, wood feeds fire.
+Não lute perto. Um cajado não é uma espada.	Don't fight up close. A staff is not a sword.
+Quando estiver queimando, chame a água. Ela sempre atende.	When you're burning, call the water. It always answers.
+As raízes seguram o inimigo e devolvem a vida para quem as chamou.	The roots hold the enemy and give life back to whoever called them.
+O fogo é o último. Ele só chega forte se os outros abrirem caminho.	Fire is the last. It only arrives strong if the others open the way.
+O selo da montanha foi feito com os cinco elementos. Eu desenhei o círculo de madeira.	The mountain's seal was made with the five elements. I drew the wood circle.
+O velho encapuzado do lago e eu não nos falamos há vinte anos. Ele sabe por quê.	The hooded old man by the lake and I haven't spoken in twenty years. He knows why.
+Se o selo romper, o fogo vem primeiro. Por isso guardo a fênix comigo.	If the seal breaks, fire comes first. That's why I keep the phoenix with me.
+Um dos cinco alquimistas que desenharam o círculo do selo. Construiu o templo ao lado do lago para vigiar a nascente que alimenta a montanha, e brigou com o ancião por ele ter deixado o Grande Alquimista descer sozinho.	One of the five alchemists who drew the seal's circle. He built the temple by the lake to watch the spring that feeds the mountain, and quarreled with the elder for letting the Grand Alchemist go down alone.
+[E] continuar	[E] continue
+[E] fechar	[E] close
+Hm. Então você finalmente veio. O lago me disse que viria.	Hm. So you finally came. The lake told me you would.
+Não pergunte meu nome. Nomes pesam. Pergunte o que precisa saber.	Don't ask my name. Names weigh. Ask what you need to know.
+Esse tomo que você carrega... segure-o nas mãos e estude. Deixe o Qi correr pelos meridianos, sem pressa.	That tome you carry... hold it in your hands and study. Let the Qi run through the meridians, without hurry.
+A mina guarda mais do que pedras. Desça. A partir do {0}º andar, as feras às vezes protegem um tomo antigo... um tomo de cultivo.	The mine holds more than stones. Go down. From floor {0} on, the beasts sometimes guard an ancient tome... a cultivation tome.
+Você já passou do {0}º andar. Continue caçando as feras de lá; uma delas guarda o tomo que você procura.	You are already past floor {0}. Keep hunting the beasts there; one of them guards the tome you seek.
+Você venceu o guardião. Agora a {0} espera por você. Guarde isto: a {1}. 	You defeated the guardian. Now {0} awaits you. Keep this: the {1}.
+Um minério e uma planta da mesma categoria, no caldeirão. Ou ofereça os dois crus... mas a fundação que você deitar agora não se desfaz.	An ore and a plant of the same category, in the cauldron. Or offer both raw... but the foundation you lay now cannot be undone.
+Um minério e uma planta. Quanto mais raros, mais firme a fundação. Dois tesouros supremos juntos... isso eu só vi uma vez.	An ore and a plant. The rarer they are, the firmer the foundation. Two supreme treasures together... I have seen that only once.
+Seu Qi bate numa muralha que meditação nenhuma derruba. {0}... só assim ela se abre.	Your Qi hits a wall that no meditation can bring down. {0}... only then does it open.
+No décimo andar, uma couraça de bronze rola como trovão. Não bata quando ela gira; espere que ela se choque contra a pedra.	On the tenth floor, a bronze shell rolls like thunder. Don't strike while it spins; wait for it to crash against the stone.
+O dragão caiu e a montanha se calou. Você chegou ao auge do Houtian. Além dele está o Xiantian... e o céu não deixa ninguém passar sem a tribulação dos raios. Guarde as pílulas do Céu Anterior. Ainda não é hora.	The dragon fell and the mountain went silent. You reached the peak of the Houtian. Beyond it lies the Xiantian... and heaven lets no one pass without the tribulation of lightning. Keep the Prior Heaven pills. It is not yet time.
+Seu corpo chegou ao auge do Houtian. O que falta está no fundo da mina: o centésimo andar, onde o trovão dorme.	Your body reached the peak of the Houtian. What is missing lies at the bottom of the mine: the hundredth floor, where thunder sleeps.
+Regue com Qi, não só com água. Um balde guiado pela mente molha três por três... e as sementes da mina só brotam em terra com Qi.	Water with Qi, not only with water. A bucket guided by the mind wets three by three... and the mine's seeds only sprout in soil with Qi.
+A Essência de Sangue das feras é adubo para quem já condensou o sangue. Às vezes a planta adubada muda... e vale muito mais.	The beasts' Blood Essence is fertilizer for those who have condensed their blood. Sometimes the fertilized plant changes... and is worth much more.
+Seus tendões já aguentam o peso do minério espiritual. Forje machado e picareta de prata lunar: a obsidiana e os troncos antigos cedem a eles.	Your tendons can already bear the weight of spirit ore. Forge an axe and a pickaxe of lunar silver: obsidian and ancient trunks yield to them.
+Ossos forjados resistem ao veneno do pântano. Mesmo assim, não deixe a toxina passar do limite: a Pílula Purificadora limpa o corpo.	Forged bones resist the swamp's poison. Even so, don't let the toxin pass the limit: the Purifying Pill cleanses the body.
+Com os meridianos abertos, o Qi corre por fora do corpo. Um canalizador de jade rega a lavoura sozinho todas as manhãs.	With the meridians open, Qi runs outside the body. A jade channeler waters the crops by itself every morning.
+Uma mente cansada não absorve nada. Lute, durma, ou consuma o núcleo de uma fera.	A tired mind absorbs nothing. Fight, sleep, or consume a beast's core.
+Três mestres ensinam aqui: Tie Shan na praça, Yun Feng na escola da mata e Lan Yue no templo junto ao lago. Escolha um caminho; só se trilha um.	Three masters teach here: Tie Shan in the square, Yun Feng at the forest school and Lan Yue at the temple by the lake. Choose a path; only one can be walked.
+Os núcleos das feras são Qi condensado. Meditar é a raiz; a caça é o adubo.	Beast cores are condensed Qi. Meditation is the root; hunting is the fertilizer.
+Venda o que achar na mina ao Wang Fu, na loja ao norte da praça. Pedras Espirituais abrem muitas portas.	Sell what you find in the mine to Wang Fu, at the shop north of the square. Spirit Stones open many doors.
+A meditação rende mais nas profundezas. O Qi da montanha é mais denso lá embaixo.	Meditation yields more in the depths. The mountain's Qi is denser down below.
+Ao norte da vila há uma mata tranquila, cheia de bichos. Quem a atravessa encontra a escola de artes marciais, entre as árvores rosa.	North of the village there is a quiet forest, full of animals. Whoever crosses it finds the martial arts school, among the pink trees.
+Converse com os moradores em dias diferentes. Esta vila guarda mais segredos do que parece.	Talk to the villagers on different days. This village keeps more secrets than it seems.
+Bambu	Bamboo
+Cristal de Qi Celeste	Celestial Qi Crystal
+Cristal de Qi Celeste Maior	Greater Celestial Qi Crystal
+{0} custa {1}.	{0} costs {1}.
+Abra espaço antes de comprar mais.	Make room before buying more.
+Suas Pedras Espirituais: <color=#78D2A0>{0}</color>	Your Spirit Stones: <color=#78D2A0>{0}</color>
+Vender	Sell
+> Vender <	> Sell <
+> Comprar <	> Buy <
+Comprar	Buy
+Vazio	Empty
+Você não tem nada para vender.\nTraga minérios, núcleos e cristais da mina!	You have nothing to sell.\nBring ores, cores and crystals from the mine!
+Vender 1	Sell 1
+Vender tudo	Sell all
+Trancada	Locked
+Chegue ao andar {0} da mina	Reach floor {0} of the mine
+Comprar 1	Buy 1
+Comprar 5	Buy 5
+Loja	Shop
+Loja de {0}	{0}'s Shop
+Itens	Items
+A loja abre às 7 e fecha às 19. Fica ao norte da praça, passe lá nesse horário!	The shop opens at 7 and closes at 19. It's north of the square, drop by during those hours!
+(baixinho) 	(quietly)
+Ameixa do Céu Anterior	Prior Heaven Plum
+Caroço da Ameixa do Céu Anterior	Prior Heaven Plum Pit
+Arroz de Jade	Jade Rice
+Semente de Arroz de Jade	Jade Rice Seed
+Bambu Tendão-de-Dragão	Dragon-Tendon Bamboo
+Broto de Bambu Tendão-de-Dragão	Dragon-Tendon Bamboo Shoot
+Cipó Corda-de-Seda	Silk-Cord Vine
+Semente de Cipó Corda-de-Seda	Silk-Cord Vine Seed
+Cogumelo Osso-de-Pedra	Stone-Bone Mushroom
+Esporos de Cogumelo Osso-de-Pedra	Stone-Bone Mushroom Spores
+Erva da Lua	Moon Herb
+Semente da Erva da Lua	Moon Herb Seed
+Flor Medula-de-Jade	Jade-Marrow Flower
+Semente da Flor Medula-de-Jade	Jade-Marrow Flower Seed
+Flor da Origem Primordial	Primordial Origin Flower
+Semente da Flor da Origem Primordial	Primordial Origin Flower Seed
+Flor Osso-de-Dragão	Dragon-Bone Flower
+Semente da Flor Osso-de-Dragão	Dragon-Bone Flower Seed
+Fruto do Dao Primordial	Primordial Dao Fruit
+Semente do Fruto do Dao Primordial	Primordial Dao Fruit Seed
+Ginseng Espiritual	Spirit Ginseng
+Semente de Ginseng	Ginseng Seed
+Ginseng de Mil Anos	Thousand-Year Ginseng
+Semente de Ginseng de Mil Anos	Thousand-Year Ginseng Seed
+Junco Rio-Corrente	Flowing-River Reed
+Semente de Junco Rio-Corrente	Flowing-River Reed Seed
+Lingzhi Púrpura	Purple Lingzhi
+Esporos de Lingzhi	Lingzhi Spores
+Lírio das Nove Veias	Nine-Vein Lily
+Bulbo do Lírio das Nove Veias	Nine-Vein Lily Bulb
+Lótus Carmesim	Crimson Lotus
+Semente de Lótus	Lotus Seed
+Lótus do Fluxo Celeste	Celestial Flow Lotus
+Semente de Lótus do Fluxo Celeste	Celestial Flow Lotus Seed
+Lótus da Neve Celeste	Celestial Snow Lotus
+Semente de Lótus da Neve Celeste	Celestial Snow Lotus Seed
+Orquídea Garra-de-Tigre	Tiger-Claw Orchid
+Semente de Orquídea Garra-de-Tigre	Tiger-Claw Orchid Seed
+Pêssego da Longevidade	Longevity Peach
+Caroço do Pêssego da Longevidade	Longevity Peach Pit
+Raiz de Marfim Branco	White Ivory Root
+Semente de Raiz de Marfim Branco	White Ivory Root Seed
+Videira do Dragão Ancestral	Ancestral Dragon Vine
+Semente da Videira do Dragão Ancestral	Ancestral Dragon Vine Seed
+Bateria de Qi	Qi Battery
+Machado de Cobre Azul	Blue Copper Axe
+Machado de Ferro Estelar	Star Iron Axe
+Machado Espiritual de Prata Lunar	Lunar Silver Spirit Axe
+Machado de Ouro Espiritual	Spirit Gold Axe
+Machado de Meteorito Celeste	Celestial Meteorite Axe
+Picareta de Cobre Azul	Blue Copper Pickaxe
+Picareta de Ferro Estelar	Star Iron Pickaxe
+Picareta Espiritual de Prata Lunar	Lunar Silver Spirit Pickaxe
+Picareta de Ouro Espiritual	Spirit Gold Pickaxe
+Picareta de Meteorito Celeste	Celestial Meteorite Pickaxe
+Madeira Antiga	Ancient Wood
+Alga do Afogado	Drowned One's Algae
+Âmbar do Sol Dourado	Golden Sun Amber
+Asa de Morcego de Jade	Jade Bat Wing
+Asa de Vespa Esmeralda	Emerald Wasp Wing
+Bloco de Jade Espiritual	Spirit Jade Block
+Carvão	Coal
+Cauda de Brasa	Ember Tail
+Cauda da Raposa Ilusória	Illusory Fox Tail
+Centelha de Chama	Flame Spark
+Chifre de Cervo	Deer Antler
+Chifre do Qilin	Qilin Horn
+Chifre do Taotie	Taotie Horn
+Minério de Cobre Azul	Blue Copper Ore
+Coração de Jade	Jade Heart
+Cristal do Coração da Terra	Earth Heart Crystal
+Cristal Violeta	Violet Crystal
+Escama de Bronze	Bronze Scale
+Escama do Dragão Azul	Azure Dragon Scale
+Escama de Salamandra	Salamander Scale
+Essência de Fogo-fátuo	Will-o'-the-Wisp Essence
+Ferrão de Jade	Jade Stinger
+Minério de Ferro Estelar	Star Iron Ore
+Foice de Louva-a-deus	Mantis Scythe
+Garra do Tigre Branco	White Tiger Claw
+Gema Espiritual de Alto Grau	High-Grade Spirit Gem
+Gema Espiritual de Baixo Grau	Low-Grade Spirit Gem
+Gema Espiritual Celestial	Celestial Spirit Gem
+Gema Espiritual de Médio Grau	Mid-Grade Spirit Gem
+Gema Espiritual de Grau Superior	Superior-Grade Spirit Gem
+Jade Imperial	Imperial Jade
+Lasca de Cristal	Crystal Shard
+Mandíbula de Centopeia	Centipede Mandible
+Meteorito Celeste	Celestial Meteorite
+Muco de Cristal	Crystal Mucus
+Núcleo do Trovão Celeste	Celestial Thunder Core
+Ouro Espiritual	Spirit Gold
+Pele de Lebre	Hare Pelt
+Pele de Sapo Venenoso	Poison Frog Skin
+Pelo da Névoa	Mist Fur
+Pena do Grou Celeste	Celestial Crane Feather
+Pena do Trovão	Thunder Feather
+Pena do Vermelhão	Vermilion Feather
+Pérola da Lua Gelada	Frozen Moon Pearl
+Pinça de Obsidiana	Obsidian Pincer
+Placa do Casco Negro	Black Shell Plate
+Prata Lunar	Lunar Silver
+Presa de Javali	Boar Tusk
+Presa da Serpente de Nove Cabeças	Nine-Headed Serpent Fang
+Rubi de Jade	Jade Ruby
+Seda do Pântano	Swamp Silk
+Seixo de Jade	Jade Pebble
+Talismã Rasgado	Torn Talisman
+Almofada	Cushion
+Armário de Laca	Lacquer Cabinet
+Baú de Madeira	Wooden Chest
+Biombo	Folding Screen
+Caldeirão de Alquimia	Alchemy Cauldron
+Cama de Madeira	Wooden Bed
+Canalizador de Qi	Qi Channeler
+Criado-Mudo	Nightstand
+Fogão de Barro	Clay Stove
+Janela de Treliça	Lattice Window
+Lanterna de Papel	Paper Lantern
+Mesa Baixa	Low Table
+Pergaminho de Caligrafia	Calligraphy Scroll
+Pergaminho de Paisagem	Landscape Scroll
+Saco de Arroz	Rice Sack
+Tapete	Rug
+Pedra	Stone
+Madeira	Wood
+Enxada	Hoe
+Espada	Sword
+Regador	Watering Can
+Essência de Sangue	Blood Essence
+Núcleo de Fera (1º Grau)	Beast Core (1st Grade)
+Núcleo de Fera Maior (2º Grau)	Greater Beast Core (2nd Grade)
+Tomo de Cultivo Simples	Simple Cultivation Tome
+Bagre do Lodo	Mud Catfish
+Sai do lodo à noite.	Comes out of the mud at night.
+Carpa do Arrozal	Rice Paddy Carp
+Vive nos canais da fazenda.	Lives in the farm's canals.
+Carpa Dourada	Golden Carp
+Rara. Dizem que traz boa sorte.	Rare. They say it brings good luck.
+Carpa Prateada	Silver Carp
+Comum em qualquer água.	Common in any water.
+Enguia do Lago	Lake Eel
+Escorregadia: foge rápido da rede.	Slippery: it escapes the net fast.
+Koi Espiritual	Spirit Koi
+Lendário do Lago de Carpas. Brilha com Qi.	Legend of the Carp Lake. It glows with Qi.
+Peixe-Lua de Cristal	Crystal Moonfish
+Só aparece com a lua alta.	Only shows up when the moon is high.
+Perca Listrada de Jade	Jade-Striped Perch
+Gosta de água clara durante o dia.	Likes clear water during the day.
+Andarilha	Wanderer
+Cabelo negro com coroa de flores e veste azul. A forasteira que chegou à fazenda primeiro.	Black hair with a flower crown and a blue robe. The stranger who reached the farm first.
+Cultivadora	Female Cultivator
+Cabelo prateado preso alto com fita vermelha e veste carmesim de discípula. Olhos de jade, passos leves.	Silver hair tied high with a red ribbon and a crimson disciple's robe. Jade eyes, light steps.
+Cultivador	Male Cultivator
+Cabelo prateado preso alto com fita vermelha e manto carmesim bordado a ouro. Olhos verdes de quem ainda vai longe.	Silver hair tied high with a red ribbon and a crimson cloak embroidered in gold. Green eyes of someone who will still go far.
+Música	Music
+Resolução	Resolution
+CRÉDITOS	CREDITS
+Qualidade	Quality
+Idioma	Language
+Som Geral	Master Volume
+OPÇÕES	OPTIONS
+Áudio	Audio
+Vídeo	Video
+ARTE E ILUSTRAÇÃO	ART AND ILLUSTRATION
+Tela Cheia	Fullscreen
+VOCÊ DESMAIOU!	YOU PASSED OUT!
+Dia 1	Day 1
+Pílula de Cura	Healing Pill
+Pílula de Vigor	Vigor Pill
+Pílula de Qi	Qi Pill
+Pílula Purificadora	Purifying Pill
+Pílula do Céu Anterior	Prior Heaven Pill
+Pílula do Dao Primordial	Primordial Dao Pill
+Pílula do Dragão Ancestral	Ancestral Dragon Pill
+Pílula do Fluxo Celeste	Celestial Flow Pill
+Pílula da Garra do Tigre	Tiger Claw Pill
+Pílula da Longevidade	Longevity Pill
+Pílula da Medula de Jade	Jade Marrow Pill
+Pílula da Neve Celeste	Celestial Snow Pill
+Pílula das Nove Veias	Nine Veins Pill
+Pílula da Origem Primordial	Primordial Origin Pill
+Pílula do Osso de Dragão	Dragon Bone Pill
+Pílula do Osso de Marfim	Ivory Bone Pill
+Pílula do Osso de Pedra	Stone Bone Pill
+Pílula do Rio Corrente	Flowing River Pill
+Pílula do Sangue Carmesim	Crimson Blood Pill
+Pílula do Sangue Desperto	Awakened Blood Pill
+Pílula do Sangue Fervente	Boiling Blood Pill
+Pílula do Sangue de Mil Anos	Thousand-Year Blood Pill
+Pílula do Tendão de Dragão	Dragon Tendon Pill
+Pílula do Tendão de Seda	Silk Tendon Pill
+JOGAR	PLAY
+CONTINUAR	CONTINUE
+OPÇÕES	OPTIONS
+CRÉDITOS	CREDITS
+SAIR	QUIT
+DESENVOLVIMENTO	DEVELOPMENT
+LOJA	SHOP
+ESCOLA	SCHOOL
+Controles	Controls
+Linguagem	Language
+Ambiente	Ambience
+'Ambiente	Ambience
+Pedro Henrique Barbosa Domiciano - Lead Programmer	Pedro Henrique Barbosa Domiciano - Lead Programmer
+Diogo Carvalho Teodoro - Level Designer e UI Programmer	Diogo Carvalho Teodoro - Level Designer and UI Programmer
+<b>MOVIMENTO</b>	<b>MOVEMENT</b>
+<b>MENUS</b>	<b>MENUS</b>
+{0} Inferior	Inferior {0}
+{0} Comum	Common {0}
+{0} Superior	Superior {0}
+{0} Perfeita	Perfect {0}
+{0} Mutante	Mutant {0}
+Pergaminho: {0}	Scroll: {0}

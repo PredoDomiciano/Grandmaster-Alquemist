@@ -5,7 +5,7 @@
 // (manto longo, túnica curta com calça, avental, sem manga), altura (criança e idosa mais baixas),
 // chapéu/gorro/capuz/faixa e as cores. Só o personagem PARADO nas 3 vistas (sem andar ainda).
 // Saídas: Docs/Moradores/previas/<id>.png (frente, lado, costas) e Prints/previa_moradores_novos.png.
-// NÃO grava em Assets nem muda o ArteNpc.cs. Rodar na raiz: node Docs/Moradores/gerador/moradores.js
+// Também grava as folhas do andar em Assets/Resources/Moradores (o Vila/ArteNpc.cs usa essas no jogo). Rodar na raiz: node Docs/Moradores/gerador/moradores.js
 const fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..', '..', '..'), B = require(path.join(RAIZ, 'Docs/Escolas/gerador/base.js'));
 const MASC = require(path.join(RAIZ, 'Docs/Personagem/gerador/masculino.js'));
@@ -365,7 +365,13 @@ const prontos = NPCS.map(n => { const vs = VISTAS.map(v => cores(n, morador(n, v
 // Andar: 4 quadros por vista (parado, um pé, parado, o outro pé), na ordem do ArteNpc do jogo.
 // Folhas: Docs/Moradores/previas/<id> Down|Right|Up.png (80 px de largura; a esquerda é o espelho da direita).
 const ANDAR = NPCS.map(n => VISTAS.map((v, i) => { const qs = [0, 1, 0, -1].map(p => cores(n, morador(n, v, p)));
-  B.gravar(path.join(pasta, n.id + ' ' + ['Down', 'Right', 'Up'][i] + '.png'), folhaDe(qs)); return qs; }));
+  B.gravar(path.join(pasta, n.id + ' ' + ['Down', 'Right', 'Up'][i] + '.png'), folhaDe(qs));
+  // no jogo: Assets/Resources/Moradores/<id> <vista>.png, lidas pelo Vila/ArteNpc.cs (o .meta só é criado na 1ª vez)
+  const jogo = path.join(RAIZ, 'Assets/Resources/Moradores'); fs.mkdirSync(jogo, { recursive: true });
+  const arq = path.join(jogo, n.id + ' ' + ['Down', 'Right', 'Up'][i] + '.png'); B.gravar(arq, folhaDe(qs));
+  if (!fs.existsSync(arq + '.meta')) fs.writeFileSync(arq + '.meta', fs.readFileSync(path.join(RAIZ, 'Assets/Resources/Pesca/Poses/Lado_0.png.meta'), 'utf8')
+    .replace(/^guid: .*$/m, 'guid: ' + require('crypto').randomBytes(16).toString('hex')).replace(/isReadable: 0/, 'isReadable: 1'));
+  return qs; }));
 // os dois personagens principais, para comparar
 const pix = (linhas, cores) => linhas.map(l => [...l].map(ch => ch === '.' ? null : cores[ch]));
 const PRINCIPAIS = [[pix(MASC.FRENTE, MASC.COR), pix(MASC.DIREITA, MASC.COR), pix(MASC.COSTAS, MASC.COR)], [pix(FEM.FRENTE, FEM.NOVA), pix(FEM.LADO, FEM.NOVA), pix(FEM.COSTAS, FEM.NOVA)]];

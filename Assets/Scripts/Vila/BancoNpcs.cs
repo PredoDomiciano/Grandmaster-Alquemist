@@ -213,13 +213,13 @@ public static class BancoNpcs
     // (PovoarVila). Trabalha o tempo todo, então nunca precisa das ruas.
     public static readonly DadosNpc MestreEspada = new DadosNpc
     {
-        Id = "yun_feng", Nome = "Yun Feng", Titulo = "Mestre da Espada", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Espada,
+        Id = "yun_feng", Nome = "Yun Feng", Titulo = "Mestra da Espada", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Espada,
         Aparencia = new Aparencia { Roupa = C(226, 228, 224), Barra = C(52, 84, 136), Faixa = C(36, 46, 76), Cabelo = C(128, 130, 140), Pele = PeleClara, Penteado = Penteado.Coque, Barba = true, Espada = true },
         PontoTrabalho = new Vector2(310f, 310.6f), OlharTrabalho = Vector2.down,
         Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
         Apresentacao = new[]
         {
-            "Então alguém ainda sobe até aqui. Sou Yun Feng, o último mestre desta escola.",
+            "Então alguém ainda sobe até aqui. Sou Yun Feng, a última mestra desta escola.",
             "Vejo uma espada na sua mão, mas você a segura como quem segura uma enxada.",
             "O Caminho da Espada não começa na lâmina. Começa no passo, na respiração e na paciência.",
             "Se quiser seguir a espada, é comigo. Mas saiba: quem anda o Caminho da Espada larga o escudo.",
@@ -254,7 +254,7 @@ public static class BancoNpcs
         Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
         Apresentacao = new[]
         {
-            "Hã? Uma menina da fazenda olhando para os meus punhos. Sou Tie Shan. Esta barraca agora é minha escola.",
+            "Hã? Gente da fazenda olhando para os meus punhos. Sou Tie Shan. Esta barraca agora é minha escola.",
             "Espada quebra, cajado racha. O corpo, se for bem forjado, só fica mais duro.",
             "Na Escola do Corpo não se gasta Qi para bater: gasta-se fôlego. Quem treina comigo aguenta mais.",
             "Se quiser aprender, já sabe onde me achar.",
@@ -269,7 +269,7 @@ public static class BancoNpcs
         },
         Segredos = new[]
         {
-            "Já fui guarda da seita, como o espadachim da mata. Ele ficou com a lâmina; eu fiquei com as cicatrizes.",
+            "Já fui guarda da seita, como a espadachim da mata. Ela ficou com a lâmina; eu fiquei com as cicatrizes.",
             "Quando a montanha tremeu, segurei a porta da mina com as costas para os outros saírem.",
             "O Grande Alquimista me pediu para não seguir ninguém lá para baixo. Até hoje não sei se obedeci por medo ou por respeito.",
         },
@@ -282,13 +282,13 @@ public static class BancoNpcs
 
     public static readonly DadosNpc MestreElementos = new DadosNpc
     {
-        Id = "lan_yue", Nome = "Lan Yue", Titulo = "Mestra dos Cinco Elementos", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Elementos,
+        Id = "lan_yue", Nome = "Lan Yue", Titulo = "Mestre dos Cinco Elementos", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Elementos,
         Aparencia = new Aparencia { Roupa = C(40, 96, 104), Barra = C(214, 178, 82), Faixa = C(200, 160, 60), Cabelo = C(236, 236, 232), Pele = PeleClara, Penteado = Penteado.Longo, Mulher = true, Cajado = true },
         PontoTrabalho = TemploElementos + new Vector2(0f, -0.6f), OlharTrabalho = Vector2.down,
         Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
         Apresentacao = new[]
         {
-            "A água do lago me contou que você viria. Sou Lan Yue, guardiã deste templo.",
+            "A água do lago me contou que você viria. Sou Lan Yue, guardião deste templo.",
             "Terra, metal, água, madeira e fogo. Um gera o outro, e o ciclo nunca para.",
             "Quem segue os Cinco Elementos luta de longe, com um cajado e paciência.",
             "Use os elementos na ordem do ciclo e a fênix do fogo descerá mais forte.",
@@ -307,6 +307,6 @@ public static class BancoNpcs
             "O velho encapuzado do lago e eu não nos falamos há vinte anos. Ele sabe por quê.",
             "Se o selo romper, o fogo vem primeiro. Por isso guardo a fênix comigo.",
         },
-        HistoriaOculta = "Uma das cinco alquimistas que desenharam o círculo do selo. Construiu o templo ao lado do lago para vigiar a nascente que alimenta a montanha, e brigou com o ancião por ele ter deixado o Grande Alquimista descer sozinho.",
+        HistoriaOculta = "Um dos cinco alquimistas que desenharam o círculo do selo. Construiu o templo ao lado do lago para vigiar a nascente que alimenta a montanha, e brigou com o ancião por ele ter deixado o Grande Alquimista descer sozinho.",
     };
 }

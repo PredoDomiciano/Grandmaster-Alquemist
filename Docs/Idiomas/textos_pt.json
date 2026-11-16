@@ -1,0 +1,6367 @@
+[
+ {
+  "pt": "Kit de alquimia",
+  "origem": "Assets/Scripts/Alquimia/AtalhoAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caldeirão, baú e ingredientes na mochila.",
+  "origem": "Assets/Scripts/Alquimia/AtalhoAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você já conhece esta receita. Venda o pergaminho ou guarde-o.",
+  "origem": "Assets/Scripts/Alquimia/ItemPergaminho.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Receita aprendida!",
+  "origem": "Assets/Scripts/Alquimia/ItemPergaminho.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0}: já aparece no caldeirão.",
+  "origem": "Assets/Scripts/Alquimia/ItemPergaminho.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Agora ela não faria efeito.",
+  "origem": "Assets/Scripts/Alquimia/ItemPilula.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "+{0} de vida",
+  "origem": "Assets/Scripts/Alquimia/ItemPilula.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "+{0} de estamina",
+  "origem": "Assets/Scripts/Alquimia/ItemPilula.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "+{0} de Qi",
+  "origem": "Assets/Scripts/Alquimia/ItemPilula.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "-{0} de toxicidade",
+  "origem": "Assets/Scripts/Alquimia/ItemPilula.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Guardada para o Xiantian: a tribulação ainda não chegou.",
+  "origem": "Assets/Scripts/Alquimia/ItemPilulaAvanco.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": " Antes, vença o guardião do andar {0}.",
+  "origem": "Assets/Scripts/Alquimia/ItemPilulaAvanco.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": " Encha a barra de cultivo primeiro.",
+  "origem": "Assets/Scripts/Alquimia/ItemPilulaAvanco.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Só serve para romper para a {0}.{1}",
+  "origem": "Assets/Scripts/Alquimia/ItemPilulaAvanco.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Janela do Caldeirao",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escurecer",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caldeirão",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pagina",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Página {0} de {1}",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Anterior",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Próxima",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Receita ",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Icone",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nome",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Efeito",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Custo",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Refinar",
+  "origem": "Assets/Scripts/Alquimia/JanelaCaldeirao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Inferior",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Comum",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Superior",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Perfeita",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Minigame da Alquimia",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A chama bateu no topo! Os tesouros supremos resistem, mas a pureza cai.",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Último ingrediente! Segure a chama até o fim.",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pureza: {0}%",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Pílula {0}!",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Refinada com {0}% de pureza.",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Mochila cheia",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A pílula se perdeu: não havia onde guardá-la.",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A chama saiu do controle!",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O caldeirão explodiu!",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os ingredientes se perderam.",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dica",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Segure <color=#ECC468>Espaço</color> para avivar a chama e mantenha o marcador na faixa dourada.",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Desistir",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Desistir (perde tudo)",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Temperatura",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Faixa",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Perigo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Marcador",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rotulo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caldeirao",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tempo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rotulo Tempo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pureza",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rotulo Pureza",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": " Fundo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rotulo Ordem",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ordem da receita",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Passo ",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ingrediente ",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sombra",
+  "origem": "Assets/Scripts/Ambiente/AnimacaoDrop.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Prints",
+  "origem": "Assets/Scripts/Ambiente/CapturaTela.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Captura de Tela",
+  "origem": "Assets/Scripts/Ambiente/CapturaTela.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "print_{0}.png",
+  "origem": "Assets/Scripts/Ambiente/CapturaTela.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Ordem pela parede",
+  "origem": "Assets/Scripts/Ambiente/OrdemPelaParede.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Desenho",
+  "origem": "Assets/Scripts/Ambiente/OrdemPelaParede.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Petala",
+  "origem": "Assets/Scripts/Ambiente/PetalasCaindo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lasca",
+  "origem": "Assets/Scripts/Breakable Objects/EfeitoImpacto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cerne duro demais: precisa de um machado espiritual",
+  "origem": "Assets/Scripts/Breakable Objects/TroncoAntigo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vida",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dano da espada",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qi",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Poder do cultivo",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Estamina",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Absorção de Qi",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Toxicidade",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar mais fundo",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você ainda não sabe cultivar",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Como começar",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os inimigos da masmorra podem guardar um Tomo de Cultivo.",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "9ª camada (auge)",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Auge",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Auge do Houtian: o Xiantian ainda não se abre.",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0}ª camada",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "{0} / {1} Qi",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Romper de reino",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Próxima camada",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aperte M para meditar",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "  ·  <color=#ECC468>Celestial</color>",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "  ·  Fundação: corpo x{0}, Qi x{1}{2}",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "{0} Qi/s",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Mochila",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela Atributos",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Reino",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Camada",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Barra Fundo",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Barra",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Porcentagem",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Divisor",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Faixa ",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Valor",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Proximo Avanco",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Titulo",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Texto",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Romper",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Romper reino",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Atributos",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Criar",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Reino Ao Lado",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aba ",
+  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Essencia de Sangue",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Kit fazenda",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Essência de Sangue, sementes espirituais, canalizador e baterias na mochila.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Faltou algum item: rode Ferramentas/Itens/Criar Itens dos Reinos e Atualizar Registro.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Kit ferramentas",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Machado e picareta dos 5 níveis na mochila. O nível 3+ pede o reino certo.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Faltou alguma ferramenta: rode Ferramentas/Itens/Criar Itens dos Reinos.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Auge do Houtian",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Não há reino acima por enquanto.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Teste: subiu de reino",
+  "origem": "Assets/Scripts/Cultivo/AtalhoReinos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Kit de rompimento",
+  "origem": "Assets/Scripts/Cultivo/AtalhoRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tabela não encontrada: rode Ferramentas/Cultivo/Criar Rompimentos.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Materiais e pergaminhos da {0} na mochila.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Não há mais barreira a alcançar por enquanto.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Na barreira",
+  "origem": "Assets/Scripts/Cultivo/AtalhoRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pronta para romper!",
+  "origem": "Assets/Scripts/Cultivo/AtalhoRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": " no Chao",
+  "origem": "Assets/Scripts/Cultivo/AtalhoTomoApresentacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tomo de Cultivo",
+  "origem": "Assets/Scripts/Cultivo/AtalhoTomoApresentacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um tomo antigo brilha no chão.",
+  "origem": "Assets/Scripts/Cultivo/AtalhoTomoApresentacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Humano Comum",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Condensação de Qi",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Condensação de Sangue",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Transformação de Tendões",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Forjamento de Ossos",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Abertura de Meridianos",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Modo apresentação: Qi x100",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Modo apresentação desligado",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Meditação e núcleos rendem 100 vezes mais. Desliga no menu de atalhos (F10).",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Qi volta ao normal.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mente cansada",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A meditação rende metade. Lute, durma ou consuma um núcleo.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mente exausta",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A meditação quase não rende mais.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ofereça um minério e uma planta da faixa (aba Atributos ou M)",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vencer o guardião do andar {0} da masmorra",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Você aprendeu a cultivar!",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Condensação de Qi, 1ª camada. Aperte M para meditar.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Barreira do reino",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Para romper para a {0}: {1}.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Ofereça um minério e uma planta para entrar na {0}: aba Atributos da mochila ou M.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "{0} · {1}ª camada",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Fundação Celestial!",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dois tesouros supremos: você rompeu para a {0} com uma fundação perfeita.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": " Fundação: {0}.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Avanço de Reino!",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você rompeu para: {0}, 1ª camada.{1}",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Auge do Houtian!",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você chegou à 9ª camada da {0}. O Xiantian ainda não se abre.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Avanço!",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0}, {1}ª camada.",
+  "origem": "Assets/Scripts/Cultivo/Cultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Espada voadora",
+  "origem": "Assets/Scripts/Cultivo/EspadaVoadora.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Só quem cultiva o Qi consegue guiar a espada com a mente.",
+  "origem": "Assets/Scripts/Cultivo/EspadaVoadora.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qi insuficiente",
+  "origem": "Assets/Scripts/Cultivo/EspadaVoadora.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Medite para recuperar o Qi.",
+  "origem": "Assets/Scripts/Cultivo/EspadaVoadora.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qi esgotado",
+  "origem": "Assets/Scripts/Cultivo/EspadaVoadora.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A espada volta para a sua mão.",
+  "origem": "Assets/Scripts/Cultivo/EspadaVoadora.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espada Voadora",
+  "origem": "Assets/Scripts/Cultivo/EspadaVoadora.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "corpo {0}, Qi {1}",
+  "origem": "Assets/Scripts/Cultivo/Fundacao.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": ", +{0}% de dano",
+  "origem": "Assets/Scripts/Cultivo/Fundacao.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Baixo",
+  "origem": "Assets/Scripts/Cultivo/Fundacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Médio",
+  "origem": "Assets/Scripts/Cultivo/Fundacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Alto",
+  "origem": "Assets/Scripts/Cultivo/Fundacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Supremo",
+  "origem": "Assets/Scripts/Cultivo/Fundacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Barra de Cultivo",
+  "origem": "Assets/Scripts/Cultivo/HudCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você ainda não sabe absorver Qi. Encontre um Tomo de Cultivo.",
+  "origem": "Assets/Scripts/Cultivo/ItemConsumivelQi.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seu cultivo já está no auge.",
+  "origem": "Assets/Scripts/Cultivo/ItemConsumivelQi.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seu Qi já está cheio. Ofereça os materiais para romper (aba Atributos ou M).",
+  "origem": "Assets/Scripts/Cultivo/ItemConsumivelQi.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seu Qi já está cheio. Cumpra o requisito para romper.",
+  "origem": "Assets/Scripts/Cultivo/ItemConsumivelQi.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "+{0} Qi de cultivo",
+  "origem": "Assets/Scripts/Cultivo/ItemConsumivelQi.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Itens/Tomo de Cultivo Simples",
+  "origem": "Assets/Scripts/Cultivo/ItemTomo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você já conhece estas técnicas.",
+  "origem": "Assets/Scripts/Cultivo/ItemTomo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Selecione o tomo na hotbar e clique para estudá-lo.",
+  "origem": "Assets/Scripts/Cultivo/ItemTomo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rompimento",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Encha a barra de cultivo até a 9ª camada primeiro.",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Janela do Rompimento",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Destino",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Para a {0}",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Crus",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sem Tabela",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os materiais de rompimento ainda não foram criados (menu Ferramentas/Cultivo/Criar Rompimentos).",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Romper (fundação baixa)",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cabeca Minerio",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Minério: vida e estamina",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cabeca Planta",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Planta: Qi",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolha um minério e uma planta.",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vida e estamina x{0}  ·  Qi x{1}",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "\nFundação Celestial: +{0}% em tudo!",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Previa",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aviso",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A fundação fica gravada para sempre: escolha com calma.",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Opcao",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quantidade",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sem Pilula",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você não tem pílula de avanço deste reino.\nRefine uma no caldeirão: um minério e uma planta da mesma categoria.",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pilula",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "<b>{0}</b>  ({1})\n<color=#F0E4C8>Vida e estamina x{2}  ·  Qi x{3}  ·  dano +{4}%</color>",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Pílula suprema: Fundação Celestial!",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A fundação fica gravada para sempre.",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tomar e romper",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Procure um Tomo de Cultivo com os inimigos da masmorra.",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Meditação",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você está no auge. Medite para recuperar o Qi.",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aura de Cultivo",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Anel",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Brilho",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Faisca ",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Falhas restantes: {0}",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "O Qi circulou por todo o corpo!",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Qi se dispersou...",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Qi se dispersou",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O tomo continua com você. Respire e tente de novo.",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Minigame do Cultivo",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Circulação do Qi",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aperte <color=#ECC468>Espaço</color> (ou clique) quando o Qi passar pela marca dourada.",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Meridiano",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Marca",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Giro",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dantian",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "No ",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Erros",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Teia",
+  "origem": "Assets/Scripts/Enemy/ArteEfeitos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Inimigos/Lebre",
+  "origem": "Assets/Scripts/Enemy/BichosDaFloresta.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Inimigos/Cervo",
+  "origem": "Assets/Scripts/Enemy/BichosDaFloresta.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dreno de Qi",
+  "origem": "Assets/Scripts/Enemy/DrenoQiMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Efeito Anel",
+  "origem": "Assets/Scripts/Enemy/EfeitoMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aviso no Chao",
+  "origem": "Assets/Scripts/Enemy/EfeitoMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Efeito Brotar",
+  "origem": "Assets/Scripts/Enemy/EfeitoMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aviso em Faixa",
+  "origem": "Assets/Scripts/Enemy/EfeitoMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aviso em Cone",
+  "origem": "Assets/Scripts/Enemy/EfeitoMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Attack",
+  "origem": "Assets/Scripts/Enemy/EnemyAI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Hurt",
+  "origem": "Assets/Scripts/Enemy/EnemyHealth.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Death",
+  "origem": "Assets/Scripts/Enemy/EnemyHealth.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Speed",
+  "origem": "Assets/Scripts/Enemy/EnemyPathFinder.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Barra de Vida",
+  "origem": "Assets/Scripts/Enemy/InimigoBase.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fundo",
+  "origem": "Assets/Scripts/Enemy/InimigoBase.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sombra do Dragao",
+  "origem": "Assets/Scripts/Enemy/InimigoDragao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Perola do Dragao",
+  "origem": "Assets/Scripts/Enemy/InimigoDragao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Visual",
+  "origem": "Assets/Scripts/Enemy/InimigoDragao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Talisma Caido",
+  "origem": "Assets/Scripts/Enemy/InimigoJiangshi.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Olhos",
+  "origem": "Assets/Scripts/Enemy/InimigoLouvaDeus.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pena de Fogo",
+  "origem": "Assets/Scripts/Enemy/InimigoPassaroVermelhao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ceu da Tempestade",
+  "origem": "Assets/Scripts/Enemy/InimigoQilin.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Copia da Raposa",
+  "origem": "Assets/Scripts/Enemy/InimigoRaposa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fogo de Raposa",
+  "origem": "Assets/Scripts/Enemy/InimigoRaposa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": " (filhote)",
+  "origem": "Assets/Scripts/Enemy/InimigoSlime.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rocha de Obsidiana",
+  "origem": "Assets/Scripts/Enemy/InimigoTaotie.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ar Sugado",
+  "origem": "Assets/Scripts/Enemy/InimigoTaotie.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dano ",
+  "origem": "Assets/Scripts/Enemy/NumeroDano.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rocha",
+  "origem": "Assets/Scripts/Enemy/ProjetilMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Raio",
+  "origem": "Assets/Scripts/Enemy/RaioMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Corrente Eletrica",
+  "origem": "Assets/Scripts/Enemy/RaioMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O corpo forjado resiste: soma só metade da toxina.",
+  "origem": "Assets/Scripts/Enemy/ToxinaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Respirar aqui soma toxina (atrapalha a meditação).",
+  "origem": "Assets/Scripts/Enemy/ToxinaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ar tóxico",
+  "origem": "Assets/Scripts/Enemy/ToxinaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Poca Grudenta",
+  "origem": "Assets/Scripts/Enemy/ZonaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lamina de Vento",
+  "origem": "Assets/Scripts/Enemy/ZonaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Brasa",
+  "origem": "Assets/Scripts/Enemy/ZonaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Poca Toxica",
+  "origem": "Assets/Scripts/Enemy/ZonaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nevoa Toxica",
+  "origem": "Assets/Scripts/Enemy/ZonaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Faixas de Punho",
+  "origem": "Assets/Scripts/Escolas/ArmasEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cajado dos Cinco Elementos",
+  "origem": "Assets/Scripts/Escolas/ArmasEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolas (cenario)",
+  "origem": "Assets/Scripts/Escolas/CenarioEscolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Templo dos Cinco Elementos",
+  "origem": "Assets/Scripts/Escolas/CenarioEscolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Boneco de Treino",
+  "origem": "Assets/Scripts/Escolas/CenarioEscolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Efeito Tecnica",
+  "origem": "Assets/Scripts/Escolas/EfeitosTecnica.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lamina de Luz",
+  "origem": "Assets/Scripts/Escolas/EfeitosTecnica.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Projetil Tecnica",
+  "origem": "Assets/Scripts/Escolas/EfeitosTecnica.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escola do Corpo",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escola da Espada",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escola dos Cinco Elementos",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sem escola",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Punhos e pernas, sem arma. As técnicas gastam estamina, não Qi. +20% de estamina.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Canhão de vidro: -20% de vida e -15% de Qi, mas +40% de dano em tudo.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cajado: o clique solta um tirinho de Qi. Uma técnica por elemento; usadas na ordem, a Fênix fica mais forte.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Punho Trovejante",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Avança 2 passos num soco que estoura em trovão.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chute Giratório",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gira com a perna esticada: acerta todos em volta e empurra para longe.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Palma da Montanha",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Onda de choque em cone à frente; quem for pego fica tonto 1 s.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Corpo de Ferro",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Por 4 s: metade do dano, golpes não interrompem e 30% volta para o bicho.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cem Punhos do Dragão",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "2,5 s de socos sem parar (fica parada) e um chute final que lança o bicho.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A espada sai da mão e segue o mouse, cortando o que tocar. Z de novo e ela volta. Gasta Qi enquanto voa.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "80%/corte",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Corte Lua Crescente",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Uma lua de Qi voa 6 passos na direção do mouse e atravessa todos.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Passo Relâmpago",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Some e aparece 4 passos à frente, sem levar dano, cortando quem estava no caminho.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chuva de Espadas",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "12 espadas caem do céu no círculo marcado no mouse.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espada que Corta o Céu",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Carrega 1,2 s parada e solta um corte em linha de 10 passos.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Terra: Espinhos da Terra",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Linha de espinhos até o mouse; quem for furado anda devagar.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Metal: Lâminas de Metal",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "5 lâminas em leque na direção do mouse.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Água: Onda",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Onda em cone que empurra, deixa lento 2 s e apaga a queimadura dela.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Madeira: Raízes",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Raízes prendem 2,5 s quem estiver no círculo (chefes só ficam lentos) e curam você.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fogo: Fênix do Grande Ciclo",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Uma fênix cai na marca e explode em fogo. Se Z, X, C e V vierem antes, na ordem, o dano é x1,6.",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aprendida",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Exige reino {0}",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Pedras insuficientes",
+  "origem": "Assets/Scripts/Escolas/Escolas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Barra de Tecnicas",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Painel",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escola",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ciclo",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tecla ",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Recarga",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Letra",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Segundos",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Grande Ciclo pronto: B!",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ciclo dos elementos {0}/4",
+  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Janela da Escola",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fechar",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mestre",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Resumo",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nome ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Reino ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "reino {0} · {1} pedras",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Entrar numa escola é para sempre: depois não dá para trocar.",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Antes, aprenda a cultivar o Qi (os tomos caem na mina).",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Entrar",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Entrar na escola",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergunta",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tem certeza?",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Explica",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você vai seguir a {0} para sempre. As outras duas escolas não vão mais te ensinar.",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Sim",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sim, entrar",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ganhou as Faixas de Punho.",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ganhou o Cajado dos Cinco Elementos.",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A espada de sempre basta.",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Agora você é discípula. ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Voltar",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Recusa",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você já segue a {0}. Um discípulo não serve a dois mestres.",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Pedras",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pedras Espirituais: {0}     ·     {1}",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Desc ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dados ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0} de {1}{2} · recarga {3} s · dano {4}",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Comprar ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aprender · {0}",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Técnica aprendida",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0} — tecla {1}.",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Ainda não",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Falta ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Estado ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Preco ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Palma",
+  "origem": "Assets/Scripts/Escolas/PoseJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chute",
+  "origem": "Assets/Scripts/Escolas/PoseJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cajado",
+  "origem": "Assets/Scripts/Escolas/PoseJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolas/",
+  "origem": "Assets/Scripts/Escolas/PoseJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lado",
+  "origem": "Assets/Scripts/Escolas/PoseJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cima",
+  "origem": "Assets/Scripts/Escolas/PoseJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0}: técnica ainda não aprendida",
+  "origem": "Assets/Scripts/Escolas/TecnicasJogador.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Estamina insuficiente",
+  "origem": "Assets/Scripts/Escolas/TecnicasJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ciclo {0}/4",
+  "origem": "Assets/Scripts/Escolas/TecnicasJogador.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Só a Escola do Corpo luta com as faixas",
+  "origem": "Assets/Scripts/Escolas/TecnicasJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Só a Escola dos Cinco Elementos usa o cajado",
+  "origem": "Assets/Scripts/Escolas/TecnicasJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espada Caindo",
+  "origem": "Assets/Scripts/Escolas/TecnicasJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Grande Ciclo!",
+  "origem": "Assets/Scripts/Escolas/TecnicasJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fenix",
+  "origem": "Assets/Scripts/Escolas/TecnicasJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O corpo ainda não entende a Essência ({0})",
+  "origem": "Assets/Scripts/Farming/Adubo.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Já está madura",
+  "origem": "Assets/Scripts/Farming/Adubo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Já foi adubada hoje",
+  "origem": "Assets/Scripts/Farming/Adubo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "+1 dia",
+  "origem": "Assets/Scripts/Farming/Adubo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Brilho do Cristal",
+  "origem": "Assets/Scripts/Farming/CanalizadorQi.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Carga cheia ({0} dias)",
+  "origem": "Assets/Scripts/Farming/CanalizadorQi.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Bateria: {0} dias de Qi",
+  "origem": "Assets/Scripts/Farming/CanalizadorQi.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "-{0} Qi: {1} dias de Qi",
+  "origem": "Assets/Scripts/Farming/CanalizadorQi.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Precisa de Bateria de Qi ou {0} de Qi ({1} dias)",
+  "origem": "Assets/Scripts/Farming/CanalizadorQi.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Aura Mutante",
+  "origem": "Assets/Scripts/Farming/Crop.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "New Crop",
+  "origem": "Assets/Scripts/Farming/CropData.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Grandmaster Alchemist/Farming/Crop",
+  "origem": "Assets/Scripts/Farming/CropData.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nova Planta",
+  "origem": "Assets/Scripts/Farming/CropData.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "FarmManager não está totalmente configurado.",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O CropData está sem Seed Item.",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você não possui sementes de {0}.",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "{0} ainda não está madura.",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "O CropData está sem Harvested Item.",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Inventário cheio. Libere espaço antes de colher.",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você colheu {0}x ",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Colheita mutante!",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Solo Qi",
+  "origem": "Assets/Scripts/Farming/FarmManager.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "~Tradutor",
+  "origem": "Assets/Scripts/Idioma/Tradutor.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aviso Tecla",
+  "origem": "Assets/Scripts/Interface/AvisoTecla.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aviso na Tela",
+  "origem": "Assets/Scripts/Interface/AvisoTela.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Linha",
+  "origem": "Assets/Scripts/Interface/AvisoTela.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cultivo: auge",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cultivo {0}%",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Painel Vital",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Barra de Qi",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Toxina",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Background",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fill Area",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Numero",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Placa Pedras",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gema",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Placa Relogio",
+  "origem": "Assets/Scripts/Interface/HudNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "~Menu de Atalhos (F10)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Menu de Atalhos",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Atalhos",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "F10 abre e fecha este menu",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qi x100: ligado",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qi x100: desligado",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Derrubar tomo de cultivo",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vara de pesca",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sementes",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolas (técnicas)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Reinos (kits e obsidiana)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "TPs (teleportes)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Descer um andar",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Próximo guardião",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sair da masmorra",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Reinos",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Testes do que cada reino libera",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Kit fazenda (adubo, sementes)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Kit ferramentas (níveis 1-5)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sala de obsidiana (41)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Subir 1 reino (teste)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ir à barreira do reino",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "sem escola",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolas",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Agora: {0} · técnicas Z X C V B",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Entrar: Corpo",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Entrar: Espada",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Entrar: Cinco Elementos",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aprender as 5 técnicas",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "+5000 Pedras Espirituais",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sair da escola (teste)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "TP: Tie Shan (Corpo)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "TP: Lan Yue (Elementos)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "TP: Yun Feng (Espada)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolha para onde ir",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fazenda (casa)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vila (praça)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Loja do Wang Fu",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Floresta (entrada)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escola de artes marciais",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escola_Marcial|Escola",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pedreira (entrada)",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Portal da masmorra",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Masmorra: andar 1",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Masmorra: andar {0}",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "15 de Ginseng e 5 de cada semente espiritual.",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rode o menu Ferramentas/Itens/Criar Vara e Peixes.",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você já tem uma vara.",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fique de frente para a água e clique.",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Subtitulo",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Botao ",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar {0}",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Entrada da masmorra",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar de desafio  (vencido)",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar de desafio",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Checkpoint",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar conquistado",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Atalho ",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Desafio",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seletor de Andar",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Area",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Portal da Masmorra",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolha um andar já conquistado para começar",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Etiqueta",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cancelar",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ficar",
+  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lin Feng",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bai Chen",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Xiao Yun",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Han Li",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mo Fan",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lu Shen",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qin Yu",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Jian Wu",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bai Xue",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lan Yue",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Su Mei",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ling Er",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Yun Xi",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Hua Ying",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qiu Shui",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Xia Lian",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vale do Orvalho",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Colina da Névoa",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Terraço de Jade",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pomar da Lua",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Campo das Garças",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sítio do Pinheiro",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chá de jasmim",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pêssegos",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chuva de verão",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor de lótus",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bolinho de arroz",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lua cheia",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Frente",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Direita",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Costas",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esquerda",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela Criar Personagem",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Veu",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Novo Cultivador",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Comecar",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Começar",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nenhuma aparência encontrada (Ferramentas/Itens/Montar Skins do Personagem).",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ceu",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Canteiro",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Boneco",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vista",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seu nome",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fazenda",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nome da fazenda",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Coisa favorita",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O que mais ama",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rotulo ",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Campo",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rotulo Aparencia",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Retrato ",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aparência",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Descricao",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escreva o nome do seu cultivador.",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Teachers-Bold",
+  "origem": "Assets/Scripts/Interface/TemaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Teachers",
+  "origem": "Assets/Scripts/Interface/TemaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Janela",
+  "origem": "Assets/Scripts/Interface/TemaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seta Esquerda",
+  "origem": "Assets/Scripts/Interface/TemaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seta Direita",
+  "origem": "Assets/Scripts/Interface/TemaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dormir?",
+  "origem": "Assets/Scripts/Interiores/CamaInterativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A noite passa e começa um novo dia.\nAs plantas regadas crescem.",
+  "origem": "Assets/Scripts/Interiores/CamaInterativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dormir",
+  "origem": "Assets/Scripts/Interiores/CamaInterativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Baú com itens",
+  "origem": "Assets/Scripts/Interiores/DecoracaoCasa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esvazie o baú antes de guardá-lo.",
+  "origem": "Assets/Scripts/Interiores/DecoracaoCasa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Abra espaço para guardar este móvel.",
+  "origem": "Assets/Scripts/Interiores/DecoracaoCasa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Transicao de Tela",
+  "origem": "Assets/Scripts/Interiores/TransicaoTela.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cortina",
+  "origem": "Assets/Scripts/Interiores/TransicaoTela.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela Bau",
+  "origem": "Assets/Scripts/Inventory/BauUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Botão direito ou Shift + clique manda o item para o outro lado",
+  "origem": "Assets/Scripts/Inventory/BauUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Grid Bau",
+  "origem": "Assets/Scripts/Inventory/BauUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espaco Bau ",
+  "origem": "Assets/Scripts/Inventory/BauUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dica do Item",
+  "origem": "Assets/Scripts/Inventory/DicaItem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Placa",
+  "origem": "Assets/Scripts/Inventory/DicaItem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Name of the item",
+  "origem": "Assets/Scripts/Inventory/ItemData.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Carvao",
+  "origem": "Assets/Scripts/Inventory/PaginaCriar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Wood",
+  "origem": "Assets/Scripts/Inventory/PaginaCriar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela Criar",
+  "origem": "Assets/Scripts/Inventory/PaginaCriar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Stone",
+  "origem": "Assets/Scripts/Inventory/PaginaCriar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Machado",
+  "origem": "Assets/Scripts/Inventory/PaginaCriar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Picareta",
+  "origem": "Assets/Scripts/Inventory/PaginaCriar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Exige o reino {0}",
+  "origem": "Assets/Scripts/Inventory/PaginaCriar.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Abra espaço para o que vai criar.",
+  "origem": "Assets/Scripts/Inventory/PaginaCriar.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Paredoes",
+  "origem": "Assets/Scripts/Masmorra/ArteCaverna.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chao",
+  "origem": "Assets/Scripts/Masmorra/ArteCaverna.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0}x na mochila.",
+  "origem": "Assets/Scripts/Masmorra/BauMasmorra.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Guardado na mochila.",
+  "origem": "Assets/Scripts/Masmorra/BauMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caverna",
+  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Veios de Jade",
+  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Obsidiana",
+  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pântano Tóxico",
+  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Céu Estrelado",
+  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Poca",
+  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Guardião do Andar {0}",
+  "origem": "Assets/Scripts/Masmorra/ChefeMasmorra.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Barra do Chefe",
+  "origem": "Assets/Scripts/Masmorra/ChefeMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quadro",
+  "origem": "Assets/Scripts/Masmorra/ChefeMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dialogo do Jogo",
+  "origem": "Assets/Scripts/Masmorra/DialogoMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Botao Sim",
+  "origem": "Assets/Scripts/Masmorra/DialogoMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Botao Nao",
+  "origem": "Assets/Scripts/Masmorra/DialogoMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Arena",
+  "origem": "Assets/Scripts/Masmorra/GeradorArena.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Hibrido",
+  "origem": "Assets/Scripts/Masmorra/GeradoresMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0} tentativa(s), válido: {1}.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Andar ",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pangolim",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pangolim Couraça-de-Bronze",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escorpião Rei de Jade",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tigre Branco",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tartaruga Negra da Montanha",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Taotie, a Fera Devoradora",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pássaro Vermelhão",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Centopeia Gigante",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Serpente de Nove Cabeças",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qilin do Trovão",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dragão Azul Celeste",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cristal de Qi Celeste!",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um cristal raro brilha no chão.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Algo caiu do inimigo!",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A montanha se cala. O baú do dragão guarda o Núcleo do Trovão Celeste.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Desafio vencido!",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O selo foi liberado e um baú de recompensa apareceu.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bau do Desafio",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar {0}: Arena",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Derrote o guardião da arena para liberar o selo de descida.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Checkpoint conquistado!",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Agora o portal da pedreira pode te trazer direto ao andar {0}.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Fim da 1ª mina",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O andar {0} é o fundo desta montanha.\nO que vem depois do Houtian ainda está selado.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Ok",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O selo está lacrado",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Este andar é uma arena.\nDerrote o guardião para descer.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Entendi",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "\nO próximo andar é um desafio!",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "\nO próximo andar é um checkpoint.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Deseja descer mais?",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar {0}  >  Andar {1}{2}",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Descer",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sair da masmorra?",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você volta direto para a mina.\nO que já fez nos andares fica salvo.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sair",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Selo de Descida",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Selo de Saida da Masmorra",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Minerio",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ouro",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Relampago",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Estelar",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Jade",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Javali",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Slime",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Golem",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Salamandra",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caranguejo",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sapo",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Afogado",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Raposa",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Grou",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Morcego",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lobo",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lesma",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vespa",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aranha",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pardal",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Jiangshi",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caixa de Suprimentos ",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um brilho estranho...",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Uma das caixas deste andar guarda algo raro.",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cristal",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Obsidiana Selada",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bau Selado",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Luz",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Azul",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vermelho",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rubi",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rosa",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Verde",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dourado",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Roxo",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Laranja",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Branco",
+  "origem": "Assets/Scripts/Masmorra/GerenciadorMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Obsidiana selada: precisa de uma picareta espiritual",
+  "origem": "Assets/Scripts/Masmorra/ObsidianaSelada.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O selo cedeu",
+  "origem": "Assets/Scripts/Masmorra/ObsidianaSelada.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Uma câmara antiga se abre atrás da obsidiana.",
+  "origem": "Assets/Scripts/Masmorra/ObsidianaSelada.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Entrar na masmorra?",
+  "origem": "Assets/Scripts/Masmorra/PassagemMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O portal leva ao andar 1.\nA cada 5 andares você ganha um checkpoint.",
+  "origem": "Assets/Scripts/Masmorra/PassagemMasmorra.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Very Low",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Muito baixa",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Low",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Baixa",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Medium",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Média",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "High",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Alta",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Very High",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Muito alta",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ultra",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mobile",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Leve",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Padrão",
+  "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Jogar",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Opcoes",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Creditos",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Audio",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Video",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Controles",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Linguagem",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Geral",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Musica",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ambiente",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pino",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Português (BR)",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "English",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Label",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "W A S D<pos=235>Andar\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Shift<pos=235>Correr (segurando)\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "\n<b>AÇÕES</b>\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clique esquerdo<pos=235>Usar o item na mão\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "1 a 9<pos=235>Escolher item da barra\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "E<pos=235>Conversar e interagir\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "I<pos=235>Mochila",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "<b>CULTIVO E COMBATE</b>\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "M<pos=235>Meditar\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Z X C V B<pos=235>Técnicas da escola\n",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esc<pos=235>Pausar / fechar janela",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela Inicial",
+  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Minigame da Pesca",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Puxe o peixe!",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Segure o <color=#ECC468>clique</color> ou <color=#ECC468>Espaço</color> para subir a rede e mantenha o peixe dentro dela.",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Canal",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Reflexo",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rede",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Borda",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Peixe",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Captura",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cheio",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Soltar",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Soltar a linha",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você recolheu a linha.",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pesca",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fique de frente para a água para lançar a linha.",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cansada demais",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Descanse um pouco antes de pescar.",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nada morde por aqui. Tente outra água ou outra hora.",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O peixe escapou... Clique assim que aparecer o \"!\".",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pescou: {0}!",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "O {0} voltou para a água.",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "O peixe se soltou da linha.",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Agua",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Água",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lago",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vara de Pesca (contorno)",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vara de Pesca",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Linha de Pesca",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Boia",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mordida",
+  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Marcador de Alvo",
+  "origem": "Assets/Scripts/Player/MarcadorAlvo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ordem pelos pes",
+  "origem": "Assets/Scripts/Player/OrdemPelosPes.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ritmo",
+  "origem": "Assets/Scripts/Player/Player.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "PlayerCombat: PlayerActionArea não configurado.",
+  "origem": "Assets/Scripts/Player/PlayerCombat.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Intoxicada",
+  "origem": "Assets/Scripts/Player/PlayerHealth.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A toxina passou do limite: tome uma Pílula Purificadora ou durma.",
+  "origem": "Assets/Scripts/Player/PlayerHealth.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Poses",
+  "origem": "Assets/Scripts/Player/SkinJogador.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Falta Qi para empunhar ({0})",
+  "origem": "Assets/Scripts/Player/Tools/FerramentaNaMao.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "PlayerAxe: PlayerActionArea não configurado.",
+  "origem": "Assets/Scripts/Player/Tools/PlayerAxe.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "PlayerHoe: PlayerActionArea não configurado.",
+  "origem": "Assets/Scripts/Player/Tools/PlayerHoe.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "PlayerPickaxe: PlayerActionArea não configurado.",
+  "origem": "Assets/Scripts/Player/Tools/PlayerPickaxe.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Falta Qi: planta espiritual precisa de água de Qi",
+  "origem": "Assets/Scripts/Player/Tools/PlayerWateringCan.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Planta espiritual: precisa de água de Qi",
+  "origem": "Assets/Scripts/Player/Tools/PlayerWateringCan.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "PlayerWateringCan: PlayerActionArea não configurado.",
+  "origem": "Assets/Scripts/Player/Tools/PlayerWateringCan.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Estado do Mundo",
+  "origem": "Assets/Scripts/Salvamento/EstadoMundo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Continuar",
+  "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "NOVO JOGO",
+  "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Começar um novo jogo?",
+  "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O jogo salvo será apagado\ne você começará do primeiro dia.",
+  "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Novo jogo",
+  "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "~SceneFader",
+  "origem": "Assets/Scripts/SceneFader.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fade",
+  "origem": "Assets/Scripts/SceneFader.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dia {0}",
+  "origem": "Assets/Scripts/Time/TimeHUD.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Down",
+  "origem": "Assets/Scripts/Vila/ArteNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Up",
+  "origem": "Assets/Scripts/Vila/ArteNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Right",
+  "origem": "Assets/Scripts/Vila/ArteNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Velho encapuzado",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esse brilho nos seus olhos... eu já vi antes. Há muito tempo, em alguém que também desceu aquela mina.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A mina não foi cavada por mineiros. Foi selada. E selos, com o tempo, enfraquecem.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergunte ao erudito pelas páginas arrancadas. Ele finge que não sabe.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Último ancião da Seita do Caldeirão Celeste, que selou uma fera ancestral sob a montanha. Vigia o selo há décadas e reconhece no jogador o sangue do Grande Alquimista que desapareceu na mina.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Wang Fu",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lojista",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina e vendo sementes, até as espirituais de quem desce fundo. Tudo em Pedras Espirituais.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Carvão, cobre, jade... núcleos de fera então, esses valem ouro! Quer dizer, valem pedras.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Negócio é negócio. Mostre o que tem aí na mochila.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você pergunta demais para quem só vende pedra... Digamos que o jade não fica comigo por muito tempo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Toda lua cheia, alguém sem rosto vem buscar o jade que eu junto. Paga bem. Não faço perguntas.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ouvi o comprador dizer que o jade \"reforça a tampa\". Tampa de quê, eu não quero saber.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Revende o jade da mina para um mensageiro misterioso que o usa para reforçar o selo da montanha. Não sabe disso, mas sente que é perigoso perguntar.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Li Hua",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vovó",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ah, mocinha... sente aqui um pouco. O sol da praça faz bem para os ossos.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quando eu era jovem, essa vila era cheia de cultivadores. Hoje só restou o silêncio.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cuidado na mina, viu? Leve comida e volte antes do anoitecer.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Meu filho também desceu a mina. Faz trinta anos. Disse que voltava antes do anoitecer.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Às vezes, à noite, ouço a voz dele vindo de dentro do poço. Ninguém acredita em mim.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Deixo bolinhos de arroz na beira do poço toda semana. E toda semana eles somem.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O filho de Li Hua era discípulo do Grande Alquimista e sumiu na mina junto com ele. O poço da praça se liga aos túneis profundos.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Zhang Wei",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ferreiro",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ferramenta boa é ferramenta cuidada. Essa sua picareta já viu dias melhores.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Traga minério da mina. Um dia eu forjo algo que preste para você.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Calor de forja e cheiro de carvão. Melhor coisa do mundo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Meu martelo foi forjado com uma pedra que caiu do céu. Perto da mina, ele... sussurra.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ontem ele sussurrou um nome. \"Bai\". Não conheço nenhum Bai.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O metal da mina responde ao Qi. Se você cultiva, talvez consiga ouvir também.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O martelo de meteorito de Zhang Wei é um fragmento do caldeirão da antiga seita; ele ecoa o nome do Mestre (Bai) e reage ao selo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chen Bo",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pescador",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Shhh... vai espantar os peixes.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O lago está calmo hoje. Calmo demais.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pesca é paciência. Igual a meditar, dizem os cultivadores.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semana passada pesquei um peixe que brilhava por dentro. Soltei. Ele me olhou como gente.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O lago não tem fundo. Já desci uma corda de cem braças e ela voltou molhada de... água quente.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Acho que o lago e a mina são a mesma coisa, só que por baixo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O lago é alimentado pelas fontes termais do coração da mina; criaturas tocadas pelo Qi do selo sobem por ele.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mei Lin",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Menina",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Oi! Você é a moça que foi na mina? Uau! Tinha monstro?",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quando eu crescer vou ser cultivadora e voar numa espada!",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Brinca de pega-pega comigo? Não? Tá bom...",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Promete não contar? À noite, umas luzinhas dançam em volta do poço.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Desenhei um mapa da vila. Tem uma porta escondida atrás da casa do erudito!",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "As luzinhas cantam. Uma delas disse que está com fome. Eu levo bolinho pra ela.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "As luzes do poço são espíritos dos discípulos perdidos; Mei Lin consegue vê-los por ter uma raiz espiritual rara. A porta escondida leva à antiga biblioteca da seita.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Liu Yang",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Erudito",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Estou escrevendo a história desta vila. Coisa séria, não é conto de vovó.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Antigamente aqui havia uma seita inteira de alquimistas. Os registros dizem que eles... partiram.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você lê? Os clássicos dizem que o Qi flui como água: força demais e a represa rompe.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Há páginas arrancadas no livro da vila. Todas sobre o mesmo homem: o \"Grande Alquimista\".",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quem arrancou as páginas escreveu na margem: \"para que ninguém o siga\".",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Achei um pedaço de uma página no fundo de uma gaveta. Fala de um caldeirão e de um selo sob a montanha.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Liu Yang é descendente do escriba da seita. As páginas foram arrancadas pelo próprio Mestre, para que ninguém seguisse o Grande Alquimista para dentro do selo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Zhao Xiu",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fazendeira",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bom dia, vizinha! Como vai a sua fazenda? Regue todo dia, viu?",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ginseng gosta de paciência. E de água. Muita água.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Se precisar de dica de plantio, é só chamar a Zhao!",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tem um canto do meu campo onde nada nasce. Nada. Nem mato.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cavei lá uma vez. Achei uma placa de pedra com runas que esquentavam a mão.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Enterrei de volta. Desde então sonho com um caldeirão fervendo debaixo da terra.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "No campo de Zhao Xiu está enterrada uma das pedras-âncora do selo; a terra morta é o Qi sendo drenado para mantê-lo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Yun Feng",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mestra da Espada",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Então alguém ainda sobe até aqui. Sou Yun Feng, a última mestra desta escola.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vejo uma espada na sua mão, mas você a segura como quem segura uma enxada.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Caminho da Espada não começa na lâmina. Começa no passo, na respiração e na paciência.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Se quiser seguir a espada, é comigo. Mas saiba: quem anda o Caminho da Espada larga o escudo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Menos vida, menos Qi guardado, e golpes que nenhuma outra escola alcança.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mil golpes no boneco valem mais que um golpe de sorte na mina. Treine antes de o sol subir.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A lâmina segue o Qi e o Qi segue a intenção. Sem intenção, sua espada é só ferro afiado.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quem corre atrás da força tropeça nela. Ande o Caminho da Espada um passo por dia.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os bichos da mata não são seus inimigos. Uma espada que corta sem motivo já perdeu o Caminho.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sente-se nas almofadas e medite antes de empunhar. Uma mente parada vê o golpe antes que ele nasça.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esta escola não nasceu para vencer torneios. Nasceu para guardar a montanha.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vi a seita descer a mina com o Grande Alquimista. Os outros voltaram. Ele, nem morto.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Existe uma técnica que não ensino a ninguém: a que corta selos. Reze para nunca precisar dela.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Foi espadachim da guarda da Seita do Caldeirão Celeste. Ficou na escola esperando alguém capaz de herdar a técnica que corta o selo da montanha, e teme que esse dia chegue.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tie Shan",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mestre do Punho",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Hã? Gente da fazenda olhando para os meus punhos. Sou Tie Shan. Esta barraca agora é minha escola.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espada quebra, cajado racha. O corpo, se for bem forjado, só fica mais duro.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Na Escola do Corpo não se gasta Qi para bater: gasta-se fôlego. Quem treina comigo aguenta mais.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Se quiser aprender, já sabe onde me achar.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Soco, soco, chute. Repete até as pernas pararem de reclamar.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fôlego é tudo. Quem cansa primeiro, cai primeiro.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os mineiros riam de mim. Hoje carregam as pedras que eu quebro com a mão.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pele de ferro não nasce pronta: nasce de mil pancadas.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um bom chute empurra o problema para longe. Literalmente.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Já fui guarda da seita, como a espadachim da mata. Ela ficou com a lâmina; eu fiquei com as cicatrizes.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quando a montanha tremeu, segurei a porta da mina com as costas para os outros saírem.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Grande Alquimista me pediu para não seguir ninguém lá para baixo. Até hoje não sei se obedeci por medo ou por respeito.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Guarda da Seita do Caldeirão Celeste que segurou a entrada da mina no dia do selamento. Quebrou o corpo e o reconstruiu com as técnicas do Corpo de Ferro; sente culpa por não ter descido atrás do Grande Alquimista.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mestre dos Cinco Elementos",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A água do lago me contou que você viria. Sou Lan Yue, guardião deste templo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Terra, metal, água, madeira e fogo. Um gera o outro, e o ciclo nunca para.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quem segue os Cinco Elementos luta de longe, com um cajado e paciência.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Use os elementos na ordem do ciclo e a fênix do fogo descerá mais forte.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A terra gera o metal, o metal leva a água, a água nutre a madeira, a madeira alimenta o fogo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Não lute perto. Um cajado não é uma espada.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quando estiver queimando, chame a água. Ela sempre atende.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "As raízes seguram o inimigo e devolvem a vida para quem as chamou.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O fogo é o último. Ele só chega forte se os outros abrirem caminho.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O selo da montanha foi feito com os cinco elementos. Eu desenhei o círculo de madeira.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O velho encapuzado do lago e eu não nos falamos há vinte anos. Ele sabe por quê.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Se o selo romper, o fogo vem primeiro. Por isso guardo a fênix comigo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um dos cinco alquimistas que desenharam o círculo do selo. Construiu o templo ao lado do lago para vigiar a nascente que alimenta a montanha, e brigou com o ancião por ele ter deixado o Grande Alquimista descer sozinho.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "[E] continuar",
+  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "[E] fechar",
+  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dialogo NPC",
+  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bloqueio",
+  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caixa",
+  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Placa Nome",
+  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fala",
+  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Hm. Então você finalmente veio. O lago me disse que viria.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Não pergunte meu nome. Nomes pesam. Pergunte o que precisa saber.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esse tomo que você carrega... segure-o nas mãos e estude. Deixe o Qi correr pelos meridianos, sem pressa.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A mina guarda mais do que pedras. Desça. A partir do {0}º andar, as feras às vezes protegem um tomo antigo... um tomo de cultivo.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Você já passou do {0}º andar. Continue caçando as feras de lá; uma delas guarda o tomo que você procura.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Você venceu o guardião. Agora a {0} espera por você. Guarde isto: a {1}. ",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Um minério e uma planta da mesma categoria, no caldeirão. Ou ofereça os dois crus... mas a fundação que você deitar agora não se desfaz.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um minério e uma planta. Quanto mais raros, mais firme a fundação. Dois tesouros supremos juntos... isso eu só vi uma vez.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seu Qi bate numa muralha que meditação nenhuma derruba. {0}... só assim ela se abre.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "No décimo andar, uma couraça de bronze rola como trovão. Não bata quando ela gira; espere que ela se choque contra a pedra.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O dragão caiu e a montanha se calou. Você chegou ao auge do Houtian. Além dele está o Xiantian... e o céu não deixa ninguém passar sem a tribulação dos raios. Guarde as pílulas do Céu Anterior. Ainda não é hora.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seu corpo chegou ao auge do Houtian. O que falta está no fundo da mina: o centésimo andar, onde o trovão dorme.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Regue com Qi, não só com água. Um balde guiado pela mente molha três por três... e as sementes da mina só brotam em terra com Qi.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A Essência de Sangue das feras é adubo para quem já condensou o sangue. Às vezes a planta adubada muda... e vale muito mais.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seus tendões já aguentam o peso do minério espiritual. Forje machado e picareta de prata lunar: a obsidiana e os troncos antigos cedem a eles.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ossos forjados resistem ao veneno do pântano. Mesmo assim, não deixe a toxina passar do limite: a Pílula Purificadora limpa o corpo.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Com os meridianos abertos, o Qi corre por fora do corpo. Um canalizador de jade rega a lavoura sozinho todas as manhãs.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Uma mente cansada não absorve nada. Lute, durma, ou consuma o núcleo de uma fera.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Três mestres ensinam aqui: Tie Shan na praça, Yun Feng na escola da mata e Lan Yue no templo junto ao lago. Escolha um caminho; só se trilha um.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os núcleos das feras são Qi condensado. Meditar é a raiz; a caça é o adubo.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Venda o que achar na mina ao Wang Fu, na loja ao norte da praça. Pedras Espirituais abrem muitas portas.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A meditação rende mais nas profundezas. O Qi da montanha é mais denso lá embaixo.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ao norte da vila há uma mata tranquila, cheia de bichos. Quem a atravessa encontra a escola de artes marciais, entre as árvores rosa.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Converse com os moradores em dias diferentes. Esta vila guarda mais segredos do que parece.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bambu",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nucleo de Fera 1 Grau",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Nucleo de Fera 2 Grau Maior",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cristal de Qi Celeste",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cristal de Qi Celeste Maior",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0} custa {1}.",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Abra espaço antes de comprar mais.",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Suas Pedras Espirituais: <color=#78D2A0>{0}</color>",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Vender",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "> Vender <",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "> Comprar <",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Comprar",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vazio",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você não tem nada para vender.\nTraga minérios, núcleos e cristais da mina!",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vender 1",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vender tudo",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Trancada",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chegue ao andar {0} da mina",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Comprar 1",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Comprar 5",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Linha ",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Preco",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Loja",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Loja de {0}",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Itens",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Proxima",
+  "origem": "Assets/Scripts/Vila/LojaUI.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A loja abre às 7 e fecha às 19. Fica ao norte da praça, passe lá nesse horário!",
+  "origem": "Assets/Scripts/Vila/NpcVila.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "(baixinho) ",
+  "origem": "Assets/Scripts/Vila/NpcVila.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "VilaPrincipal_Gerada/Casas",
+  "origem": "Assets/Scripts/Vila/PovoarVila.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Moradores",
+  "origem": "Assets/Scripts/Vila/PovoarVila.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ameixa do Céu Anterior",
+  "origem": "Assets/Crops/AmeixaCeu/Item_AmeixaCeu.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caroço da Ameixa do Céu Anterior",
+  "origem": "Assets/Crops/AmeixaCeu/seed_ameixaceu.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Arroz de Jade",
+  "origem": "Assets/Crops/ArrozJade/Item_ArrozJade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Arroz de Jade",
+  "origem": "Assets/Crops/ArrozJade/seed_arroz_jade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bambu Tendão-de-Dragão",
+  "origem": "Assets/Crops/BambuTendao/Item_BambuTendao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Broto de Bambu Tendão-de-Dragão",
+  "origem": "Assets/Crops/BambuTendao/seed_bambutendao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cipó Corda-de-Seda",
+  "origem": "Assets/Crops/CipoSeda/Item_CipoSeda.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Cipó Corda-de-Seda",
+  "origem": "Assets/Crops/CipoSeda/seed_ciposeda.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cogumelo Osso-de-Pedra",
+  "origem": "Assets/Crops/CogumeloPedra/Item_CogumeloPedra.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esporos de Cogumelo Osso-de-Pedra",
+  "origem": "Assets/Crops/CogumeloPedra/seed_cogumelopedra.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Erva da Lua",
+  "origem": "Assets/Crops/ErvaLua/Item_ErvaLua.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente da Erva da Lua",
+  "origem": "Assets/Crops/ErvaLua/seed_erva_lua.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor Medula-de-Jade",
+  "origem": "Assets/Crops/FlorMedula/Item_FlorMedula.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente da Flor Medula-de-Jade",
+  "origem": "Assets/Crops/FlorMedula/seed_flormedula.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor da Origem Primordial",
+  "origem": "Assets/Crops/FlorOrigem/Item_FlorOrigem.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente da Flor da Origem Primordial",
+  "origem": "Assets/Crops/FlorOrigem/seed_flororigem.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor Osso-de-Dragão",
+  "origem": "Assets/Crops/FlorOssoDragao/Item_FlorOssoDragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente da Flor Osso-de-Dragão",
+  "origem": "Assets/Crops/FlorOssoDragao/seed_florossodragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fruto do Dao Primordial",
+  "origem": "Assets/Crops/FrutoDao/Item_FrutoDao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente do Fruto do Dao Primordial",
+  "origem": "Assets/Crops/FrutoDao/seed_frutodao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ginseng Espiritual",
+  "origem": "Assets/Crops/Ginseng/Item_Ginseng.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Ginseng",
+  "origem": "Assets/Crops/Ginseng/seed_ginseng.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ginseng de Mil Anos",
+  "origem": "Assets/Crops/GinsengMilAnos/Item_GinsengMilAnos.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Ginseng de Mil Anos",
+  "origem": "Assets/Crops/GinsengMilAnos/seed_ginsengmilanos.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Junco Rio-Corrente",
+  "origem": "Assets/Crops/JuncoRio/Item_JuncoRio.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Junco Rio-Corrente",
+  "origem": "Assets/Crops/JuncoRio/seed_juncorio.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lingzhi Púrpura",
+  "origem": "Assets/Crops/LingzhiPurpura/Item_LingzhiPurpura.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esporos de Lingzhi",
+  "origem": "Assets/Crops/LingzhiPurpura/seed_lingzhi_purpura.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lírio das Nove Veias",
+  "origem": "Assets/Crops/LirioNoveVeias/Item_LirioNoveVeias.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bulbo do Lírio das Nove Veias",
+  "origem": "Assets/Crops/LirioNoveVeias/seed_lirionoveveias.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lótus Carmesim",
+  "origem": "Assets/Crops/LotusCarmesim/Item_LotusCarmesim.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Lótus",
+  "origem": "Assets/Crops/LotusCarmesim/seed_lotus_carmesim.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lótus do Fluxo Celeste",
+  "origem": "Assets/Crops/LotusFluxo/Item_LotusFluxo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Lótus do Fluxo Celeste",
+  "origem": "Assets/Crops/LotusFluxo/seed_lotusfluxo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lótus da Neve Celeste",
+  "origem": "Assets/Crops/LotusNeve/Item_LotusNeve.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Lótus da Neve Celeste",
+  "origem": "Assets/Crops/LotusNeve/seed_lotusneve.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Orquídea Garra-de-Tigre",
+  "origem": "Assets/Crops/OrquideaTigre/Item_OrquideaTigre.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Orquídea Garra-de-Tigre",
+  "origem": "Assets/Crops/OrquideaTigre/seed_orquideatigre.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pêssego da Longevidade",
+  "origem": "Assets/Crops/PessegoLongevidade/Item_PessegoLongevidade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caroço do Pêssego da Longevidade",
+  "origem": "Assets/Crops/PessegoLongevidade/seed_pessegolongevidade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Raiz de Marfim Branco",
+  "origem": "Assets/Crops/RaizMarfim/Item_RaizMarfim.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente de Raiz de Marfim Branco",
+  "origem": "Assets/Crops/RaizMarfim/seed_raizmarfim.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Videira do Dragão Ancestral",
+  "origem": "Assets/Crops/VideiraDragao/Item_VideiraDragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Semente da Videira do Dragão Ancestral",
+  "origem": "Assets/Crops/VideiraDragao/seed_videiradragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bateria de Qi",
+  "origem": "Assets/Items/Bateria_Qi.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Machado de Cobre Azul",
+  "origem": "Assets/Items/Ferramentas/Machado_1.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Machado de Ferro Estelar",
+  "origem": "Assets/Items/Ferramentas/Machado_2.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Machado Espiritual de Prata Lunar",
+  "origem": "Assets/Items/Ferramentas/Machado_3.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Machado de Ouro Espiritual",
+  "origem": "Assets/Items/Ferramentas/Machado_4.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Machado de Meteorito Celeste",
+  "origem": "Assets/Items/Ferramentas/Machado_5.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Picareta de Cobre Azul",
+  "origem": "Assets/Items/Ferramentas/Picareta_1.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Picareta de Ferro Estelar",
+  "origem": "Assets/Items/Ferramentas/Picareta_2.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Picareta Espiritual de Prata Lunar",
+  "origem": "Assets/Items/Ferramentas/Picareta_3.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Picareta de Ouro Espiritual",
+  "origem": "Assets/Items/Ferramentas/Picareta_4.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Picareta de Meteorito Celeste",
+  "origem": "Assets/Items/Ferramentas/Picareta_5.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Madeira Antiga",
+  "origem": "Assets/Items/Madeira_Antiga.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Alga do Afogado",
+  "origem": "Assets/Items/Masmorra/Alga_Afogado.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Âmbar do Sol Dourado",
+  "origem": "Assets/Items/Masmorra/Ambar_Sol.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Asa de Morcego de Jade",
+  "origem": "Assets/Items/Masmorra/Asa_Morcego.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Asa de Vespa Esmeralda",
+  "origem": "Assets/Items/Masmorra/Asa_Vespa.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bloco de Jade Espiritual",
+  "origem": "Assets/Items/Masmorra/Bloco_Jade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Carvão",
+  "origem": "Assets/Items/Masmorra/Carvao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cauda de Brasa",
+  "origem": "Assets/Items/Masmorra/Cauda_Brasa.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cauda da Raposa Ilusória",
+  "origem": "Assets/Items/Masmorra/Cauda_Raposa.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Centelha de Chama",
+  "origem": "Assets/Items/Masmorra/Centelha_Chama.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chifre de Cervo",
+  "origem": "Assets/Items/Masmorra/Chifre_Cervo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chifre do Qilin",
+  "origem": "Assets/Items/Masmorra/Chifre_Qilin.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chifre do Taotie",
+  "origem": "Assets/Items/Masmorra/Chifre_Taotie.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Minério de Cobre Azul",
+  "origem": "Assets/Items/Masmorra/Cobre_Azul.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Coração de Jade",
+  "origem": "Assets/Items/Masmorra/Coracao_Jade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cristal do Coração da Terra",
+  "origem": "Assets/Items/Masmorra/Coracao_Terra.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cristal Violeta",
+  "origem": "Assets/Items/Masmorra/Cristal_Roxo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escama de Bronze",
+  "origem": "Assets/Items/Masmorra/Escama_Bronze.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escama do Dragão Azul",
+  "origem": "Assets/Items/Masmorra/Escama_Dragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escama de Salamandra",
+  "origem": "Assets/Items/Masmorra/Escama_Salamandra.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Essência de Fogo-fátuo",
+  "origem": "Assets/Items/Masmorra/Essencia_Fatuo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ferrão de Jade",
+  "origem": "Assets/Items/Masmorra/Ferrao_Jade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Minério de Ferro Estelar",
+  "origem": "Assets/Items/Masmorra/Ferro_Estelar.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Foice de Louva-a-deus",
+  "origem": "Assets/Items/Masmorra/Foice_Louva.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Garra do Tigre Branco",
+  "origem": "Assets/Items/Masmorra/Garra_Tigre.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gema Espiritual de Alto Grau",
+  "origem": "Assets/Items/Masmorra/Gema_Alto.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gema Espiritual de Baixo Grau",
+  "origem": "Assets/Items/Masmorra/Gema_Baixo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gema Espiritual Celestial",
+  "origem": "Assets/Items/Masmorra/Gema_Celestial.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gema Espiritual de Médio Grau",
+  "origem": "Assets/Items/Masmorra/Gema_Medio.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gema Espiritual de Grau Superior",
+  "origem": "Assets/Items/Masmorra/Gema_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Jade Imperial",
+  "origem": "Assets/Items/Masmorra/Jade_Imperial.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lasca de Cristal",
+  "origem": "Assets/Items/Masmorra/Lasca_Cristal.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mandíbula de Centopeia",
+  "origem": "Assets/Items/Masmorra/Mandibula_Centopeia.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Meteorito Celeste",
+  "origem": "Assets/Items/Masmorra/Meteorito_Celeste.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Muco de Cristal",
+  "origem": "Assets/Items/Masmorra/Muco_Cristal.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Núcleo do Trovão Celeste",
+  "origem": "Assets/Items/Masmorra/Nucleo_Trovao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ouro Espiritual",
+  "origem": "Assets/Items/Masmorra/Ouro_Espiritual.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pele de Lebre",
+  "origem": "Assets/Items/Masmorra/Pele_Lebre.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pele de Sapo Venenoso",
+  "origem": "Assets/Items/Masmorra/Pele_Sapo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pelo da Névoa",
+  "origem": "Assets/Items/Masmorra/Pelo_Nevoa.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pena do Grou Celeste",
+  "origem": "Assets/Items/Masmorra/Pena_Grou.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pena do Trovão",
+  "origem": "Assets/Items/Masmorra/Pena_Trovao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pena do Vermelhão",
+  "origem": "Assets/Items/Masmorra/Pena_Vermelhao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pérola da Lua Gelada",
+  "origem": "Assets/Items/Masmorra/Perola_Lua.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pinça de Obsidiana",
+  "origem": "Assets/Items/Masmorra/Pinca_Obsidiana.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Placa do Casco Negro",
+  "origem": "Assets/Items/Masmorra/Placa_Casco.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Prata Lunar",
+  "origem": "Assets/Items/Masmorra/Prata_Lunar.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Presa de Javali",
+  "origem": "Assets/Items/Masmorra/Presa_Javali.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Presa da Serpente de Nove Cabeças",
+  "origem": "Assets/Items/Masmorra/Presa_Serpente.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rubi de Jade",
+  "origem": "Assets/Items/Masmorra/Rubi_Jade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seda do Pântano",
+  "origem": "Assets/Items/Masmorra/Seda_Pantano.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seixo de Jade",
+  "origem": "Assets/Items/Masmorra/Seixo_Jade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Talismã Rasgado",
+  "origem": "Assets/Items/Masmorra/Talisma_Jiangshi.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Almofada",
+  "origem": "Assets/Items/Moveis/Movel_Almofada.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Altar",
+  "origem": "Assets/Items/Moveis/Movel_Altar.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Armário de Laca",
+  "origem": "Assets/Items/Moveis/Movel_Armario.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Baú de Madeira",
+  "origem": "Assets/Items/Moveis/Movel_Bau.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Biombo",
+  "origem": "Assets/Items/Moveis/Movel_Biombo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caldeirão de Alquimia",
+  "origem": "Assets/Items/Moveis/Movel_Caldeirao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cama de Madeira",
+  "origem": "Assets/Items/Moveis/Movel_Cama.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Canalizador de Qi",
+  "origem": "Assets/Items/Moveis/Movel_Canalizador.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Criado-Mudo",
+  "origem": "Assets/Items/Moveis/Movel_Criado_Mudo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fogão de Barro",
+  "origem": "Assets/Items/Moveis/Movel_Fogao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Janela de Treliça",
+  "origem": "Assets/Items/Moveis/Movel_Janela.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lanterna de Papel",
+  "origem": "Assets/Items/Moveis/Movel_Lanterna.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mesa Baixa",
+  "origem": "Assets/Items/Moveis/Movel_Mesa.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho de Caligrafia",
+  "origem": "Assets/Items/Moveis/Movel_Pergaminho_Caligrafia.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho de Paisagem",
+  "origem": "Assets/Items/Moveis/Movel_Pergaminho_Paisagem.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Saco de Arroz",
+  "origem": "Assets/Items/Moveis/Movel_Saco_Arroz.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tapete",
+  "origem": "Assets/Items/Moveis/Movel_Tapete.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ameixa do Céu Anterior Mutante",
+  "origem": "Assets/Items/Mutantes/Item_AmeixaCeu_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Arroz de Jade Mutante",
+  "origem": "Assets/Items/Mutantes/Item_ArrozJade_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bambu Tendão-de-Dragão Mutante",
+  "origem": "Assets/Items/Mutantes/Item_BambuTendao_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cipó Corda-de-Seda Mutante",
+  "origem": "Assets/Items/Mutantes/Item_CipoSeda_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cogumelo Osso-de-Pedra Mutante",
+  "origem": "Assets/Items/Mutantes/Item_CogumeloPedra_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Erva da Lua Mutante",
+  "origem": "Assets/Items/Mutantes/Item_ErvaLua_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor Medula-de-Jade Mutante",
+  "origem": "Assets/Items/Mutantes/Item_FlorMedula_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor da Origem Primordial Mutante",
+  "origem": "Assets/Items/Mutantes/Item_FlorOrigem_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor Osso-de-Dragão Mutante",
+  "origem": "Assets/Items/Mutantes/Item_FlorOssoDragao_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fruto do Dao Primordial Mutante",
+  "origem": "Assets/Items/Mutantes/Item_FrutoDao_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ginseng de Mil Anos Mutante",
+  "origem": "Assets/Items/Mutantes/Item_GinsengMilAnos_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ginseng Espiritual Mutante",
+  "origem": "Assets/Items/Mutantes/Item_Ginseng_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Junco Rio-Corrente Mutante",
+  "origem": "Assets/Items/Mutantes/Item_JuncoRio_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lingzhi Púrpura Mutante",
+  "origem": "Assets/Items/Mutantes/Item_LingzhiPurpura_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lírio das Nove Veias Mutante",
+  "origem": "Assets/Items/Mutantes/Item_LirioNoveVeias_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lótus Carmesim Mutante",
+  "origem": "Assets/Items/Mutantes/Item_LotusCarmesim_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lótus do Fluxo Celeste Mutante",
+  "origem": "Assets/Items/Mutantes/Item_LotusFluxo_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lótus da Neve Celeste Mutante",
+  "origem": "Assets/Items/Mutantes/Item_LotusNeve_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Orquídea Garra-de-Tigre Mutante",
+  "origem": "Assets/Items/Mutantes/Item_OrquideaTigre_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pêssego da Longevidade Mutante",
+  "origem": "Assets/Items/Mutantes/Item_PessegoLongevidade_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Raiz de Marfim Branco Mutante",
+  "origem": "Assets/Items/Mutantes/Item_RaizMarfim_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Videira do Dragão Ancestral Mutante",
+  "origem": "Assets/Items/Mutantes/Item_VideiraDragao_Mutante.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Céu Anterior",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_CeuAnterior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Dao Primordial",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_DaoPrimordial.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Dragão Ancestral",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_DragaoAncestral.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Fluxo Celeste",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_FluxoCeleste.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula da Garra do Tigre",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_GarraTigre.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula da Longevidade",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_Longevidade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula da Medula de Jade",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_MedulaJade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula da Neve Celeste",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_NeveCeleste.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula das Nove Veias",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_NoveVeias.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula da Origem Primordial",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_OrigemPrimordial.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Osso de Dragão",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_OssoDragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Osso de Marfim",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_OssoMarfim.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Osso de Pedra",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_OssoPedra.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Rio Corrente",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_RioCorrente.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Sangue Carmesim",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_SangueCarmesim.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Sangue Desperto",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_SangueDesperto.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Sangue Fervente",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_SangueFervente.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Sangue de Mil Anos",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_SangueMilAnos.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Tendão de Dragão",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_TendaoDragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho: Pílula do Tendão de Seda",
+  "origem": "Assets/Items/Pergaminhos/Pergaminho_TendaoSeda.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Céu Anterior Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_CeuAnterior_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Céu Anterior Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_CeuAnterior_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Céu Anterior Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_CeuAnterior_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Céu Anterior Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_CeuAnterior_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dao Primordial Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_DaoPrimordial_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dao Primordial Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_DaoPrimordial_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dao Primordial Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_DaoPrimordial_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dao Primordial Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_DaoPrimordial_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dragão Ancestral Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_DragaoAncestral_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dragão Ancestral Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_DragaoAncestral_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dragão Ancestral Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_DragaoAncestral_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dragão Ancestral Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_DragaoAncestral_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Fluxo Celeste Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_FluxoCeleste_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Fluxo Celeste Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_FluxoCeleste_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Fluxo Celeste Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_FluxoCeleste_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Fluxo Celeste Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_FluxoCeleste_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Garra do Tigre Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_GarraTigre_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Garra do Tigre Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_GarraTigre_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Garra do Tigre Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_GarraTigre_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Garra do Tigre Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_GarraTigre_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Longevidade Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_Longevidade_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Longevidade Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_Longevidade_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Longevidade Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_Longevidade_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Longevidade Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_Longevidade_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Medula de Jade Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_MedulaJade_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Medula de Jade Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_MedulaJade_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Medula de Jade Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_MedulaJade_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Medula de Jade Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_MedulaJade_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Neve Celeste Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_NeveCeleste_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Neve Celeste Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_NeveCeleste_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Neve Celeste Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_NeveCeleste_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Neve Celeste Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_NeveCeleste_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula das Nove Veias Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_NoveVeias_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula das Nove Veias Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_NoveVeias_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula das Nove Veias Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_NoveVeias_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula das Nove Veias Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_NoveVeias_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Origem Primordial Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OrigemPrimordial_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Origem Primordial Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OrigemPrimordial_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Origem Primordial Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OrigemPrimordial_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Origem Primordial Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OrigemPrimordial_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Dragão Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoDragao_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Dragão Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoDragao_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Dragão Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoDragao_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Dragão Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoDragao_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Marfim Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoMarfim_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Marfim Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoMarfim_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Marfim Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoMarfim_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Marfim Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoMarfim_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Pedra Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoPedra_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Pedra Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoPedra_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Pedra Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoPedra_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Pedra Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_OssoPedra_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Rio Corrente Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_RioCorrente_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Rio Corrente Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_RioCorrente_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Rio Corrente Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_RioCorrente_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Rio Corrente Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_RioCorrente_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Carmesim Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueCarmesim_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Carmesim Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueCarmesim_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Carmesim Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueCarmesim_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Carmesim Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueCarmesim_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Desperto Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueDesperto_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Desperto Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueDesperto_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Desperto Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueDesperto_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Desperto Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueDesperto_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Fervente Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueFervente_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Fervente Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueFervente_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Fervente Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueFervente_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Fervente Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueFervente_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue de Mil Anos Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueMilAnos_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue de Mil Anos Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueMilAnos_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue de Mil Anos Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueMilAnos_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue de Mil Anos Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_SangueMilAnos_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Dragão Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_TendaoDragao_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Dragão Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_TendaoDragao_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Dragão Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_TendaoDragao_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Dragão Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_TendaoDragao_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Seda Comum",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_TendaoSeda_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Seda Inferior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_TendaoSeda_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Seda Perfeita",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_TendaoSeda_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Seda Superior",
+  "origem": "Assets/Items/Pilulas/Avanco/Pilula_TendaoSeda_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Cura Comum",
+  "origem": "Assets/Items/Pilulas/Pilula_Cura_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Cura Inferior",
+  "origem": "Assets/Items/Pilulas/Pilula_Cura_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Cura Perfeita",
+  "origem": "Assets/Items/Pilulas/Pilula_Cura_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Cura Superior",
+  "origem": "Assets/Items/Pilulas/Pilula_Cura_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula Purificadora Comum",
+  "origem": "Assets/Items/Pilulas/Pilula_Purificadora_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula Purificadora Inferior",
+  "origem": "Assets/Items/Pilulas/Pilula_Purificadora_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula Purificadora Perfeita",
+  "origem": "Assets/Items/Pilulas/Pilula_Purificadora_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula Purificadora Superior",
+  "origem": "Assets/Items/Pilulas/Pilula_Purificadora_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Qi Comum",
+  "origem": "Assets/Items/Pilulas/Pilula_Qi_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Qi Inferior",
+  "origem": "Assets/Items/Pilulas/Pilula_Qi_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Qi Perfeita",
+  "origem": "Assets/Items/Pilulas/Pilula_Qi_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Qi Superior",
+  "origem": "Assets/Items/Pilulas/Pilula_Qi_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Vigor Comum",
+  "origem": "Assets/Items/Pilulas/Pilula_Vigor_Comum.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Vigor Inferior",
+  "origem": "Assets/Items/Pilulas/Pilula_Vigor_Inferior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Vigor Perfeita",
+  "origem": "Assets/Items/Pilulas/Pilula_Vigor_Perfeita.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Vigor Superior",
+  "origem": "Assets/Items/Pilulas/Pilula_Vigor_Superior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pedra",
+  "origem": "Assets/Items/Stone.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Madeira",
+  "origem": "Assets/Items/Wood.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Enxada",
+  "origem": "Assets/Resources/Ferramentas/Enxada.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espada",
+  "origem": "Assets/Resources/Ferramentas/Espada.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Regador",
+  "origem": "Assets/Resources/Ferramentas/Regador.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Essência de Sangue",
+  "origem": "Assets/Resources/Itens/Essencia de Sangue.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Núcleo de Fera (1º Grau)",
+  "origem": "Assets/Resources/Itens/Nucleo de Fera 1 Grau.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Núcleo de Fera Maior (2º Grau)",
+  "origem": "Assets/Resources/Itens/Nucleo de Fera 2 Grau Maior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tomo de Cultivo Simples",
+  "origem": "Assets/Resources/Itens/Tomo de Cultivo Simples.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bagre do Lodo",
+  "origem": "Assets/Resources/Peixes/Bagre_Lodo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sai do lodo à noite.",
+  "origem": "Assets/Resources/Peixes/Bagre_Lodo.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Carpa do Arrozal",
+  "origem": "Assets/Resources/Peixes/Carpa_Arrozal.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vive nos canais da fazenda.",
+  "origem": "Assets/Resources/Peixes/Carpa_Arrozal.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Carpa Dourada",
+  "origem": "Assets/Resources/Peixes/Carpa_Dourada.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rara. Dizem que traz boa sorte.",
+  "origem": "Assets/Resources/Peixes/Carpa_Dourada.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Carpa Prateada",
+  "origem": "Assets/Resources/Peixes/Carpa_Prateada.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Comum em qualquer água.",
+  "origem": "Assets/Resources/Peixes/Carpa_Prateada.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Enguia do Lago",
+  "origem": "Assets/Resources/Peixes/Enguia_Lago.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escorregadia: foge rápido da rede.",
+  "origem": "Assets/Resources/Peixes/Enguia_Lago.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Koi Espiritual",
+  "origem": "Assets/Resources/Peixes/Koi_Espiritual.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lendário do Lago de Carpas. Brilha com Qi.",
+  "origem": "Assets/Resources/Peixes/Koi_Espiritual.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Peixe-Lua de Cristal",
+  "origem": "Assets/Resources/Peixes/Peixe_Lua.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Só aparece com a lua alta.",
+  "origem": "Assets/Resources/Peixes/Peixe_Lua.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Perca Listrada de Jade",
+  "origem": "Assets/Resources/Peixes/Perca_Jade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gosta de água clara durante o dia.",
+  "origem": "Assets/Resources/Peixes/Perca_Jade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Cura",
+  "origem": "Assets/Resources/Receitas/1_Cura.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Vigor",
+  "origem": "Assets/Resources/Receitas/2_Vigor.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula de Qi",
+  "origem": "Assets/Resources/Receitas/3_Qi.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula Purificadora",
+  "origem": "Assets/Resources/Receitas/4_Purificadora.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Desperto",
+  "origem": "Assets/Resources/Receitas/Avanco_2_0_SangueDesperto.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Fervente",
+  "origem": "Assets/Resources/Receitas/Avanco_2_1_SangueFervente.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue Carmesim",
+  "origem": "Assets/Resources/Receitas/Avanco_2_2_SangueCarmesim.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Sangue de Mil Anos",
+  "origem": "Assets/Resources/Receitas/Avanco_2_3_SangueMilAnos.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Seda",
+  "origem": "Assets/Resources/Receitas/Avanco_3_0_TendaoSeda.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Tendão de Dragão",
+  "origem": "Assets/Resources/Receitas/Avanco_3_1_TendaoDragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Garra do Tigre",
+  "origem": "Assets/Resources/Receitas/Avanco_3_2_GarraTigre.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dragão Ancestral",
+  "origem": "Assets/Resources/Receitas/Avanco_3_3_DragaoAncestral.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Pedra",
+  "origem": "Assets/Resources/Receitas/Avanco_4_0_OssoPedra.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Marfim",
+  "origem": "Assets/Resources/Receitas/Avanco_4_1_OssoMarfim.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Medula de Jade",
+  "origem": "Assets/Resources/Receitas/Avanco_4_2_MedulaJade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Osso de Dragão",
+  "origem": "Assets/Resources/Receitas/Avanco_4_3_OssoDragao.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Rio Corrente",
+  "origem": "Assets/Resources/Receitas/Avanco_5_0_RioCorrente.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula das Nove Veias",
+  "origem": "Assets/Resources/Receitas/Avanco_5_1_NoveVeias.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Fluxo Celeste",
+  "origem": "Assets/Resources/Receitas/Avanco_5_2_FluxoCeleste.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Neve Celeste",
+  "origem": "Assets/Resources/Receitas/Avanco_5_3_NeveCeleste.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Longevidade",
+  "origem": "Assets/Resources/Receitas/Avanco_6_0_Longevidade.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Céu Anterior",
+  "origem": "Assets/Resources/Receitas/Avanco_6_1_CeuAnterior.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula da Origem Primordial",
+  "origem": "Assets/Resources/Receitas/Avanco_6_2_OrigemPrimordial.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula do Dao Primordial",
+  "origem": "Assets/Resources/Receitas/Avanco_6_3_DaoPrimordial.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andarilha",
+  "origem": "Assets/Resources/Skins/classica.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cabelo negro com coroa de flores e veste azul. A forasteira que chegou à fazenda primeiro.",
+  "origem": "Assets/Resources/Skins/classica.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cultivadora",
+  "origem": "Assets/Resources/Skins/feminina.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cabelo prateado preso alto com fita vermelha e veste carmesim de discípula. Olhos de jade, passos leves.",
+  "origem": "Assets/Resources/Skins/feminina.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cultivador",
+  "origem": "Assets/Resources/Skins/masculino.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cabelo prateado preso alto com fita vermelha e manto carmesim bordado a ouro. Olhos verdes de quem ainda vai longe.",
+  "origem": "Assets/Resources/Skins/masculino.asset",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Option A",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Música",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Resolução",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ambient",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "CRÉDITOS",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qualidade",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Idioma",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Som Geral",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "OPÇÕES",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bianca Aparecida Sansão Buzzatto - UI/UX Designer\n\nMatheus Jinguji - Artist / Pixel Artist\n",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Áudio",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vídeo",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pedro Henrique Barbosa Domiciano - Lead Programme",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "ARTE E ILUSTRAÇÃO",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "MOVIMENTAÇÃO\nW, A, S, D - Andar\n\nFERRAMENTAS\nQ - Picareta                                   \tI - Inventario\nZ - Enxada                                   \tESC - Menu\nX - Machado\nC - Regador\n    - Espada",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela Cheia",
+  "origem": "Assets/Prefab/Canvas.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "VOCÊ DESMAIOU!",
+  "origem": "Assets/Prefab/HudsGameplay.prefab",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dia 1",
+  "origem": "Assets/Prefab/HudsGameplay.prefab",
+  "tipo": "fixo"
+ }
+]

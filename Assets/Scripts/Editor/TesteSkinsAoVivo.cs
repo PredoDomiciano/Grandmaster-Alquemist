@@ -50,8 +50,12 @@ public static class TesteSkinsAoVivo
             switch (teste)
             {
                 case "montar": ArteSkins.Montar(); Cobertura(); break;
-                case "folhas": Folhas(); break;
+                case "folhas": Folhas(SkinJogador.Masculino); break;
+                case "folhas fem": Folhas(SkinJogador.Feminina); break;
                 case "vigiar": await VigiarJogo(40f); break;
+                case "vestir fem": Vestir(SkinJogador.Feminina); break;
+                case "vestir masc": Vestir(SkinJogador.Masculino); break;
+                case "vestir classica": Vestir(SkinJogador.Classica); break;
                 default: Log("teste desconhecido: " + teste); break;
             }
         }
@@ -88,8 +92,17 @@ public static class TesteSkinsAoVivo
 
     private static void Cobertura()
     {
-        SkinJogador m = SkinJogador.Carregar(SkinJogador.Masculino);
-        if (m == null) { Log("FALHA Resources/Skins/masculino não existe"); return; }
+        CoberturaDe(SkinJogador.Masculino, "MCMasc", "PosesMasc");
+        CoberturaDe(SkinJogador.Feminina, "MCFemPrata", "PosesFemPrata");
+        SkinJogador cl = SkinJogador.Carregar(SkinJogador.Classica);
+        Log(cl != null && cl.previaFrente != null && cl.previaFrente.Length == 4 ? "OK    skin clássica com prévia de 4 quadros" : "FALHA skin clássica sem prévia");
+    }
+
+    // Todo quadro que o Animator da jogadora (e a pesca) usa precisa de par na skin, vindo da pasta dela e com o pivô no mesmo lugar do corpo.
+    private static void CoberturaDe(string id, string pastaSprites, string pastaPoses)
+    {
+        SkinJogador m = SkinJogador.Carregar(id);
+        if (m == null) { Log($"FALHA Resources/Skins/{id} não existe"); return; }
         var mapa = m.Mapa;
         int total = 0, faltam = 0, tamanho = 0;
         foreach (var par in QuadrosDela())
@@ -98,7 +111,7 @@ public static class TesteSkinsAoVivo
                 {
                     total++;
                     if (!mapa.TryGetValue(s, out Sprite dele)) { faltam++; Log($"FALHA sem par: {s.name} ({par.Key})"); continue; }
-                    if (!AssetDatabase.GetAssetPath(dele).Contains("MCMasc") && !AssetDatabase.GetAssetPath(dele).Contains("PosesMasc"))
+                    if (!AssetDatabase.GetAssetPath(dele).Contains(pastaSprites + "/") && !AssetDatabase.GetAssetPath(dele).Contains(pastaPoses + "/"))
                     { faltam++; Log($"FALHA par de {s.name} não é dele: {AssetDatabase.GetAssetPath(dele)}"); }
                     // O pivô em unidades a partir do canto não pode mudar de lugar no corpo:
                     // confere que o pivô fica no mesmo ponto relativo ao centro do recorte.
@@ -106,19 +119,26 @@ public static class TesteSkinsAoVivo
                     if (dele.pixelsPerUnit != 16 || (a - b).magnitude > 0.07f)
                     { tamanho++; Log($"AVISO {s.name} -> {dele.name}: pivô ({a.x:0.00},{a.y:0.00}) x ({b.x:0.00},{b.y:0.00}), PPU {dele.pixelsPerUnit}"); }
                 }
-        Log($"{(faltam == 0 ? "OK   " : "FALHA")} {total} quadros dela, {total - faltam} com par dele; {tamanho} avisos de pivô");
-        SkinJogador f = SkinJogador.Carregar(SkinJogador.Feminina);
-        Log(f != null && f.previaFrente != null && f.previaFrente.Length == 4 ? "OK    skin feminina com prévia de 4 quadros" : "FALHA skin feminina sem prévia");
-        Log(m.retrato != null && m.previaDireita != null && m.previaDireita.Length == 4 ? "OK    skin masculina com retrato e prévia" : "FALHA skin masculina sem retrato/prévia");
+        Log($"{(faltam == 0 ? "OK   " : "FALHA")} {id}: {total} quadros da jogadora, {total - faltam} com par; {tamanho} avisos de pivô");
+        Log(m.retrato != null && m.previaDireita != null && m.previaDireita.Length == 4 ? $"OK    skin {id} com retrato e prévia" : $"FALHA skin {id} sem retrato/prévia");
     }
 
     // Folhas de conferência: cada animação dela (em cima) e a dele (embaixo), desenhadas pela câmera do jogo
     // na posição da jogadora, 96x96 px de mundo por quadro (1 px de tela = 1 px da arte).
-    private static void Folhas()
+    // (no Play) troca a skin da jogadora na hora, como se tivesse sido escolhida na tela de criação.
+    private static void Vestir(string id)
+    {
+        if (!Application.isPlaying || EstadoMundo.Atual == null) { Log("vestir: precisa estar no Play"); return; }
+        EstadoMundo.Atual.skin = id;
+        AparenciaJogador.Vestir();
+        Log("OK    jogadora vestida com a skin " + id);
+    }
+
+    private static void Folhas(string id)
     {
         if (!Application.isPlaying) { Log("folhas: precisa estar no Play"); return; }
         Player jogadora = UnityEngine.Object.FindAnyObjectByType<Player>();
-        SkinJogador m = SkinJogador.Carregar(SkinJogador.Masculino);
+        SkinJogador m = SkinJogador.Carregar(id);
         if (jogadora == null || m == null) { Log("FALHA sem jogadora ou sem skin"); return; }
         SpriteRenderer corpo = jogadora.Corpo;
         Animator anim = jogadora.GetComponentInChildren<Animator>();
@@ -180,7 +200,7 @@ public static class TesteSkinsAoVivo
                 for (int y = 0; y < grande.height; y++)
                     for (int x = 0; x < grande.width; x++) grande.SetPixel(x, y, folha.GetPixel(x / 2, y / 2));
                 grande.Apply();
-                string arq = Path.Combine("Prints", $"teste_skin_{par.Key.Replace(' ', '_')}.png");
+                string arq = Path.Combine("Prints", $"teste_skin_{(id == SkinJogador.Masculino ? "" : id + "_")}{par.Key.Replace(' ', '_')}.png");
                 File.WriteAllBytes(arq, grande.EncodeToPNG());
                 UnityEngine.Object.Destroy(folha);
                 UnityEngine.Object.Destroy(grande);

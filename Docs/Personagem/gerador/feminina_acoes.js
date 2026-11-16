@@ -558,7 +558,7 @@ function maosDela(q, ferr, rosto) {
 }
 // Um quadro guiado: monta o corpo dela com quadro() e cola por cima a ferramenta e as mãos da folha da jogadora.
 // (ox, oy) = onde fica o (0,0) do modelo na célula de 96x96 (o mesmo da jogadora).
-function quadroGuiado(arq, i, vista, ox = 38, oy = 30) {
+function quadroGuiado(arq, i, vista, ox = 38, oy = 30, semFerramenta = false) {
   const ela = quadroDela(arq, 96, 96, i), an = analisar(ela), refY = vista === 'costas' ? 9 : 5;
   let dx = 0, dy = 0;
   if (an.faixa && an.faixa.y1 - an.faixa.y0 >= 3) { dx = an.faixa.x0 - (ox + 3); dy = an.faixa.y0 - (oy + refY); }
@@ -591,7 +591,7 @@ function quadroGuiado(arq, i, vista, ox = 38, oy = 30) {
   const c = quadro(vista, o);
   // mãos e ferramenta como estão na folha dela
   for (const g of grupos) for (const [x, y] of g.pts) c.set(K_(x - ox, y - oy), letraCor(ela[y][x]));
-  for (const t of an.ferr) { const [x, y] = t.split(',').map(Number); c.set(K_(x - ox, y - oy), letraCor(ela[y][x])); }
+  if (!semFerramenta) for (const t of an.ferr) { const [x, y] = t.split(',').map(Number); c.set(K_(x - ox, y - oy), letraCor(ela[y][x])); }
   return c;
 }
 function guiada(arq, n, oyPor = {}) {
@@ -705,5 +705,85 @@ function gif(w, h, quadros, paleta, centesimos) {
   }
   partes.push(Buffer.from([0x3B]));
   return Buffer.concat(partes);
+}
+// =====================================================================
+// NO JOGO: as mesmas folhas da jogadora atual (Assets/Sprites/MCFem), com os mesmos nomes (MCF -> MCFP),
+// a mesma quantidade de quadros e o corpo no mesmo lugar (pivô no meio da célula), como o Pedro fez com o
+// masculino. A skin "feminina" (Editor/ArteSkins.cs) troca cada quadro dela pelo de mesmo lugar destas folhas.
+// Células: as de 20 px de largura viram 32x40 (andar, parado, dano) e 32x50 (segurando item), com o corpo
+// no mesmo centro; queda 56x46 e ferramentas 96x96 ficam do tamanho dela.
+// Saídas: Assets/Sprites/MCFemPrata/<pasta>/MCFP ....png (o .meta copia o dela e só é criado na 1ª vez)
+//         Assets/Resources/Pesca/PosesFemPrata/<Lado|Baixo|Cima>_N.png (poses de pesca = machado sem a ferramenta)
+// =====================================================================
+{
+  const FEM_SPR2 = path.join(RAIZ, 'Assets', 'Sprites', 'MCFem'), DEST = path.join(RAIZ, 'Assets', 'Sprites', 'MCFemPrata');
+  const C40 = { w: 32, h: 40, ox: 6, oy: 2 }, C50 = { w: 32, h: 50, ox: 6, oy: 12 }, C56 = { w: 56, h: 46, ox: 16, oy: 9 };
+  const V3 = { Down: 'frente', Right: 'lado', Up: 'costas' }, CH = { Down: 'down', Right: 'right', Up: 'up' };
+  const lista = [];   // { arq (relativo a MCFem), cel, quadros (camadas), espelho }
+  const por4 = (arq, cel, fn) => { for (const v of ['Down', 'Right', 'Up']) lista.push({ arq: arq(v), cel, quadros: fn(V3[v], v) });
+    lista.push({ arq: arq('Left'), espelho: arq('Right') }); };
+  por4(v => 'Walking/MCF walking ' + v + '.png', C40, vv => ANDAR[vv].map(o => quadro(vv, o)));
+  lista.push({ arq: 'Idle/Animation MCF Idle.png', cel: C40, quadros: [quadro('frente', {}), quadro('frente', { cdy: 1 })] });
+  lista.push({ arq: 'Idle/MCF Respira Right.png', cel: C40, quadros: [quadro('lado', { cdy: 1 })] });
+  lista.push({ arq: 'Idle/MCF Respira Up.png', cel: C40, quadros: [quadro('costas', { cdy: 1 })] });
+  por4(v => 'Damage/MCF Damage ' + v.toLowerCase() + '.png', C40, vv => dano(vv));
+  por4(v => 'Dead/MCF Die ' + v + '.png', C56, vv => queda(vv));
+  lista.push({ arq: 'Holding iten/MCF Holding Idle.png', cel: C50, quadros: segurando('frente', false) });
+  por4(v => 'Holding iten/MCF Holding Walking ' + v + '.png', C50, vv => segurando(vv, true));
+  for (const [pasta, n] of [['Axe', 5], ['Hoe', 5], ['Pick', 5], ['Watering', 3]])
+    por4(v => pasta + '/MCF ' + pasta + ' ' + v + '.png', null, (vv, v) => ({ guia: pasta + '/MCF ' + pasta + ' ' + v + '.png', n, oy: 30 }));
+  por4(v => 'Attack/MCF attack ' + v.toLowerCase() + '.png', null, (vv, v) => ({ guia: 'Attack/MCF attack ' + CH[v] + '.png', n: 6, oy: v === 'Right' ? 30 : 31 }));
+  // "MCF Pick left.png" está em minúscula na pasta dela
+  for (const it of lista) if (!fs.existsSync(path.join(FEM_SPR2, it.arq))) { const alt = it.arq.replace(/ Left\.png$/, ' left.png'); if (fs.existsSync(path.join(FEM_SPR2, alt))) it.arq = alt; }
+
+  const novoGuid = () => require('crypto').randomBytes(16).toString('hex');
+  const grades = {};
+  function gravar(arqDela, gs, cel) {
+    const n = gs.length, folha = { w: cel.w * n, h: cel.h, p: new Array(cel.w * n * cel.h).fill(null) };
+    gs.forEach((g, q) => g.forEach((l, y) => l.forEach((c, x) => { if (c) folha.p[y * folha.w + q * cel.w + x] = [c[0], c[1], c[2], 255]; })));
+    const destino = path.join(DEST, path.dirname(arqDela)), nome = path.basename(arqDela).replace('MCF', 'MCFP');
+    fs.mkdirSync(destino, { recursive: true });
+    const pastaDela = path.join(FEM_SPR2, path.dirname(arqDela));
+    if (!fs.existsSync(destino + '.meta')) fs.writeFileSync(destino + '.meta', fs.readFileSync(pastaDela + '.meta', 'utf8').replace(/^guid: .*$/m, 'guid: ' + novoGuid()));
+    const arquivo = path.join(destino, nome);
+    B.gravar(arquivo, folha);
+    if (fs.existsSync(arquivo + '.meta')) return;
+    const im = B.lerPNG(path.join(FEM_SPR2, arqDela)), cwDela = Math.round(im.w / n), chDela = im.h;
+    let meta = fs.readFileSync(path.join(FEM_SPR2, arqDela) + '.meta', 'utf8').replace(/^guid: .*$/m, 'guid: ' + novoGuid()).replace(/MCF/g, 'MCFP');
+    if (cel.w !== cwDela || cel.h !== chDela) meta = meta
+      .replace(/^(\s+)x: (\d+)(\r?)$/gm, (_, e, x, r) => e + 'x: ' + (x / cwDela * cel.w) + r)
+      .replace(new RegExp('^(\\s+)width: ' + cwDela + '(\\r?)$', 'gm'), '$1width: ' + cel.w + '$2')
+      .replace(new RegExp('^(\\s+)height: ' + chDela + '(\\r?)$', 'gm'), '$1height: ' + cel.h + '$2')
+      .replace('"gridSpriteSize":{"x":' + cwDela + '.0,"y":' + chDela + '.0}', '"gridSpriteSize":{"x":' + cel.w + '.0,"y":' + cel.h + '.0}');
+    fs.writeFileSync(arquivo + '.meta', meta);
+  }
+  for (const it of lista) {
+    if (it.espelho) continue;
+    let gs, cel = it.cel;
+    if (it.quadros.guia) { const gq = it.quadros; cel = { w: 96, h: 96, ox: 38, oy: gq.oy };
+      gs = Array.from({ length: gq.n }, (_, i) => celula(quadroGuiado(gq.guia, i, V3[Object.keys(V3).find(k => gq.guia.includes(' ' + k) || gq.guia.includes(' ' + CH[k]))], 38, gq.oy), cel, it.arq)); }
+    else gs = it.quadros.map((c, i) => celula(c, cel, it.arq + ' ' + i));
+    grades[it.arq] = { gs, cel };
+    gravar(it.arq, gs, cel);
+  }
+  for (const it of lista) if (it.espelho) { const d = grades[it.espelho]; gravar(it.arq, d.gs.map(g => g.map(l => l.slice().reverse())), d.cel); }
+
+  // poses de pesca: os quadros do machado sem a ferramenta (mesmos nomes e pivôs de Resources/Pesca/Poses)
+  const POSES = path.join(RAIZ, 'Assets', 'Resources', 'Pesca', 'Poses'), POSES_F = path.join(RAIZ, 'Assets', 'Resources', 'Pesca', 'PosesFemPrata');
+  fs.mkdirSync(POSES_F, { recursive: true });
+  if (!fs.existsSync(POSES_F + '.meta')) fs.writeFileSync(POSES_F + '.meta', fs.readFileSync(POSES + '.meta', 'utf8').replace(/^guid: .*$/m, 'guid: ' + novoGuid()));
+  const cel96 = { w: 96, h: 96, ox: 38, oy: 30 };
+  const poses = [];
+  for (const [v, arq, nome] of [['lado', 'Right', 'Lado'], ['frente', 'Down', 'Baixo'], ['costas', 'Up', 'Cima']])
+    for (let i = 0; i < 5; i++) poses.push([nome + '_' + i, celula(quadroGuiado('Axe/MCF Axe ' + arq + '.png', i, v, 38, 30, true), cel96, nome + i)]);
+  poses.push(['Lado_5', poses.find(p => p[0] === 'Lado_3')[1]]);
+  for (const [nome, g] of poses) {
+    if (!fs.existsSync(path.join(POSES, nome + '.png'))) continue;
+    const folha = { w: 96, h: 96, p: new Array(96 * 96).fill(null) };
+    g.forEach((l, y) => l.forEach((c, x) => { if (c) folha.p[y * 96 + x] = [c[0], c[1], c[2], 255]; }));
+    const arquivo = path.join(POSES_F, nome + '.png'); B.gravar(arquivo, folha);
+    if (!fs.existsSync(arquivo + '.meta')) fs.writeFileSync(arquivo + '.meta', fs.readFileSync(path.join(POSES, nome + '.png.meta'), 'utf8').replace(/^guid: .*$/m, 'guid: ' + novoGuid()));
+  }
+  console.log('ok: ' + lista.length + ' folhas em Assets/Sprites/MCFemPrata e ' + poses.length + ' poses de pesca em Resources/Pesca/PosesFemPrata');
 }
 console.log('ok: Docs/Personagem/feminina (folhas) e Prints/previa_feminina_movimento|ferramentas (.png e .gif)');

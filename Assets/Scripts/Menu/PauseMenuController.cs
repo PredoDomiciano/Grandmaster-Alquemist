@@ -61,6 +61,7 @@ public class PauseMenuController : MonoBehaviour
         if (painelOpcoes != null)
         {
             painelOpcoes.SetActive(isPauseOpen);
+            if (isPauseOpen) PorNaFrente();   // depois de ligar: com o objeto desligado o Unity ignora o overrideSorting
         }
 
         if (isPauseOpen)
@@ -75,6 +76,17 @@ public class PauseMenuController : MonoBehaviour
         {
             FecharPause();
         }
+    }
+
+    // A placa do relógio (criada pela HudNova) fica no mesmo Canvas e era desenhada por cima da pausa.
+    // Um Canvas próprio com ordem alta põe o painel de pausa na frente de toda a HUD.
+    private void PorNaFrente()
+    {
+        Canvas canvas = painelOpcoes.GetComponent<Canvas>();
+        if (canvas == null) canvas = painelOpcoes.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 400;
+        if (painelOpcoes.GetComponent<UnityEngine.UI.GraphicRaycaster>() == null) painelOpcoes.AddComponent<UnityEngine.UI.GraphicRaycaster>();
     }
 
     public void FecharPause()
