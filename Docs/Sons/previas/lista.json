@@ -1,0 +1,570 @@
+[
+ {
+  "id": "ui_clique",
+  "grupo": "Interface",
+  "nome": "Clique",
+  "onde": "Botões e abas",
+  "loop": false,
+  "seg": 0.08
+ },
+ {
+  "id": "ui_abrir",
+  "grupo": "Interface",
+  "nome": "Abrir janela",
+  "onde": "Mochila, loja, baú, caldeirão",
+  "loop": false,
+  "seg": 0.35
+ },
+ {
+  "id": "ui_fechar",
+  "grupo": "Interface",
+  "nome": "Fechar janela",
+  "onde": "Esc ou botão X",
+  "loop": false,
+  "seg": 0.3
+ },
+ {
+  "id": "ui_erro",
+  "grupo": "Interface",
+  "nome": "Não pode",
+  "onde": "Falta Qi, sem item, inventário cheio",
+  "loop": false,
+  "seg": 0.28
+ },
+ {
+  "id": "ui_pegar_item",
+  "grupo": "Interface",
+  "nome": "Pegar item",
+  "onde": "Item do chão entra na mochila",
+  "loop": false,
+  "seg": 0.3
+ },
+ {
+  "id": "ui_moedas",
+  "grupo": "Interface",
+  "nome": "Pedras Espirituais",
+  "onde": "Vender e comprar na loja",
+  "loop": false,
+  "seg": 0.7
+ },
+ {
+  "id": "ui_camada",
+  "grupo": "Interface",
+  "nome": "Subir camada",
+  "onde": "Cultivo passa de camada",
+  "loop": false,
+  "seg": 1.87
+ },
+ {
+  "id": "ui_rompimento",
+  "grupo": "Interface",
+  "nome": "Romper reino",
+  "onde": "Rompimento concluído",
+  "loop": false,
+  "seg": 4.26
+ },
+ {
+  "id": "ui_aprender",
+  "grupo": "Interface",
+  "nome": "Aprender",
+  "onde": "Tomo, técnica nova, receita nova",
+  "loop": false,
+  "seg": 1.84
+ },
+ {
+  "id": "ui_dormir",
+  "grupo": "Interface",
+  "nome": "Dormir",
+  "onde": "Deitar na cama (novo dia)",
+  "loop": false,
+  "seg": 3.34
+ },
+ {
+  "id": "passo_terra",
+  "grupo": "Personagem",
+  "nome": "Passo na terra",
+  "onde": "Fazenda, caminhos",
+  "loop": false,
+  "seg": 0.12
+ },
+ {
+  "id": "passo_grama",
+  "grupo": "Personagem",
+  "nome": "Passo na grama",
+  "onde": "Floresta, mato",
+  "loop": false,
+  "seg": 0.15
+ },
+ {
+  "id": "passo_pedra",
+  "grupo": "Personagem",
+  "nome": "Passo na pedra",
+  "onde": "Vila, pedreira, mina",
+  "loop": false,
+  "seg": 0.1
+ },
+ {
+  "id": "passo_madeira",
+  "grupo": "Personagem",
+  "nome": "Passo na madeira",
+  "onde": "Dentro das casas",
+  "loop": false,
+  "seg": 0.16
+ },
+ {
+  "id": "golpe_espada",
+  "grupo": "Personagem",
+  "nome": "Golpe de espada",
+  "onde": "Clique com a espada",
+  "loop": false,
+  "seg": 0.27
+ },
+ {
+  "id": "acerto",
+  "grupo": "Personagem",
+  "nome": "Acerto no bicho",
+  "onde": "Golpe que acerta",
+  "loop": false,
+  "seg": 0.2
+ },
+ {
+  "id": "dano_jogador",
+  "grupo": "Personagem",
+  "nome": "Tomar dano",
+  "onde": "Jogador apanha",
+  "loop": false,
+  "seg": 0.27
+ },
+ {
+  "id": "queda",
+  "grupo": "Personagem",
+  "nome": "Desmaiar",
+  "onde": "Vida chega a zero",
+  "loop": false,
+  "seg": 1.67
+ },
+ {
+  "id": "meditar",
+  "grupo": "Personagem",
+  "nome": "Meditar",
+  "onde": "Tecla M (começar a meditar)",
+  "loop": false,
+  "seg": 2.93
+ },
+ {
+  "id": "pilula",
+  "grupo": "Personagem",
+  "nome": "Comer pílula",
+  "onde": "Consumir pílula, núcleo ou cristal",
+  "loop": false,
+  "seg": 0.9
+ },
+ {
+  "id": "enxada",
+  "grupo": "Fazenda",
+  "nome": "Enxada na terra",
+  "onde": "Arar o solo",
+  "loop": false,
+  "seg": 0.35
+ },
+ {
+  "id": "regador",
+  "grupo": "Fazenda",
+  "nome": "Regador",
+  "onde": "Regar",
+  "loop": false,
+  "seg": 0.82
+ },
+ {
+  "id": "regador_qi",
+  "grupo": "Fazenda",
+  "nome": "Regar com Qi",
+  "onde": "Regador com Qi (3×3)",
+  "loop": false,
+  "seg": 1.33
+ },
+ {
+  "id": "plantar",
+  "grupo": "Fazenda",
+  "nome": "Plantar semente",
+  "onde": "Semente na terra arada",
+  "loop": false,
+  "seg": 0.18
+ },
+ {
+  "id": "colher",
+  "grupo": "Fazenda",
+  "nome": "Colher",
+  "onde": "Colher planta madura",
+  "loop": false,
+  "seg": 0.45
+ },
+ {
+  "id": "adubar",
+  "grupo": "Fazenda",
+  "nome": "Adubar com sangue",
+  "onde": "Essência de Sangue na planta",
+  "loop": false,
+  "seg": 0.62
+ },
+ {
+  "id": "machado",
+  "grupo": "Fazenda",
+  "nome": "Machado na árvore",
+  "onde": "Cortar árvore ou tronco",
+  "loop": false,
+  "seg": 0.32
+ },
+ {
+  "id": "arvore_cai",
+  "grupo": "Fazenda",
+  "nome": "Árvore caindo",
+  "onde": "Árvore tomba",
+  "loop": false,
+  "seg": 2.33
+ },
+ {
+  "id": "picareta",
+  "grupo": "Fazenda",
+  "nome": "Picareta na pedra",
+  "onde": "Quebrar pedra ou minério",
+  "loop": false,
+  "seg": 0.42
+ },
+ {
+  "id": "pedra_quebra",
+  "grupo": "Fazenda",
+  "nome": "Pedra quebrando",
+  "onde": "Último golpe na pedra/minério",
+  "loop": false,
+  "seg": 0.75
+ },
+ {
+  "id": "mato",
+  "grupo": "Fazenda",
+  "nome": "Cortar mato",
+  "onde": "Mato cortável",
+  "loop": false,
+  "seg": 0.4
+ },
+ {
+  "id": "tronco_antigo",
+  "grupo": "Fazenda",
+  "nome": "Tronco antigo",
+  "onde": "Machado 3+ no tronco antigo",
+  "loop": false,
+  "seg": 0.71
+ },
+ {
+  "id": "canalizador",
+  "grupo": "Fazenda",
+  "nome": "Canalizador de Qi",
+  "onde": "Regar da manhã / recarregar",
+  "loop": false,
+  "seg": 1.95
+ },
+ {
+  "id": "lancar_vara",
+  "grupo": "Pesca",
+  "nome": "Lançar a vara",
+  "onde": "Clique com a vara",
+  "loop": false,
+  "seg": 0.87
+ },
+ {
+  "id": "boia",
+  "grupo": "Pesca",
+  "nome": "Boia mexendo",
+  "onde": "Peixe beliscando",
+  "loop": false,
+  "seg": 0.24
+ },
+ {
+  "id": "fisgada",
+  "grupo": "Pesca",
+  "nome": "Fisgou!",
+  "onde": "Aparece o \"!\"",
+  "loop": false,
+  "seg": 0.48
+ },
+ {
+  "id": "molinete",
+  "grupo": "Pesca",
+  "nome": "Molinete (loop)",
+  "onde": "Segurando no minijogo",
+  "loop": true,
+  "seg": 1
+ },
+ {
+  "id": "peixe_pego",
+  "grupo": "Pesca",
+  "nome": "Peixe pego",
+  "onde": "Captura completa",
+  "loop": false,
+  "seg": 1.52
+ },
+ {
+  "id": "peixe_escapou",
+  "grupo": "Pesca",
+  "nome": "Peixe escapou",
+  "onde": "Captura zerou",
+  "loop": false,
+  "seg": 0.8
+ },
+ {
+  "id": "caldeirao_loop",
+  "grupo": "Alquimia",
+  "nome": "Fogo do caldeirão (loop)",
+  "onde": "Minijogo da alquimia",
+  "loop": true,
+  "seg": 6
+ },
+ {
+  "id": "ingrediente",
+  "grupo": "Alquimia",
+  "nome": "Adicionar ingrediente",
+  "onde": "Teclas 1 e 2 no minijogo",
+  "loop": false,
+  "seg": 0.47
+ },
+ {
+  "id": "pilula_pronta_a",
+  "grupo": "Alquimia",
+  "nome": "Pílula pronta A: tampa e brilho",
+  "onde": "Refino concluído",
+  "loop": false,
+  "seg": 1.38
+ },
+ {
+  "id": "pilula_pronta_b",
+  "grupo": "Alquimia",
+  "nome": "Pílula pronta B: guzheng",
+  "onde": "Refino concluído",
+  "loop": false,
+  "seg": 2.22
+ },
+ {
+  "id": "pilula_pronta_c",
+  "grupo": "Alquimia",
+  "nome": "Pílula pronta C: sino de templo",
+  "onde": "Refino concluído",
+  "loop": false,
+  "seg": 3.07
+ },
+ {
+  "id": "explosao",
+  "grupo": "Alquimia",
+  "nome": "Caldeirão explode",
+  "onde": "Temperatura no topo (e explosões na mina)",
+  "loop": false,
+  "seg": 1.42
+ },
+ {
+  "id": "inimigo_morre",
+  "grupo": "Combate",
+  "nome": "Bicho derrotado",
+  "onde": "Inimigo morre",
+  "loop": false,
+  "seg": 0.56
+ },
+ {
+  "id": "guardiao_rugido",
+  "grupo": "Combate",
+  "nome": "Rugido do guardião",
+  "onde": "Guardião aparece / fúria",
+  "loop": false,
+  "seg": 2.22
+ },
+ {
+  "id": "aviso",
+  "grupo": "Combate",
+  "nome": "Aviso de ataque",
+  "onde": "Marca de aviso no chão",
+  "loop": false,
+  "seg": 0.3
+ },
+ {
+  "id": "bloqueio",
+  "grupo": "Combate",
+  "nome": "Golpe bloqueado",
+  "onde": "Casco, carapaça, invulnerável",
+  "loop": false,
+  "seg": 0.6
+ },
+ {
+  "id": "fogo",
+  "grupo": "Combate",
+  "nome": "Fogo / brasa",
+  "onde": "Bola de fogo, brasa, queimadura",
+  "loop": false,
+  "seg": 0.83
+ },
+ {
+  "id": "veneno",
+  "grupo": "Combate",
+  "nome": "Veneno",
+  "onde": "Envenenado, poça tóxica",
+  "loop": false,
+  "seg": 0.72
+ },
+ {
+  "id": "raio",
+  "grupo": "Combate",
+  "nome": "Raio",
+  "onde": "Céu Estrelado, Qilin, dragão",
+  "loop": false,
+  "seg": 2.37
+ },
+ {
+  "id": "agua_magia",
+  "grupo": "Combate",
+  "nome": "Onda d'água",
+  "onde": "Técnica Onda (Cinco Elementos)",
+  "loop": false,
+  "seg": 1.02
+ },
+ {
+  "id": "tec_soco",
+  "grupo": "Técnicas",
+  "nome": "Soco / chute",
+  "onde": "Escola do Corpo",
+  "loop": false,
+  "seg": 0.35
+ },
+ {
+  "id": "tec_trovao",
+  "grupo": "Técnicas",
+  "nome": "Punho Trovejante",
+  "onde": "Escola do Corpo (Z)",
+  "loop": false,
+  "seg": 1
+ },
+ {
+  "id": "tec_espada_voadora",
+  "grupo": "Técnicas",
+  "nome": "Espada Voadora",
+  "onde": "Escola da Espada (Z)",
+  "loop": false,
+  "seg": 1.01
+ },
+ {
+  "id": "tec_corte_lua",
+  "grupo": "Técnicas",
+  "nome": "Corte Lua Crescente",
+  "onde": "Escola da Espada (X)",
+  "loop": false,
+  "seg": 0.86
+ },
+ {
+  "id": "tec_qi",
+  "grupo": "Técnicas",
+  "nome": "Tiro de Qi",
+  "onde": "Clique com o cajado",
+  "loop": false,
+  "seg": 0.32
+ },
+ {
+  "id": "tec_terra",
+  "grupo": "Técnicas",
+  "nome": "Espinhos da Terra",
+  "onde": "Cinco Elementos (Z)",
+  "loop": false,
+  "seg": 0.88
+ },
+ {
+  "id": "tec_fenix",
+  "grupo": "Técnicas",
+  "nome": "Fênix do Grande Ciclo",
+  "onde": "Cinco Elementos (B)",
+  "loop": false,
+  "seg": 2.79
+ },
+ {
+  "id": "porta",
+  "grupo": "Mundo",
+  "nome": "Porta",
+  "onde": "Entrar e sair das casas",
+  "loop": false,
+  "seg": 0.87
+ },
+ {
+  "id": "bau",
+  "grupo": "Mundo",
+  "nome": "Baú",
+  "onde": "Abrir baú",
+  "loop": false,
+  "seg": 0.77
+ },
+ {
+  "id": "portal",
+  "grupo": "Mundo",
+  "nome": "Portal da masmorra",
+  "onde": "Entrar / descer de andar",
+  "loop": false,
+  "seg": 2.75
+ },
+ {
+  "id": "checkpoint",
+  "grupo": "Mundo",
+  "nome": "Checkpoint",
+  "onde": "Andar 5, 10, 15...",
+  "loop": false,
+  "seg": 1.62
+ },
+ {
+  "id": "amb_fazenda",
+  "grupo": "Ambiente",
+  "nome": "Fazenda de dia (loop)",
+  "onde": "Fazenda e vila, de dia",
+  "loop": true,
+  "seg": 20
+ },
+ {
+  "id": "amb_noite",
+  "grupo": "Ambiente",
+  "nome": "Noite (loop)",
+  "onde": "Fazenda, vila e floresta à noite",
+  "loop": true,
+  "seg": 20
+ },
+ {
+  "id": "amb_floresta",
+  "grupo": "Ambiente",
+  "nome": "Floresta (loop)",
+  "onde": "Cena Floresta, de dia",
+  "loop": true,
+  "seg": 20
+ },
+ {
+  "id": "amb_caverna",
+  "grupo": "Ambiente",
+  "nome": "Mina (loop)",
+  "onde": "Masmorra e pedreira por dentro",
+  "loop": true,
+  "seg": 20
+ },
+ {
+  "id": "amb_agua",
+  "grupo": "Ambiente",
+  "nome": "Rio / lago (loop)",
+  "onde": "Perto da água",
+  "loop": true,
+  "seg": 20
+ },
+ {
+  "id": "musica_vila",
+  "grupo": "Música",
+  "nome": "Vila e fazenda (loop)",
+  "onde": "MainFarm, MainVillage, Floresta",
+  "loop": true,
+  "seg": 48
+ },
+ {
+  "id": "musica_masmorra",
+  "grupo": "Música",
+  "nome": "Mina (loop)",
+  "onde": "Masmorra",
+  "loop": true,
+  "seg": 41.14
+ }
+]

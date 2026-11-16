@@ -1,0 +1,53 @@
+// Traduções escritas à mão, sem código: "texto em português|texto em inglês".
+// Servem para nomes-base e moldes genéricos que juntam peças ({0} = qualquer texto, traduzido também).
+// Os moldes daqui são tentados por último, depois dos textos fixos e dos moldes do código.
+// Nomes-base das pílulas (as receitas e os pergaminhos usam estes)
+Pílula de Cura|Healing Pill
+Pílula de Vigor|Vigor Pill
+Pílula de Qi|Qi Pill
+Pílula Purificadora|Purifying Pill
+Pílula do Céu Anterior|Prior Heaven Pill
+Pílula do Dao Primordial|Primordial Dao Pill
+Pílula do Dragão Ancestral|Ancestral Dragon Pill
+Pílula do Fluxo Celeste|Celestial Flow Pill
+Pílula da Garra do Tigre|Tiger Claw Pill
+Pílula da Longevidade|Longevity Pill
+Pílula da Medula de Jade|Jade Marrow Pill
+Pílula da Neve Celeste|Celestial Snow Pill
+Pílula das Nove Veias|Nine Veins Pill
+Pílula da Origem Primordial|Primordial Origin Pill
+Pílula do Osso de Dragão|Dragon Bone Pill
+Pílula do Osso de Marfim|Ivory Bone Pill
+Pílula do Osso de Pedra|Stone Bone Pill
+Pílula do Rio Corrente|Flowing River Pill
+Pílula do Sangue Carmesim|Crimson Blood Pill
+Pílula do Sangue Desperto|Awakened Blood Pill
+Pílula do Sangue Fervente|Boiling Blood Pill
+Pílula do Sangue de Mil Anos|Thousand-Year Blood Pill
+Pílula do Tendão de Dragão|Dragon Tendon Pill
+Pílula do Tendão de Seda|Silk Tendon Pill
+// Menu principal e opções (palavras sozinhas em maiúsculas, que o extrator deixa de fora)
+JOGAR|PLAY
+CONTINUAR|CONTINUE
+OPÇÕES|OPTIONS
+CRÉDITOS|CREDITS
+SAIR|QUIT
+DESENVOLVIMENTO|DEVELOPMENT
+// placas do mundo (PlacaTexto, campo "texto" nas cenas)
+LOJA|SHOP
+ESCOLA|SCHOOL
+Controles|Controls
+Linguagem|Language
+Ambiente|Ambience
+'Ambiente|Ambience
+Pedro Henrique Barbosa Domiciano - Lead Programmer|Pedro Henrique Barbosa Domiciano - Lead Programmer
+Diogo Carvalho Teodoro - Level Designer e UI Programmer|Diogo Carvalho Teodoro - Level Designer and UI Programmer
+<b>MOVIMENTO</b>|<b>MOVEMENT</b>
+<b>MENUS</b>|<b>MENUS</b>
+// Moldes genéricos (qualidade, mutante, pergaminho)
+{0} Inferior|Inferior {0}
+{0} Comum|Common {0}
+{0} Superior|Superior {0}
+{0} Perfeita|Perfect {0}
+{0} Mutante|Mutant {0}
+Pergaminho: {0}|Scroll: {0}

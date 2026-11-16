@@ -16,7 +16,10 @@ public static class ArteNpc
 
     public static Sprite[][] Quadros(DadosNpc npc)
     {
-        if (cache.TryGetValue(npc.Id, out Sprite[][] pronto)) return pronto;
+        // Quadros criados no Play são apagados ao sair dele, mas o cache (estático) continua: confere antes de usar.
+        if (cache.TryGetValue(npc.Id, out Sprite[][] pronto) && pronto[0][0] != null) return pronto;
+        Sprite[][] doGerador = DoGerador(npc.Id);
+        if (doGerador != null) { cache[npc.Id] = doGerador; return doGerador; }
         var dirs = new Sprite[3][];
         for (int d = 0; d < 3; d++)
         {
@@ -24,6 +27,27 @@ public static class ArteNpc
             for (int f = 0; f < 4; f++) dirs[d][f] = Desenhar(npc.Aparencia, d, f);
         }
         cache[npc.Id] = dirs;
+        return dirs;
+    }
+
+    // Moradores desenhados pelo gerador Docs/Moradores/gerador/moradores.js (a partir dos dois personagens
+    // principais novos): Resources/Moradores/<id> Down|Up|Right.png, 4 quadros lado a lado na mesma ordem
+    // daqui (parado, um pé, parado, outro pé). Se faltar alguma folha, o morador é desenhado aqui como antes.
+    // Os pés ficam 2 px acima da borda de baixo; o mestre dos elementos é mais alto (quadro de 40 px).
+    private static Sprite[][] DoGerador(string id)
+    {
+        string[] vistas = { "Down", "Up", "Right" };   // 0 baixo, 1 cima, 2 lado direito (o esquerdo é espelhado)
+        var dirs = new Sprite[3][];
+        for (int d = 0; d < 3; d++)
+        {
+            Texture2D tex = Resources.Load<Texture2D>("Moradores/" + id + " " + vistas[d]);
+            if (tex == null) return null;
+            tex.filterMode = FilterMode.Point;
+            int w = tex.width / 4, h = tex.height;
+            dirs[d] = new Sprite[4];
+            for (int f = 0; f < 4; f++)
+                dirs[d][f] = Sprite.Create(tex, new Rect(f * w, 0, w, h), new Vector2(0.5f, 2.5f / h), PPU);
+        }
         return dirs;
     }
 

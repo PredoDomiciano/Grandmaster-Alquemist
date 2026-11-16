@@ -54,7 +54,16 @@ public static class PreviaMoradores
         {
             Sprite[][] q = ArteNpc.Quadros(npcs[n]);
             Sprite[] escolha = { q[0][0], q[1][0], q[2][0], q[2][1] };
-            for (int c = 0; c < 4; c++) Colar(escolha[c].texture.GetPixels32(), L, 0, 0, c, n + 1);
+            for (int c = 0; c < 4; c++)
+            {
+                // só o recorte do quadro (as folhas do gerador têm 4 quadros lado a lado); os pés ficam alinhados embaixo
+                Rect r = escolha[c].textureRect;
+                Color32[] tudo = escolha[c].texture.GetPixels32(), recorte = new Color32[L * A];
+                int w = (int)r.width, h = Mathf.Min((int)r.height, A), dx = (L - w) / 2, sobra = (int)r.height - h;
+                for (int y = 0; y < h; y++) for (int x = 0; x < w && x + dx < L; x++)
+                    recorte[y * L + x + dx] = tudo[((int)r.y + y) * escolha[c].texture.width + (int)r.x + x];
+                Colar(recorte, L, 0, 0, c, n + 1);
+            }
         }
 
         folha.SetPixels32(px);

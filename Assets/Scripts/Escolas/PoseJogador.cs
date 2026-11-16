@@ -5,7 +5,7 @@ using UnityEngine;
 // Docs/Escolas/gerador/poses_jogo.js em Resources/Escolas/Poses (dela) e
 // PosesMasc (dele). Igual à pesca: enquanto a pose dura, o Animator fica
 // desligado e o quadro é posto à mão; ao acabar, o Animator volta.
-// A skin masculina usa a pasta dele; as outras, a dela (a AparenciaJogador não
+// Cada skin usa a sua pasta (SkinJogador.PastaPoses: PosesMasc, PosesFemPrata ou Poses; a AparenciaJogador não
 // mexe nesses quadros porque eles não estão no mapa da skin).
 // Nomes: <Vista>_<Pose>, vista = Baixo, Cima ou Lado (esquerda = lado espelhado).
 [RequireComponent(typeof(Player))]
@@ -30,7 +30,7 @@ public class PoseJogador : MonoBehaviour
     }
 
     private static string Pasta =>
-        EstadoMundo.Atual != null && EstadoMundo.Atual.skin == SkinJogador.Masculino ? "Escolas/PosesMasc/" : "Escolas/Poses/";
+        "Escolas/" + SkinJogador.PastaPoses(EstadoMundo.Atual != null ? EstadoMundo.Atual.skin : null) + "/";
 
     public static Sprite Quadro(string vista, string pose)
     {

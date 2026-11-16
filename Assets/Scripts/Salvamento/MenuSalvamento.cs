@@ -47,6 +47,8 @@ public static class MenuSalvamento
                 EstadoMundo.CarregarDoDisco();
                 TransicaoTela.TrocarCena(cenaJogo);
             });
+            // Com save, o menu já abre (e volta de Opções/Créditos) com "Continuar" selecionado.
+            SelecionarAoAbrir(copia);
         }
 
         jogar.GetComponentInChildren<TextMeshProUGUI>(true).text = "NOVO JOGO";
@@ -79,6 +81,15 @@ public static class MenuSalvamento
         {
             lista.Add(nomeBotao);
         }
+    }
+
+    // O MenuController seleciona o botão do campo botaoJogar ao abrir e ao voltar das outras telas.
+    private static void SelecionarAoAbrir(GameObject botao)
+    {
+        MenuController menu = Object.FindAnyObjectByType<MenuController>(FindObjectsInactive.Include);
+        FieldInfo campo = typeof(MenuController).GetField("botaoJogar", BindingFlags.NonPublic | BindingFlags.Instance);
+        if (menu != null && campo != null) campo.SetValue(menu, botao);
+        if (UnityEngine.EventSystems.EventSystem.current != null) UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(botao);
     }
 
     // A cena do jogo configurada no MenuController (campo nomeCenaJogo).

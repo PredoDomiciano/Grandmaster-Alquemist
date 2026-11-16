@@ -14,8 +14,9 @@ using UnityEngine;
 //    poses de pesca (Resources/Pesca/Poses) ganham as de Resources/Pesca/PosesMasc.
 //    No andar (e no andar segurando item) o passo dele começa um quadro adiante:
 //    quadro k dela = quadro (k+1)%4 dele, para o pé de cada quadro bater.
-//  - Feminina: sem pares, o jogo continua com a arte atual dela. A prévia da tela
-//    usa a feminina de cabelo prateado (Sprites/MCFemPrata), que por enquanto só anda.
+//  - Feminina (cabelo prateado): igual, com as folhas de Sprites/MCFemPrata (MCFP) e as poses
+//    de Resources/Pesca/PosesFemPrata, geradas por Docs/Personagem/gerador/feminina_acoes.js.
+//  - Clássica: a jogadora de sempre, sem trocas (só a prévia da tela).
 public static class ArteSkins
 {
     private const string PastaSkins = "Assets/Resources/Skins";
@@ -24,6 +25,7 @@ public static class ArteSkins
     private const string Prata = "Assets/Sprites/MCFemPrata";
     private const string PosesDela = "Assets/Resources/Pesca/Poses";
     private const string PosesDele = "Assets/Resources/Pesca/PosesMasc";
+    private const string PosesPrata = "Assets/Resources/Pesca/PosesFemPrata";
 
     [MenuItem("Ferramentas/Itens/Montar Skins do Personagem")]
     public static void Montar()
@@ -35,11 +37,44 @@ public static class ArteSkins
         m.nome = "Cultivador";
         m.descricao = "Cabelo prateado preso alto com fita vermelha e manto carmesim bordado a ouro. Olhos verdes de quem ainda vai longe.";
         m.retrato = Quadros($"{Masc}/MCM Modelo.png").FirstOrDefault();
-        m.previaFrente = Quadros($"{Masc}/Walking/MCM walking Down.png");
-        m.previaDireita = Quadros($"{Masc}/Walking/MCM walking Right.png");
-        m.previaCostas = Quadros($"{Masc}/Walking/MCM walking Up.png");
-        m.previaEsquerda = Quadros($"{Masc}/Walking/MCM walking Left.png");
+        Previas(m, $"{Masc}/Walking/MCM walking");
+        string resumoM = Pares(m, Masc, "MCM", PosesDele);
 
+        // ---------- feminina (cabelo prateado; folhas do Docs/Personagem/gerador/feminina_acoes.js) ----------
+        SkinJogador f = Abrir(SkinJogador.Feminina);
+        f.nome = "Cultivadora";
+        f.descricao = "Cabelo prateado preso alto com fita vermelha e veste carmesim de discípula. Olhos de jade, passos leves.";
+        Previas(f, $"{Prata}/Walking/MCFP walking");
+        f.retrato = f.previaFrente.FirstOrDefault();
+        string resumoF = Pares(f, Prata, "MCFP", PosesPrata);
+
+        // ---------- clássica (a jogadora de sempre, sem trocas) ----------
+        SkinJogador c = Abrir(SkinJogador.Classica);
+        c.nome = "Andarilha";
+        c.descricao = "Cabelo negro com coroa de flores e veste azul. A forasteira que chegou à fazenda primeiro.";
+        Previas(c, $"{Fem}/Walking/MCF walking");
+        c.retrato = c.previaFrente.FirstOrDefault();
+        c.originais = new Sprite[0];
+        c.trocas = new Sprite[0];
+        EditorUtility.SetDirty(c);
+
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Skins] Masculino: {resumoM}. Feminina: {resumoF}. Clássica: só a prévia.");
+    }
+
+    private static void Previas(SkinJogador s, string prefixo)
+    {
+        s.previaFrente = Quadros(prefixo + " Down.png");
+        s.previaDireita = Quadros(prefixo + " Right.png");
+        s.previaCostas = Quadros(prefixo + " Up.png");
+        s.previaEsquerda = Quadros(prefixo + " Left.png");
+    }
+
+    // Cada folha da jogadora (Sprites/MCFem) ganha o par de mesmo caminho na pasta da skin (MCF -> prefixo),
+    // quadro a quadro na ordem da folha; as poses de pesca ganham as da pasta de poses da skin. No andar (e no
+    // andar segurando item) o passo da skin começa um quadro adiante: quadro k dela = quadro (k+1)%4 da skin.
+    private static string Pares(SkinJogador skin, string pastaSkin, string prefixo, string poses)
+    {
         var originais = new List<Sprite>();
         var trocas = new List<Sprite>();
         int folhas = 0, semPar = 0;
@@ -47,12 +82,12 @@ public static class ArteSkins
         {
             string dela = arq.Replace('\\', '/');
             string relativo = dela.Substring(Fem.Length + 1);
-            string dele = AcharSemCaixa($"{Masc}/{Path.GetDirectoryName(relativo)}".Replace('\\', '/').TrimEnd('/'),
-                                        Path.GetFileName(relativo).Replace("MCF", "MCM"));
-            if (dele == null) { semPar++; Debug.LogWarning("[Skins] Sem folha do masculino para " + dela); continue; }
+            string par = AcharSemCaixa($"{pastaSkin}/{Path.GetDirectoryName(relativo)}".Replace('\\', '/').TrimEnd('/'),
+                                       Path.GetFileName(relativo).Replace("MCF", prefixo));
+            if (par == null) { semPar++; Debug.LogWarning($"[Skins] Sem folha {prefixo} para " + dela); continue; }
 
-            Sprite[] a = Quadros(dela), b = Quadros(dele);
-            if (a.Length != b.Length) Debug.LogWarning($"[Skins] {Path.GetFileName(dela)}: {a.Length} quadros dela, {b.Length} dele.");
+            Sprite[] a = Quadros(dela), b = Quadros(par);
+            if (a.Length != b.Length) Debug.LogWarning($"[Skins] {Path.GetFileName(dela)}: {a.Length} quadros dela, {b.Length} da skin.");
             bool andar = Path.GetFileName(dela).Contains("Walking") || Path.GetFileName(dela).Contains("walking");
             for (int k = 0; k < a.Length; k++)
             {
@@ -63,37 +98,21 @@ public static class ArteSkins
             }
             folhas++;
         }
-        int poses = 0;
+        int nPoses = 0;
         foreach (string arq in Directory.GetFiles(PosesDela, "*.png"))
         {
             string nome = Path.GetFileName(arq);
             var a = AssetDatabase.LoadAssetAtPath<Sprite>($"{PosesDela}/{nome}");
-            var b = AssetDatabase.LoadAssetAtPath<Sprite>($"{PosesDele}/{nome}");
+            var b = AssetDatabase.LoadAssetAtPath<Sprite>($"{poses}/{nome}");
             if (a == null || b == null) { Debug.LogWarning("[Skins] Pose de pesca sem par: " + nome); continue; }
             originais.Add(a);
             trocas.Add(b);
-            poses++;
+            nPoses++;
         }
-        m.originais = originais.ToArray();
-        m.trocas = trocas.ToArray();
-        EditorUtility.SetDirty(m);
-
-        // ---------- feminina ----------
-        SkinJogador f = Abrir(SkinJogador.Feminina);
-        f.nome = "Cultivadora";
-        f.descricao = "Cabelo prateado e veste de discípula. Passos leves, olhar atento ao Qi da terra.";
-        f.previaFrente = Quadros($"{Prata}/MCFP walking Down.png");
-        f.previaDireita = Quadros($"{Prata}/MCFP walking Right.png");
-        f.previaCostas = Quadros($"{Prata}/MCFP walking Up.png");
-        f.previaEsquerda = Quadros($"{Prata}/MCFP walking Left.png");
-        f.retrato = f.previaFrente.FirstOrDefault();
-        f.originais = new Sprite[0];
-        f.trocas = new Sprite[0];
-        EditorUtility.SetDirty(f);
-
-        AssetDatabase.SaveAssets();
-        Debug.Log($"[Skins] Masculino: {folhas} folhas e {poses} poses de pesca, {originais.Count} quadros trocados" +
-                  (semPar > 0 ? $", {semPar} folhas sem par" : "") + ". Feminina: só a prévia.");
+        skin.originais = originais.ToArray();
+        skin.trocas = trocas.ToArray();
+        EditorUtility.SetDirty(skin);
+        return $"{folhas} folhas e {nPoses} poses de pesca, {originais.Count} quadros trocados" + (semPar > 0 ? $", {semPar} folhas sem par" : "");
     }
 
     private static SkinJogador Abrir(string id)

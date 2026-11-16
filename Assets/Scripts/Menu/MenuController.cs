@@ -78,6 +78,11 @@ public class MenuController : MonoBehaviour
         {
             canvasRaiz = canvasRaiz.rootCanvas;
         }
+
+        // Faz as abas de Opções funcionarem (volumes, vídeo, controles, idioma); ver OpcoesMenu.
+        // (Na HUD o campo painelOpcoes fica vazio; aí vale a área onde ficam as abas.)
+        GameObject areaOpcoes = painelOpcoes != null ? painelOpcoes : abaAudio != null ? abaAudio.transform.parent.gameObject : null;
+        OpcoesMenu.Ligar(gameObject, areaOpcoes);
     }
 
     private void Start()
@@ -389,18 +394,10 @@ public class MenuController : MonoBehaviour
 
     // --- FUNÇÕES DAS BARRAS DE ÁUDIO ---
 
-    public void AlterarVolumeGeral(float valor)
-    {
-        Debug.Log("Volume Geral alterado para: " + valor);
-    }
+    // As barras chamam estes métodos (ligados no prefab); o valor fica guardado nas ConfiguracoesJogo.
+    public void AlterarVolumeGeral(float valor) => ConfiguracoesJogo.VolumeGeral = valor;
 
-    public void AlterarVolumeMusica(float valor)
-    {
-        Debug.Log("Volume da Música alterado para: " + valor);
-    }
+    public void AlterarVolumeMusica(float valor) => ConfiguracoesJogo.VolumeMusica = valor;
 
-    public void AlterarVolumeAmbiente(float valor)
-    {
-        Debug.Log("Volume do Ambiente alterado para: " + valor);
-    }
+    public void AlterarVolumeAmbiente(float valor) => ConfiguracoesJogo.VolumeAmbiente = valor;
 }

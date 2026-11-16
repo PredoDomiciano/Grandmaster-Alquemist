@@ -1,0 +1,230 @@
+5c6dc069|Sparrow
+807e1eaa|=
+449e3407|Supply Crate
+62035aaf|A strange glow...
+7a999671|One of the crates on this floor holds something rare.
+cec2dcb9|=
+a759a7a9|Sealed Obsidian
+38f96def|=
+a51c9500|=
+cba84f3b|=
+d7c012b9|=
+8c42a13d|=
+946e6a72|=
+7860b2f5|=
+c1d7e31b|=
+965d2477|=
+4f91b7be|=
+9ce26b60|=
+07cd09e9|Sealed obsidian: it needs a spiritual pickaxe
+0340a265|The seal gave way
+3b3aff4a|An ancient chamber opens behind the obsidian.
+1c66b5a3|Enter the dungeon?
+2e4c2092|The portal leads to floor 1.\nEvery 5 floors you earn a checkpoint.
+2ee3b883|=
+5dd640c4|Very low
+b1dd9521|=
+b59b534c|Low
+09be5f96|=
+1e3dfa92|Medium
+be0a061d|=
+78f63427|High
+f1b45c9f|=
+edbf2b7f|Very high
+be6be395|=
+3e0ba797|=
+a39e62c3|Light
+17aae17b|Standard
+8022c69c|Play
+c4a70188|=
+8eaef4c6|=
+88971439|=
+5b67c80c|=
+fb54c2b6|=
+5340aa7a|=
+27da0534|=
+11abc80f|=
+b4999baa|=
+87b7fd41|=
+6db366a0|=
+0ef7eda1|W A S D<pos=235>Walk\n
+e8d4d874|Shift<pos=235>Run (hold)\n
+ee77af79|\n<b>ACTIONS</b>\n
+aeecbe71|Left click<pos=235>Use the item in hand\n
+d337164c|1 to 9<pos=235>Choose a hotbar item\n
+82bfdfba|E<pos=235>Talk and interact\n
+3e5fb96e|<b>CULTIVATION AND COMBAT</b>\n
+c9e0aca0|Z X C V B<pos=235>School techniques\n
+b266e81e|Esc<pos=235>Pause / close window
+f9ab009e|Title Screen
+a502b4bf|=
+2637b4f0|Reel in the fish!
+3a9079cd|Hold <color=#ECC468>click</color> or <color=#ECC468>Space</color> to raise the net and keep the fish inside it.
+8914e000|=
+ca31f690|=
+7a12ef5b|=
+96997f93|=
+29231976|=
+33bb64ad|=
+353b5fc5|=
+6440d0e8|Release
+87459807|Release the line
+b96d3a06|You reeled in the line.
+f6ee8807|Fishing
+7e7dff21|Face the water to cast the line.
+c5e3eeab|Too tired
+27c95feb|Rest a little before fishing.
+caabe416|Nothing bites around here. Try other water or another time.
+51a29a49|The fish got away... Click as soon as the "!" shows up.
+aba1cc13|Caught: {0}!
+5bc65423|The {0} went back into the water.
+a214c5da|The fish slipped off the line.
+07cc8397|=
+d016b704|Water
+f92c5a5c|=
+1649b131|=
+e80cb918|Fishing Rod
+9563fb52|=
+46835b1c|=
+4718c22d|=
+6c8ee8af|=
+e790637d|=
+1e14d5c8|=
+40a53aae|=
+13a578b7|Intoxicated
+27f2976d|The toxin went over the limit: take a Purifying Pill or sleep.
+1e001475|=
+210fc4d0|Not enough Qi to wield it ({0})
+5222c8fa|=
+af1d018e|=
+f7a8aabd|=
+6abf1f21|Not enough Qi: a spirit plant needs Qi water
+15812fad|Spirit plant: needs Qi water
+6b387ca7|=
+b9d03f8d|=
+b9c116de|Continue
+4decdeba|NEW GAME
+3f4e3480|Start a new game?
+6c41aefa|The saved game will be erased\nand you will start from the first day.
+28fe9f5a|New game
+85279bf9|=
+7415cc33|=
+b0d91343|Day {0}
+a4995035|=
+42f35940|=
+1e9e9f85|=
+d6b61e5f|Hooded old man
+553f3080|That glint in your eyes... I've seen it before. Long ago, in someone who also went down that mine.
+4ffb98e3|The mine was not dug by miners. It was sealed. And seals weaken over time.
+e7c3510e|Ask the scholar about the torn-out pages. He pretends he doesn't know.
+ec0de9cc|Last elder of the Celestial Cauldron Sect, which sealed an ancestral beast under the mountain. He has watched over the seal for decades and recognizes in the player the blood of the Grand Alchemist who vanished in the mine.
+db47e31f|=
+936778e5|Shopkeeper
+3ffdca6d|Welcome to Wang Fu's shop! I buy everything you bring from the mine and sell seeds, even spirit ones for those who go deep. All in Spirit Stones.
+3363d980|Coal, copper, jade... and beast cores, those are worth gold! I mean, worth stones.
+f2bc884e|Business is business. Show me what you've got in that backpack.
+7e9ffc94|You ask a lot for someone who only sells rocks... Let's say the jade doesn't stay with me for long.
+9921f468|Every full moon, someone without a face comes to fetch the jade I gather. Pays well. I ask no questions.
+616758fc|I heard the buyer say the jade "reinforces the lid". Lid of what, I don't want to know.
+1aac8abb|He resells the mine's jade to a mysterious messenger who uses it to reinforce the mountain's seal. He doesn't know it, but he feels it is dangerous to ask.
+adc1b640|=
+c0ce4bea|Granny
+44c10d34|Ah, dear... sit here for a bit. The sun in the square is good for the bones.
+fd7ec17c|When I was young, this village was full of cultivators. Today only silence is left.
+184c8c6d|Be careful in the mine, alright? Take food and come back before nightfall.
+91dd828a|My son went down the mine too. Thirty years ago. He said he'd be back before nightfall.
+e54c0e29|Sometimes, at night, I hear his voice coming from inside the well. Nobody believes me.
+86f61ad3|I leave rice dumplings at the edge of the well every week. And every week they disappear.
+a72add82|Li Hua's son was a disciple of the Grand Alchemist and vanished in the mine with him. The well in the square connects to the deep tunnels.
+c9330ba6|=
+3db76aad|Blacksmith
+6e10b314|A good tool is a well-kept tool. That pickaxe of yours has seen better days.
+c7127586|Bring ore from the mine. Someday I'll forge you something decent.
+3387c4d4|Forge heat and the smell of coal. Best thing in the world.
+70e35fc9|My hammer was forged from a stone that fell from the sky. Near the mine, it... whispers.
+8b6faa24|Yesterday it whispered a name. "Bai". I don't know any Bai.
+4f4e1df0|The mine's metal answers to Qi. If you cultivate, maybe you can hear it too.
+349ad8ae|Zhang Wei's meteorite hammer is a fragment of the old sect's cauldron; it echoes the Master's name (Bai) and reacts to the seal.
+99538600|=
+dfdb1ed0|Fisherman
+0f0dcefc|Shhh... you'll scare the fish away.
+390a0edc|The lake is calm today. Too calm.
+25594f59|Fishing is patience. Same as meditating, the cultivators say.
+6674f759|Last week I caught a fish that glowed from the inside. I let it go. It looked at me like a person.
+d046ed6d|The lake has no bottom. I once lowered a rope of a hundred fathoms and it came back wet with... hot water.
+42d09e6f|I think the lake and the mine are the same thing, only underneath.
+86392b06|The lake is fed by the hot springs at the heart of the mine; creatures touched by the seal's Qi rise through it.
+2fc92d59|=
+66e75ddb|Little girl
+e600db28|Hi! Are you the one who went into the mine? Wow! Were there monsters?
+d9a0920d|When I grow up I'm going to be a cultivator and fly on a sword!
+3bc028ff|Will you play tag with me? No? Okay...
+40076caa|Promise you won't tell? At night, little lights dance around the well.
+e1fea638|I drew a map of the village. There's a hidden door behind the scholar's house!
+f46048f6|The little lights sing. One of them said it's hungry. I bring it a dumpling.
+8d5d5b54|The lights in the well are spirits of the lost disciples; Mei Lin can see them because she has a rare spiritual root. The hidden door leads to the sect's old library.
+11f6ca12|=
+486f636f|Scholar
+14554a4d|I'm writing the history of this village. Serious work, not granny's tales.
+2877bfdb|Long ago there was a whole sect of alchemists here. The records say they... departed.
+6540faf1|Do you read? The classics say Qi flows like water: too much force and the dam breaks.
+f83dbdfb|There are pages torn out of the village book. All about the same man: the "Grand Alchemist".
+75af1ba0|Whoever tore out the pages wrote in the margin: "so that no one follows him".
+f8a58674|I found a piece of a page at the bottom of a drawer. It speaks of a cauldron and a seal under the mountain.
+05f3c4fd|Liu Yang descends from the sect's scribe. The pages were torn out by the Master himself, so that no one would follow the Grand Alchemist into the seal.
+c5f34c35|=
+cdd37568|Farmer
+8fd8eaca|Good morning, neighbor! How's your farm going? Water it every day, alright?
+155be0b0|Ginseng likes patience. And water. Lots of water.
+49f34f4f|If you need planting tips, just call Zhao!
+0ce1379f|There's a corner of my field where nothing grows. Nothing. Not even weeds.
+8946feea|I dug there once. Found a stone tablet with runes that warmed my hand.
+c44e3b40|I buried it again. Since then I dream of a cauldron boiling under the ground.
+2fbfaf3d|One of the seal's anchor stones is buried in Zhao Xiu's field; the dead soil is Qi being drained to keep it.
+e3097b0b|=
+8f3e38f0|Sword Mistress
+93ecda44|So someone still climbs up here. I am Yun Feng, the last mistress of this school.
+d3917b8d|I see a sword in your hand, but you hold it like someone holding a hoe.
+8b00b88c|The Way of the Sword does not begin at the blade. It begins in the step, in the breath and in patience.
+cf5f64f9|If you want to follow the sword, come to me. But know this: whoever walks the Way of the Sword lets go of the shield.
+9fe86a6e|Less health, less stored Qi, and strikes that no other school can reach.
+815f1692|A thousand strikes on the dummy are worth more than one lucky strike in the mine. Train before the sun rises.
+a0af3c27|The blade follows the Qi and the Qi follows the intent. Without intent, your sword is just sharp iron.
+345160e2|Whoever chases strength trips over it. Walk the Way of the Sword one step a day.
+722080ce|The beasts of the forest are not your enemies. A sword that cuts for no reason has already lost the Way.
+45a293ef|Sit on the cushions and meditate before you wield. A still mind sees the strike before it is born.
+000296ff|This school was not born to win tournaments. It was born to guard the mountain.
+28ed4f91|I saw the sect go down the mine with the Grand Alchemist. The others came back. He didn't, not even dead.
+201ddc0e|There is a technique I teach no one: the one that cuts seals. Pray you never need it.
+2d3d1074|She was a swordswoman of the Celestial Cauldron Sect's guard. She stayed at the school waiting for someone able to inherit the technique that cuts the mountain's seal, and fears that day will come.
+4f50c56f|=
+7009b760|Fist Master
+f73bafd3|Huh? Farm folk staring at my fists. I'm Tie Shan. This stall is my school now.
+323050b4|A sword breaks, a staff cracks. The body, if well forged, only gets harder.
+c28408bd|In the School of the Body you don't spend Qi to strike: you spend breath. Whoever trains with me lasts longer.
+91faf0f7|If you want to learn, you know where to find me.
+bce4267d|Punch, punch, kick. Repeat until your legs stop complaining.
+d9908674|Breath is everything. Whoever tires first, falls first.
+106e07ba|The miners used to laugh at me. Today they carry the stones I break with my hand.
+2e8dd1c3|Iron skin isn't born ready: it's born from a thousand blows.
+b29fffda|A good kick pushes the problem far away. Literally.
+e470d7d0|I was a sect guard once, like the swordswoman in the forest. She kept the blade; I kept the scars.
+ef6d607f|When the mountain shook, I held the mine door with my back so the others could get out.
+e0c39f1f|The Grand Alchemist asked me not to follow anyone down there. To this day I don't know if I obeyed out of fear or out of respect.
+dd6ed358|Guard of the Celestial Cauldron Sect who held the mine entrance on the day of the sealing. He broke his body and rebuilt it with the Iron Body techniques; he feels guilty for not going down after the Grand Alchemist.
+e73b8629|Master of the Five Elements
+c32977f4|The lake's water told me you would come. I am Lan Yue, guardian of this temple.
+2879c1ba|Earth, metal, water, wood and fire. One creates the other, and the cycle never stops.
+996f37cb|Those who follow the Five Elements fight from afar, with a staff and patience.
+bdf9c473|Use the elements in the order of the cycle and the fire phoenix will come down stronger.
+a0b084ca|Earth creates metal, metal carries water, water nourishes wood, wood feeds fire.
+396b3bc6|Don't fight up close. A staff is not a sword.
+e91ac7fb|When you're burning, call the water. It always answers.
+be8d2b3e|The roots hold the enemy and give life back to whoever called them.
+68972962|Fire is the last. It only arrives strong if the others open the way.
+7a0a6354|The mountain's seal was made with the five elements. I drew the wood circle.
+fb2d4ce5|The hooded old man by the lake and I haven't spoken in twenty years. He knows why.
+0f5fd84b|If the seal breaks, fire comes first. That's why I keep the phoenix with me.
+feb778a2|One of the five alchemists who drew the seal's circle. He built the temple by the lake to watch the spring that feeds the mountain, and quarreled with the elder for letting the Grand Alchemist go down alone.
+4ddf7aed|[E] continue
+f4a9da3d|[E] close
