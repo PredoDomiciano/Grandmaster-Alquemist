@@ -47,7 +47,7 @@ function corpo(mulher, v) {
 // ---------- cabeça da personagem principal (desenhada à mão), para as mulheres ----------
 // De lado: a cabeça dela sem o rabo de cavalo (colunas 0–3), com o rosto 2 linhas acima para bater com a
 // vista de frente dos moradores. inteira = cabeça e cabelo dela como estão, nas 3 vistas (mestra da espada).
-function cabecaModelo(g, v, inteira, testa, comprido, semSubir) {
+function cabecaModelo(g, v, inteira, testa, comprido, semSubir, homem) {
   const m = unificar({ F: FEM.FRENTE, S: FEM.LADO, B: FEM.COSTAS }[v]);
   if (inteira) { for (let y = 0; y < A; y++) for (let x = 0; x < L; x++) { const ch = m[y][x]; if (ch !== '.' && (y < 16 || CABELO.includes(ch) || ch === 'R' || ch === 'r')) g[y][x] = ch; } return; }
   for (let y = 3; y <= 19; y++) for (let x = 4; x < L; x++) {   // só a vista de lado
@@ -64,6 +64,11 @@ function cabecaModelo(g, v, inteira, testa, comprido, semSubir) {
   for (let y = 10; y <= 15; y++) for (let x = 12; x <= 16; x++) g[y][x] = '.';
   rosto.forEach((l, i) => l.forEach((ch, j) => { if (ch !== '.') g[10 + i][12 + j] = ch; }));
   g[14][12] = 'g'; g[14][13] = '7'; g[14][14] = '7'; g[15][12] = 'k'; g[15][13] = 'g';   // queixo e pescoço
+  if (homem) {   // sem cílios; no lugar da mecha, pele e uma orelha pequena
+    g[10][13] = '7'; g[10][14] = '7'; g[11][12] = '7';
+    if (!comprido) { g[12][9] = 'g'; g[12][10] = 'a'; g[12][11] = 'g'; g[13][9] = 'g'; g[13][10] = 'k'; g[13][11] = 'g'; }
+    g[14][9] = 's'; g[14][10] = 'k'; g[14][11] = 'g'; g[15][9] = 'o'; g[15][10] = 'k'; g[15][11] = 'g';
+  }
   if (testa) for (let y = 7; y <= 9; y++) for (let x = 12; x <= 16; x++) g[y][x] = x === 16 ? 'a' : '7';   // cabelo para trás: testa à mostra
 }
 
@@ -209,8 +214,14 @@ function morador(n, v, passo = 0) {
   // andar: de frente/costas uma perna encurta 1 px (pé levantado); de lado, pernas abertas (ou a barra do manto balança)
   if (passo && v !== 'S') { for (let y = 30; y <= 33; y++) for (let x = 0; x < L; x++) if (passo > 0 ? x <= 9 : x >= 10) { g[y - 1][x] = g[y][x]; if (y === 33) g[y][x] = '.'; } }
   if (passo && v === 'S') {
-    if (n.roupa === 'longo') { for (let y = 31; y <= 33; y++) { const l = g[y].slice(); for (let x = 0; x < L; x++) g[y][x] = l[x - passo] || '.'; } }
-    else { const p = n.mulher ? PASSO_FEM : PASSO_MASC[passo]; for (let y = 29; y <= 33; y++) for (let x = 0; x < L; x++) g[y][x] = p[y - 29][x]; }
+    if (n.roupa === 'longo') {
+      for (const y of [31, 32]) { g[y][7] = 'u'; g[y][8] = y === 32 ? 'y' : 'W'; g[y][15] = 'u'; g[y][14] = y === 32 ? 'y' : 'v'; }   // a barra abre 1 px para cada lado
+      for (let x = 0; x < L; x++) g[33][x] = '.';
+      const tras = passo > 0 ? 7 : 9, frente = passo > 0 ? 13 : 12;                    // um passo largo e um passo curto
+      for (let i = 0; i < 3; i++) { g[33][tras + i] = i === 1 ? 'B' : 'b'; g[33][frente + i] = i === 1 ? 'L' : i === 0 ? 'B' : 'b'; }
+    }
+    else { const p = n.mulher ? PASSO_FEM : PASSO_MASC[passo]; for (let y = 29; y <= 33; y++) for (let x = 0; x < L; x++) g[y][x] = p[y - 29][x];
+      if (n.pernasCurtas) for (let y = 31; y <= 33; y++) { const l = g[y].slice(); for (let x = 0; x < L; x++) g[y][x] = x < 10 ? (l[x - 1] || '.') : (l[x + 1] || '.'); } }
   }
   // largura: repete as colunas do meio do corpo nas linhas pedidas (gordo, ombros largos); de lado, a barriga vai para a frente
   for (const [y0, y1, q] of n.largo || []) for (let y = y0; y <= y1; y++) {
@@ -235,8 +246,7 @@ function morador(n, v, passo = 0) {
   // cabelo (ou capuz, que é a mesma região pintada com as cores da roupa)
   if (!n.modeloInteiro && !(n.rostoModelo && v === 'F')) pintar(g, regiaoCabelo(n, v, doModelo), n.capuz ? ['u', 'v', 'V', 'W'] : ['o', 's', 'h', 'H'], n.id.length);
   if (n.rostoModelo && v === 'F') rostoModeloFrente(g);
-  else if (doModelo && !n.mulher) cabecaModeloMasc(g);
-  else if (doModelo) { cabecaModelo(g, v, n.modeloInteiro, n.cabeloForma && n.cabeloForma.franja === 'tras', n.cabeloForma && (n.cabeloForma.lado || 0) > 15, n.rostoModelo);
+  else if (doModelo) { cabecaModelo(g, v, n.modeloInteiro, n.cabeloForma && n.cabeloForma.franja === 'tras', n.cabeloForma && (n.cabeloForma.lado || 0) > 15, n.rostoModelo, !n.mulher);
     if (n.olhosFechados && v === 'S') { g[11][14] = '7'; g[12][14] = '4'; g[12][13] = '4'; g[11][13] = '7'; g[11][12] = '7'; g[10][13] = '7'; g[10][14] = '7'; }
     if (n.modeloInteiro && v === 'F') { g[15][9] = 'x'; g[15][10] = 'x'; g[14][5] = 'x'; g[14][14] = 'x'; } }
   // barba e bigode
@@ -252,7 +262,7 @@ function morador(n, v, passo = 0) {
       const fora = [[1, 0], [-1, 0], [0, 1]].some(d => !Rb.has((x + d[0]) + ',' + (y + d[1])) && (g[y + d[1]] || [])[x + d[0]] === '.');
       const meio = v === 'F' ? (x === 9 || x === 10) : (x === 14);
       g[y][x] = fora || y === fim ? 'o' : y === 14 && v === 'F' ? (meio ? 'k' : (x === 8 || x === 11) ? 's' : 'H')   // bigode claro com a boca no meio
-        : meio ? 'H' : (x + y) % 3 === 0 ? 's' : (x + y) % 3 === 1 ? 'h' : 'H';
+        : meio ? 'H' : x % 3 === 0 && y % 4 !== 0 ? 's' : 'h';
     }
   }
   if (n.bigode && v === 'F') for (const x of [8, 9, 10, 11]) g[14][x] = 's';   // uma linha abaixo dos olhos, para não emendar com eles
@@ -330,12 +340,10 @@ const NPCS = [
   { id: 'yun_feng', nome: 'Mestra da espada (moça)', mulher: true, rostoModelo: true, cor: [228, 230, 234], barra: [70, 110, 170], faixa: [36, 46, 76], cabelo: [40, 36, 54], pele: CLARA, olho: [60, 110, 190],
     cabeloForma: { franja: 'reta', lado: 24, nuca: 25 }, fitaBaixa: true, fita: [70, 130, 210], espada: true },
   { id: 'tie_shan', nome: 'Mestre do punho (anão barbudo)', cor: [158, 96, 50], barra: [214, 132, 52], faixa: [70, 44, 30], cabelo: [150, 92, 44], pele: MORENA, olho: [50, 34, 24],
-    cabeloForma: { franja: 'pontas', lado: 13, nuca: 14 }, sobrancelha: true, barba: 7, semManga: true, roupa: 'curto', largo: [[17, 28, 1]], tirar: [19, 20, 21, 22, 29, 30], rosado: false,
+    cabeloForma: { franja: 'pontas', lado: 13, nuca: 14, coque: true }, fitaCoque: true, fita: [214, 160, 60], sobrancelha: true, barba: 7, pernasCurtas: true, semManga: true, roupa: 'curto', largo: [[17, 28, 1]], tirar: [19, 20, 21, 22, 23, 30], rosado: false,
     remendo: {
-      F: { 5: '........oHho........', 6: '........YYYY........', 19: '....ag777kk777ga....', 20: '...ohhHHskksHHhho...', 21: '...ohHhHHssHHhHho...', 22: '...osHhHhHHhHhHso...',
-        23: '...oshHsHhhHsHhso...', 24: '....oshHsHHsHhso....', 25: '.....oYYossoYYo.....', 26: '.....ohho..ohho.....', 27: '..acw.oo....oo.wca..', 28: '..acc..........cca..' },
-      S: { 7: '........oHho........', 8: '........YYYY........' },
-      B: { 5: '........oHho........', 6: '........YYYY........' },
+      F: { 19: '....ag777kk777ga....', 20: '...ohhhHskksHhhho...', 21: '...ohhshhsshhshho...', 22: '...ohhshhhhhhshho...',
+        23: '...oshhshhhhshhso...', 24: '....oshhshhshhso....', 25: '.....oYYossoYYo.....', 26: '..acwohho..ohhowca..', 27: '..acc.oo....oo.cca..' },
     } },
   { id: 'lan_yue', nome: 'Mestre dos elementos (alto e forte)', cor: [40, 96, 104], barra: [214, 178, 82], faixa: [52, 44, 40], cabelo: [24, 20, 20], pele: [116, 78, 54], olho: [40, 26, 20],
     cabeloForma: { franja: 'tras', lado: 10, nuca: 11 }, tiara: true, semManga: true, semCamisa: true, roupa: 'curto', cajado: true, largo: [[17, 25, 2], [26, 33, 1]], alto: [19, 21, 23, 30],
