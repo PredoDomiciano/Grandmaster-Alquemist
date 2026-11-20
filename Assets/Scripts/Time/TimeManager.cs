@@ -92,8 +92,12 @@ public class TimeManager : MonoBehaviour
         float porcentagemDoDia = tempoTotalEmMinutos / 1440f; // 1440 é o total de minutos em 24h (24 * 60)
 
         // Aplica a cor do gradiente na luz 2D
-        luzGlobal.color = corDoDia.Evaluate(porcentagemDoDia);
+        // Dia de chuva ao ar livre: a luz fica mais cinza e azulada (ver Ambiente/Clima).
+        luzGlobal.color = corDoDia.Evaluate(porcentagemDoDia) * Clima.TintaLuz;
     }
+
+    // Para o clima reaplicar a luz na hora em que a chuva começa ou para.
+    public void AtualizarLuzAgora() => AtualizarLuz();
 
     /// <summary>
     /// Chama esta função quando o jogador dorme para avançar para as 06:00 do dia seguinte

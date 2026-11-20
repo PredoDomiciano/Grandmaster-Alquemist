@@ -40,7 +40,7 @@ public static class Idioma
     public static bool EmIngles => Atual == Ingles;
 
     // ---------- dicionário ----------
-    private class Molde { public Regex re; public string en; public bool prefixo, sufixo; }
+    private class Molde { public Regex re; public string en; public bool prefixo, sufixo; public int fixo; }
     private static Dictionary<string, string> fixos;
     private static List<Molde> moldes;
     private static List<KeyValuePair<string, string>> pedacos;
@@ -71,13 +71,16 @@ public static class Idioma
                 pedacos.Add(new KeyValuePair<string, string>(pt, en));
         }
         pedacos = pedacos.OrderByDescending(p => p.Key.Length).ToList();
+        // O molde com mais texto fixo vem primeiro: "Andar {0} da mina? ..." antes de
+        // "Andar {0}" (que, sendo o primeiro, pegaria a frase inteira como número).
+        moldes = moldes.OrderByDescending(m => m.fixo).ToList();
     }
 
     private static void AdicionarMolde(string pt, string en)
     {
         // "{0}" vira um grupo que pega qualquer texto; o resto é literal
         string corpo = Regex.Replace(Regex.Escape(pt), @"\\\{(\d+)}", m => "(?<p" + m.Groups[1].Value + ">.*?)");
-        var molde = new Molde { en = en };
+        var molde = new Molde { en = en, fixo = Regex.Replace(pt, @"\{\d+\}", "").Length };
         // molde que termina (ou começa) com espaço é o começo (ou o fim) de uma frase montada no código
         molde.prefixo = char.IsWhiteSpace(pt[pt.Length - 1]);
         molde.sufixo = !molde.prefixo && char.IsWhiteSpace(pt[0]);

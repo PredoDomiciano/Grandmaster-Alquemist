@@ -32,7 +32,7 @@ public class InventoryInputController : MonoBehaviour
     {
         // Verifica se o teclado atual existe e se a tecla 'I' foi pressionada
         if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame &&
-            !JanelaCaldeirao.Aberta && !JanelaRompimento.Aberta && !JanelaEscola.Aberta && !MinigameAlquimia.Aberto && !PauseMenuController.Aberto && !MenuAtalhos.Aberto)
+            !JanelaCaldeirao.Aberta && !JanelaRompimento.Aberta && !JanelaEscola.Aberta && !MinigameAlquimia.Aberto && !PauseMenuController.Aberto && !MenuAtalhos.Aberto && !Tutorial.Aberto)
         {
             Definir(!isInventoryOpen);
         }

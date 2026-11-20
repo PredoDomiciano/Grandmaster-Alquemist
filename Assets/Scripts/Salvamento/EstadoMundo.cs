@@ -78,6 +78,14 @@ public class DadosJogo
 
     // Escola de técnicas (ver Escolas): 0 = nenhuma; técnicas = um bit por tecla (Z = bit 0).
     public int escola, tecnicas;
+
+    // Lições do tutorial já mostradas (ver Interface/Tutorial).
+    public List<string> tutoriais = new List<string>();
+
+    // Clima (ver Ambiente/Clima): semente do sorteio dos dias de chuva (0 = ainda não sorteada)
+    // e o dia que o F10 forçou com chuva ou sol (0 = nenhum).
+    public int sementeClima, diaClimaForcado;
+    public bool climaForcadoChuva;
 }
 
 // Estado do mundo que precisa sobreviver às trocas de cena e ao fechar o jogo.

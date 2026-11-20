@@ -13,6 +13,9 @@ public static class DicasMestre
             falas.Add("Hm. Então você finalmente veio. O lago me disse que viria.");
             falas.Add("Não pergunte meu nome. Nomes pesam. Pergunte o que precisa saber.");
         }
+        // Dia de chuva: às vezes ele comenta antes da dica.
+        if (Clima.ChoveHoje && Random.value < 0.5f)
+            falas.Add("A chuva lava a montanha, e a montanha devolve o Qi ao lago. Hoje até as pedras respiram.");
         falas.Add(Dica());
         return falas;
     }
@@ -43,7 +46,7 @@ public static class DicasMestre
             if (baixa != null && ReceitasConhecidas.Aprender(baixa))
             {
                 AvisoTela.Mostrar("Receita aprendida!", $"{baixa.nome}: já aparece no caldeirão.", TemaUI.Jade, 3f);
-                return $"Você venceu o guardião. Agora a {reino} espera por você. Guarde isto: a {baixa.nome}. " +
+                return $"Você venceu o guardião. Agora o próximo reino espera por você: {reino}. Guarde isto: a {baixa.nome}. " +
                        "Um minério e uma planta da mesma categoria, no caldeirão. Ou ofereça os dois crus... mas a fundação que você deitar agora não se desfaz.";
             }
             return "Um minério e uma planta. Quanto mais raros, mais firme a fundação. Dois tesouros supremos juntos... isso eu só vi uma vez.";
@@ -85,6 +88,8 @@ public static class DicasMestre
             "A meditação rende mais nas profundezas. O Qi da montanha é mais denso lá embaixo.",
             "Ao norte da vila há uma mata tranquila, cheia de bichos. Quem a atravessa encontra a escola de artes marciais, entre as árvores rosa.",
             "Converse com os moradores em dias diferentes. Esta vila guarda mais segredos do que parece.",
+            "O fogo do caldeirão é como o Qi: alto demais, e tudo se perde. Controle a chama.",
+            "Durma quando o corpo pedir. Ninguém rompe um reino cansado.",
         };
         int dia = TimeManager.Instance != null ? TimeManager.Instance.day : 0;
         return gerais[dia % gerais.Length];

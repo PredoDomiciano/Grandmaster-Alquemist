@@ -91,7 +91,7 @@ public static class Escolas
         T("X", "Chute Giratório", "Gira com a perna esticada: acerta todos em volta e empurra para longe.", 20, 6f, "150%"),
         T("C", "Palma da Montanha", "Onda de choque em cone à frente; quem for pego fica tonto 1 s.", 25, 9f, "220%"),
         T("V", "Corpo de Ferro", "Por 4 s: metade do dano, golpes não interrompem e 30% volta para o bicho.", 30, 18f, "—"),
-        T("B", "Cem Punhos do Dragão", "2,5 s de socos sem parar (fica parada) e um chute final que lança o bicho.", 60, 45f, "~900%"),
+        T("B", "Cem Punhos do Dragão", "2,5 s de socos sem parar (sem sair do lugar) e um chute final que lança o bicho.", 60, 45f, "~900%"),
     };
 
     private static readonly TecnicaInfo[] Espada =
@@ -100,7 +100,7 @@ public static class Escolas
         T("X", "Corte Lua Crescente", "Uma lua de Qi voa 6 passos na direção do mouse e atravessa todos.", 12, 4f, "200%"),
         T("C", "Passo Relâmpago", "Some e aparece 4 passos à frente, sem levar dano, cortando quem estava no caminho.", 15, 7f, "250%"),
         T("V", "Chuva de Espadas", "12 espadas caem do céu no círculo marcado no mouse.", 30, 14f, "600%"),
-        T("B", "Espada que Corta o Céu", "Carrega 1,2 s parada e solta um corte em linha de 10 passos.", 50, 60f, "1500%"),
+        T("B", "Espada que Corta o Céu", "Carrega 1,2 s sem se mexer e solta um corte em linha de 10 passos.", 50, 60f, "1500%"),
     };
 
     private static readonly TecnicaInfo[] Elementos =

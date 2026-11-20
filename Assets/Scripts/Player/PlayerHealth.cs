@@ -130,7 +130,7 @@ public class PlayerHealth : MonoBehaviour
         if (!avisouToxina)
         {
             avisouToxina = true;
-            AvisoTela.Mostrar("Intoxicada", "A toxina passou do limite: tome uma Pílula Purificadora ou durma.", TemaUI.VermelhoAviso, 3f);
+            AvisoTela.Mostrar(Genero.G("Intoxicada", "Intoxicado"), "A toxina passou do limite: tome uma Pílula Purificadora ou durma.", TemaUI.VermelhoAviso, 3f);
         }
 
         relogioToxina += Time.deltaTime;
@@ -402,8 +402,12 @@ public class PlayerHealth : MonoBehaviour
             AplicarNovoDia);    // roda com a tela já preta
     }
 
+    // A jogadora acabou de desmaiar (o tutorial explica na fazenda, ao acordar).
+    public static bool Desmaiou;
+
     private void AplicarNovoDia()
     {
+        Desmaiou = true;
         if (GamePauseManager.Instance != null)
         {
             GamePauseManager.Instance.ClearAllPauses();
@@ -417,6 +421,9 @@ public class PlayerHealth : MonoBehaviour
         {
             TimeManager.Instance.PassarParaProximoDia();
         }
+        // A cena da fazenda que vai carregar lê o relógio da memória (EstadoMundo);
+        // sem guardar agora, ela voltava para o mesmo dia e a morte não passava a noite.
+        EstadoMundo.Capturar();
     }
 
     private void ClampValues()

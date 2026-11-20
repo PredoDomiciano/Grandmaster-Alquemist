@@ -290,6 +290,14 @@ public class NpcVila : MonoBehaviour
         });
     }
 
+    // O que o lojista diz fora do horário (uma por conversa, em sequência).
+    private static readonly string[] LojaFechada =
+    {
+        "A loja abre às 7h e fecha às 19h. Fica ao norte da praça, passe lá nesse horário!",
+        "Agora não, agora não! Loja fechada. Volte amanhã depois das 7h, ao norte da praça.",
+        "Fora do balcão eu sou só o Wang Fu. Atrás dele, das 7h às 19h, sou o melhor negociante da vila.",
+    };
+
     private List<string> FalasDeHoje(int diasConversados, bool primeiraHoje)
     {
         var falas = new List<string>();
@@ -303,11 +311,25 @@ public class NpcVila : MonoBehaviour
         }
         else if (Dados.Papel == PapelNpc.Lojista && estadoAntesDeConversar != Estado.Trabalhando)
         {
-            falas.Add("A loja abre às 7 e fecha às 19. Fica ao norte da praça, passe lá nesse horário!");
+            falas.Add(LojaFechada[diasConversados % LojaFechada.Length]);
         }
         else
         {
-            falas.Add(Dados.Falas[diasConversados % Dados.Falas.Length]);
+            falas.Add(FalasContexto.AjustarGenero(Dados.Falas[diasConversados % Dados.Falas.Length]));
+        }
+
+        // Um comentário sobre o que está acontecendo agora (chuva, escola, reino, mina...).
+        // O mestre do lago fala só por enigmas (DicasMestre); na apresentação, nada.
+        bool apresentou = Dados.Papel != PapelNpc.Mestre && diasConversados == 0 && primeiraHoje && Dados.Apresentacao != null;
+        if (Dados.Papel != PapelNpc.Mestre && !apresentou)
+        {
+            string comentario = FalasContexto.AjustarGenero(FalasContexto.Comentario(Dados));
+            if (!string.IsNullOrEmpty(comentario))
+            {
+                // A chuva é assunto de chegada: vem antes da fala do dia.
+                if (Clima.ChoveHoje && falas.Count > 0) falas.Insert(0, comentario);
+                else falas.Add(comentario);
+            }
         }
 
         // Segredos: com 3, 5 e 7 dias de conversa, um novo é contado (só na

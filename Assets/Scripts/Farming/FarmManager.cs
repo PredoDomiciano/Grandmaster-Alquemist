@@ -426,6 +426,21 @@ public class FarmManager : MonoBehaviour
         return true;
     }
 
+    // Dia de chuva (Ambiente/Clima): molha toda a terra arada que estiver seca.
+    // Devolve quantas células molhou.
+    public int RegarTudoPelaChuva()
+    {
+        if (groundTilemap == null || wateredDirtTiles == null || wateredDirtTiles.Length == 0) return 0;
+        int molhadas = 0;
+        foreach (Vector3Int cell in groundTilemap.cellBounds.allPositionsWithin)
+        {
+            if (!IsCellDry(cell)) continue;
+            groundTilemap.SetTile(cell, wateredDirtTiles[Mathf.Abs(cell.x * 31 + cell.y * 17) % wateredDirtTiles.Length]);
+            molhadas++;
+        }
+        return molhadas;
+    }
+
     // Na virada do dia toda terra molhada seca, tenha planta ou não
     // (antes só secava a célula que tinha planta).
     private void DryAllWateredCells()

@@ -151,7 +151,7 @@ public class Pescaria : MonoBehaviour
                     estado = Estado.Esperando;
                     timer = 0f;
                     peixeDaVez = ItemPeixe.Sortear(SceneManager.GetActiveScene().name, TimeManager.Instance != null ? TimeManager.Instance.hour : 12);
-                    esperaMordida = Random.Range(EsperaMinima, EsperaMaxima);
+                    esperaMordida = Random.Range(EsperaMinima, EsperaMaxima) * (Clima.Chovendo ? 0.7f : 1f);   // com chuva os peixes mordem mais rápido
                 }
                 break;
             }

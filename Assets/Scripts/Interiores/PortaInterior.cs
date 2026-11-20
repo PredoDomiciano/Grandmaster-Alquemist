@@ -62,16 +62,23 @@ public class PortaInterior : MonoBehaviour
             limite.InvalidateBoundingShapeCache();
         }
 
+        bool temCameraVirtual = false;
         foreach (CinemachineCamera camera in FindObjectsByType<CinemachineCamera>())
         {
             camera.OnTargetObjectWarped(jogadora.transform, delta);
             camera.PreviousStateIsValid = false; // a câmera vai direto, sem deslizar pelo mapa
+            temCameraVirtual |= camera.isActiveAndEnabled;
         }
 
-        // Cena sem Cinemachine: move a câmera principal junto.
-        if (FindAnyObjectByType<CinemachineBrain>() == null && Camera.main != null)
+        // Cena sem câmera virtual ativa (ex.: Floresta, que tem o "cérebro" do
+        // Cinemachine na câmera mas nenhuma câmera virtual): quem segue a
+        // jogadora é o CameraFollow. Antes só se movia a câmera quando não
+        // havia cérebro, então na escola da Floresta a câmera atravessava o
+        // mapa deslizando depois que a tela clareava.
+        if (!temCameraVirtual && Camera.main != null)
         {
             Camera.main.transform.position += new Vector3(delta.x, delta.y, 0f);
         }
+        CameraFollow.EncaixarTodas();
     }
 }
