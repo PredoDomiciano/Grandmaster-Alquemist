@@ -129,11 +129,6 @@ public static class ChegadaEntreCenas
         {
             return;
         }
-
-        if (destino == null)
-        {
-            return;
-        }
         Vector3 pos = new Vector3(destino.Value.x, destino.Value.y, inicial.z);
         jogadora.transform.position = pos;
         var corpo = jogadora.GetComponent<Rigidbody2D>();
@@ -145,5 +140,6 @@ public static class ChegadaEntreCenas
         {
             cam.transform.position = new Vector3(pos.x, pos.y, cam.transform.position.z);
         }
+        CameraFollow.EncaixarTodas();
     }
 }

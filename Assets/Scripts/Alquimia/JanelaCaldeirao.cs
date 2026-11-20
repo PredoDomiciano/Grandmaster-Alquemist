@@ -26,6 +26,7 @@ public class JanelaCaldeirao : MonoBehaviour
     public static void Abrir()
     {
         if (aberta != null) return;
+        if (Tutorial.Antes("caldeirao", Abrir)) return;   // 1ª vez: explica a alquimia antes
 
         GameObject jogadora = GameObject.FindGameObjectWithTag("Player");
         if (jogadora == null) return;

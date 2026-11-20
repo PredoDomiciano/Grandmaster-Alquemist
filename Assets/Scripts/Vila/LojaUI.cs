@@ -117,6 +117,7 @@ public class LojaUI : MonoBehaviour
     public static void Abrir(string lojista)
     {
         if (aberta != null) return;
+        if (Tutorial.Antes("loja", () => Abrir(lojista))) return;   // 1ª vez: explica a loja antes
         aberta = Criar(lojista);
         aberta.inventario = FindAnyObjectByType<InventoryManager>();
         aberta.escalaDeTempoAnterior = Time.timeScale > 0f ? Time.timeScale : 1f;

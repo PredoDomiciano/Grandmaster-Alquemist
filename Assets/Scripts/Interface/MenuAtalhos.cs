@@ -54,7 +54,7 @@ public class MenuAtalhos : MonoBehaviour
         if (GameObject.FindGameObjectWithTag("Player") == null) return;
         // Outras janelas que pausam o jogo vêm primeiro.
         if (JanelaCaldeirao.Aberta || JanelaRompimento.Aberta || JanelaEscola.Aberta || MinigameAlquimia.Aberto || BauUI.Aberto) return;
-        if (InventoryInputController.Aberta || PauseMenuController.Aberto) return;
+        if (InventoryInputController.Aberta || PauseMenuController.Aberto || Tutorial.Aberto) return;
 
         Canvas canvas = TemaUI.CriarCanvas("Menu de Atalhos", 480);
         aberto = canvas.gameObject.AddComponent<MenuAtalhos>();
@@ -96,6 +96,8 @@ public class MenuAtalhos : MonoBehaviour
             ("Escolas (técnicas)", PaginaEscolas),
             ("Reinos (kits e obsidiana)", PaginaReinos),
             ("TPs (teleportes)", PaginaTps),
+            ("Tutoriais", PaginaTutoriais),
+            (Clima.ChoveHoje ? "Clima: chuva hoje" : "Clima: sol hoje", () => { Clima.Forcar(!Clima.ChoveHoje); PaginaPrincipal(); }),
         };
 
         GerenciadorMasmorra masmorra = FindAnyObjectByType<GerenciadorMasmorra>();
@@ -107,6 +109,18 @@ public class MenuAtalhos : MonoBehaviour
         }
         Grade(botoes);
         Botao("Fechar", new Vector2(0f, -385f), Fechar);
+    }
+
+    // Caixas de tutorial (Interface/Tutorial): ligar/desligar e ver tudo de novo.
+    private void PaginaTutoriais()
+    {
+        Limpar("Tutoriais", "Cada lição aparece uma vez, quando fica útil");
+        Grade(new List<(string, Action)>
+        {
+            (Tutorial.Ligado ? "Tutoriais: ligados" : "Tutoriais: desligados", () => { Tutorial.Ligado = !Tutorial.Ligado; PaginaTutoriais(); }),
+            ("Rever todas as lições", () => { Tutorial.Zerar(); Tutorial.Ligado = true; Fechar(); }),
+        });
+        Botao("Voltar", new Vector2(0f, -340f), PaginaPrincipal);
     }
 
     // O que cada reino libera (AtalhoReinos).
@@ -240,10 +254,13 @@ public class MenuAtalhos : MonoBehaviour
     // Botões em duas colunas, de cima para baixo.
     private void Grade(List<(string rotulo, Action acao)> botoes)
     {
+        // Com mais de 6 linhas (página principal na masmorra), aperta o espaço entre elas.
+        int linhas = (botoes.Count + 1) / 2;
+        float passo = linhas > 6 ? 80f : 100f;
         for (int i = 0; i < botoes.Count; i++)
         {
             float x = i % 2 == 0 ? -250f : 250f;
-            float y = 180f - (i / 2) * 100f;
+            float y = 180f - (i / 2) * passo;
             Botao(botoes[i].rotulo, new Vector2(x, y), botoes[i].acao);
         }
     }

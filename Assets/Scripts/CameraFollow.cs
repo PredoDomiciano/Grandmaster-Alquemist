@@ -14,4 +14,26 @@ public class CameraFollow : MonoBehaviour
         Vector3 desiredPosition = target.position + offset;
         transform.position = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
     }
+
+    // Pula direto para o alvo, sem suavizar. Usado depois de um teleporte
+    // (porta de interior): sem isso a câmera atravessava o mapa deslizando
+    // depois que a tela clareava.
+    public void Encaixar()
+    {
+        if (target != null)
+        {
+            transform.position = target.position + offset;
+        }
+    }
+
+    public static void EncaixarTodas()
+    {
+        foreach (CameraFollow seguidor in FindObjectsByType<CameraFollow>())
+        {
+            if (seguidor.isActiveAndEnabled)
+            {
+                seguidor.Encaixar();
+            }
+        }
+    }
 }

@@ -28,6 +28,8 @@ public class ItemTomo : ItemData
             AvisoTela.Mostrar(itemName, "Você já conhece estas técnicas.", TemaUI.CremeApagado, 2f);
             return;
         }
+        // 1ª vez: o tutorial explica o minigame e só depois ele abre.
+        if (Tutorial.Antes("tomo", () => MinigameCultivo.Abrir(inventario))) return;
         MinigameCultivo.Abrir(inventario);
     }
 }

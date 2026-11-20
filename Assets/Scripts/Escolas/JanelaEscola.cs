@@ -27,6 +27,8 @@ public class JanelaEscola : MonoBehaviour
     public static void Abrir(EscolaMarcial escola, string nomeMestre)
     {
         if (aberta != null || escola == EscolaMarcial.Nenhuma) return;
+        // 1ª vez num mestre (ainda sem escola): o tutorial explica as 3 escolas antes.
+        if (!Escolas.TemEscola && Tutorial.Antes("escolas", () => Abrir(escola, nomeMestre))) return;
         InventoryInputController.FecharSeAberta();
         Canvas canvas = TemaUI.CriarCanvas("Janela da Escola", 470);
         aberta = canvas.gameObject.AddComponent<JanelaEscola>();
@@ -132,7 +134,7 @@ public class JanelaEscola : MonoBehaviour
                 ArmasEscola.Entregar(escola);
                 string arma = escola == EscolaMarcial.Corpo ? "Ganhou as Faixas de Punho."
                     : escola == EscolaMarcial.Elementos ? "Ganhou o Cajado dos Cinco Elementos." : "A espada de sempre basta.";
-                AvisoTela.Mostrar(Escolas.Nome(escola), "Agora você é discípula. " + arma, TemaUI.Ouro, 3.2f);
+                AvisoTela.Mostrar(Escolas.Nome(escola), Genero.G("Agora você é discípula. ", "Agora você é discípulo. ") + arma, TemaUI.Ouro, 3.2f);
             }
             confirmando = false;
             Mostrar();

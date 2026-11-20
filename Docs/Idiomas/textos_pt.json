@@ -325,6 +325,26 @@
   "tipo": "molde"
  },
  {
+  "pt": "~Chuva",
+  "origem": "Assets/Scripts/Ambiente/Clima.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tinta",
+  "origem": "Assets/Scripts/Ambiente/Clima.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Respingo",
+  "origem": "Assets/Scripts/Ambiente/Clima.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Gota",
+  "origem": "Assets/Scripts/Ambiente/Clima.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Ordem pela parede",
   "origem": "Assets/Scripts/Ambiente/OrdemPelaParede.cs",
   "tipo": "fixo"
@@ -1480,7 +1500,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "2,5 s de socos sem parar (fica parada) e um chute final que lança o bicho.",
+  "pt": "2,5 s de socos sem parar (sem sair do lugar) e um chute final que lança o bicho.",
   "origem": "Assets/Scripts/Escolas/Escolas.cs",
   "tipo": "fixo"
  },
@@ -1530,7 +1550,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Carrega 1,2 s parada e solta um corte em linha de 10 passos.",
+  "pt": "Carrega 1,2 s sem se mexer e solta um corte em linha de 10 passos.",
   "origem": "Assets/Scripts/Escolas/Escolas.cs",
   "tipo": "fixo"
  },
@@ -1751,6 +1771,11 @@
  },
  {
   "pt": "Agora você é discípula. ",
+  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Agora você é discípulo. ",
   "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
   "tipo": "fixo"
  },
@@ -2150,6 +2175,21 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Tutoriais",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clima: chuva hoje",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clima: sol hoje",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Descer um andar",
   "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
   "tipo": "fixo"
@@ -2161,6 +2201,26 @@
  },
  {
   "pt": "Sair da masmorra",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cada lição aparece uma vez, quando fica útil",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tutoriais: ligados",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tutoriais: desligados",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rever todas as lições",
   "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
   "tipo": "fixo"
  },
@@ -2720,6 +2780,656 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Primeiros passos",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esta é a sua fazenda. Ande com WASD ou com as setas e segure Shift para correr.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A barra embaixo da tela é a hotbar. Escolha o item com as teclas 1 a 9 e use o item que está na mão com o clique esquerdo: cada ferramenta faz uma coisa.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "I abre a mochila. E conversa com os moradores e abre baús e o caldeirão. Esc pausa o jogo.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O jogo só é salvo quando você dorme na cama de casa. A vila fica a leste da fazenda.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Enxada",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fique de frente para a terra e clique para arar. O quadrado no chão mostra o bloco que vai ser usado.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Só a terra arada recebe sementes. Cada golpe de ferramenta gasta um pouco de estamina.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Com a semente na mão, clique na terra arada para plantar.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Regue todo dia: a planta cresce um pouco a cada noite dormida com a terra molhada. Quando estiver madura, fique de frente para ela e aperte E para colher.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mais sementes na loja do Wang Fu, na vila.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Regador",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clique na terra plantada para regar. A terra seca toda manhã, então regue de novo a cada dia.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Água de Qi",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Agora que você cultiva, o regador usa o seu Qi: com Qi suficiente, ele molha 3×3 de uma vez com água de Qi (a barra azul baixa um pouco).",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "As plantas espirituais só crescem nos dias em que a terra teve água de Qi.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Machado e picareta",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O machado derruba árvores e a picareta quebra pedras e minérios. Fique de frente e dê vários golpes.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cada golpe gasta estamina. Na aba Criar da mochila dá para fazer ferramentas melhores com os minérios da mina.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espada",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clique para golpear à sua frente. Os inimigos da mina recuam ao apanhar e mostram quanto dano levaram.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Observe as marcas no chão: elas avisam onde o próximo ataque do inimigo vai cair.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pesca",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fique de frente para a água e clique para lançar a boia.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quando aparecer o \"!\", clique rápido para fisgar.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "No desafio, segure o clique (ou Espaço) para subir a rede e solte para descer. Mantenha o peixe dentro da rede até a barra de captura encher.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A noite chegou",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Está ficando tarde. Volte para casa e entre na cama para dormir.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dormir recupera vida, estamina e Qi, passa para o dia seguinte, faz as plantas regadas crescerem e salva o jogo.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Passe o mouse sobre um item para ver o nome. Botão direito ou Shift + clique manda o item entre a mochila e a hotbar.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A aba Atributos mostra a sua força e o seu cultivo. A aba Criar faz baús, caldeirão e ferramentas com os materiais que você tem.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Móveis",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dentro de casa, clique para colocar o móvel e use o botão direito para pegar de volta.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O baú e o caldeirão também podem ficar na fazenda. Aperte E perto deles para usar.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A vila",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aperte E perto dos moradores para conversar. Conversando em dias diferentes, eles se abrem e contam mais coisas.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A loja do Wang Fu fica ao norte da praça: venda colheitas, peixes e materiais e compre sementes. O dinheiro são as Pedras Espirituais.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Há um velho estranho perto do lago. Vale a pena ouvir o que ele diz.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A leste fica a pedreira, com o portal da mina. Ao norte, a Floresta.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Loja",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Na aba Vender, escolha o que vender da mochila. Na aba Comprar há sementes.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sementes mais raras aparecem na loja conforme você desce mais fundo na mina.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A Floresta",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lebres e cervos vivem aqui. Eles são calmos e só atacam se apanharem.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os troncos antigos só caem com um machado espiritual. No meio da mata fica uma escola de artes marciais.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A pedreira",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aqui fica o portal da mina. Pise no portal para descer à masmorra.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A mina",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cada andar é diferente toda vez que você entra. Quebre minérios com a picareta, abra baús e tome cuidado com os bichos.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ache o selo de descida para ir ao próximo andar. O selo verde, onde você chegou, leva de volta à pedreira.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A cada 5 andares você ganha um ponto de retorno: ao entrar no portal, dá para escolher de onde começar.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dizem que, a partir do andar 5, os bichos às vezes deixam cair um tomo antigo...",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar do guardião",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Este andar é uma arena. O selo de descida só abre depois de vencer o guardião.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os guardiões têm ataques fortes com aviso no chão e ficam furiosos abaixo da metade da vida.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Estudar o tomo é sentir o Qi circular pelos meridianos. Uma bolinha de Qi vai girar pelo anel.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aperte Espaço ou clique quando ela passar pela marca dourada. 5 acertos e você aprende a cultivar; 3 erros e o Qi se dispersa (o tomo não se perde).",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A cada acerto a bolinha fica mais rápida e a marca, menor.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O cultivo despertou",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aperte M para meditar. Sem se mexer, você junta Qi de cultivo; quando a barra de cultivo enche, sobe uma camada. Cada reino tem 9 camadas.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Meditar demais cansa a mente e o Qi rende menos: lute, durma ou consuma um núcleo para voltar a render. Na mina o Qi é mais denso.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A barra azul é o Qi de uso, gasto pelas técnicas e pela água de Qi. Meditar também a recupera.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O cultivo deixa o corpo mais forte, mas não ensina nenhuma técnica. Para aprender técnicas, procure uma das três escolas de artes marciais.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolas marciais",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Há três escolas: a do Corpo (barraca a leste da praça da vila), a da Espada (na Floresta) e a dos Cinco Elementos (templo entre os pinheiros, perto do acampamento de pesca).",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cada escola tem 5 técnicas, nas teclas Z X C V B, compradas com o mestre por Pedras Espirituais. As mais fortes exigem um reino mais alto.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Só dá para entrar em UMA escola por jogo, e não há volta. Escolha com calma.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Técnicas",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você entrou numa escola! Converse com o mestre (E) para comprar técnicas.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Use as técnicas aprendidas com Z X C V B. Os quadrinhos acima da hotbar mostram a recarga de cada uma.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A Escola do Corpo gasta estamina; a da Espada e a dos Cinco Elementos gastam o Qi de uso.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Núcleos e cristais",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clique com o núcleo na mão para absorver o Qi dele. É o jeito mais rápido de encher a barra de cultivo.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Só quem já cultiva consegue absorver. Consumir um núcleo também tira o cansaço da meditação.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílulas",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clique com a pílula na mão para tomar. Cada pílula tem o seu efeito, e quanto melhor a qualidade, mais forte ela é.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Toda pílula deixa um pouco de toxina no corpo.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A gota verde mostra quanta toxina o corpo acumulou. Ela atrapalha a meditação.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Com toxina demais o corpo fica intoxicado: perde vida devagar e recupera estamina pela metade. A Pílula Purificadora limpa a toxina.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A barreira do reino",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Na 9ª camada, a barra de cultivo enche e para: é a barreira para o próximo reino.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Para romper, vença o guardião que fecha a faixa da mina (andares 20, 40, 60 e 80).",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Depois, ofereça 1 minério e 1 planta da faixa (aba Atributos da mochila ou M), ou uma pílula de avanço. O que você oferece vira a sua Fundação para sempre: tesouros melhores dão bônus maiores.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pergaminho de receita",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clique com o pergaminho na mão para aprender a receita. Receitas de avanço viram pílulas no caldeirão.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Alquimia",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolha uma receita: os ingredientes saem da mochila.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "No preparo, segure Espaço para esquentar e solte para esfriar. Aperte 1, 2... para pôr os ingredientes na ordem certa.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quanto mais pura, melhor a pílula. Se a temperatura chegar ao topo, o caldeirão explode!",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Essência de Sangue",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Com a Essência de Sangue na mão, clique numa planta para adubar: ela pula um dia de crescimento (uma vez por dia).",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Plantas adubadas às vezes viram mutantes, mais valiosas e melhores para a alquimia.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dia de chuva",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Está chovendo! A chuva molha sozinha toda a terra arada da fazenda: hoje não é preciso regar.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Com chuva os peixes mordem mais rápido. Dentro de casa e na mina não chove.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você desmaiou",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quando a vida chega a zero, você desmaia e acorda em casa às 6h do dia seguinte.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os pontos de retorno da mina continuam guardados. Na próxima descida, volte pelo selo verde antes que a vida acabe.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Baú",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Botão direito ou Shift + clique manda o item entre a mochila e o baú. Cada baú guarda 24 itens.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um baú com itens dentro não pode ser recolhido.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Canalizador de Qi",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Coloque o canalizador na fazenda. Toda manhã ele rega com Qi a área de 5×5 em volta e gasta 1 dia de carga (até 14).",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aperte E perto dele para recarregar: uma Bateria de Qi dá 7 dias; sem bateria, 50 do seu Qi dão 1 dia.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Veios de Jade",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Daqui até o andar 40 os minérios mudam: Ferro Estelar, Jade e Gemas de Médio Grau.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Eles valem mais na loja e fazem ferramentas melhores na aba Criar da mochila.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Obsidiana",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A lava queima quem pisa nela. Fique longe das poças brilhantes.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Algumas paredes de obsidiana escondem uma salinha com baú: só uma picareta espiritual (nível 3) consegue quebrá-las.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pântano Tóxico",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "As poças e a névoa verde deste pântano somam toxina no corpo. Fique de olho na gota verde.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quem já forjou os ossos (reino 4) aguenta mais toxina antes de ficar intoxicado.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Céu Estrelado",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aqui raios caem de tempos em tempos. Quando aparecer uma marca no chão, saia de cima dela.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O guardião do andar 100 é o último da mina. Vencê-lo leva o cultivo ao auge do Houtian.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você rompeu para um novo reino! O que você ofereceu ficou gravado na sua Fundação para sempre (aba Atributos).",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Agora a Essência de Sangue das feras serve de adubo para as plantas da fazenda.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seus tendões já aguentam ferramentas espirituais: machado e picareta de Prata Lunar (nível 3), feitos na aba Criar.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Só elas derrubam os troncos antigos da fazenda e da Floresta e quebram a obsidiana selada da mina.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ossos forjados resistem ao veneno: agora o corpo só fica intoxicado com 90% de toxina, e a toxina da mina entra pela metade.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Com os meridianos abertos, o Qi corre por fora do corpo. Na aba Criar já dá para fazer o Canalizador de Qi, que rega a lavoura sozinho toda manhã.",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tutorial",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "[E] fechar",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "[E] continuar   [Esc] pular",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tutorial (caixa)",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bloqueio",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caixa",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Placa",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tipo",
+  "origem": "Assets/Scripts/Interface/Tutorial.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Dormir?",
   "origem": "Assets/Scripts/Interiores/CamaInterativa.cs",
   "tipo": "fixo"
@@ -2781,11 +3491,6 @@
  },
  {
   "pt": "Dica do Item",
-  "origem": "Assets/Scripts/Inventory/DicaItem.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Placa",
   "origem": "Assets/Scripts/Inventory/DicaItem.cs",
   "tipo": "fixo"
  },
@@ -2856,26 +3561,6 @@
  },
  {
   "pt": "Caverna",
-  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Veios de Jade",
-  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Obsidiana",
-  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Pântano Tóxico",
-  "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Céu Estrelado",
   "origem": "Assets/Scripts/Masmorra/BiomaMasmorra.cs",
   "tipo": "fixo"
  },
@@ -3600,11 +4285,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Pesca",
-  "origem": "Assets/Scripts/Pesca/Pescaria.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Fique de frente para a água para lançar a linha.",
   "origem": "Assets/Scripts/Pesca/Pescaria.cs",
   "tipo": "fixo"
@@ -3706,6 +4386,11 @@
  },
  {
   "pt": "Intoxicada",
+  "origem": "Assets/Scripts/Player/PlayerHealth.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Intoxicado",
   "origem": "Assets/Scripts/Player/PlayerHealth.cs",
   "tipo": "fixo"
  },
@@ -3850,17 +4535,37 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina e vendo sementes, até as espirituais de quem desce fundo. Tudo em Pedras Espirituais.",
+  "pt": "Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina e vendo sementes, até as espirituais, para quem desce fundo. Tudo em Pedras Espirituais.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Carvão, cobre, jade... núcleos de fera então, esses valem ouro! Quer dizer, valem pedras.",
+  "pt": "Carvão, cobre, jade... e núcleos de fera, então? Esses valem ouro! Quer dizer... valem pedras.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
  {
   "pt": "Negócio é negócio. Mostre o que tem aí na mochila.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pedras Espirituais não crescem em árvore. Bom, algumas crescem na mina, o que é quase a mesma coisa.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Se pescar um peixe raro, traga aqui. Um Koi Espiritual, então... por um desses eu fecho a loja e dou festa.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Desconto? Essa palavra não existe no meu dicionário. Aliás, nem dicionário eu tenho.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "As sementes que eu vendo são as melhores da montanha. Também são as únicas, mas isso é detalhe.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
@@ -3910,6 +4615,26 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Coma direito, viu? Cultivador que pula refeição cai na primeira escada da mina.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esta praça já teve feira todo domingo. Cheiro de bolinho de arroz até no lago.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A Mei Lin corre por aí o dia inteiro. Ela me lembra o meu menino.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quando o vento sopra da montanha, eu fecho a janela. Ele traz cheiro de enxofre.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Meu filho também desceu a mina. Faz trinta anos. Disse que voltava antes do anoitecer.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
@@ -3951,6 +4676,26 @@
  },
  {
   "pt": "Calor de forja e cheiro de carvão. Melhor coisa do mundo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Martelo leve, mão firme. Martelo pesado, mão mais firme ainda.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ferro Estelar é teimoso. Precisa de três esquentadas antes de aceitar a forma.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Já fiz arado, panela, dobradiça... espada, só uma. E não gosto de falar dela.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ferramenta lascada não se joga fora. Todo metal volta para a forja.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
@@ -4000,6 +4745,26 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Carpa prateada de manhã, bagre à noite. O lago tem horário, igual gente.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Linha esticada demais arrebenta. Solte um pouco quando o peixe puxar.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Já ouvi falar de um koi que brilha como Qi. Um em cem mordidas, se tanto.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O silêncio do lago ensina mais que muito livro do Liu Yang. Não conte para ele que eu disse isso.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Semana passada pesquei um peixe que brilhava por dentro. Soltei. Ele me olhou como gente.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
@@ -4041,6 +4806,26 @@
  },
  {
   "pt": "Brinca de pega-pega comigo? Não? Tá bom...",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sabia que a vovó Li Hua faz o melhor bolinho de arroz do mundo? Ela me dá um se eu varrer a praça.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Eu vi um cervo na Floresta! Ele me olhou e saiu pulando. Era tão bonito!",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Quando eu for cultivadora, vou ter uma escola só minha. A Escola da Mei Lin!",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O seu Wang Fu disse que me dá uma Pedra Espiritual se eu parar de fazer perguntas. Por quê?",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
@@ -4090,6 +4875,26 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Tinta, papel e paciência: os três tesouros do escriba.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os registros falam de cinco alquimistas que desenharam um círculo enorme. Para quê, eles não dizem.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um clássico diz: quem planta de manhã e medita à noite nunca passa fome, nem de corpo nem de espírito.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Se encontrar textos antigos na mina, traga para mim. Prometo não rasgar nenhum.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Há páginas arrancadas no livro da vila. Todas sobre o mesmo homem: o \"Grande Alquimista\".",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
@@ -4131,6 +4936,26 @@
  },
  {
   "pt": "Se precisar de dica de plantio, é só chamar a Zhao!",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Terra arada e regada é meia colheita. A outra metade é esperar.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Lingzhi Púrpura é manhoso: demora, mas vale cada dia.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Se uma planta murchar, não desanime. Até eu perco algumas por estação.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "As plantas da mina pedem água com Qi. A terra comum não basta para elas.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
@@ -4215,6 +5040,16 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Uma espada guardada também é uma espada. Saber quando não cortar é metade do Caminho.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O vento nas árvores rosa avisa quem se aproxima. Eu ouvi você subir a trilha.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Esta escola não nasceu para vencer torneios. Nasceu para guardar a montanha.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
@@ -4290,6 +5125,16 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Alongue antes de bater. Músculo frio é músculo rasgado.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Comida, sono e soco. Nessa ordem.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Já fui guarda da seita, como a espadachim da mata. Ela ficou com a lâmina; eu fiquei com as cicatrizes.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
@@ -4335,12 +5180,12 @@
   "tipo": "fixo"
  },
  {
-  "pt": "A terra gera o metal, o metal leva a água, a água nutre a madeira, a madeira alimenta o fogo.",
+  "pt": "A terra gera o metal, o metal condensa a água, a água nutre a madeira e a madeira alimenta o fogo.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Não lute perto. Um cajado não é uma espada.",
+  "pt": "Não lute de perto. Um cajado não é uma espada.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
@@ -4355,7 +5200,17 @@
   "tipo": "fixo"
  },
  {
-  "pt": "O fogo é o último. Ele só chega forte se os outros abrirem caminho.",
+  "pt": "O fogo vem por último. Ele só chega forte se os outros abrirem caminho.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O metal nasce dentro da terra, como os minérios da mina. Tudo está no ciclo.",
+  "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A madeira cresce em silêncio. Seja paciente como ela.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
@@ -4385,22 +5240,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "[E] fechar",
-  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Dialogo NPC",
-  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Bloqueio",
-  "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Caixa",
   "origem": "Assets/Scripts/Vila/DialogoNpc.cs",
   "tipo": "fixo"
  },
@@ -4425,6 +5265,11 @@
   "tipo": "fixo"
  },
  {
+  "pt": "A chuva lava a montanha, e a montanha devolve o Qi ao lago. Hoje até as pedras respiram.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Esse tomo que você carrega... segure-o nas mãos e estude. Deixe o Qi correr pelos meridianos, sem pressa.",
   "origem": "Assets/Scripts/Vila/DicasMestre.cs",
   "tipo": "fixo"
@@ -4440,7 +5285,7 @@
   "tipo": "molde"
  },
  {
-  "pt": "Você venceu o guardião. Agora a {0} espera por você. Guarde isto: a {1}. ",
+  "pt": "Você venceu o guardião. Agora o próximo reino espera por você: {0}. Guarde isto: a {1}. ",
   "origem": "Assets/Scripts/Vila/DicasMestre.cs",
   "tipo": "molde"
  },
@@ -4532,6 +5377,466 @@
  {
   "pt": "Converse com os moradores em dias diferentes. Esta vila guarda mais segredos do que parece.",
   "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O fogo do caldeirão é como o Qi: alto demais, e tudo se perde. Controle a chama.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Durma quando o corpo pedir. Ninguém rompe um reino cansado.",
+  "origem": "Assets/Scripts/Vila/DicasMestre.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Com tantas Pedras Espirituais no bolso, você podia comprar meia vila! Começando pela minha loja, de preferência.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0}! E a fazenda {1}, como vai? Vi a sua plantação lá do caminho.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "{0}... que nome bonito. Meu filho dizia que nome bonito dá sorte na mina.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "{0}! {1}! Escrevi o seu nome no chão com graveto. Ficou torto, mas ficou.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Chuva é bom para os negócios: todo mundo corre para dentro da loja. Ninguém compra nada, mas corre.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Essa chuva... meus ossos avisaram ontem à noite. Eles nunca erram.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chuva e forja não se dão. O carvão fica úmido e o fogo reclama o dia inteiro.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dia de chuva é dia de peixe! Eles sobem para comer os bichinhos que caem na água.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tá chovendo! Pulei em todas as poças da praça. A vovó Li Hua vai brigar comigo...",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A chuva molha o papel e borra a tinta. Hoje a história da vila vai ter que esperar.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chuva boa! Hoje a terra bebe sozinha. Aproveite e descanse o braço do regador.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A chuva não para a lâmina. Cada gota é um alvo: treine o olho para vê-las cair.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Chuva? Melhor ainda. Treinar molhado ensina o corpo a não escorregar.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A água desce do céu para visitar o lago. Hoje o elemento da água está forte: sinta.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ouvi dizer que você treina com o Tie Shan. Ele rachou o balcão da minha loja com um dedo. Um dedo!",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Treinando com aquele velho da barraca? O Tie Shan é forte como um boi... e teimoso como um também.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Então agora você treina com o Tie Shan? Ele dobra ferro com as mãos nuas. Quase me tirou o emprego.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Tie Shan treina na beira do lago de madrugada. Espanta todos os peixes, mas ninguém tem coragem de reclamar.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você aprende a lutar com o Tie Shan? Ele parte pedra com a mão! Me ensina um soco?",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os registros dizem que a Escola do Corpo é a mais antiga das três. E o Tie Shan, dizem, é mais duro que a muralha da vila.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Tie Shan tirou uma pedra enorme do meu campo. Sozinho, com uma mão só. Você está em boas mãos.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A Yun Feng aceitou você? Ela não compra nada de mim há anos, mas uma vez cortou uma mosca no ar aqui dentro.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A moça da espada, lá na mata... A Yun Feng parece jovem, mas já era mestra quando eu era menina.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você treina com a Yun Feng! A espada dela nunca passou pela minha forja. Nem precisa: nada a lasca.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vi a Yun Feng cortar uma folha caindo no lago em quatro pedaços. Sem fazer onda na água.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você estuda com a Yun Feng?! Ela é a pessoa mais forte do mundo! Já te ensinou a voar na espada?",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Caminho da Espada exige disciplina. Dizem que a Yun Feng venceu cem duelos sem tirar a lâmina da bainha.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A Yun Feng passou pela minha plantação uma vez. Quando ela foi embora, o mato tinha caído todo, cortado rente ao chão.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Então você segue o Lan Yue? Ele quer pagar tudo com conchas do lago. Mas não se discute com quem chama o fogo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Lan Yue, do templo, conversa com a água. Já o vi apagar um incêndio com um gesto.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os Cinco Elementos, é? O Lan Yue acendeu a minha forja com um estalar de dedos. O fogo mais quente que já vi.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Desde que você treina no templo do Lan Yue, o lago anda mais calmo. Ele manda na água, sabia?",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Lan Yue fez uma flor nascer na minha mão! Você já sabe fazer isso? Faz pra mim?",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O ciclo dos cinco elementos está nos clássicos mais antigos. E poucos na história o dominaram como o Lan Yue.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Lan Yue fez chover no meu campo na seca do ano passado. Que mestre forte, esse seu!",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dá para ver no seu olhar que você já sente o Qi. Mas, sem um mestre, Qi é só fôlego. Procure uma das escolas.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dizem que você despertou o cultivo! Agora falta um mestre: o Tie Shan na praça, a Yun Feng na mata ou o Lan Yue no templo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cultivar sem técnica é como ter uma enxada e nenhuma terra. As escolas ensinam o que fazer com esse Qi.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você aprendeu tudo o que esta barraca ensina. Agora é suar até o fim da vida.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Não tenho mais técnicas para você. Daqui em diante, a própria espada ensina.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A fênix já atende ao seu chamado. Poucos chegaram tão longe no ciclo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Entrou na escola e ainda não aprendeu nem um soco? Fale comigo e escolha a primeira técnica.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Uma discípula sem técnica é uma bainha vazia. Escolha a sua primeira lição.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O ciclo começa pela terra. Aprenda a primeira técnica e sinta o chão responder.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Já sente os punhos mais pesados? É o corpo aprendendo. Continue batendo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sua lâmina está mais firme. Ainda torta, mas firme.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Os elementos já respondem ao seu cajado. Lembre-se da ordem: terra, metal, água, madeira e fogo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "As técnicas mais fortes esperam um reino mais alto. Medite, desça a mina e volte.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Já cultiva e ainda não tem escola? A barraca tem lugar. Mas aqui ninguém é carregado no colo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Qi já corre em você. Falta a lâmina que o guie.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sinto o Qi em você, ainda sem forma. Os cinco elementos podem dar forma a ele.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A Yun Feng pegou você, hein? Boa escolha. Mas, quando a espada quebrar, lembre-se de que o punho continua aí.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cajado e faísca... O Lan Yue é forte, admito. Mas um dia você vai precisar de um soco.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Tie Shan ensina bem. É bruto, mas não há corpo mais duro nesta montanha.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Lan Yue vê o que poucos veem. Siga o ciclo dele com respeito.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Tie Shan já segurou uma montanha nas costas. Literalmente. Aprenda com ele.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A lâmina da Yun Feng corta até a água; eu já vi. Ela é a mais forte de nós três.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seu Qi está diferente... {0}? Na minha juventude, quem chegava tão longe virava ancião da seita.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Você está brilhando! Igualzinho aos cultivadores das histórias da vovó Li Hua!",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Preciso anotar isto: alguém da vila chegou ao reino {0}. Faz décadas que não escrevo uma linha assim.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Seu aperto de mão quase entortou meus dedos. Esse cultivo está ficando sério.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dá para sentir de longe que você mudou. {0}, não é? A montanha também deve ter sentido.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Você chegou ao fundo da mina. Desde então, a montanha parece respirar mais devagar.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você já desceu mais fundo que qualquer pessoa viva desta vila. Cuidado com o que dorme lá embaixo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Andar {0}... os minérios lá de baixo cantam no martelo. Traga um para eu ouvir.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Andar {0} da mina? Meu filho nunca passou do décimo. Volte sempre para casa, ouviu?",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "É verdade que você já foi até o andar {0}?! Eu nem sei contar até lá!",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Dizem por aí que você já chegou ao andar {0} da mina. A vila inteira está falando nisso.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Ainda não desceu a mina? Faz bem. Primeiro cuide da fazenda; a montanha não vai fugir.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Já é tarde, criança. Vá para casa antes que o sereno pegue você.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A forja já apagou. Amanhã cedo a gente conversa melhor.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "À noite o lago fica escuro como tinta. E é aí que os peixes grandes aparecem.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Eu não posso ficar na rua de noite... mas é agora que as luzinhas do poço aparecem!",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A lua está alta. Os antigos diziam que o Qi da noite é frio e quieto.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Hora de dormir! Planta regada e cama quentinha: esse é o segredo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Noite é para dormir. Músculo cresce no descanso, não no soco.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Treinar no escuro afia os ouvidos. Mas não se esqueça de dormir.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "À noite a água fica mais funda e o fogo, mais fraco. Escolha os elementos com cuidado.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Acordou cedo! Bom sinal. A terra gosta de quem madruga.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bom dia! Já tomou o chá da manhã? Não? Ah, essa juventude...",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tão cedo e já de pé? Gosto disso.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O sol mal nasceu e a carpa já está mordendo. Hora boa de pescar.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Que cara de doente... é a toxina das pílulas, não é? Descanse e purifique o corpo.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você está meio verde... Tomou pílula demais? Dizem que a Pílula Purificadora resolve isso.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você está toda machucada! Vá descansar, ou a mina acaba com você.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você está todo machucado! Vá descansar, ou a mina acaba com você.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ah, mocinho... sente aqui um pouco. O sol da praça faz bem para os ossos.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Oi! Você é o moço que foi na mina? Uau! Tinha monstro?",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bom dia, vizinho! Como vai a sua fazenda? Regue todo dia, viu?",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Um discípulo sem técnica é uma bainha vazia. Escolha a sua primeira lição.",
+  "origem": "Assets/Scripts/Vila/FalasContexto.cs",
   "tipo": "fixo"
  },
  {
@@ -4645,11 +5950,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Loja",
-  "origem": "Assets/Scripts/Vila/LojaUI.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Loja de {0}",
   "origem": "Assets/Scripts/Vila/LojaUI.cs",
   "tipo": "molde"
@@ -4665,7 +5965,17 @@
   "tipo": "fixo"
  },
  {
-  "pt": "A loja abre às 7 e fecha às 19. Fica ao norte da praça, passe lá nesse horário!",
+  "pt": "A loja abre às 7h e fecha às 19h. Fica ao norte da praça, passe lá nesse horário!",
+  "origem": "Assets/Scripts/Vila/NpcVila.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Agora não, agora não! Loja fechada. Volte amanhã depois das 7h, ao norte da praça.",
+  "origem": "Assets/Scripts/Vila/NpcVila.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fora do balcão eu sou só o Wang Fu. Atrás dele, das 7h às 19h, sou o melhor negociante da vila.",
   "origem": "Assets/Scripts/Vila/NpcVila.cs",
   "tipo": "fixo"
  },
@@ -5257,11 +6567,6 @@
  {
   "pt": "Cama de Madeira",
   "origem": "Assets/Items/Moveis/Movel_Cama.asset",
-  "tipo": "fixo"
- },
- {
-  "pt": "Canalizador de Qi",
-  "origem": "Assets/Items/Moveis/Movel_Canalizador.asset",
   "tipo": "fixo"
  },
  {
@@ -6007,26 +7312,6 @@
  {
   "pt": "Madeira",
   "origem": "Assets/Items/Wood.asset",
-  "tipo": "fixo"
- },
- {
-  "pt": "Enxada",
-  "origem": "Assets/Resources/Ferramentas/Enxada.asset",
-  "tipo": "fixo"
- },
- {
-  "pt": "Espada",
-  "origem": "Assets/Resources/Ferramentas/Espada.asset",
-  "tipo": "fixo"
- },
- {
-  "pt": "Regador",
-  "origem": "Assets/Resources/Ferramentas/Regador.asset",
-  "tipo": "fixo"
- },
- {
-  "pt": "Essência de Sangue",
-  "origem": "Assets/Resources/Itens/Essencia de Sangue.asset",
   "tipo": "fixo"
  },
  {

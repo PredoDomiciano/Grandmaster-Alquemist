@@ -19,6 +19,8 @@ public class PauseMenuController : MonoBehaviour
         // Detecta o pressionamento da tecla ESC no novo Input System
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            // O Esc do tutorial só pula a lição.
+            if (Tutorial.Aberto) return;
             // Com o baú ou o caldeirão aberto, o Esc só fecha a janela.
             if (BauUI.Aberto)
             {

@@ -75,9 +75,13 @@ public static class BancoNpcs
             Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(7, Atividade.Trabalhar), new Rotina(19, Atividade.Casa) },
             Falas = new[]
             {
-                "Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina e vendo sementes, até as espirituais de quem desce fundo. Tudo em Pedras Espirituais.",
-                "Carvão, cobre, jade... núcleos de fera então, esses valem ouro! Quer dizer, valem pedras.",
+                "Bem-vindo à loja do Wang Fu! Compro tudo o que você trouxer da mina e vendo sementes, até as espirituais, para quem desce fundo. Tudo em Pedras Espirituais.",
+                "Carvão, cobre, jade... e núcleos de fera, então? Esses valem ouro! Quer dizer... valem pedras.",
                 "Negócio é negócio. Mostre o que tem aí na mochila.",
+                "Pedras Espirituais não crescem em árvore. Bom, algumas crescem na mina, o que é quase a mesma coisa.",
+                "Se pescar um peixe raro, traga aqui. Um Koi Espiritual, então... por um desses eu fecho a loja e dou festa.",
+                "Desconto? Essa palavra não existe no meu dicionário. Aliás, nem dicionário eu tenho.",
+                "As sementes que eu vendo são as melhores da montanha. Também são as únicas, mas isso é detalhe.",
             },
             Segredos = new[]
             {
@@ -98,6 +102,10 @@ public static class BancoNpcs
                 "Ah, mocinha... sente aqui um pouco. O sol da praça faz bem para os ossos.",
                 "Quando eu era jovem, essa vila era cheia de cultivadores. Hoje só restou o silêncio.",
                 "Cuidado na mina, viu? Leve comida e volte antes do anoitecer.",
+                "Coma direito, viu? Cultivador que pula refeição cai na primeira escada da mina.",
+                "Esta praça já teve feira todo domingo. Cheiro de bolinho de arroz até no lago.",
+                "A Mei Lin corre por aí o dia inteiro. Ela me lembra o meu menino.",
+                "Quando o vento sopra da montanha, eu fecho a janela. Ele traz cheiro de enxofre.",
             },
             Segredos = new[]
             {
@@ -118,6 +126,10 @@ public static class BancoNpcs
                 "Ferramenta boa é ferramenta cuidada. Essa sua picareta já viu dias melhores.",
                 "Traga minério da mina. Um dia eu forjo algo que preste para você.",
                 "Calor de forja e cheiro de carvão. Melhor coisa do mundo.",
+                "Martelo leve, mão firme. Martelo pesado, mão mais firme ainda.",
+                "Ferro Estelar é teimoso. Precisa de três esquentadas antes de aceitar a forma.",
+                "Já fiz arado, panela, dobradiça... espada, só uma. E não gosto de falar dela.",
+                "Ferramenta lascada não se joga fora. Todo metal volta para a forja.",
             },
             Segredos = new[]
             {
@@ -138,6 +150,10 @@ public static class BancoNpcs
                 "Shhh... vai espantar os peixes.",
                 "O lago está calmo hoje. Calmo demais.",
                 "Pesca é paciência. Igual a meditar, dizem os cultivadores.",
+                "Carpa prateada de manhã, bagre à noite. O lago tem horário, igual gente.",
+                "Linha esticada demais arrebenta. Solte um pouco quando o peixe puxar.",
+                "Já ouvi falar de um koi que brilha como Qi. Um em cem mordidas, se tanto.",
+                "O silêncio do lago ensina mais que muito livro do Liu Yang. Não conte para ele que eu disse isso.",
             },
             Segredos = new[]
             {
@@ -158,6 +174,10 @@ public static class BancoNpcs
                 "Oi! Você é a moça que foi na mina? Uau! Tinha monstro?",
                 "Quando eu crescer vou ser cultivadora e voar numa espada!",
                 "Brinca de pega-pega comigo? Não? Tá bom...",
+                "Sabia que a vovó Li Hua faz o melhor bolinho de arroz do mundo? Ela me dá um se eu varrer a praça.",
+                "Eu vi um cervo na Floresta! Ele me olhou e saiu pulando. Era tão bonito!",
+                "Quando eu for cultivadora, vou ter uma escola só minha. A Escola da Mei Lin!",
+                "O seu Wang Fu disse que me dá uma Pedra Espiritual se eu parar de fazer perguntas. Por quê?",
             },
             Segredos = new[]
             {
@@ -178,6 +198,10 @@ public static class BancoNpcs
                 "Estou escrevendo a história desta vila. Coisa séria, não é conto de vovó.",
                 "Antigamente aqui havia uma seita inteira de alquimistas. Os registros dizem que eles... partiram.",
                 "Você lê? Os clássicos dizem que o Qi flui como água: força demais e a represa rompe.",
+                "Tinta, papel e paciência: os três tesouros do escriba.",
+                "Os registros falam de cinco alquimistas que desenharam um círculo enorme. Para quê, eles não dizem.",
+                "Um clássico diz: quem planta de manhã e medita à noite nunca passa fome, nem de corpo nem de espírito.",
+                "Se encontrar textos antigos na mina, traga para mim. Prometo não rasgar nenhum.",
             },
             Segredos = new[]
             {
@@ -198,6 +222,10 @@ public static class BancoNpcs
                 "Bom dia, vizinha! Como vai a sua fazenda? Regue todo dia, viu?",
                 "Ginseng gosta de paciência. E de água. Muita água.",
                 "Se precisar de dica de plantio, é só chamar a Zhao!",
+                "Terra arada e regada é meia colheita. A outra metade é esperar.",
+                "O Lingzhi Púrpura é manhoso: demora, mas vale cada dia.",
+                "Se uma planta murchar, não desanime. Até eu perco algumas por estação.",
+                "As plantas da mina pedem água com Qi. A terra comum não basta para elas.",
             },
             Segredos = new[]
             {
@@ -214,7 +242,7 @@ public static class BancoNpcs
     public static readonly DadosNpc MestreEspada = new DadosNpc
     {
         Id = "yun_feng", Nome = "Yun Feng", Titulo = "Mestra da Espada", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Espada,
-        Aparencia = new Aparencia { Roupa = C(226, 228, 224), Barra = C(52, 84, 136), Faixa = C(36, 46, 76), Cabelo = C(128, 130, 140), Pele = PeleClara, Penteado = Penteado.Coque, Barba = true, Espada = true },
+        Aparencia = new Aparencia { Roupa = C(226, 228, 224), Barra = C(52, 84, 136), Faixa = C(36, 46, 76), Cabelo = C(128, 130, 140), Pele = PeleClara, Penteado = Penteado.Coque, Mulher = true, Espada = true },
         PontoTrabalho = new Vector2(310f, 310.6f), OlharTrabalho = Vector2.down,
         Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
         Apresentacao = new[]
@@ -232,6 +260,8 @@ public static class BancoNpcs
             "Quem corre atrás da força tropeça nela. Ande o Caminho da Espada um passo por dia.",
             "Os bichos da mata não são seus inimigos. Uma espada que corta sem motivo já perdeu o Caminho.",
             "Sente-se nas almofadas e medite antes de empunhar. Uma mente parada vê o golpe antes que ele nasça.",
+            "Uma espada guardada também é uma espada. Saber quando não cortar é metade do Caminho.",
+            "O vento nas árvores rosa avisa quem se aproxima. Eu ouvi você subir a trilha.",
         },
         Segredos = new[]
         {
@@ -266,6 +296,8 @@ public static class BancoNpcs
             "Os mineiros riam de mim. Hoje carregam as pedras que eu quebro com a mão.",
             "Pele de ferro não nasce pronta: nasce de mil pancadas.",
             "Um bom chute empurra o problema para longe. Literalmente.",
+            "Alongue antes de bater. Músculo frio é músculo rasgado.",
+            "Comida, sono e soco. Nessa ordem.",
         },
         Segredos = new[]
         {
@@ -283,7 +315,7 @@ public static class BancoNpcs
     public static readonly DadosNpc MestreElementos = new DadosNpc
     {
         Id = "lan_yue", Nome = "Lan Yue", Titulo = "Mestre dos Cinco Elementos", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Elementos,
-        Aparencia = new Aparencia { Roupa = C(40, 96, 104), Barra = C(214, 178, 82), Faixa = C(200, 160, 60), Cabelo = C(236, 236, 232), Pele = PeleClara, Penteado = Penteado.Longo, Mulher = true, Cajado = true },
+        Aparencia = new Aparencia { Roupa = C(40, 96, 104), Barra = C(214, 178, 82), Faixa = C(200, 160, 60), Cabelo = C(236, 236, 232), Pele = PeleClara, Penteado = Penteado.Longo, Cajado = true },
         PontoTrabalho = TemploElementos + new Vector2(0f, -0.6f), OlharTrabalho = Vector2.down,
         Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
         Apresentacao = new[]
@@ -295,11 +327,13 @@ public static class BancoNpcs
         },
         Falas = new[]
         {
-            "A terra gera o metal, o metal leva a água, a água nutre a madeira, a madeira alimenta o fogo.",
-            "Não lute perto. Um cajado não é uma espada.",
+            "A terra gera o metal, o metal condensa a água, a água nutre a madeira e a madeira alimenta o fogo.",
+            "Não lute de perto. Um cajado não é uma espada.",
             "Quando estiver queimando, chame a água. Ela sempre atende.",
             "As raízes seguram o inimigo e devolvem a vida para quem as chamou.",
-            "O fogo é o último. Ele só chega forte se os outros abrirem caminho.",
+            "O fogo vem por último. Ele só chega forte se os outros abrirem caminho.",
+            "O metal nasce dentro da terra, como os minérios da mina. Tudo está no ciclo.",
+            "A madeira cresce em silêncio. Seja paciente como ela.",
         },
         Segredos = new[]
         {
