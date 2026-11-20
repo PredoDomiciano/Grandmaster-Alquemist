@@ -6,6 +6,26 @@ Cavalcanti (no artigo, só ela; não citar coorientadora). Repositório GitHub
 `PredoDomiciano/Grandmaster-Alquemist-2026-06-22_11-25-56`, branch de trabalho `attgame`
 (merge na `main` por PR).
 
+## Recado para o Diogo (contar na próxima conversa com ele)
+
+Na primeira resposta da próxima conversa com o Diogo, contar em poucas linhas o que o
+**Pedro** fez com o Claude em 18–19/11 (PR "Tutorial, chuva, falas de contexto e correções
+de transição", já na `main`). Depois que o Diogo disser que viu, apagar esta seção.
+- **Transições**: corrigidos bugs de tela preta/câmera ao trocar de cena e passar por portas;
+  teste ao vivo `Editor/TesteTransicoesAoVivo.cs` (ver **Teste de transições**).
+- **Tutorial**: caixas de diálogo que pausam o jogo e aparecem uma vez cada, só quando
+  ficam úteis (tomo, loja, escolas, caldeirão, biomas, reinos, chuva, desmaio, baú,
+  canalizador); F10 → Tutoriais liga/desliga e revê. Despertar o cultivo não dá técnica:
+  técnicas só nas escolas.
+- **Chuva**: ~1 dia em 4, rega a fazenda sozinha, peixes mordem mais rápido, não chove
+  dentro de casa nem na mina; F10 → "Clima" força chuva/sol para testar.
+- **Moradores**: mais falas e comentários sobre o momento (chuva, a escola em que a
+  jogadora treina e como o mestre é forte, reino, mina, hora, vida baixa, toxina, nome).
+- **Textos**: gramática revisada em pt e en, versões masculinas para a skin masculina
+  (`Genero`), tudo traduzido para o inglês (`en_8.tsv`, `en_9.tsv`).
+- **Como ver**: Play → Continuar → F10 → "Clima: sol hoje" (vira chuva) → ir à vila e
+  conversar; trocar para English em Opções → Linguagem.
+
 ## Como trabalhar com o Diogo
 
 - **Responder sempre em português (pt-BR)**, inclusive as mensagens de andamento.
