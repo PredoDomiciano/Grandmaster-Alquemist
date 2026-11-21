@@ -45,6 +45,7 @@ public static class MenuSalvamento
             {
                 Time.timeScale = 1f;
                 EstadoMundo.CarregarDoDisco();
+                AcordarEmCasa.Pedir();   // o jogo salvo continua de dentro de casa, ao lado da cama
                 TransicaoTela.TrocarCena(cenaJogo);
             });
             // Com save, o menu já abre (e volta de Opções/Créditos) com "Continuar" selecionado.

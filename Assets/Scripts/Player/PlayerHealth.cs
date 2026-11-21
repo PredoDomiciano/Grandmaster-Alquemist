@@ -408,6 +408,7 @@ public class PlayerHealth : MonoBehaviour
     private void AplicarNovoDia()
     {
         Desmaiou = true;
+        AcordarEmCasa.Pedir();   // acorda dentro de casa, ao lado da cama
         if (GamePauseManager.Instance != null)
         {
             GamePauseManager.Instance.ClearAllPauses();

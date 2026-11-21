@@ -118,6 +118,8 @@ public class Clima : MonoBehaviour
     private Respingo[] respingos;
     private int proximoRespingo;
     private float ultimaIntensidadeLuz = -1f;
+    private Vector3 ultimaCamera;
+    private bool temCamera;
 
     private static readonly Vector2 Vento = new Vector2(-240f, 0f);
 
@@ -154,6 +156,7 @@ public class Clima : MonoBehaviour
     {
         Intensidade = Chovendo ? 1f : 0f;
         ultimaIntensidadeLuz = -1f;
+        temCamera = false;
         if (cena.name == "MainFarm") StartCoroutine(RegarDepoisDeCarregar());
     }
 
@@ -208,12 +211,20 @@ public class Clima : MonoBehaviour
         tinta.color = new Color(0.16f, 0.2f, 0.3f, 0.17f * Intensidade);
 
         float dt = Time.deltaTime;   // pausado (tutorial, menu): a chuva congela junto
+        Vector2 desvio = DesvioDaCamera();
+        Rect r = area.rect;
         int ativas = Mathf.RoundToInt(MaxGotas * Intensidade);
         for (int i = 0; i < gotas.Length; i++)
         {
             Gota g = gotas[i];
             g.img.enabled = i < ativas;
-            if (i >= ativas) continue;
+            // a gota cai num ponto do chão: quando a câmera anda, ela fica para trás junto com o chão
+            g.pos += desvio;
+            g.chao += desvio.y;
+            if (g.pos.x < r.xMin - 150f) g.pos.x += r.width + 450f;
+            else if (g.pos.x > r.xMax + 300f) g.pos.x -= r.width + 450f;
+            if (g.chao < r.yMin - 40f || g.chao > r.yMax) Sortear(ref g, true);
+            if (i >= ativas) { gotas[i] = g; continue; }
             g.pos += new Vector2(Vento.x, -g.velocidade) * dt;
             if (g.pos.y <= g.chao)
             {
@@ -227,17 +238,34 @@ public class Clima : MonoBehaviour
 
         for (int i = 0; i < respingos.Length; i++)
         {
-            Respingo r = respingos[i];
-            r.vida = Mathf.Max(0f, r.vida - dt / 0.32f);
-            r.img.enabled = r.vida > 0f;
-            if (r.vida > 0f)
+            Respingo rs = respingos[i];
+            rs.vida = Mathf.Max(0f, rs.vida - dt / 0.32f);
+            rs.img.enabled = rs.vida > 0f;
+            if (rs.vida > 0f)
             {
-                float t = 1f - r.vida;
-                r.rt.localScale = Vector3.one * (0.45f + 0.9f * t);
-                r.img.color = new Color(0.82f, 0.88f, 1f, 0.55f * r.vida * Intensidade);
+                float t = 1f - rs.vida;
+                rs.rt.anchoredPosition += desvio;   // o respingo fica no lugar do chão onde caiu
+                rs.rt.localScale = Vector3.one * (0.45f + 0.9f * t);
+                rs.img.color = new Color(0.82f, 0.88f, 1f, 0.55f * rs.vida * Intensidade);
             }
-            respingos[i] = r;
+            respingos[i] = rs;
         }
+    }
+
+    // A chuva é desenhada na tela; sem isto, pingos e respingos ficavam parados na tela enquanto
+    // o chão passava por baixo, e parecia que a chuva seguia a jogadora. Devolve quanto (em
+    // unidades da tela da chuva) o mundo andou desde o último quadro: o contrário do que a câmera andou.
+    private Vector2 DesvioDaCamera()
+    {
+        Camera cam = Camera.main;
+        if (cam == null) { temCamera = false; return Vector2.zero; }
+        Vector3 agora = cam.transform.position;
+        if (!temCamera) { ultimaCamera = agora; temCamera = true; return Vector2.zero; }
+        Vector3 andou = agora - ultimaCamera;
+        ultimaCamera = agora;
+        if (andou.sqrMagnitude > 9f) return Vector2.zero;   // porta ou teleporte: não arrasta a chuva
+        float porUnidade = area.rect.height / (2f * Mathf.Max(0.01f, cam.orthographicSize));
+        return -(Vector2)andou * porUnidade;
     }
 
     // Risco de chuva: 2×12 px, mais forte embaixo (a ponta da gota).

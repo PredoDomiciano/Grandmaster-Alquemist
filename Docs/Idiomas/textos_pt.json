@@ -4160,12 +4160,12 @@
   "tipo": "fixo"
  },
  {
-  "pt": "W A S D<pos=235>Andar\n",
+  "pt": "W A S D<pos=260>Andar\n",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Shift<pos=235>Correr (segurando)\n",
+  "pt": "Shift<pos=260>Correr (segurando)\n",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },
@@ -4175,22 +4175,22 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Clique esquerdo<pos=235>Usar o item na mão\n",
+  "pt": "Clique esquerdo<pos=260>Usar o item na mão\n",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "1 a 9<pos=235>Escolher item da barra\n",
+  "pt": "1 a 9<pos=260>Escolher item da barra\n",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "E<pos=235>Conversar e interagir\n",
+  "pt": "E<pos=260>Conversar e interagir\n",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "I<pos=235>Mochila",
+  "pt": "I<pos=260>Mochila",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },
@@ -4200,17 +4200,17 @@
   "tipo": "fixo"
  },
  {
-  "pt": "M<pos=235>Meditar\n",
+  "pt": "M<pos=260>Meditar\n",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Z X C V B<pos=235>Técnicas da escola\n",
+  "pt": "Z X C V B<pos=260>Técnicas da escola\n",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Esc<pos=235>Pausar / fechar janela",
+  "pt": "Esc<pos=260>Pausar / fechar janela",
   "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
   "tipo": "fixo"
  },

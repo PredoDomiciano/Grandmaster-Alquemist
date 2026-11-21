@@ -84,6 +84,12 @@ public static class ArteAgua
 #pragma warning disable 0618
         importador.spritesheet = fatias.ToArray();
 #pragma warning restore 0618
+        // Os tiles de água têm colisão "Sprite": ela vem da forma gerada pelo recorte de cada peça.
+        // Sem gerar essa forma, nenhum tile tinha colisão e dava para andar sobre o rio.
+        var cfg = new TextureImporterSettings();
+        importador.ReadTextureSettings(cfg);
+        cfg.spriteGenerateFallbackPhysicsShape = true;
+        importador.SetTextureSettings(cfg);
         importador.SaveAndReimport();
 
         AplicarNosTiles();
