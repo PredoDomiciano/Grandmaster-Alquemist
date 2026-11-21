@@ -36,12 +36,16 @@ public class PortaInterior : MonoBehaviour
         TransicaoTela.Fazer(() => Teleportar(jogadora));
     }
 
-    private void Teleportar(Player jogadora)
+    private void Teleportar(Player jogadora) => LevarPara(jogadora, Destino.position, LimiteCameraDestino);
+
+    // Leva a jogadora até o ponto (pivô dela) e passa a câmera para a área desse lado.
+    // Também usado para acordar dentro de casa (AcordarEmCasa).
+    public static void LevarPara(Player jogadora, Vector3 destino, Collider2D LimiteCameraDestino)
     {
         Transform raiz = jogadora.transform.root;
         Vector3 antes = jogadora.transform.position;
         Vector3 deslocamentoRaiz = raiz.position - antes;
-        Vector3 alvo = new Vector3(Destino.position.x, Destino.position.y, antes.z);
+        Vector3 alvo = new Vector3(destino.x, destino.y, antes.z);
 
         raiz.position = alvo + deslocamentoRaiz;
         Rigidbody2D corpo = jogadora.GetComponentInParent<Rigidbody2D>();

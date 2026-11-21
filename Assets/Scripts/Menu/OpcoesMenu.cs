@@ -187,21 +187,21 @@ public class OpcoesMenu : MonoBehaviour
     // ---------- controles ----------
     private const string ColunaEsquerda =
         "<b>MOVIMENTO</b>\n" +
-        "W A S D<pos=235>Andar\n" +
-        "Shift<pos=235>Correr (segurando)\n" +
+        "W A S D<pos=260>Andar\n" +
+        "Shift<pos=260>Correr (segurando)\n" +
         "\n<b>AÇÕES</b>\n" +
-        "Clique esquerdo<pos=235>Usar o item na mão\n" +
-        "1 a 9<pos=235>Escolher item da barra\n" +
-        "E<pos=235>Conversar e interagir\n" +
-        "I<pos=235>Mochila";
+        "Clique esquerdo<pos=260>Usar o item na mão\n" +
+        "1 a 9<pos=260>Escolher item da barra\n" +
+        "E<pos=260>Conversar e interagir\n" +
+        "I<pos=260>Mochila";
 
     // Só o essencial: os minijogos explicam os próprios controles na primeira vez que aparecem.
     private const string ColunaDireita =
         "<b>CULTIVO E COMBATE</b>\n" +
-        "M<pos=235>Meditar\n" +
-        "Z X C V B<pos=235>Técnicas da escola\n" +
+        "M<pos=260>Meditar\n" +
+        "Z X C V B<pos=260>Técnicas da escola\n" +
         "\n<b>MENUS</b>\n" +
-        "Esc<pos=235>Pausar / fechar janela";
+        "Esc<pos=260>Pausar / fechar janela";
 
     // O texto antigo listava atalhos de ferramenta que não existem mais (Q, Z, X, C).
     // Troca por duas colunas, cada uma ocupando metade da aba.
@@ -225,13 +225,19 @@ public class OpcoesMenu : MonoBehaviour
             t.overflowMode = TextOverflowModes.Overflow;
             // um pouco menor que o texto antigo, para as duas colunas caberem ao lado do menu
             t.enableAutoSizing = false;
-            t.fontSize = Mathf.Round(t.fontSize * 0.9f);
+            t.fontSize = Mathf.Round(t.fontSize * 0.85f);
+            t.lineSpacing = 22f;   // um respiro entre as linhas (antes ficavam coladas)
+            // as colunas cobrem o botão Voltar: sem isto, o texto "engolia" o clique e o Voltar não funcionava
+            t.raycastTarget = false;
             // algum ajuste de tamanho automático do prefab desfaria a largura das colunas
             foreach (var ajuste in t.GetComponents<ContentSizeFitter>()) Destroy(ajuste);
         }
+        // a imagem do mouse que acompanhava o texto antigo não serve mais
+        foreach (Image img in aba.GetComponentsInChildren<Image>(true))
+            if (img.name == "Image" && img.transform.parent == antigo.transform.parent) img.gameObject.SetActive(false);
     }
 
-    private const float LarguraColuna = 570f, AlturaColuna = 520f;
+    private const float LarguraColuna = 610f, AlturaColuna = 520f;
 
     // Canto de cima à esquerda do texto, nas coordenadas do pai (medidas a partir do centro do pai).
     private static Vector2 CantoSuperiorEsquerdo(RectTransform r)

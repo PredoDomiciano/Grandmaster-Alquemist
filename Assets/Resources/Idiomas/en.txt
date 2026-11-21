@@ -568,17 +568,17 @@ Muito alta	Very high
 Leve	Light
 Padrão	Standard
 Jogar	Play
-W A S D<pos=235>Andar\n	W A S D<pos=235>Walk\n
-Shift<pos=235>Correr (segurando)\n	Shift<pos=235>Run (hold)\n
+W A S D<pos=260>Andar\n	W A S D<pos=260>Walk\n
+Shift<pos=260>Correr (segurando)\n	Shift<pos=260>Run (hold)\n
 \n<b>AÇÕES</b>\n	\n<b>ACTIONS</b>\n
-Clique esquerdo<pos=235>Usar o item na mão\n	Left click<pos=235>Use the item in hand\n
-1 a 9<pos=235>Escolher item da barra\n	1 to 9<pos=235>Choose a hotbar item\n
-E<pos=235>Conversar e interagir\n	E<pos=235>Talk and interact\n
-I<pos=235>Mochila	I<pos=235>Backpack
+Clique esquerdo<pos=260>Usar o item na mão\n	Left click<pos=260>Use the item in hand\n
+1 a 9<pos=260>Escolher item da barra\n	1 to 9<pos=260>Choose a hotbar item\n
+E<pos=260>Conversar e interagir\n	E<pos=260>Talk and interact\n
+I<pos=260>Mochila	I<pos=260>Backpack
 <b>CULTIVO E COMBATE</b>\n	<b>CULTIVATION AND COMBAT</b>\n
-M<pos=235>Meditar\n	M<pos=235>Meditate\n
-Z X C V B<pos=235>Técnicas da escola\n	Z X C V B<pos=235>School techniques\n
-Esc<pos=235>Pausar / fechar janela	Esc<pos=235>Pause / close window
+M<pos=260>Meditar\n	M<pos=260>Meditate\n
+Z X C V B<pos=260>Técnicas da escola\n	Z X C V B<pos=260>School techniques\n
+Esc<pos=260>Pausar / fechar janela	Esc<pos=260>Pause / close window
 Tela Inicial	Title Screen
 Puxe o peixe!	Reel in the fish!
 Segure o <color=#ECC468>clique</color> ou <color=#ECC468>Espaço</color> para subir a rede e mantenha o peixe dentro dela.	Hold <color=#ECC468>click</color> or <color=#ECC468>Space</color> to raise the net and keep the fish inside it.
