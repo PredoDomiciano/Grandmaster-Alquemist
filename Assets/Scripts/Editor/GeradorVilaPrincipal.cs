@@ -58,7 +58,6 @@ public static class GeradorVilaPrincipal
     internal const string casa4 = ArteCasasChinesas.CasaFazenda;
 
     internal const string pocoPrefab = ArteNaturezaChinesa.Poco;
-    internal const string quadroAvisosPrefab = "Assets/Prefab/Decorations/BulletinBoard_1_0.prefab";
     internal const string placaPrefab = ArteNaturezaChinesa.Placa;
     internal const string postePrefab = ArteNaturezaChinesa.Poste;
     internal const string caixotePrefab = ArteObjetosChineses.PrefabCaixote;
@@ -203,7 +202,9 @@ public static class GeradorVilaPrincipal
         EditorSceneManager.SaveScene(grupo.scene);
         Selection.activeGameObject = grupo;
 
-        Debug.Log($"[Vila] Gerada: {celulasRua.Count} tiles de rua, {raiz.GetComponentsInChildren<Transform>().Length} objetos.");
+        int objetos = raiz.GetComponentsInChildren<Transform>().Length, tilesDeRua = celulasRua.Count;
+        CarinhoNasCenas.Aplicar("MainVillage");
+        Debug.Log($"[Vila] Gerada: {tilesDeRua} tiles de rua, {objetos} objetos.");
     }
 
     [MenuItem("Ferramentas/Vila/Apagar Objetos da Vila Principal")]
@@ -708,7 +709,7 @@ public static class GeradorVilaPrincipal
     internal static void MontarPraca(Transform pai)
     {
         ColocarPrefab(pocoPrefab, new Vector2(4.5f, 14.2f), pai);
-        ColocarPrefab(quadroAvisosPrefab, new Vector2(0.5f, 20.6f), pai);
+        // Quadro de avisos e placas das saídas: CarinhoNasCenas.
 
         GameObject bancoEsq = ColocarSprite(pastaProps + "Chines_Banco_Pedra.png", new Vector2(1.4f, 14.4f), pai, 5, true);
         GameObject bancoDir = ColocarSprite(pastaProps + "Chines_Banco_Pedra.png", new Vector2(7.6f, 14.4f), pai, 5, true);
@@ -747,14 +748,10 @@ public static class GeradorVilaPrincipal
     internal static void MontarEntradaEPostes(Transform pai)
     {
         // Entrada oeste (onde o jogador chega da fazenda).
-        ColocarPrefab(placaPrefab, new Vector2(-46.5f, 17.4f), pai);
         ColocarPoste(new Vector2(-43f, 17.3f), pai);
         ColocarPoste(new Vector2(-43f, 9.3f), pai);
         ColocarSprite(pastaProps + "Chines_Estandarte.png", new Vector2(-48.5f, 17.3f), pai, 5, true);
         ColocarSprite(pastaProps + "Chines_Estandarte.png", new Vector2(-48.5f, 9.3f), pai, 5, true);
-
-        // Fim da estrada norte.
-        ColocarPrefab(placaPrefab, new Vector2(-42.3f, 32.2f), pai);
 
         // Postes ao longo das avenidas (só onde couber).
         foreach (float x in new[] { -20.25f, -10.5f, 27.8f, 36.3f })
@@ -784,7 +781,6 @@ public static class GeradorVilaPrincipal
         ColocarSprite(pastaProps + "Chines_Tonel.png", new Vector2(-24.6f, -20.6f), pai, 5, true);
         ColocarSprite(pastaProps + "Chines_Saco_Arroz.png", new Vector2(-25.4f, -18.6f), pai, 5, true);
         ColocarSprite(pastaProps + "Chines_Cesto_Bambu.png", new Vector2(-43.2f, -18.6f), pai, 5, false);
-        ColocarPrefab(placaPrefab, new Vector2(-26.5f, -16.5f), pai);
     }
 
     internal static void MontarHorta(Transform pai)

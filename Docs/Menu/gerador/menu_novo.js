@@ -9,7 +9,7 @@
 // em Assets/Resources/MenuNovo (ver o fim do arquivo).
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const RAIZ = path.join(__dirname, '..', '..', '..'), B = require(path.join(RAIZ, 'Docs/Escolas/gerador/base.js'));
-const PECAS = path.join(RAIZ, 'Docs/Menu/pecas'), HTML = path.join(RAIZ, 'Docs/Menu/html'), PREV = path.join(RAIZ, 'Docs/Menu/previas');
+const PECAS = process.env.MENU_PECAS || path.join(RAIZ, 'Docs/Menu/pecas'), HTML = path.join(RAIZ, 'Docs/Menu/html'), PREV = path.join(RAIZ, 'Docs/Menu/previas');
 for (const p of [PECAS, HTML, PREV]) fs.mkdirSync(p, { recursive: true });
 
 const h = (x, y, s = 0) => (B.hash(x * 7 + s * 131, y * 13 + s * 17) % 1000) / 1000;
@@ -416,6 +416,12 @@ function telaPecas() {
   c += img(quadro(80, 50), 132, 190) + rot(132, 252, 80, 'Quadro');
   c += img(placaTitulo(150, 28), 236, 186) + txt(236, 186, 150, 28, 'Placa', { fam: 'TX', tam: 46, cor: OUROTXT, contorno: '#3a0c08', s: 3 }) + rot(236, 240, 150, 'Placa de título');
   return pagina('6_pecas', c);
+}
+
+// Usado por outro gerador (Docs/Minijogos): só empresta as funções de desenho, sem montar as telas do menu.
+if (require.main !== module) {
+  module.exports = { tela, contornar, peca, painel, quadro, botao, seta, tecla, placaTitulo, barra, h, dither, clamp, mist, mancha, CONT, OURO, OURO_C, OURO_E, LACA, MAD, JADE, JADE_C, JADE_E, CREME, CINZA, BRONZE, PECAS, RAIZ, B };
+  return;
 }
 
 // =====================================================================================================

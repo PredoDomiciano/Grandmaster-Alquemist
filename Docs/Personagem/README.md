@@ -261,6 +261,8 @@ Como funciona (para mudar ou criar uma pose):
 - **Cabelo que reage:** `rabo: graus` (lado: o rabo de cavalo é redesenhado numa curva para trás, `curvar()`;
   andar 3–7, golpes 10–30, correr 50–66), `abre: n` (frente: as mechas abrem n px), `balanco: n` (costas: o
   cabelo comprido vai n px para o lado, a ponta mais). `inclina: n` (lado): cabeça n px à frente e peito a metade.
+- **Braço que balança (andar, frente/costas):** quem desce o braço caído é a função balancar, que repete a linha de cima da manga até
+  o ombro e fecha a coluna ao lado da cintura; só deslocar a peça abre um buraco e o braço parece solto (corrigido em 17/12).
 - **Braços:** `e`/`d` (frente/costas) ou `f`/`t` (lado: o de cá e o de lá). Um número desloca o
   braço do modelo; uma lista de pontos `[ombro, cotovelo, mão]` desenha o braço por código
   (`braco()`: manga com luz de cima/esquerda, punho dourado, mão). Use `OMBRO.e/d/f/t` como

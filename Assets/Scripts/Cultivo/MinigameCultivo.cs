@@ -9,6 +9,7 @@ using UnityEngine.UI;
 // pela marca dourada. 5 acertos = aprende a cultivar (o tomo é gasto);
 // 3 erros = o Qi se dispersa e o tomo continua na mochila.
 // A cada acerto a bolinha gira mais rápido e a marca fica menor.
+// Desenho (17/12): a mesma cena do rompimento (CenaCultivo); a cada volta certa acende um quinto dos meridianos.
 public class MinigameCultivo : MonoBehaviour
 {
     private const int AcertosNecessarios = 5;
@@ -20,14 +21,18 @@ public class MinigameCultivo : MonoBehaviour
     private InventoryManager inventario;
     private float escalaDeTempoAnterior;
 
-    private RectTransform giro;       // pivô que gira a bolinha
-    private Image trilha;
-    private Image marca;
+    private const float RaioTrilha = 78f;
+    private static readonly Vector2 Centro = new Vector2(240f, 146f);
+
+    private CenaCultivo cena;
+    private AnelPixel trilha, marca;
     private Image bolinha;
-    private readonly Image[] nos = new Image[AcertosNecessarios];
-    private TextMeshProUGUI textoErros;
+    private readonly Image[] rastro = new Image[4];
+    private readonly Image[] flores = new Image[ErrosPermitidos];
     private TextMeshProUGUI textoDica;
     private RectTransform botaoDesistir;
+    private float clarao;             // trilha acesa logo depois de apertar
+    private Color corClarao;
 
     private float angulo;             // posição da bolinha, graus no sentido horário a partir do topo
     private float velocidade = 150f;  // graus por segundo
@@ -53,10 +58,16 @@ public class MinigameCultivo : MonoBehaviour
 
     private void Update()
     {
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+        clarao = Mathf.MoveTowards(clarao, 0f, dt * 4f);
+        cena.Progresso = acertos / (float)AcertosNecessarios;
+        cena.Atualizar(dt);
+        trilha.color = Color.Lerp(new Color(0.62f, 0.6f, 0.78f, 0.5f), corClarao, clarao);
         if (terminou) return;
 
-        angulo = Mathf.Repeat(angulo + velocidade * Time.unscaledDeltaTime, 360f);
-        giro.localEulerAngles = new Vector3(0f, 0f, -angulo);
+        angulo = Mathf.Repeat(angulo + velocidade * dt, 360f);
+        PorNaTrilha(bolinha, angulo);
+        for (int i = 0; i < rastro.Length; i++) PorNaTrilha(rastro[i], angulo - (i + 1) * 7f);
 
         bool apertou = (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||
                        (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !SobreBotao());
@@ -80,9 +91,9 @@ public class MinigameCultivo : MonoBehaviour
 
         if (acertou)
         {
-            nos[acertos].color = TemaUI.Jade;
             acertos++;
-            StartCoroutine(Piscar(TemaUI.Jade));
+            Piscar(TemaUI.Jade);
+            cena.Golpe(0.8f);
             if (acertos >= AcertosNecessarios)
             {
                 StartCoroutine(Terminar(true));
@@ -94,8 +105,9 @@ public class MinigameCultivo : MonoBehaviour
         else
         {
             erros++;
-            StartCoroutine(Piscar(TemaUI.VermelhoAviso));
-            AtualizarErros();
+            Piscar(TemaUI.VermelhoAviso);
+            cena.Tremer(2.5f);
+            flores[ErrosPermitidos - erros].sprite = ArteMinijogo.S("Romp_Petala_Caida");
             if (erros >= ErrosPermitidos)
             {
                 StartCoroutine(Terminar(false));
@@ -109,32 +121,30 @@ public class MinigameCultivo : MonoBehaviour
     private void NovaMarca()
     {
         inicioMarca = Mathf.Repeat(angulo + Random.Range(100f, 260f), 360f);
-        marca.fillAmount = tamanhoMarca / 360f;
-        marca.rectTransform.localEulerAngles = new Vector3(0f, 0f, -inicioMarca);
+        marca.Definir(RaioTrilha, 7f, inicioMarca, tamanhoMarca);
     }
 
-    private IEnumerator Piscar(Color cor)
+    private void Piscar(Color cor)
     {
-        trilha.color = cor;
-        bolinha.rectTransform.localScale = Vector3.one * 1.5f;
-        yield return new WaitForSecondsRealtime(0.18f);
-        trilha.color = new Color32(70, 46, 36, 255);
-        bolinha.rectTransform.localScale = Vector3.one;
+        corClarao = cor;
+        clarao = 1f;
     }
 
-    private void AtualizarErros()
+    private void PorNaTrilha(Image img, float graus)
     {
-        int restam = ErrosPermitidos - erros;
-        textoErros.text = $"Falhas restantes: {restam}";
-        textoErros.color = restam <= 1 ? TemaUI.VermelhoAviso : TemaUI.CremeApagado;
+        float a = graus * Mathf.Deg2Rad;
+        Vector2 p = Centro + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * RaioTrilha;
+        img.rectTransform.anchoredPosition = new Vector2(Mathf.Round(p.x), Mathf.Round(p.y)) * ArteMinijogo.E;
     }
 
     private IEnumerator Terminar(bool sucesso)
     {
         terminou = true;
+        marca.color = Color.clear;
+        if (sucesso) cena.Quebrar(); else cena.Apagada = true;
         textoDica.text = sucesso ? "O Qi circulou por todo o corpo!" : "O Qi se dispersou...";
         textoDica.color = sucesso ? TemaUI.Jade : TemaUI.VermelhoAviso;
-        yield return new WaitForSecondsRealtime(1.1f);
+        yield return new WaitForSecondsRealtime(sucesso ? 1.8f : 1.3f);
         Fechar();
 
         if (sucesso)
@@ -179,56 +189,39 @@ public class MinigameCultivo : MonoBehaviour
 
     private static MinigameCultivo Criar()
     {
-        Canvas canvas = TemaUI.CriarCanvas("Minigame do Cultivo", 480);
+        RectTransform tela = ArteMenu.CriarTela("Minigame do Cultivo", 480, out Canvas canvas);
         var jogo = canvas.gameObject.AddComponent<MinigameCultivo>();
+        Color qi = Cultivo.CoresReinos[1];
 
-        Image fundo = TemaUI.CriarImagem("Escurecer", canvas.transform, null, new Color(0f, 0f, 0f, 0.6f), Vector2.zero, false);
-        TemaUI.Esticar((RectTransform)fundo.transform);
+        ArteMenu.Veu(canvas.transform, Color.black);
+        ArteMinijogo.Imagem("Fundo", tela, ArteMinijogo.S("Romp_Fundo"), 0f, 0f);
+        RectTransform area = ArteMinijogo.Janela("Area", tela, 0f, 0f, 480f, 270f);
+        jogo.cena = new CenaCultivo(area, Centro, qi, false);
 
-        RectTransform janela = TemaUI.CriarJanela(canvas.transform, new Vector2(760f, 720f));
-        TextMeshProUGUI titulo = TemaUI.CriarTitulo(janela, 680f, 300f);
-        titulo.text = "Circulação do Qi";
-
-        jogo.textoDica = TemaUI.CriarTexto("Dica", janela, 26, TemaUI.Creme, new Vector2(660f, 70f), new Vector2(0f, 205f));
-        jogo.textoDica.text = "Aperte <color=#ECC468>Espaço</color> (ou clique) quando o Qi passar pela marca dourada.";
-
-        // Meridiano: trilha escura, marca dourada (arco) e a bolinha de Qi.
-        const float lado = 300f;
-        jogo.trilha = TemaUI.CriarImagem("Meridiano", janela, ArteCultivo.Circulo, new Color32(70, 46, 36, 255), new Vector2(lado, lado), false);
-        ((RectTransform)jogo.trilha.transform).anchoredPosition = new Vector2(0f, 10f);
-
-        jogo.marca = TemaUI.CriarImagem("Marca", jogo.trilha.transform, ArteCultivo.Circulo, TemaUI.Ouro, new Vector2(lado, lado), false);
-        jogo.marca.type = Image.Type.Filled;
-        jogo.marca.fillMethod = Image.FillMethod.Radial360;
-        jogo.marca.fillOrigin = (int)Image.Origin360.Top;
-        jogo.marca.fillClockwise = true;
-
-        var pivo = new GameObject("Giro", typeof(RectTransform));
-        pivo.transform.SetParent(jogo.trilha.transform, false);
-        jogo.giro = (RectTransform)pivo.transform;
-        jogo.giro.sizeDelta = Vector2.zero;
-        jogo.bolinha = TemaUI.CriarImagem("Qi", jogo.giro, ArteCultivo.Ponto, new Color32(200, 255, 225, 255), new Vector2(45f, 45f), false);
-        ((RectTransform)jogo.bolinha.transform).anchoredPosition = new Vector2(0f, lado * ArteCultivo.RaioMeioCirculo);
-
-        TextMeshProUGUI centro = TemaUI.CriarTexto("Dantian", jogo.trilha.transform, 22, TemaUI.CremeApagado, new Vector2(200f, 60f), Vector2.zero);
-        centro.text = "dantian";
-
-        // 5 nós dos meridianos: acendem a cada acerto.
-        for (int i = 0; i < AcertosNecessarios; i++)
+        // Trilha do Qi em volta do corpo, a marca dourada (arco) e a bolinha com o rastro.
+        jogo.trilha = AnelPixel.Criar("Trilha", area, Centro.x, Centro.y, Color.white);
+        jogo.trilha.Definir(RaioTrilha, 3f);
+        jogo.marca = AnelPixel.Criar("Marca", area, Centro.x, Centro.y, TemaUI.Ouro);
+        for (int i = jogo.rastro.Length - 1; i >= 0; i--)
         {
-            Image no = TemaUI.CriarImagem("No " + (i + 1), janela, ArteCultivo.Ponto, new Color32(60, 40, 32, 255), new Vector2(40f, 40f), false);
-            ((RectTransform)no.transform).anchoredPosition = new Vector2((i - 2) * 64f, -180f);
-            jogo.nos[i] = no;
+            jogo.rastro[i] = ArteMinijogo.Solta("Rastro", area, ArteMinijogo.S("Romp_No"), Centro.x, Centro.y);
+            jogo.rastro[i].color = new Color(qi.r, qi.g, qi.b, 0.7f - i * 0.16f);
         }
+        jogo.bolinha = ArteMinijogo.Solta("Qi", area, ArteMinijogo.Quadros("Romp_Dantian", 3)[0], Centro.x, Centro.y);
+        jogo.bolinha.color = new Color32(214, 255, 234, 255);
 
-        jogo.textoErros = TemaUI.CriarTexto("Erros", janela, 24, TemaUI.CremeApagado, new Vector2(500f, 34f), new Vector2(0f, -224f));
-        jogo.AtualizarErros();
+        ArteMinijogo.Imagem("Placa", tela, ArteMinijogo.S("Alq_Placa"), 130f, 4f);
+        ArteMinijogo.Texto("Titulo", tela, "Circulação do Qi", 140f, 6f, 200f, 19f, 46f, ArteMenu.OuroTexto, TextAlignmentOptions.Center, true, ArteMenu.ContornoTitulo);
+        ArteMenu.Bloco("Rodape", tela, new Color(0.04f, 0.02f, 0.08f, 0.72f), 96f, 239f, 288f, 18f);
+        jogo.textoDica = ArteMinijogo.Texto("Dica", tela, "Aperte <color=#ECC468>Espaço</color> (ou clique) quando o Qi passar pela marca dourada.",
+            100f, 241f, 280f, 14f, 27f, ArteMenu.CremeTexto);
 
-        BotaoDialogo desistir = TemaUI.CriarBotao("Desistir", janela, new Vector2(240f, 64f), new Vector2(0f, -284f));
-        desistir.Rotulo = "Desistir";
-        desistir.GetComponent<Button>().onClick.AddListener(jogo.Desistir);
+        // Três pétalas: cada erro derruba uma.
+        for (int i = 0; i < ErrosPermitidos; i++) jogo.flores[i] = ArteMinijogo.Solta("Petala " + (i + 1), tela, ArteMinijogo.S("Romp_Petala"), 20f + i * 16f, 18f);
+
+        Button desistir = ArteMenu.Botao("Desistir", tela, "Desistir", 398f, 243f, 70, jogo.Desistir);
+        desistir.navigation = new Navigation { mode = Navigation.Mode.None };
         jogo.botaoDesistir = (RectTransform)desistir.transform;
-
         return jogo;
     }
 }

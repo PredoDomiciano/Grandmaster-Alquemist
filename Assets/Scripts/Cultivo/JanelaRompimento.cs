@@ -10,12 +10,14 @@ using UnityEngine.UI;
 //             diferentes). Minério = vida e estamina; planta = Qi.
 //   Pílula -> uma pílula de avanço daquele reino: os dois bônus + dano.
 // O que for escolhido fica gravado na Fundação para sempre.
+// Com os materiais escolhidos abre o MinigameRompimento (quebrar o portão do reino): vencendo, gasta os materiais
+// e rompe; perdendo, os materiais ficam e 10% do Qi da barreira se dispersa.
+// Desenho: mesma madeira e placas dos minijogos (ArteMinijogo) com a cena do corpo em lótus no meio (CenaCultivo).
 // Abre pela aba Atributos (botão Romper), pelo M na barreira ou usando a
 // pílula. Fecha com E ou Esc (o Esc passa pelo PauseMenuController).
 public class JanelaRompimento : MonoBehaviour
 {
-    private static readonly Color Faixa = new Color(0.05f, 0.02f, 0.02f, 0.45f);
-    private static readonly Color FaixaEscolhida = new Color(0.55f, 0.38f, 0.08f, 0.55f);
+    private const float PerdaAoFalhar = 0.10f;
 
     private static JanelaRompimento aberta;
 
@@ -24,6 +26,9 @@ public class JanelaRompimento : MonoBehaviour
     private RectTransform janela;
     private readonly List<GameObject> conteudo = new List<GameObject>();
     private int quadroAbriu;
+    private CenaCultivo cena;
+    private Image ofertaMinerio, ofertaPlanta;
+    private Button abaCrus, abaPilula;
     private bool modoPilula;
     private int minerioEscolhido = -1;
     private int plantaEscolhida = -1;
@@ -45,8 +50,9 @@ public class JanelaRompimento : MonoBehaviour
         if (jogadora == null) return;
         InventoryInputController.FecharSeAberta();
 
-        Canvas canvas = TemaUI.CriarCanvas("Janela do Rompimento", 470);
+        RectTransform tela = ArteMenu.CriarTela("Janela do Rompimento", 470, out Canvas canvas);
         aberta = canvas.gameObject.AddComponent<JanelaRompimento>();
+        aberta.janela = tela;
         aberta.mochila = jogadora.GetComponent<InventoryManager>();
         TabelaRompimento tabela = TabelaRompimento.Carregar();
         aberta.conjunto = tabela != null ? tabela.DoReino(Cultivo.ReinoDestino) : null;
@@ -70,7 +76,16 @@ public class JanelaRompimento : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && Time.frameCount != quadroAbriu)
         {
             Fechar();
+            return;
         }
+        if (cena == null) return;
+        cena.Progresso = (minerioEscolhido >= 0 ? 0.5f : 0f) + (plantaEscolhida >= 0 ? 0.5f : 0f);
+        if (modoPilula) cena.Progresso = pilulaEscolhida != null ? 1f : 0f;
+        cena.Atualizar(Time.unscaledDeltaTime);
+        // As oferendas flutuam dos dois lados do corpo.
+        float sobe = Mathf.Round(2f * Mathf.Sin(Time.unscaledTime * 2.2f)), desce = Mathf.Round(2f * Mathf.Sin(Time.unscaledTime * 2.2f + 1.6f));
+        ofertaMinerio.rectTransform.anchoredPosition = new Vector2(20f, 100f + sobe) * ArteMinijogo.E;
+        ofertaPlanta.rectTransform.anchoredPosition = new Vector2(108f, 100f + desce) * ArteMinijogo.E;
     }
 
     // ------------------------------------------------------------------
@@ -79,47 +94,64 @@ public class JanelaRompimento : MonoBehaviour
 
     private void Montar(Transform raiz)
     {
-        Image fundo = TemaUI.CriarImagem("Escurecer", raiz, null, new Color(0f, 0f, 0f, 0.55f), Vector2.zero, false);
-        TemaUI.Esticar((RectTransform)fundo.transform);
-
-        var tamanho = new Vector2(1060f, 820f);
-        janela = TemaUI.CriarJanela(raiz, tamanho);
-        TemaUI.CriarTitulo(janela, 800f, tamanho.y * 0.5f - 72f).text = "Rompimento";
-
         int destino = Cultivo.ReinoDestino;
-        TextMeshProUGUI sub = Texto(janela, "Destino", 28, Cultivo.CoresReinos[destino], new Vector2(900f, 40f), new Vector2(0f, 276f),
-            $"Para a {Cultivo.NomesReinos[destino]}");
-        sub.fontStyle = FontStyles.Bold;
+        Color cor = Cultivo.CoresReinos[destino];
+        ArteMenu.Veu(raiz, new Color(0f, 0f, 0f, 0.6f));
+        ArteMinijogo.Imagem("Painel", janela, ArteMinijogo.S("Alq_Painel"), 16f, 14f);
+        ArteMinijogo.Imagem("Placa", janela, ArteMinijogo.S("Alq_Placa"), 130f, 4f);
+        ArteMinijogo.Texto("Titulo", janela, "Rompimento", 140f, 6f, 200f, 19f, 46f, ArteMenu.OuroTexto, TextAlignmentOptions.Center, true, ArteMenu.ContornoTitulo);
+        ArteMinijogo.Texto("Destino", janela, $"Para a {Cultivo.NomesReinos[destino]}", 130f, 30f, 220f, 14f, 32f, cor);
 
-        CriarBotaoAba("Crus", new Vector2(-130f, 222f), false);
-        CriarBotaoAba("Pílula", new Vector2(130f, 222f), true);
+        // No meio, a noite da plataforma com o corpo em lótus: acende conforme a escolha.
+        RectTransform quadro = ArteMinijogo.Janela("Cena", janela, 176f, 50f, 128f, 132f);
+        ArteMinijogo.Imagem("Noite", quadro, ArteMinijogo.S("Romp_Fundo"), -176f, -104f);
+        cena = new CenaCultivo(quadro, new Vector2(64f, 66f), cor, false);
+        ofertaMinerio = ArteMinijogo.Solta("Oferta minerio", quadro, null, 20f, 100f);
+        ofertaPlanta = ArteMinijogo.Solta("Oferta planta", quadro, null, 108f, 100f);
+        ofertaMinerio.rectTransform.sizeDelta = ofertaPlanta.rectTransform.sizeDelta = new Vector2(16f, 16f) * ArteMinijogo.E;
+        foreach ((float x, float y, float w, float h) in new[] { (174f, 48f, 132f, 2f), (174f, 182f, 132f, 2f), (174f, 50f, 2f, 132f), (304f, 50f, 2f, 132f) })
+            ArteMenu.Bloco("Moldura", janela, TemaUI.Ouro, x, y, w, h);
+
+        abaCrus = BotaoAba("Crus", 32f, false);
+        abaPilula = BotaoAba("Pílula", 378f, true);
+        Button voltar = ArteMenu.Botao("Voltar", janela, "Voltar", 378f, 236f, 70, Fechar);
+        voltar.navigation = new Navigation { mode = Navigation.Mode.None };
 
         MostrarConteudo();
     }
 
-    private void CriarBotaoAba(string rotulo, Vector2 posicao, bool pilula)
+    private Button BotaoAba(string rotulo, float x, bool pilula)
     {
-        BotaoDialogo botao = TemaUI.CriarBotao("Aba " + rotulo, janela, new Vector2(220f, 56f), posicao);
-        botao.Rotulo = rotulo;
-        botao.GetComponent<Button>().onClick.AddListener(() =>
+        Button b = ArteMenu.Botao("Aba " + rotulo, janela, rotulo, x, 29f, 70, () =>
         {
             modoPilula = pilula;
+            ArteMinijogo.SoltarFoco();
             MostrarConteudo();
         });
+        b.navigation = new Navigation { mode = Navigation.Mode.None };
+        return b;
+    }
+
+    private static void Oferecer(Image onde, ItemData item)
+    {
+        onde.sprite = item != null ? item.icon : null;
+        onde.preserveAspect = true;
+        onde.color = onde.sprite != null ? Color.white : Color.clear;
     }
 
     private void MostrarConteudo()
     {
         foreach (GameObject g in conteudo) Destroy(g);
         conteudo.Clear();
+        ((Image)abaCrus.targetGraphic).color = modoPilula ? new Color(0.6f, 0.56f, 0.54f) : Color.white;
+        ((Image)abaPilula.targetGraphic).color = modoPilula ? Color.white : new Color(0.6f, 0.56f, 0.54f);
 
         if (conjunto == null)
         {
             // Sem os assets gerados (menu Ferramentas/Cultivo/Criar Rompimentos):
             // deixa romper com fundação baixa para ninguém ficar travado.
-            Adicionar(Texto(janela, "Sem Tabela", 26, TemaUI.VermelhoAviso, new Vector2(900f, 120f), new Vector2(0f, 60f),
-                "Os materiais de rompimento ainda não foram criados (menu Ferramentas/Cultivo/Criar Rompimentos).").gameObject);
-            Adicionar(BotaoRomper("Romper (fundação baixa)", true, () => Concluir(CategoriaMaterial.Baixo, CategoriaMaterial.Baixo, 0f, null)));
+            Aviso("Os materiais de rompimento ainda não foram criados (menu Ferramentas/Cultivo/Criar Rompimentos).", TemaUI.VermelhoAviso, 196f);
+            Adicionar(BotaoRomper("Romper (fundação baixa)", true, () => Desafiar(CategoriaMaterial.Baixo, CategoriaMaterial.Baixo, 0f, null, null)));
             return;
         }
 
@@ -131,86 +163,79 @@ public class JanelaRompimento : MonoBehaviour
 
     private void MostrarCrus()
     {
-        Adicionar(Texto(janela, "Cabeca Minerio", 26, TemaUI.Ouro, new Vector2(460f, 36f), new Vector2(-250f, 168f), "Minério: vida e estamina").gameObject);
-        Adicionar(Texto(janela, "Cabeca Planta", 26, TemaUI.Ouro, new Vector2(460f, 36f), new Vector2(250f, 168f), "Planta: Qi").gameObject);
-
+        Rotulo("Minério: vida e estamina", 34f);
+        Rotulo("Planta: Qi", 310f);
         for (int c = 3; c >= 0; c--)
         {
-            float y = 112f - (3 - c) * 82f;
-            CriarOpcao(conjunto.minerios[c], c, new Vector2(-250f, y), true);
-            CriarOpcao(conjunto.plantas[c], c, new Vector2(250f, y), false);
+            float y = 66f + (3 - c) * 29f;
+            CriarOpcao(conjunto.minerios[c], c, 34f, y, true);
+            CriarOpcao(conjunto.plantas[c], c, 310f, y, false);
         }
-
-        string previa;
-        Color corPrevia = TemaUI.Creme;
-        if (minerioEscolhido < 0 || plantaEscolhida < 0)
-        {
-            previa = "Escolha um minério e uma planta.";
-            corPrevia = TemaUI.CremeApagado;
-        }
-        else
-        {
-            previa = $"Vida e estamina x{Fundacao.Fator(minerioEscolhido):0.00}  ·  Qi x{Fundacao.Fator(plantaEscolhida):0.00}";
-            if (minerioEscolhido == 3 && plantaEscolhida == 3)
-            {
-                previa += $"\nFundação Celestial: +{Mathf.RoundToInt((Fundacao.BonusCelestial - 1f) * 100f)}% em tudo!";
-                corPrevia = TemaUI.Ouro;
-            }
-        }
-        Adicionar(Texto(janela, "Previa", 26, corPrevia, new Vector2(940f, 70f), new Vector2(0f, -222f), previa).gameObject);
-        Adicionar(Texto(janela, "Aviso", 22, TemaUI.VermelhoAviso, new Vector2(940f, 30f), new Vector2(0f, -268f),
-            "A fundação fica gravada para sempre: escolha com calma.").gameObject);
+        Oferecer(ofertaMinerio, minerioEscolhido >= 0 ? conjunto.minerios[minerioEscolhido] : null);
+        Oferecer(ofertaPlanta, plantaEscolhida >= 0 ? conjunto.plantas[plantaEscolhida] : null);
 
         bool pode = minerioEscolhido >= 0 && plantaEscolhida >= 0;
+        if (!pode) Aviso("Escolha um minério e uma planta.", ArteMenu.Dica, 189f);
+        else if (minerioEscolhido == 3 && plantaEscolhida == 3)
+            Aviso($"Fundação Celestial: +{Mathf.RoundToInt((Fundacao.BonusCelestial - 1f) * 100f)}% em tudo!", ArteMenu.OuroTexto, 189f);
+        else Aviso($"Vida e estamina x{Fundacao.Fator(minerioEscolhido):0.00}  ·  Qi x{Fundacao.Fator(plantaEscolhida):0.00}", ArteMenu.CremeTexto, 189f);
+        Lembretes();
+
         Adicionar(BotaoRomper("Romper", pode, () =>
         {
             int m = minerioEscolhido, p = plantaEscolhida;
             if (!Tem(conjunto.minerios[m], m) || !Tem(conjunto.plantas[p], p)) return;
-            mochila.Remover(conjunto.minerios[m], Fundacao.QuantidadePedida[m]);
-            Mutantes.Remover(mochila, conjunto.plantas[p], Fundacao.QuantidadePedida[p], false);
-            Concluir((CategoriaMaterial)m, (CategoriaMaterial)p, 0f, null);
+            InventoryManager bolsa = mochila;
+            ItemData minerio = conjunto.minerios[m], planta = conjunto.plantas[p];
+            Desafiar((CategoriaMaterial)m, (CategoriaMaterial)p, 0f, null, () =>
+            {
+                bolsa.Remover(minerio, Fundacao.QuantidadePedida[m]);
+                Mutantes.Remover(bolsa, planta, Fundacao.QuantidadePedida[p], false);
+            });
         }));
     }
 
-    private void CriarOpcao(ItemData item, int categoria, Vector2 posicao, bool ehMinerio)
+    private void CriarOpcao(ItemData item, int categoria, float x, float y, bool ehMinerio)
     {
-        bool escolhida = ehMinerio ? minerioEscolhido == categoria : plantaEscolhida == categoria;
-        Image faixa = TemaUI.CriarImagem("Opcao", janela, ArteCultivo.Branco, escolhida ? FaixaEscolhida : Faixa, new Vector2(470f, 74f), false);
-        ((RectTransform)faixa.transform).anchoredPosition = posicao;
-        Adicionar(faixa.gameObject);
-
         int pedido = Fundacao.QuantidadePedida[categoria];
         int tem = Mutantes.Contar(mochila, item);   // a mutante conta como a planta comum
         bool basta = item != null && tem >= pedido;
-
-        if (item != null && item.icon != null)
-        {
-            Image icone = TemaUI.CriarImagem("Icone", faixa.transform, item.icon, basta ? Color.white : new Color(1f, 1f, 1f, 0.4f), new Vector2(56f, 56f), false);
-            icone.preserveAspect = true;
-            icone.raycastTarget = false;
-            ((RectTransform)icone.transform).anchoredPosition = new Vector2(-196f, 0f);
-        }
-
-        TextMeshProUGUI nome = Texto(faixa.transform, "Nome", 22, Fundacao.CoresCategoria[categoria], new Vector2(380f, 30f), new Vector2(30f, 14f),
-            $"{Fundacao.NomeCategoria(categoria)}: {(item != null ? item.itemName : "?")}");
-        nome.alignment = TextAlignmentOptions.Left;
-        nome.fontStyle = FontStyles.Bold;
-        TemaUI.CaberNumaLinha(nome, 14f);
-        TextMeshProUGUI qtd = Texto(faixa.transform, "Quantidade", 20, basta ? TemaUI.Jade : TemaUI.VermelhoAviso, new Vector2(380f, 28f), new Vector2(30f, -16f),
-            $"{tem}/{pedido}  ·  x{Fundacao.Fator(categoria):0.00}");
-        qtd.alignment = TextAlignmentOptions.Left;
-        TemaUI.CaberNumaLinha(qtd, 14f);
-
+        Image linha = Linha(item, x, y, (ehMinerio ? minerioEscolhido : plantaEscolhida) == categoria, basta,
+            $"{Idioma.T(Fundacao.NomeCategoria(categoria))}: {(item != null ? Idioma.T(item.itemName) : "?")}", Fundacao.CoresCategoria[categoria],
+            $"{tem}/{pedido}  ·  x{Fundacao.Fator(categoria):0.00}", basta ? TemaUI.Jade : TemaUI.VermelhoAviso);
         if (!basta) return;
-        faixa.raycastTarget = true;
-        Button botao = faixa.gameObject.AddComponent<Button>();
-        botao.transition = Selectable.Transition.None;
-        botao.onClick.AddListener(() =>
+        Clicavel(linha, () =>
         {
             if (ehMinerio) minerioEscolhido = categoria;
             else plantaEscolhida = categoria;
-            MostrarConteudo();
         });
+    }
+
+    // Uma plaquinha com o desenho do item e duas linhas de texto.
+    private Image Linha(ItemData item, float x, float y, bool escolhida, bool basta, string nome, Color corNome, string detalhe, Color corDetalhe)
+    {
+        Image linha = ArteMinijogo.Imagem("Opcao", janela, ArteMinijogo.S(escolhida ? "Alq_Passo_Atual" : "Alq_Passo_Espera"), x, y);
+        Adicionar(linha.gameObject);
+        if (item != null && item.icon != null)
+        {
+            Image icone = ArteMinijogo.Solta("Icone", linha.transform, item.icon, 13f, 13f);
+            icone.preserveAspect = true;
+            icone.rectTransform.sizeDelta = new Vector2(16f, 16f) * ArteMinijogo.E;
+            if (!basta) icone.color = new Color(1f, 1f, 1f, 0.4f);
+        }
+        if (escolhida) { corNome = Color.Lerp(corNome, Color.white, 0.6f); corDetalhe = Color.Lerp(corDetalhe, Color.white, 0.7f); }
+        ArteMinijogo.Texto("Nome", linha.transform, nome, 27f, 2f, 105f, 12f, 23f, corNome, TextAlignmentOptions.MidlineLeft);
+        ArteMinijogo.Texto("Detalhe", linha.transform, detalhe, 27f, 12.5f, 105f, 11f, 21f, corDetalhe, TextAlignmentOptions.MidlineLeft);
+        return linha;
+    }
+
+    private void Clicavel(Image linha, System.Action escolher)
+    {
+        linha.raycastTarget = true;
+        Button botao = linha.gameObject.AddComponent<Button>();
+        botao.targetGraphic = linha;
+        botao.navigation = new Navigation { mode = Navigation.Mode.None };
+        botao.onClick.AddListener(() => { escolher(); MostrarConteudo(); });
     }
 
     private bool Tem(ItemData item, int categoria) =>
@@ -231,84 +256,93 @@ public class JanelaRompimento : MonoBehaviour
         }
         pilulas.Sort((a, b) => (b.PoderExtra).CompareTo(a.PoderExtra));
 
+        Rotulo("Pílulas de avanço", 34f);
+        Rotulo("O que ela dá", 310f);
         if (pilulas.Count == 0)
         {
-            Adicionar(Texto(janela, "Sem Pilula", 26, TemaUI.CremeApagado, new Vector2(900f, 140f), new Vector2(0f, 40f),
-                "Você não tem pílula de avanço deste reino.\nRefine uma no caldeirão: um minério e uma planta da mesma categoria.").gameObject);
+            pilulaEscolhida = null;
+            Oferecer(ofertaMinerio, null);
+            Oferecer(ofertaPlanta, null);
+            Aviso("Você não tem pílula de avanço deste reino.", ArteMenu.CremeTexto, 189f);
+            Aviso("Refine uma no caldeirão: um minério e uma planta da mesma categoria.", ArteMenu.Dica, 202f);
             return;
         }
 
         if (pilulaEscolhida == null || !pilulas.Contains(pilulaEscolhida)) pilulaEscolhida = pilulas[0];
-
-        for (int i = 0; i < pilulas.Count && i < 5; i++)
+        for (int i = 0; i < pilulas.Count && i < 4; i++)
         {
             ItemPilulaAvanco p = pilulas[i];
-            float y = 150f - i * 78f;
-            Image faixa = TemaUI.CriarImagem("Pilula", janela, ArteCultivo.Branco, p == pilulaEscolhida ? FaixaEscolhida : Faixa, new Vector2(940f, 70f), false);
-            ((RectTransform)faixa.transform).anchoredPosition = new Vector2(0f, y);
-            Adicionar(faixa.gameObject);
-            if (p.icon != null)
-            {
-                Image icone = TemaUI.CriarImagem("Icone", faixa.transform, p.icon, Color.white, new Vector2(54f, 54f), false);
-                icone.preserveAspect = true;
-                icone.raycastTarget = false;
-                ((RectTransform)icone.transform).anchoredPosition = new Vector2(-430f, 0f);
-            }
-            int c = (int)p.categoria;
-            TextMeshProUGUI t = Texto(faixa.transform, "Texto", 22, Fundacao.CoresCategoria[c], new Vector2(820f, 60f), new Vector2(40f, 0f),
-                $"<b>{p.itemName}</b>  ({mochila.Contar(p)})\n<color=#F0E4C8>Vida e estamina x{Fundacao.Fator(c):0.00}  ·  Qi x{Fundacao.Fator(c):0.00}  ·  dano +{Mathf.RoundToInt(p.PoderExtra * 100f)}%</color>");
-            t.alignment = TextAlignmentOptions.Left;
-            t.richText = true;
-
-            faixa.raycastTarget = true;
-            Button botao = faixa.gameObject.AddComponent<Button>();
-            botao.transition = Selectable.Transition.None;
-            botao.onClick.AddListener(() => { pilulaEscolhida = p; MostrarConteudo(); });
+            Image linha = Linha(p, 34f, 66f + i * 29f, p == pilulaEscolhida, true, Idioma.T(p.itemName), Fundacao.CoresCategoria[(int)p.categoria],
+                $"Você tem: {mochila.Contar(p)}", ArteMenu.Dica);
+            Clicavel(linha, () => pilulaEscolhida = p);
         }
 
-        string previa = pilulaEscolhida.categoria == CategoriaMaterial.Supremo
-            ? "Pílula suprema: Fundação Celestial!" : "A fundação fica gravada para sempre.";
-        Adicionar(Texto(janela, "Previa", 24, pilulaEscolhida.categoria == CategoriaMaterial.Supremo ? TemaUI.Ouro : TemaUI.VermelhoAviso,
-            new Vector2(940f, 40f), new Vector2(0f, -250f), previa).gameObject);
+        int c = (int)pilulaEscolhida.categoria;
+        Oferecer(ofertaMinerio, pilulaEscolhida);
+        Oferecer(ofertaPlanta, null);
+        Ganho($"Vida e estamina x{Fundacao.Fator(c):0.00}", 0);
+        Ganho($"Qi x{Fundacao.Fator(c):0.00}", 1);
+        Ganho($"Dano +{Mathf.RoundToInt(pilulaEscolhida.PoderExtra * 100f)}%", 2);
+        Ganho("Mais uma pétala no rompimento", 3);
+        if (pilulaEscolhida.categoria == CategoriaMaterial.Supremo) Aviso("Pílula suprema: Fundação Celestial!", ArteMenu.OuroTexto, 189f);
+        else Aviso(pilulaEscolhida.itemName, Fundacao.CoresCategoria[c], 189f);
+        Lembretes();
 
         Adicionar(BotaoRomper("Tomar e romper", true, () =>
         {
             ItemPilulaAvanco p = pilulaEscolhida;
-            if (p == null || mochila.Contar(p) <= 0) return;
-            mochila.Remover(p, 1);
-            Concluir(p.categoria, p.categoria, p.PoderExtra, p);
+            InventoryManager bolsa = mochila;
+            if (p == null || bolsa.Contar(p) <= 0) return;
+            Desafiar(p.categoria, p.categoria, p.PoderExtra, p, () => bolsa.Remover(p, 1));
         }));
     }
 
+    private void Ganho(string texto, int i) => Adicionar(ArteMinijogo.Texto("Ganho " + i, janela, texto, 312f, 70f + i * 20f, 132f, 16f, 27f,
+        ArteMenu.CremeTexto, TextAlignmentOptions.MidlineLeft).gameObject);
+
     // --- Comum ----------------------------------------------------------
 
-    private GameObject BotaoRomper(string rotulo, bool ativo, UnityEngine.Events.UnityAction acao)
+    private void Rotulo(string texto, float x) =>
+        Adicionar(ArteMinijogo.Texto("Cabeca", janela, texto, x, 51f, 136f, 13f, 27f, ArteMenu.OuroTexto).gameObject);
+
+    private void Aviso(string texto, Color cor, float y) =>
+        Adicionar(ArteMinijogo.Texto("Aviso", janela, texto, 40f, y, 400f, 14f, 30f, cor).gameObject);
+
+    private void Lembretes()
     {
-        BotaoDialogo botao = TemaUI.CriarBotao("Romper", janela, new Vector2(340f, 66f), new Vector2(0f, -332f));
-        botao.Rotulo = rotulo;
-        Button b = botao.GetComponent<Button>();
-        b.interactable = ativo;
-        b.onClick.AddListener(acao);
-        return botao.gameObject;
+        Adicionar(ArteMinijogo.Texto("Lembrete 1", janela, "A fundação fica gravada para sempre: escolha com calma.", 40f, 204f, 400f, 12f, 24f, TemaUI.VermelhoAviso).gameObject);
+        Adicionar(ArteMinijogo.Texto("Lembrete 2", janela, "Os materiais só são gastos se o portão do reino se abrir.", 40f, 216f, 400f, 12f, 24f, ArteMenu.Dica).gameObject);
     }
 
-    private void Concluir(CategoriaMaterial minerio, CategoriaMaterial planta, float poder, ItemPilulaAvanco pilula)
+    private GameObject BotaoRomper(string rotulo, bool ativo, System.Action acao)
+    {
+        Button b = ArteMenu.Botao("Romper", janela, rotulo, 190f, 234f, 100, acao);
+        b.navigation = new Navigation { mode = Navigation.Mode.None };
+        b.interactable = ativo;
+        return b.gameObject;
+    }
+
+    // Abre o minijogo do portão; só gasta os materiais (e toma a pílula) se ele cair.
+    private static void Desafiar(CategoriaMaterial minerio, CategoriaMaterial planta, float poder, ItemPilulaAvanco pilula, System.Action gastar)
     {
         Fechar();
-        if (pilula != null && pilula.toxina > 0f)
+        MinigameRompimento.Abrir(Cultivo.ReinoDestino, pilula != null, venceu =>
         {
-            PlayerHealth corpo = FindAnyObjectByType<PlayerHealth>();
-            if (corpo != null) corpo.AddToxicity(pilula.toxina);
-        }
-        Cultivo.Romper(minerio, planta, poder);
+            if (!venceu)
+            {
+                Cultivo.PerderQi(PerdaAoFalhar);
+                AvisoTela.Mostrar("O portão resistiu", "Parte do Qi se dispersou, mas os materiais continuam com você. Medite e tente de novo.", TemaUI.CremeApagado, 3.4f);
+                return;
+            }
+            gastar?.Invoke();
+            if (pilula != null && pilula.toxina > 0f)
+            {
+                PlayerHealth corpo = FindAnyObjectByType<PlayerHealth>();
+                if (corpo != null) corpo.AddToxicity(pilula.toxina);
+            }
+            Cultivo.Romper(minerio, planta, poder);
+        });
     }
 
     private void Adicionar(GameObject g) => conteudo.Add(g);
-
-    private static TextMeshProUGUI Texto(Transform pai, string nome, float tamanho, Color cor, Vector2 caixa, Vector2 posicao, string conteudo)
-    {
-        TextMeshProUGUI t = TemaUI.CriarTexto(nome, pai, tamanho, cor, caixa, posicao);
-        t.text = conteudo;
-        return t;
-    }
 }

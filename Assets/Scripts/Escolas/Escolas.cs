@@ -3,11 +3,11 @@ using UnityEngine;
 
 // As 3 escolas de técnicas (decididas em 12/11). A jogadora entra em UMA, para
 // sempre, conversando com o mestre dela:
-//  - Corpo (Tie Shan, barraca abandonada da praça da vila): soco e chute, sem
+//  - Corpo (Tie Shan, Salão do Punho de Ferro na Montanha de Ferro): soco e chute, sem
 //    equipamento; as técnicas gastam ESTAMINA.
 //  - Espada (Yun Feng, escola da Floresta): canhão de vidro — menos vida e Qi,
 //    muito mais dano; técnicas gastam Qi.
-//  - Cinco Elementos (Lan Yue, templo perto do lago do Mestre): maga de cajado,
+//  - Cinco Elementos (Lan Yue, Templo do Grande Ciclo no Lago da Lua Azul): maga de cajado,
 //    clique = tirinho; uma técnica por elemento, gastam Qi.
 // Cada escola tem 5 técnicas nas teclas Z X C V B (B = a mais forte), compradas
 // do mestre com Pedras Espirituais e um reino mínimo. Os tomos que caem na mina

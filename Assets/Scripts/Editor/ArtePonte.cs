@@ -1,234 +1,172 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using V = GeradorVilaPrincipal;
 
-// Desenha (em pixel art 16x16, mesma escala do jogo) as peças de uma ponte
-// de madeira, já que o pacote de arte não tem ponte: tábuas, corrimão de
-// cima, corrimão da frente e sombra na água. Gera PNG + Tile em
-// Assets/Tiles/Art/Ponte e devolve os Tiles prontos para pintar.
+// Ponte da fazenda (refeita em 17/12, pedido do Diogo: "mais bonita" e com colisão de
+// verdade): ponte chinesa em arco, de pedra e tábuas, com guarda-corpo de laca vermelha e
+// quatro postes-lanterna que acendem à noite. O desenho sai de Docs/Ponte/ponte.js
+// (node ... --assets) em 3 camadas do mesmo tamanho:
+//  - Base (pedra e tábuas): sempre atrás da jogadora;
+//  - Corrimão do fundo e Corrimão da frente: ordenados pelo pivô, então ela passa atrás do
+//    corrimão da frente e na frente do de trás.
+// Antes a ponte era só tilemap pintado, sem nenhum colisor: só a água segurava a jogadora.
+// Agora cada corrimão tem um colisor que segue a curva do arco, de uma ponta à outra.
+//
+// O rio também é endireitado ali (antes chegava por cima e saía por baixo em colunas
+// diferentes) e a água continua embaixo do arco (tilemap "Ponte Agua", sem colisão).
+//
+// Menu: Ferramentas/Fazenda/Refazer Ponte (só a ponte e o rio em volta dela; não refaz a
+// fazenda). O "Gerar Fazenda Principal" usa as mesmas funções.
 public static class ArtePonte
 {
     private const string Pasta = "Assets/Tiles/Art/Ponte";
-    private const int T = 16;
+    private const string Cena = "Assets/Scenes/MainFarm.unity";
+    private const string GrupoFazenda = "Fazenda_Gerada";
+    public const string Nome = "Ponte";
 
-    // Paleta de madeira puxada para os tons quentes do resto do jogo.
-    private static readonly Color32 Contorno = new Color32(58, 36, 22, 255);
-    private static readonly Color32 Escura = new Color32(98, 62, 36, 255);
-    private static readonly Color32 Media = new Color32(138, 90, 52, 255);
-    private static readonly Color32 Clara = new Color32(176, 122, 74, 255);
-    private static readonly Color32 Brilho = new Color32(204, 156, 104, 255);
-    private static readonly Color32 Prego = new Color32(70, 66, 64, 255);
-    private static readonly Color32 Vazio = new Color32(0, 0, 0, 0);
+    // Meio do arco (x) e linhas da estrada (y 11 a 14): bordas da frente e de trás do tabuleiro.
+    private const float MeioX = 21f, FrenteY = 11f, TrasY = 15f;
 
-    // Laca vermelha e ouro para o corrimão chinês; pedra para a base dos pilares.
-    private static readonly Color32[] Laca =
-    {
-        new Color32(70, 14, 14, 255), new Color32(112, 24, 22, 255), new Color32(156, 38, 32, 255),
-        new Color32(196, 64, 50, 255), new Color32(230, 110, 84, 255),
-    };
-    private static readonly Color32 Ouro = new Color32(224, 180, 82, 255);
-    private static readonly Color32 OuroEscuro = new Color32(160, 118, 46, 255);
-    private static readonly Color32[] PedraP =
-    {
-        new Color32(70, 72, 80, 255), new Color32(110, 112, 118, 255), new Color32(150, 152, 156, 255), new Color32(186, 188, 190, 255),
-    };
+    // Área da ponte, com os postes: nada de mato ou árvore em cima dela.
+    public static readonly Rect Area = Rect.MinMaxRect(14.5f, 7.5f, 27.5f, 18.6f);
 
-    public struct Pecas
+    [System.Serializable] private class Ponto { public float x = 0f, y = 0f; }
+    [System.Serializable]
+    private class Medidas
     {
-        public TileBase TabuaA;
-        public TileBase TabuaB;
-        public TileBase GradeFundo;  // corrimão do lado de cima (atrás da jogadora)
-        public TileBase GradeFrente; // viga + corrimão do lado de baixo (na frente)
-        public TileBase Sombra;
-        public TileBase Pilar;       // pilar das pontas (no lugar das pedras)
+        public float largura = 0f, altura = 0f, centroX = 0f, yTras = 0f, yFrente = 0f, meia = 0f;
+        public Ponto[] curva = null, postes = null;
     }
 
-    public static Pecas Criar()
+    [MenuItem("Ferramentas/Fazenda/Refazer Ponte")]
+    public static void MenuRefazer()
     {
-        Directory.CreateDirectory(Pasta);
-        return new Pecas
+        if (EditorApplication.isPlaying)
         {
-            TabuaA = Salvar("Ponte_Tabuas_A", DesenharTabuas(0)),
-            TabuaB = Salvar("Ponte_Tabuas_B", DesenharTabuas(1)),
-            GradeFundo = Salvar("Ponte_Corrimao_Fundo", DesenharCorrimaoFundo()),
-            GradeFrente = Salvar("Ponte_Corrimao_Frente", DesenharFrente(), 24),
-            Sombra = Salvar("Ponte_Sombra", DesenharSombra()),
-            Pilar = Salvar("Ponte_Pilar", DesenharPilar(), 24),
+            EditorUtility.DisplayDialog("Ponte", "Saia do modo Play antes de refazer a ponte.", "Ok");
+            return;
+        }
+        if (!GeradorInteriores.AbrirCena(Cena)) return;
+
+        Tilemap estrada = V.BuscarTilemap("Road");
+        Tilemap agua = V.BuscarTilemap("Water");
+        V.rng = new System.Random(1712);
+        V.materialSprites = V.BuscarMaterialSprites();
+        V.celulasRua = Celulas(estrada);
+        V.celulasAgua = Celulas(agua);
+        EndireitarRio(V.celulasAgua);
+        V.PintarAgua(agua);
+        LimparArea();
+        Montar(estrada, agua);
+        ApagarPecasAntigas();
+        GeradorInteriores.SalvarCena();
+        Debug.Log("[Ponte] Ponte em arco montada na MainFarm, com colisão nos corrimões.");
+    }
+
+    private static HashSet<Vector2Int> Celulas(Tilemap t)
+    {
+        var celulas = new HashSet<Vector2Int>();
+        foreach (Vector3Int c in t.cellBounds.allPositionsWithin)
+        {
+            if (t.HasTile(c)) celulas.Add(new Vector2Int(c.x, c.y));
+        }
+        return celulas;
+    }
+
+    // Rio centrado no arco (x 19 a 22) logo acima e logo abaixo da ponte, ligando aos poucos
+    // com o resto do rio. As linhas 11 a 14 são a estrada (sem água, a ponte passa por cima).
+    public static void EndireitarRio(HashSet<Vector2Int> celulas)
+    {
+        var linhas = new Dictionary<int, (int de, int ate)>
+        {
+            { 18, (21, 24) }, { 17, (20, 23) }, { 16, (19, 23) }, { 15, (19, 22) },
+            { 10, (19, 22) }, { 9, (19, 22) }, { 8, (18, 22) }, { 7, (18, 21) },
         };
+        celulas.RemoveWhere(c => linhas.ContainsKey(c.y) && c.x >= 14 && c.x <= 28);
+        foreach (var l in linhas)
+        {
+            for (int x = l.Value.de; x <= l.Value.ate; x++) celulas.Add(new Vector2Int(x, l.Key));
+        }
     }
 
-    // Tábuas atravessadas (a estrada corre de leste a oeste): 4 tábuas de 4 px
-    // por peça, fresta escura entre elas, emendas desencontradas, nós e pregos.
-    private static Color32[] DesenharTabuas(int variacao)
+    // Tira plantas e pedras que ficariam dentro da água nova ou na frente da ponte.
+    private static void LimparArea()
     {
-        var px = new Color32[T * T];
-        int[] emenda = variacao == 0 ? new[] { 5, 11, 2, 8 } : new[] { 9, 3, 13, 6 };
-
-        for (int tabua = 0; tabua < 4; tabua++)
+        GameObject fazenda = GameObject.Find(GrupoFazenda);
+        if (fazenda == null) return;
+        foreach (Transform grupo in fazenda.transform)
         {
-            int x0 = tabua * 4;
-            for (int y = 0; y < T; y++)
+            for (int i = grupo.childCount - 1; i >= 0; i--)
             {
-                for (int dx = 0; dx < 4; dx++)
-                {
-                    Color32 c = dx == 0 ? Brilho : dx == 1 ? Clara : dx == 2 ? Media : Contorno;   // fresta
-                    if (dx == 1 && (y + tabua * 3) % 7 == 0) c = Media;                         // veio
-                    if (dx == 2 && (y + tabua * 5 + variacao) % 9 == 0) c = Escura;             // nó
-                    if (y == emenda[tabua] && dx < 3) c = Escura;                               // emenda
-                    px[y * T + x0 + dx] = c;
-                }
+                if (Area.Contains(grupo.GetChild(i).position)) Object.DestroyImmediate(grupo.GetChild(i).gameObject);
             }
-            px[((emenda[tabua] + 2) % T) * T + x0 + 1] = Prego;
-            px[((emenda[tabua] + T - 2) % T) * T + x0 + 1] = Prego;
         }
-        return px;
     }
 
-    // Corrimão do fundo (atrás do tabuleiro): poste com capitel dourado,
-    // travessa de baixo e de cima (topo iluminado) e ripas no meio. Um tom
-    // mais escuro que o da frente, porque fica mais longe.
-    private static Color32[] DesenharCorrimaoFundo()
+    public static void Montar(Tilemap estrada, Tilemap agua)
     {
-        var px = Vazios(T, T);
-        Corrimao(px, T, 0, -1, true);
-        return px;
-    }
+        foreach (string antigo in new[] { Nome, Nome + " Frente", Nome + " Sombra", Nome + " Agua" })
+        {
+            GameObject obj;
+            while ((obj = GameObject.Find(antigo)) != null) Object.DestroyImmediate(obj);
+        }
 
-    // Peça da frente (16x24, sobe 8 px por cima do tabuleiro): sombra na água,
-    // viga vermelha que mostra a grossura da ponte e o corrimão da frente.
-    private static Color32[] DesenharFrente()
-    {
-        int a = 24;
-        var px = Vazios(T, a);
-        for (int y = 0; y < 10; y++)                                      // sombra na água
-            for (int x = 0; x < T; x++)
-                px[y * T + x] = new Color32(10, 20, 40, (byte)Mathf.Lerp(30f, 120f, y / 9f));
-        for (int x = 0; x < T; x++)                                       // viga (lateral do tabuleiro)
-        {
-            px[10 * T + x] = Laca[0];
-            for (int y = 11; y < 15; y++) px[y * T + x] = Laca[2];
-            px[13 * T + x] = Laca[1];
-            px[15 * T + x] = Laca[4];                                     // aresta de cima pegando luz
-            if (x % 8 == 4) px[12 * T + x] = Ouro;                        // cravos dourados
-        }
-        Corrimao(px, a, 16, 0, false);
-        return px;
-    }
+        Medidas m = JsonUtility.FromJson<Medidas>(File.ReadAllText($"{Pasta}/Ponte_Arco_medidas.json"));
+        PintarAguaEmbaixo(estrada);
+        // A linha de água encostada atrás da ponte fica só no desenho de baixo (sem colisão):
+        // ali o arco sobe por cima dela, e quem segura a jogadora é o corrimão.
+        for (int x = 18; x <= 23; x++) agua.SetTile(new Vector3Int(x, 15, 0), null);
 
-    // Corrimão começando na linha y0: poste à esquerda, travessas e ripas.
-    private static void Corrimao(Color32[] px, int altura, int y0, int desloc, bool fundo)
-    {
-        Color32 Tom(int i) => Laca[Mathf.Clamp(i + desloc, 0, 4)];
-        int topo = y0 + (fundo ? 11 : 7);
-        for (int x = 0; x < T; x++)
-        {
-            px[(y0 + 0) * T + x] = Tom(1);                                // travessa de baixo
-            px[(y0 + 1) * T + x] = Tom(3);
-            px[(topo - 2) * T + x] = Tom(1);                              // travessa de cima
-            px[(topo - 1) * T + x] = Tom(2);
-            px[topo * T + x] = Tom(4);                                    // topo iluminado
-        }
-        for (int y = y0 + 2; y < topo - 2; y++)                           // ripas
-        {
-            foreach (int x in new[] { 7, 11 }) { px[y * T + x] = Tom(2); px[y * T + x + 1] = Tom(1); }
-            if (y == (y0 + topo) / 2) for (int x = 4; x < T; x++) px[y * T + x] = Tom(2);
-        }
-        int alturaPoste = Mathf.Min(altura - 1, topo + 2);
-        for (int y = y0; y <= alturaPoste; y++)                           // poste cilíndrico
-        {
-            px[y * T + 0] = Tom(4); px[y * T + 1] = Tom(2); px[y * T + 2] = Tom(1);
-        }
-        px[alturaPoste * T + 0] = Ouro; px[alturaPoste * T + 1] = Ouro; px[alturaPoste * T + 2] = OuroEscuro;
-        if (alturaPoste - 1 > y0) { px[(alturaPoste - 1) * T + 0] = OuroEscuro; px[(alturaPoste - 1) * T + 1] = Ouro; }
-    }
+        var ponte = new GameObject(Nome).transform;
+        ponte.position = new Vector3(MeioX, FrenteY, 0f);
+        // Linha do pivô de cada camada, em px da imagem contados de cima.
+        Camada(ponte, m, "Base", m.yFrente, 4);
+        Camada(ponte, m, "Fundo", m.yTras - 8f, 5);
+        Camada(ponte, m, "Frente", m.yFrente, 5);
 
-    // Pilar das pontas (16x24): base de pedra em 3/4, coluna vermelha grossa
-    // e capitel dourado em forma de botão de lótus.
-    private static Color32[] DesenharPilar()
-    {
-        int a = 24;
-        var px = Vazios(T, a);
-        for (int x = 3; x < 13; x++)                                      // base de pedra
+        // Colisão dos corrimões: faixa que acompanha a curva, incluindo os postes das pontas.
+        float ponta = m.postes[1].x + 6f;
+        List<Vector2> curva = new List<Vector2> { new Vector2(-ponta, 0f) };
+        curva.AddRange(m.curva.Select(p => new Vector2(p.x, p.y)));
+        curva.Add(new Vector2(ponta, 0f));
+        Colisor(ponte, "Colisao da Frente", FrenteY, curva, _ => -3f, y => y + 5f);
+        Colisor(ponte, "Colisao do Fundo", TrasY, curva, y => Mathf.Max(y - 2f, -1f), y => y + 9f);
+
+        // Lanternas acesas à noite.
+        foreach (Ponto p in m.postes)
         {
-            for (int y = 0; y < 4; y++) px[y * T + x] = x < 5 ? PedraP[3] : x > 10 ? PedraP[1] : PedraP[2];
-            px[4 * T + x] = PedraP[3];
-            px[0 * T + x] = PedraP[0];
-        }
-        for (int y = 5; y < 19; y++)                                      // coluna
-        {
-            for (int x = 5; x < 11; x++)
+            foreach (float y in new[] { FrenteY, TrasY })
             {
-                int tom = x == 5 ? 4 : x < 8 ? 3 : x < 10 ? 2 : 1;
-                px[y * T + x] = Laca[tom];
+                V.CriarLuz(ponte, new Vector3(MeioX + p.x / 16f, y + p.y / 16f, 0f), 4.5f, new Color(1f, 0.74f, 0.42f), 1f, true);
             }
-            if (y == 15) for (int x = 5; x < 11; x++) px[y * T + x] = Ouro;   // aro dourado
         }
-        for (int y = 19; y < 23; y++)                                     // botão de lótus
-        {
-            int meia = y < 21 ? 3 : y == 21 ? 2 : 1;
-            for (int x = 8 - meia; x < 8 + meia; x++) px[y * T + x] = x < 8 ? Ouro : OuroEscuro;
-        }
-        px[23 * T + 7] = new Color32(255, 230, 150, 255);
-        Contornar(px, T, a);
-        return px;
     }
 
-    // Sombra suave da ponte sobre a água (continua a da peça da frente).
-    private static Color32[] DesenharSombra()
+    private static void Colisor(Transform ponte, string nome, float linhaY, List<Vector2> curva,
+        System.Func<float, float> baixo, System.Func<float, float> cima)
     {
-        var px = new Color32[T * T];
-        for (int y = 0; y < T; y++)
-        {
-            byte alfa = (byte)Mathf.Lerp(0f, 40f, y / (float)(T - 1));
-            for (int x = 0; x < T; x++) px[y * T + x] = new Color32(10, 20, 40, alfa);
-        }
-        return px;
+        var go = new GameObject(nome);
+        go.transform.SetParent(ponte, false);
+        go.transform.position = new Vector3(MeioX, linhaY, 0f);
+        var pontos = curva.Select(p => new Vector2(p.x, baixo(p.y)) / 16f).ToList();
+        pontos.AddRange(Enumerable.Reverse(curva).Select(p => new Vector2(p.x, cima(p.y)) / 16f));
+        go.AddComponent<PolygonCollider2D>().SetPath(0, pontos.ToArray());
     }
 
-    private static Color32[] Vazios(int l, int a)
+    private static void Camada(Transform ponte, Medidas m, string camada, float linhaPivo, int ordem)
     {
-        var px = new Color32[l * a];
-        for (int i = 0; i < px.Length; i++) px[i] = Vazio;
-        return px;
-    }
-
-    // Contorno na cor escura do próprio desenho (só em volta do que é sólido).
-    private static void Contornar(Color32[] px, int l, int a)
-    {
-        var copia = (Color32[])px.Clone();
-        for (int x = 0; x < l; x++)
-            for (int y = 0; y < a; y++)
-            {
-                if (copia[y * l + x].a > 128) continue;
-                foreach (var (vx, vy) in new[] { (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1) })
-                {
-                    if (vx < 0 || vy < 0 || vx >= l || vy >= a) continue;
-                    Color32 v = copia[vy * l + vx];
-                    if (v.a <= 128) continue;
-                    px[y * l + x] = new Color32((byte)(v.r * 0.32f + 6), (byte)(v.g * 0.32f + 6), (byte)(v.b * 0.34f + 10), 255);
-                    break;
-                }
-            }
-    }
-
-    // Peças mais altas que 16 px (corrimão da frente, pilar) sobem por cima da
-    // célula de cima: o pivô fica no centro da parte de baixo (16x16).
-    private static TileBase Salvar(string nome, Color32[] pixels, int altura = T)
-    {
-        string png = $"{Pasta}/{nome}.png";
-        var tex = new Texture2D(T, altura, TextureFormat.RGBA32, false);
-        tex.SetPixels32(pixels);
-        tex.Apply();
-        File.WriteAllBytes(png, tex.EncodeToPNG());
-        Object.DestroyImmediate(tex);
-
-        AssetDatabase.ImportAsset(png);
+        string png = $"{Pasta}/Ponte_Arco_{camada}.png";
+        AssetDatabase.ImportAsset(png, ImportAssetOptions.ForceUpdate);
         var importador = (TextureImporter)AssetImporter.GetAtPath(png);
         importador.textureType = TextureImporterType.Sprite;
         importador.spriteImportMode = SpriteImportMode.Single;
-        importador.spritePixelsPerUnit = T;
+        importador.spritePixelsPerUnit = 16;
         importador.filterMode = FilterMode.Point;
         importador.textureCompression = TextureImporterCompression.Uncompressed;
         importador.mipmapEnabled = false;
@@ -236,22 +174,50 @@ public static class ArtePonte
         var config = new TextureImporterSettings();
         importador.ReadTextureSettings(config);
         config.spriteAlignment = (int)SpriteAlignment.Custom;
-        config.spritePivot = new Vector2(0.5f, (T / 2f) / altura);
+        config.spritePivot = new Vector2(m.centroX / m.largura, 1f - linhaPivo / m.altura);
         importador.SetTextureSettings(config);
         importador.SaveAndReimport();
 
-        string caminhoTile = $"{Pasta}/{nome}.asset";
-        Tile tile = AssetDatabase.LoadAssetAtPath<Tile>(caminhoTile);
-        if (tile == null)
+        var go = new GameObject(Nome + " " + camada);
+        go.transform.SetParent(ponte, false);
+        go.transform.position = new Vector3(MeioX, FrenteY + (m.yFrente - linhaPivo) / 16f, 0f);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(png);
+        sr.sortingOrder = ordem;
+        sr.spriteSortPoint = SpriteSortPoint.Pivot;
+        if (V.materialSprites != null) sr.sharedMaterial = V.materialSprites;
+    }
+
+    // Água de verdade (animada) embaixo do arco, por cima da estrada e sem colisão.
+    private static void PintarAguaEmbaixo(Tilemap estrada)
+    {
+        Tilemap embaixo = new GameObject(Nome + " Agua", typeof(Tilemap), typeof(TilemapRenderer)).GetComponent<Tilemap>();
+        embaixo.transform.SetParent(estrada.transform.parent, false);
+        embaixo.transform.position = Vector3.zero;
+        var desenho = embaixo.GetComponent<TilemapRenderer>();
+        desenho.sortingOrder = 3;
+        desenho.sharedMaterial = estrada.GetComponent<TilemapRenderer>().sharedMaterial;
+
+        var celulas = new HashSet<Vector2Int>(V.celulasAgua);
+        for (int x = 19; x <= 22; x++) for (int y = 11; y <= 14; y++) celulas.Add(new Vector2Int(x, y));
+        Dictionary<int, TileBase> tiles = V.CarregarTilesAgua();
+        Dictionary<string, int> mascaras = V.MapaMascaras();
+        foreach (Vector2Int c in celulas.Where(c => c.x >= 17 && c.x <= 25 && c.y >= 10 && c.y <= 15))
         {
-            tile = ScriptableObject.CreateInstance<Tile>();
-            AssetDatabase.CreateAsset(tile, caminhoTile);
+            string mascara = V.NormalizarMascara(V.MontarMascara(celulas, c));
+            int indice = mascaras.TryGetValue(mascara, out int i) ? i : V.indiceMioloRua;
+            if (tiles.TryGetValue(indice, out TileBase tile)) embaixo.SetTile(new Vector3Int(c.x, c.y, 0), tile);
         }
-        tile.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(png);
-        tile.colliderType = Tile.ColliderType.None;
-        EditorUtility.SetDirty(tile);
-        AssetDatabase.SaveAssets();
-        return tile;
+    }
+
+    // Peças da ponte antiga (tilemap): ninguém usa mais.
+    private static void ApagarPecasAntigas()
+    {
+        foreach (string p in new[] { "Corrimao_Frente", "Corrimao_Fundo", "Pilar", "Sombra", "Tabuas_A", "Tabuas_B" })
+        {
+            AssetDatabase.DeleteAsset($"{Pasta}/Ponte_{p}.asset");
+            AssetDatabase.DeleteAsset($"{Pasta}/Ponte_{p}.png");
+        }
     }
 }
 #endif

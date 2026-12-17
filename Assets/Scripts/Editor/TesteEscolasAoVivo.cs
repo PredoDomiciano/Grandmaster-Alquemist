@@ -37,7 +37,7 @@ public static class TesteEscolasAoVivo
 
     private static void Vigiar()
     {
-        if (rodando || !File.Exists(Gatilho)) return;
+        if (rodando || !Application.isPlaying || !File.Exists(Gatilho)) return;   // espera entrar no Play
         string teste = File.ReadAllText(Gatilho).Trim().ToLowerInvariant();
         File.Delete(Gatilho);
         Rodar(teste);
@@ -52,26 +52,35 @@ public static class TesteEscolasAoVivo
     {
         if (!Application.isPlaying) { Log($"[{teste}] precisa estar no Play"); return; }
         rodando = true;
+        bool fundoAntes = Application.runInBackground;
+        Application.runInBackground = true;   // o teste segue com o Unity atrás de outra janela
         ok = falhas = 0;
         masc = teste.EndsWith(" masc");
         if (masc) teste = teste.Substring(0, teste.Length - 5).Trim();
         Log($"== {teste}{(masc ? " (personagem masculino)" : "")} ({DateTime.Now:HH:mm:ss}) ==");
         if (masc) VestirMasculino();
+        bool tutorialAntes = Tutorial.Ligado;   // caixa de tutorial pausa o jogo e trava o teste
         try
         {
+            Tutorial.Ligado = false;
+            for (int i = 0; i < 60 && Tutorial.IdAberto != null; i++) { Tutorial.AvancarTeste(); await Awaitable.NextFrameAsync(); }
             switch (teste)
             {
                 case "vila": await Vila(); break;
+                case "placas": await Placas(); break;
                 case "corpo": await Combate(EscolaMarcial.Corpo); break;
                 case "espada": await Combate(EscolaMarcial.Espada); break;
                 case "elementos": await Combate(EscolaMarcial.Elementos); break;
                 case "save": Save(); break;
                 case "mapa": await Mapa(); break;
+                case "estradas": await Estradas(); break;
                 default: Log("teste desconhecido: " + teste); break;
             }
         }
         catch (Exception e) { Falha("exceção: " + e); }
         TecnicasJogador.MiraTeste = null;
+        Application.runInBackground = fundoAntes;
+        Tutorial.Ligado = tutorialAntes;
         Log($"== fim de {teste}: {ok} ok, {falhas} falhas ==");
         rodando = false;
     }
@@ -82,23 +91,31 @@ public static class TesteEscolasAoVivo
 
     private static async Awaitable Vila()
     {
+        // Mestres do Punho e dos Elementos dentro dos dojos das áreas novas (17/12).
+        NpcVila Mestre(EscolaMarcial e)
+        {
+            foreach (NpcVila n in UnityEngine.Object.FindObjectsByType<NpcVila>())
+                if (n.Dados != null && n.Dados.Papel == PapelNpc.MestreEscola && n.Dados.Escola == e) return n;
+            return null;
+        }
+        await IrPara("MontanhaFerro");
+        Conferir(Mestre(EscolaMarcial.Corpo) != null, "Tie Shan (Corpo) na Montanha de Ferro");
+        Conferir(GameObject.Find("Dojo_Corpo") != null, "dojo do Punho montado");
+        Por(BancoNpcs.MestreCorpo.PontoTrabalho + new Vector2(0f, -1.6f));
+        await Esperar(1.5f);
+        Log("PRINT: Tie Shan no dojo do Punho");
+        await Esperar(1f);
+        await IrPara("LagoLuaAzul");
+        Conferir(Mestre(EscolaMarcial.Elementos) != null, "Lan Yue (Cinco Elementos) no Lago da Lua Azul");
+        Conferir(GameObject.Find("Dojo_Elementos") != null, "templo dos Elementos montado");
+        Por(BancoNpcs.MestreElementos.PontoTrabalho + new Vector2(0f, -1.6f));
+        await Esperar(1.5f);
+        Log("PRINT: Lan Yue no templo");
+        await Esperar(1f);
         await IrPara("MainVillage");
-        var mestres = new Dictionary<EscolaMarcial, NpcVila>();
-        foreach (NpcVila n in UnityEngine.Object.FindObjectsByType<NpcVila>())
-            if (n.Dados != null && n.Dados.Papel == PapelNpc.MestreEscola) mestres[n.Dados.Escola] = n;
-        Conferir(mestres.ContainsKey(EscolaMarcial.Corpo), "Tie Shan (Corpo) na vila");
-        Conferir(mestres.ContainsKey(EscolaMarcial.Elementos), "Lan Yue (Cinco Elementos) na vila");
-        Conferir(GameObject.Find("Templo dos Cinco Elementos") != null, "templo montado");
-        Conferir(GameObject.Find("Boneco de Treino") != null, "boneco de treino montado");
-
-        Por(BancoNpcs.TemploElementos + new Vector2(0f, -2.2f));
-        await Esperar(1.5f);
-        Log("PRINT: templo dos Cinco Elementos e Lan Yue");
-        await Esperar(1f);
-        Por(BancoNpcs.BarracaCorpo + new Vector2(0.8f, -2f));
-        await Esperar(1.5f);
-        Log("PRINT: barraca do Punho, Tie Shan e boneco");
-        await Esperar(1f);
+        Conferir(GameObject.Find("Saida para a Montanha de Ferro") != null, "saída da vila para a Montanha");
+        Conferir(GameObject.Find("Saida para o Lago da Lua Azul") != null, "estrada do rio para o Lago");
+        Conferir(Mestre(EscolaMarcial.Corpo) == null && Mestre(EscolaMarcial.Elementos) == null, "mestres não estão mais na vila");
 
         Escolas.Resetar();
         JanelaEscola.Abrir(EscolaMarcial.Elementos, "Lan Yue");
@@ -420,6 +437,107 @@ public static class TesteEscolasAoVivo
     // ------------------------------------------------------------------
     // Ajudantes
     // ------------------------------------------------------------------
+
+    // Ponte da fazenda (corrimões seguram a jogadora) e as saídas novas da vila, ida e volta.
+    // As placas com texto: a tecla E acende perto, a caixa abre, o texto cabe, e em inglês também.
+    private static async Awaitable Placas()
+    {
+        string idioma = Idioma.Atual;
+        try
+        {
+            foreach (var (cena, quantas) in new[] { ("MainVillage", 4), ("Floresta", 1), ("Mines", 1) })
+            {
+                await IrPara(cena);
+                PlacaInformativa[] placas = UnityEngine.Object.FindObjectsByType<PlacaInformativa>();
+                Conferir(placas.Length == quantas, $"{cena}: {placas.Length} placas com texto");
+                foreach (PlacaInformativa placa in placas)
+                {
+                    Por((Vector2)placa.transform.position + new Vector2(0f, 0.3f));   // pés logo abaixo da placa
+                    await Esperar(0.6f);
+                    Conferir(placa.Perto, $"{placa.id}: tecla E acende de perto");
+                    foreach (string i in new[] { Idioma.Portugues, Idioma.Ingles })
+                    {
+                        Idioma.Atual = i;
+                        UnityEngine.InputSystem.InputSystem.QueueStateEvent(UnityEngine.InputSystem.Keyboard.current, new UnityEngine.InputSystem.LowLevel.KeyboardState(UnityEngine.InputSystem.Key.E));   // a tecla de verdade
+                        await Esperar(0.1f);
+                        UnityEngine.InputSystem.InputSystem.QueueStateEvent(UnityEngine.InputSystem.Keyboard.current, new UnityEngine.InputSystem.LowLevel.KeyboardState());
+                        await Esperar(0.3f);
+                        var d = UnityEngine.Object.FindAnyObjectByType<DialogoNpc>();
+                        Conferir(d != null, $"{placa.id}: abre a caixa");
+                        if (d == null) continue;
+                        foreach (string fala in placa.Falas)
+                        {
+                            var t = (TMPro.TextMeshProUGUI)typeof(DialogoNpc).GetField("texto", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(d);
+                            string texto = Idioma.T(fala);
+                            if (t.GetPreferredValues(texto, 1180f, 0f).y > 140f || (i == Idioma.Ingles && texto == fala)) Conferir(false, $"{placa.id}: texto não cabe ou sem tradução: {texto}");
+                        }
+                        await Esperar(3f);
+                        ScreenCapture.CaptureScreenshot($"Prints/teste_placa_{placa.id}{(i == Idioma.Ingles ? "_en" : "")}.png");
+                        await Esperar(0.4f);
+                        typeof(DialogoNpc).GetMethod("Fechar", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(d, null);
+                        await Esperar(0.3f);
+                        Conferir(!DialogoNpc.Aberto, $"{placa.id}: fecha");
+                    }
+                    Idioma.Atual = Idioma.Portugues;
+                }
+            }
+        }
+        finally { Idioma.Atual = idioma; }
+    }
+
+    private static async Awaitable Estradas()
+    {
+        bool tutorial = Tutorial.Ligado;
+        Tutorial.Ligado = false;
+        try
+        {
+            await IrPara("MainFarm");
+            // Empurra a colisão dela para cima e para baixo em vários pontos da ponte.
+            foreach (float x in new[] { 16.3f, 17.5f, 19f, 21f, 23f, 24.5f, 25.7f })
+            {
+                Por(new Vector2(x, 14.2f));   // pés em ~13,2, no meio do tabuleiro
+                Physics2D.SyncTransforms();
+                var rb = Jogadora().GetComponent<Rigidbody2D>();
+                var batidas = new RaycastHit2D[8];
+                var filtro = new ContactFilter2D { useTriggers = false };
+                int cima = rb.Cast(Vector2.up, filtro, batidas, 8f);
+                float dCima = cima > 0 ? batidas[0].distance : 99f;
+                int baixo = rb.Cast(Vector2.down, filtro, batidas, 8f);
+                float dBaixo = baixo > 0 ? batidas[0].distance : 99f;
+                Conferir(dCima < 3.2f && dBaixo < 3.2f, $"ponte x={x}: bloqueia a {dCima:0.0} para cima e {dBaixo:0.0} para baixo");
+            }
+            Por(new Vector2(12f, 14f));
+            Physics2D.SyncTransforms();
+            var livre = new RaycastHit2D[8];
+            int lado = Jogadora().GetComponent<Rigidbody2D>().Cast(Vector2.right, new ContactFilter2D { useTriggers = false }, livre, 18f);
+            Conferir(lado == 0, "atravessa a ponte de ponta a ponta" + (lado > 0 ? " (bateu em " + livre[0].collider.name + ")" : ""));
+            Por(new Vector2(21f, 12.9f));
+            await Esperar(1.5f);
+            ScreenCapture.CaptureScreenshot("Prints/teste_ponte.png");
+            await Esperar(1f);
+
+            foreach (var (cena, saida) in new[] { ("LagoLuaAzul", "Saida para o Lago da Lua Azul"), ("MontanhaFerro", "Saida para a Montanha de Ferro") })
+            {
+                await IrPara("MainVillage");
+                Por((Vector2)GameObject.Find(saida).transform.position + Vector2.up);
+                await EsperarCena(cena);
+                Conferir(SceneManager.GetActiveScene().name == cena, $"vila → {cena}");
+                await Esperar(1.5f);
+                Log($"chegou em {(Vector2)Jogadora().transform.position}");
+                Conferir(SceneManager.GetActiveScene().name == cena, "não volta sozinha");
+                ScreenCapture.CaptureScreenshot($"Prints/teste_chegada_{cena}.png");
+                await Esperar(1f);
+                Por((Vector2)GameObject.Find("Saida para a Vila").transform.position + Vector2.up);
+                await EsperarCena("MainVillage");
+                Conferir(SceneManager.GetActiveScene().name == "MainVillage", $"{cena} → vila");
+                await Esperar(1.5f);
+                Log($"voltou em {(Vector2)Jogadora().transform.position}");
+                ScreenCapture.CaptureScreenshot($"Prints/teste_volta_{cena}.png");
+                await Esperar(1f);
+            }
+        }
+        finally { Tutorial.Ligado = tutorial; }
+    }
 
     private static GameObject Jogadora() => GameObject.FindGameObjectWithTag("Player");
 

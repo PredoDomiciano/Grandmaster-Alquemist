@@ -192,6 +192,12 @@ public static class GeradorInteriores
         public Vector2 PortaExterna;   // onde fica o gatilho na porta da casa (lado de fora)
         public Vector2 ChegadaExterna; // onde a jogadora aparece ao sair
         public Action<Interior> Mobiliar;
+
+        // Opcionais (dojos): piso, paredes do fundo (base, meio, topo) e cor da luz
+        // ambiente próprios. Vazios = tábuas e reboco de sempre, luz quente.
+        public TileBase Piso;
+        public TileBase[] Parede;
+        public Color? LuzAmbiente;
     }
 
     // Acesso da mobília ao cômodo, em coordenadas locais do piso (0,0 = canto inferior esquerdo).
@@ -296,6 +302,10 @@ public static class GeradorInteriores
         // Peças desenhadas para interiores (ArteInterior): piso de tábuas e
         // parede de reboco com lambri embaixo e viga no alto.
         ArteInterior.Pecas arte = ArteInterior.Criar();
+        TileBase piso = config.Piso != null ? config.Piso : arte.Piso;
+        TileBase[] parede = config.Parede != null && config.Parede.Length == 3
+            ? config.Parede
+            : new[] { arte.ParedeBase, arte.ParedeMeio, arte.ParedeTopo };
         TileBase tijolo = ConfigurarCenaMasmorra.CriarTileRocha(); // só para escuridão e moldura
 
         Tilemap escuro = CriarTilemap(raiz.transform, "Escuridao", -4, new Color(0.03f, 0.03f, 0.04f), false);
@@ -314,14 +324,14 @@ public static class GeradorInteriores
                 bool dentro = x >= 0 && x < l && y >= 0 && y < a;
                 if (dentro)
                 {
-                    chao.SetTile(c, arte.Piso);
+                    chao.SetTile(c, piso);
                     continue;
                 }
 
                 // Paredão do fundo: lambri, reboco e viga (de baixo para cima).
                 if (x >= 0 && x < l && y >= a && y < a + 3)
                 {
-                    TileBase peca = y == a ? arte.ParedeBase : y == a + 1 ? arte.ParedeMeio : arte.ParedeTopo;
+                    TileBase peca = parede[y - a];
                     paredao.SetTile(c, peca);
                     continue;
                 }
@@ -346,7 +356,7 @@ public static class GeradorInteriores
         };
         var centro = new GameObject("Luz Ambiente");
         centro.transform.SetParent(raiz.transform, false);
-        interior.Luz(centro.transform, interior.Mundo(new Vector2(l / 2f, a / 2f + 1f)), new Color(1f, 0.85f, 0.65f), Mathf.Max(l, a), 0.7f, 0f);
+        interior.Luz(centro.transform, interior.Mundo(new Vector2(l / 2f, a / 2f + 1f)), config.LuzAmbiente ?? new Color(1f, 0.85f, 0.65f), Mathf.Max(l, a), 0.7f, 0f);
 
         // Limite da câmera no interior (menor que a tela: a câmera fica centralizada).
         var limite = new GameObject("Limite da Camera");

@@ -230,7 +230,7 @@ public class Pescaria : MonoBehaviour
         if (estado != Estado.Parada) Recolher(null);
     }
 
-    private static Color CorDaRaridade(ItemPeixe p) =>
+    public static Color CorDaRaridade(ItemPeixe p) => p == null ? TemaUI.Creme :
         p.peso <= 2 ? TemaUI.Ouro : p.peso <= 12 ? (Color)new Color32(180, 140, 255, 255) : p.peso <= 40 ? TemaUI.Jade : TemaUI.Creme;
 
     // ------------------------------------------------------------------

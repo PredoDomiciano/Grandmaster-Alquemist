@@ -407,7 +407,7 @@ public static class ArteFerramentas
         var tex = new Texture2D(lado, lado, TextureFormat.RGBA32, false);
         tex.SetPixels32(px);
         tex.Apply();
-        File.WriteAllBytes(png, tex.EncodeToPNG());
+        if (!ArteItens.Nova(png)) File.WriteAllBytes(png, tex.EncodeToPNG());
         UnityEngine.Object.DestroyImmediate(tex);
 
         AssetDatabase.ImportAsset(png);

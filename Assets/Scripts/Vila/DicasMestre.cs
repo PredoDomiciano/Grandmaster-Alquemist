@@ -82,7 +82,7 @@ public static class DicasMestre
 
         string[] gerais =
         {
-            "Três mestres ensinam aqui: Tie Shan na praça, Yun Feng na escola da mata e Lan Yue no templo junto ao lago. Escolha um caminho; só se trilha um.",
+            "Três mestres ensinam aqui: Tie Shan na Montanha de Ferro, Yun Feng na escola da mata e Lan Yue no Lago da Lua Azul. Escolha um caminho; só se trilha um.",
             "Os núcleos das feras são Qi condensado. Meditar é a raiz; a caça é o adubo.",
             "Venda o que achar na mina ao Wang Fu, na loja ao norte da praça. Pedras Espirituais abrem muitas portas.",
             "A meditação rende mais nas profundezas. O Qi da montanha é mais denso lá embaixo.",

@@ -1,0 +1,127 @@
+Assets/Tiles/Art/Mina Xianxia/Drops/Gema_Baixo.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Gema_Medio.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Gema_Alto.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Gema_Superior.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Gema_Celestial.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Carvao.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Cobre_Azul.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Ferro_Estelar.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Prata_Lunar.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Ouro_Espiritual.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Meteorito_Celeste.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Rubi_Jade.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Jade_Imperial.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Seixo_Jade.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Bloco_Jade.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Lasca_Cristal.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Cristal_Roxo.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Coracao_Terra.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Coracao_Jade.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Ambar_Sol.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Perola_Lua.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Nucleo_Trovao.png
+Assets/Sprites/Ferramentas/Icone_Pedra.png
+Assets/Sprites/Ferramentas/Icone_Madeira.png
+Assets/Sprites/Reinos/Madeira_Antiga.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Presa_Javali.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Asa_Morcego.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Escama_Bronze.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Pelo_Nevoa.png
+Assets/Sprites/Inimigos/Icones/Essencia_Sangue.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Ferrao_Jade.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Muco_Cristal.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Garra_Tigre.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Foice_Louva.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Asa_Vespa.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Placa_Casco.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Escama_Salamandra.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Cauda_Brasa.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Chifre_Taotie.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Pinca_Obsidiana.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Centelha_Chama.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Pena_Vermelhao.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Pena_Grou.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Pena_Trovao.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Pele_Lebre.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Pele_Sapo.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Seda_Pantano.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Mandibula_Centopeia.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Alga_Afogado.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Essencia_Fatuo.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Presa_Serpente.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Cauda_Raposa.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Chifre_Qilin.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Chifre_Cervo.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Talisma_Jiangshi.png
+Assets/Tiles/Art/Mina Xianxia/Drops/Escama_Dragao.png
+Assets/Sprites/Inimigos/Icones/Cristal.png
+Assets/Sprites/Inimigos/Icones/Cristal_Maior.png
+Assets/Sprites/Inimigos/Icones/Nucleo_1.png
+Assets/Sprites/Inimigos/Icones/Nucleo_2.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/ArrozJade_Icone_Colheita.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/ErvaLua_Icone_Colheita.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/Ginseng_Icone_Colheita.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/LingzhiPurpura_Icone_Colheita.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/LotusCarmesim_Icone_Colheita.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/Bambu_Icone.png
+Assets/Tiles/Art/Rompimento/Icones/AmeixaCeu_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/BambuTendao_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/CipoSeda_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/CogumeloPedra_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/FlorMedula_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/FlorOrigem_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/FlorOssoDragao_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/FrutoDao_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/GinsengMilAnos_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/JuncoRio_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/LirioNoveVeias_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/LotusFluxo_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/LotusNeve_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/OrquideaTigre_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/PessegoLongevidade_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/RaizMarfim_Icone_Colheita.png
+Assets/Tiles/Art/Rompimento/Icones/VideiraDragao_Icone_Colheita.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/ArrozJade_Icone_Semente.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/ErvaLua_Icone_Semente.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/Ginseng_Icone_Semente.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/LingzhiPurpura_Icone_Semente.png
+Assets/Tiles/Art/Natureza Chinesa/Plantas/LotusCarmesim_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/AmeixaCeu_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/BambuTendao_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/CipoSeda_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/CogumeloPedra_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/FlorMedula_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/FlorOrigem_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/FlorOssoDragao_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/FrutoDao_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/GinsengMilAnos_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/JuncoRio_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/LirioNoveVeias_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/LotusFluxo_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/LotusNeve_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/OrquideaTigre_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/PessegoLongevidade_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/RaizMarfim_Icone_Semente.png
+Assets/Tiles/Art/Rompimento/Icones/VideiraDragao_Icone_Semente.png
+Assets/Sprites/Reinos/Mutantes/Item_ArrozJade_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_ErvaLua_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_Ginseng_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_LingzhiPurpura_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_LotusCarmesim_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_AmeixaCeu_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_BambuTendao_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_CipoSeda_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_CogumeloPedra_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_FlorMedula_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_FlorOrigem_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_FlorOssoDragao_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_FrutoDao_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_GinsengMilAnos_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_JuncoRio_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_LirioNoveVeias_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_LotusFluxo_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_LotusNeve_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_OrquideaTigre_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_PessegoLongevidade_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_RaizMarfim_Mutante.png
+Assets/Sprites/Reinos/Mutantes/Item_VideiraDragao_Mutante.png

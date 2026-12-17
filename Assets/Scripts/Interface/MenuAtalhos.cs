@@ -94,6 +94,7 @@ public class MenuAtalhos : MonoBehaviour
         if (GameObject.FindGameObjectWithTag("Player") == null) return;
         // Outras janelas que pausam o jogo vêm primeiro.
         if (JanelaCaldeirao.Aberta || JanelaRompimento.Aberta || JanelaEscola.Aberta || MinigameAlquimia.Aberto || BauUI.Aberto) return;
+        if (MinigameRompimento.Aberto || MinigameCultivo.Aberto || MinigamePesca.Aberto) return;
         if (InventoryInputController.Aberta || PauseMenuController.Aberto || Tutorial.Aberto) return;
 
         Canvas canvas = TemaUI.CriarCanvas("Menu de Atalhos", 480);
@@ -191,8 +192,8 @@ public class MenuAtalhos : MonoBehaviour
             ("Aprender as 5 técnicas", () => { Escolas.AprenderTodas(); TecnicasJogador.Instancia?.ZerarRecargas(); PaginaEscolas(); }),
             ("+5000 Pedras Espirituais", () => { Dinheiro.Adicionar(5000); PaginaEscolas(); }),
             ("Sair da escola (teste)", () => { Escolas.Sair(); PaginaEscolas(); }),
-            ("TP: Tie Shan (Corpo)", () => TeleportarPara("MainVillage", BancoNpcs.MestreCorpo.PontoTrabalho + new Vector2(0f, -1.3f))),
-            ("TP: Lan Yue (Elementos)", () => TeleportarPara("MainVillage", BancoNpcs.MestreElementos.PontoTrabalho + new Vector2(0f, -1.3f))),
+            ("TP: Tie Shan (Corpo)", () => TeleportarPara("MontanhaFerro", BancoNpcs.MestreCorpo.PontoTrabalho + new Vector2(0f, -1.3f))),
+            ("TP: Lan Yue (Elementos)", () => TeleportarPara("LagoLuaAzul", BancoNpcs.MestreElementos.PontoTrabalho + new Vector2(0f, -1.3f))),
             ("TP: Yun Feng (Espada)", () => TeleportarPara("Floresta", BancoNpcs.MestreEspada.PontoTrabalho + new Vector2(0f, -1.3f))),
         });
         Botao("Voltar", new Vector2(0f, -340f), PaginaPrincipal);
@@ -222,7 +223,9 @@ public class MenuAtalhos : MonoBehaviour
             ("Vila (praça)", () => Teleportar("MainVillage", null, "Poco_Chines")),
             ("Loja do Wang Fu", () => Teleportar("MainVillage", null, "Loja_Wang_Fu")),
             ("Floresta (entrada)", () => Teleportar("Floresta", "MainVillage", null)),
-            ("Escola de artes marciais", () => Teleportar("Floresta", null, "Escola_Marcial|Escola")),
+            ("Dojo da Espada", () => Teleportar("Floresta", null, "Dojo_Espada|Escola_Marcial|Escola")),
+            ("Montanha de Ferro", () => Teleportar("MontanhaFerro", "MainVillage", null)),
+            ("Lago da Lua Azul", () => Teleportar("LagoLuaAzul", "MainVillage", null)),
             ("Pedreira (entrada)", () => Teleportar("Mines", "MainVillage", null)),
             ("Portal da masmorra", () => Teleportar("Mines", CenaMasmorra, null)),
             ("Masmorra: andar 1", () => { Fechar(); GerenciadorMasmorra.EntrarNoAndar(CenaMasmorra, 1); }),
@@ -296,7 +299,7 @@ public class MenuAtalhos : MonoBehaviour
     {
         // Com mais de 6 linhas (página principal na masmorra), aperta o espaço entre elas.
         int linhas = (botoes.Count + 1) / 2;
-        float passo = linhas > 6 ? 80f : 100f;
+        float passo = linhas > 5 ? 80f : 100f;
         for (int i = 0; i < botoes.Count; i++)
         {
             float x = i % 2 == 0 ? -250f : 250f;

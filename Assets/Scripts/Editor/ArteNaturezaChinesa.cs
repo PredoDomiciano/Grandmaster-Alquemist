@@ -817,7 +817,7 @@ public static class ArteNaturezaChinesa
         var tex = new Texture2D(t.L, t.A, TextureFormat.RGBA32, false);
         tex.SetPixels32(t.Px);
         tex.Apply();
-        File.WriteAllBytes(png, tex.EncodeToPNG());
+        if (!ArteItens.Nova(png)) File.WriteAllBytes(png, tex.EncodeToPNG());
         UnityEngine.Object.DestroyImmediate(tex);
 
         AssetDatabase.ImportAsset(png);
@@ -838,7 +838,7 @@ public static class ArteNaturezaChinesa
 
     // Árvore: cópia do prefab de árvore do jogo (mantém o corte com machado e
     // o drop de madeira), com o desenho novo e colisão só no tronco.
-    private static void PrefabArvore(string png, string destino, float larguraTronco)
+    internal static void PrefabArvore(string png, string destino, float larguraTronco)
     {
         // Só copia na primeira vez; depois atualiza o mesmo prefab (mantém o GUID e
         // as referências nas cenas).

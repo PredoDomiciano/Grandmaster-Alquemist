@@ -274,6 +274,15 @@ function rastro({ cx, cy, r0, r1, a0, a1 }) {
 //       e/d (frente/costas) ou f/t (lado, braço de cá e de lá): número = braço do modelo deslocado (+ desce),
 //         [dx, dy] = deslocado nas duas direções, lista de pontos = braço desenhado (ombro, cotovelo, mão), null = escondido;
 //       ferr (ferramenta), atras (ferramenta atrás da cabeça), rastro, regador: {mao, graus, agua, atras} }
+// Braço caído que balança v px (frente/costas). A manga continua presa no ombro: descendo, a linha de cima dela se
+// repete até o ombro; e a coluna entre o braço e a cintura é fechada com o contorno (senão abria um buraco ali e o
+// braço parecia solto do corpo, visto pelo Diogo em 17/12).
+function balancar(peca, v, dy) {
+  const r = mover(peca, 0, dy + v), xs = [...peca.keys()].map(k => xy(k)[0]), dentro = Math.min(...xs) < 10 ? 6 : 13;
+  for (const [k, ch] of peca) { const [x, y] = xy(k); if (y === 22) for (let n = 0; n < v; n++) r.set(K_(x, y + n + dy), ch); }
+  for (const y of [23, 24]) if (!r.has(K_(dentro, y + dy))) r.set(K_(dentro, y + dy), 'O');
+  return r;
+}
 function quadro(vista, o = {}) {
   const P = PECAS[vista], lado = vista === 'lado', dy = o.dy || 0;
   let cabeca = P.cabeca;
@@ -302,7 +311,7 @@ function quadro(vista, o = {}) {
   // (braços erguidos, como a jogadora segurando algo); 'escondidas' = mãos também atrás da cabeça.
   const umBraco = (v, peca, escuro) => {
     if (v === null) return null;
-    if (v === undefined || typeof v === 'number') return { manga: mover(peca, 0, dy + (v || 0)) };
+    if (v === undefined || typeof v === 'number') return { manga: lado || !v ? mover(peca, 0, dy + (v || 0)) : balancar(peca, v, dy) };
     if (v.p) return { manga: deTexto(v.p, null, v.x + inc, v.y + dy) };             // braço em peça desenhada (corrida)
     if (typeof v[0] === 'number') return { manga: mover(peca, v[0], dy + v[1]) };
     return braco(desloca(v), escuro);

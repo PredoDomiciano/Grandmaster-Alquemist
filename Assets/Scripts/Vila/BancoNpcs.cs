@@ -191,7 +191,7 @@ public static class BancoNpcs
         {
             Id = "liu_yang", Nome = "Liu Yang", Titulo = "Erudito", Papel = PapelNpc.Morador,
             Aparencia = new Aparencia { Roupa = C(70, 120, 90), Barra = C(220, 230, 200), Faixa = C(40, 70, 50), Cabelo = C(26, 22, 20), Pele = PeleClara, Penteado = Penteado.Longo },
-            PontoTrabalho = new Vector2(0.5f, 19.4f), OlharTrabalho = Vector2.up,
+            PontoTrabalho = new Vector2(-1.1f, 17.4f), OlharTrabalho = Vector2.up,
             Rotina = new[] { new Rotina(0, Atividade.Casa), new Rotina(9, Atividade.Trabalhar), new Rotina(17, Atividade.Passear), new Rotina(21, Atividade.Casa) },
             Falas = new[]
             {
@@ -272,19 +272,19 @@ public static class BancoNpcs
         HistoriaOculta = "Foi espadachim da guarda da Seita do Caldeirão Celeste. Ficou na escola esperando alguém capaz de herdar a técnica que corta o selo da montanha, e teme que esse dia chegue.",
     };
 
-    // Escola do Corpo: o velho lutador que tomou conta da barraca abandonada
-    // da praça (lado leste). Fica ali o dia todo; à noite também (dorme lá).
-    public static readonly Vector2 BarracaCorpo = new Vector2(10.4f, 18.0f);
+    // Escola do Corpo: o velho lutador do Salão do Punho de Ferro, no alto da
+    // Montanha de Ferro (cena MontanhaFerro, estrada ao sul da vila). Fica lá dentro
+    // o dia todo, no estrado (interior em (300,300); medidas no Interiores_dojos.json).
 
     public static readonly DadosNpc MestreCorpo = new DadosNpc
     {
         Id = "tie_shan", Nome = "Tie Shan", Titulo = "Mestre do Punho", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Corpo,
         Aparencia = new Aparencia { Roupa = C(150, 92, 52), Barra = C(214, 132, 52), Faixa = C(70, 44, 30), Cabelo = C(168, 168, 162), Pele = PeleMorena, Penteado = Penteado.Careca, Barba = true },
-        PontoTrabalho = BarracaCorpo, OlharTrabalho = Vector2.down,
+        PontoTrabalho = new Vector2(310f, 309.6f), OlharTrabalho = Vector2.down,
         Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
         Apresentacao = new[]
         {
-            "Hã? Gente da fazenda olhando para os meus punhos. Sou Tie Shan. Esta barraca agora é minha escola.",
+            "Hã? Gente da fazenda subindo a minha montanha. Sou Tie Shan. Este salão de pedra é a minha escola.",
             "Espada quebra, cajado racha. O corpo, se for bem forjado, só fica mais duro.",
             "Na Escola do Corpo não se gasta Qi para bater: gasta-se fôlego. Quem treina comigo aguenta mais.",
             "Se quiser aprender, já sabe onde me achar.",
@@ -308,15 +308,15 @@ public static class BancoNpcs
         HistoriaOculta = "Guarda da Seita do Caldeirão Celeste que segurou a entrada da mina no dia do selamento. Quebrou o corpo e o reconstruiu com as técnicas do Corpo de Ferro; sente culpa por não ter descido atrás do Grande Alquimista.",
     };
 
-    // Escola dos Cinco Elementos: o templo entre os pinheiros, logo ao norte do
-    // acampamento de pesca do lago (o velho encapuzado fica na frente dele).
-    public static readonly Vector2 TemploElementos = new Vector2(-35.4f, -12.4f);
+    // Escola dos Cinco Elementos: o Templo do Grande Ciclo, no Lago da Lua Azul
+    // (cena LagoLuaAzul; chega-se pela estrada do rio, a oeste da vila).
+    // Fica lá dentro, no estrado.
 
     public static readonly DadosNpc MestreElementos = new DadosNpc
     {
         Id = "lan_yue", Nome = "Lan Yue", Titulo = "Mestre dos Cinco Elementos", Papel = PapelNpc.MestreEscola, Escola = EscolaMarcial.Elementos,
         Aparencia = new Aparencia { Roupa = C(40, 96, 104), Barra = C(214, 178, 82), Faixa = C(200, 160, 60), Cabelo = C(236, 236, 232), Pele = PeleClara, Penteado = Penteado.Longo, Cajado = true },
-        PontoTrabalho = TemploElementos + new Vector2(0f, -0.6f), OlharTrabalho = Vector2.down,
+        PontoTrabalho = new Vector2(310f, 309.6f), OlharTrabalho = Vector2.down,
         Rotina = new[] { new Rotina(0, Atividade.Trabalhar) },
         Apresentacao = new[]
         {

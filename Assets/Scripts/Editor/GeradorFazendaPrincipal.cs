@@ -30,7 +30,7 @@ public static class GeradorFazendaPrincipal
 
     // Campo de cultivo: fica sem objetos para a jogadora arar à vontade.
     private static readonly RectInt Campo = new RectInt(-45, -8, 26, 17);       // x -45..-20, y -8..8
-    // Ponte de pedra sobre o rio, na estrada principal.
+    // Região onde a estrada principal cruza o rio (a ponte é montada pelo Editor/ArtePonte).
     private static readonly RectInt Ponte = new RectInt(15, 11, 12, 4);
 
     [MenuItem("Ferramentas/Fazenda/Gerar Fazenda Principal")]
@@ -81,8 +81,10 @@ public static class GeradorFazendaPrincipal
         agua.transform.position = Vector3.zero;
         V.celulasAgua = new HashSet<Vector2Int>();
         DesenharRio();
+        ArtePonte.EndireitarRio(V.celulasAgua);   // rio centrado embaixo do arco
         V.PintarAgua(agua);
-        PintarPonte(estrada);
+        ArtePonte.Montar(estrada, agua);
+        V.ocupados.Add(ArtePonte.Area);
 
         // 3. Campo de cultivo (reservado e livre: a jogadora ara onde quiser)
         V.ocupados.Add(new Rect(Campo.x, Campo.y, Campo.width, Campo.height));
@@ -123,6 +125,7 @@ public static class GeradorFazendaPrincipal
         EditorSceneManager.SaveScene(cena);
         Debug.Log($"[Fazenda] Fazenda gerada: {V.celulasRua.Count} tiles de estrada, {V.celulasAgua.Count} de água, " +
                   $"{V.raiz.GetComponentsInChildren<Transform>().Length} objetos. Cena salva.");
+        CarinhoNasCenas.Aplicar("MainFarm");
     }
 
     private static void LimparFazendaAntiga(Scene cena)
@@ -136,7 +139,7 @@ public static class GeradorFazendaPrincipal
             }
         }
 
-        foreach (string nome in new[] { NomePonte, NomePonte + " Frente", NomePonte + " Sombra" })
+        foreach (string nome in new[] { NomePonte, NomePonte + " Frente", NomePonte + " Sombra", NomePonte + " Agua" })
         {
             GameObject ponteAntiga;
             while ((ponteAntiga = GameObject.Find(nome)) != null)
@@ -205,73 +208,6 @@ public static class GeradorFazendaPrincipal
         return c.x >= Ponte.xMin && c.x < Ponte.xMax && c.y >= Ponte.yMin - 2 && c.y < Ponte.yMax + 2;
     }
 
-    // Piso de pedra por cima da estrada onde ela cruza o rio.
-    private static void PintarPonte(Tilemap estrada)
-    {
-        // Trecho da estrada que passa sobre o rio (colunas com água logo acima ou abaixo).
-        int x0 = int.MaxValue, x1 = int.MinValue;
-        for (int x = Ponte.xMin; x < Ponte.xMax; x++)
-        {
-            for (int y = Ponte.yMin - 2; y <= Ponte.yMax + 1; y++)
-            {
-                if (V.celulasAgua.Contains(new Vector2Int(x, y)))
-                {
-                    x0 = Mathf.Min(x0, x);
-                    x1 = Mathf.Max(x1, x);
-                }
-            }
-        }
-
-        if (x0 > x1)
-        {
-            return;
-        }
-
-        x0 -= 1; // a ponte apoia uma coluna em cada margem
-        x1 += 1;
-
-        ArtePonte.Pecas pecas = ArtePonte.Criar();
-
-        // Tabuleiro e corrimão do fundo atrás da jogadora; corrimão da frente por cima dela.
-        Tilemap tabuleiro = TilemapDaPonte(estrada, NomePonte, 3);
-        Tilemap frente = TilemapDaPonte(estrada, NomePonte + " Frente", 6);
-        Tilemap sombra = TilemapDaPonte(estrada, NomePonte + " Sombra", 3);
-
-        int deckTopo = Ponte.yMax - 1;
-        for (int x = x0; x <= x1; x++)
-        {
-            for (int y = Ponte.yMin; y <= deckTopo; y++)
-            {
-                // Alterna as duas variações de tábua para não repetir o padrão.
-                tabuleiro.SetTile(new Vector3Int(x, y, 0), ((x * 7 + y * 3) & 1) == 0 ? pecas.TabuaA : pecas.TabuaB);
-            }
-
-            tabuleiro.SetTile(new Vector3Int(x, deckTopo + 1, 0), pecas.GradeFundo);
-            frente.SetTile(new Vector3Int(x, Ponte.yMin - 1, 0), pecas.GradeFrente);
-
-            if (V.celulasAgua.Contains(new Vector2Int(x, Ponte.yMin - 2)))
-            {
-                sombra.SetTile(new Vector3Int(x, Ponte.yMin - 2, 0), pecas.Sombra);
-            }
-        }
-
-        // Pilares vermelhos nas quatro pontas, onde o corrimão termina.
-        foreach (int x in new[] { x0 - 1, x1 + 1 })
-        {
-            tabuleiro.SetTile(new Vector3Int(x, deckTopo + 1, 0), pecas.Pilar);
-            frente.SetTile(new Vector3Int(x, Ponte.yMin - 1, 0), pecas.Pilar);
-        }
-    }
-
-    private static Tilemap TilemapDaPonte(Tilemap estrada, string nome, int ordem)
-    {
-        var go = new GameObject(nome, typeof(Tilemap), typeof(TilemapRenderer));
-        go.transform.SetParent(estrada.transform.parent, false);
-        go.transform.position = Vector3.zero;
-        go.GetComponent<TilemapRenderer>().sortingOrder = ordem;
-        return go.GetComponent<Tilemap>();
-    }
-
     // ------------------------------------------------------------------
     // Campo de cultivo
     // ------------------------------------------------------------------
@@ -338,7 +274,6 @@ public static class GeradorFazendaPrincipal
     private static void MontarQuintal(Transform pai)
     {
         V.ColocarPrefab(V.pocoPrefab, new Vector2(-30.5f, 17f), pai);
-        V.ColocarPrefab(V.placaPrefab, new Vector2(-33f, 16.2f), pai);
         V.ColocarSprite(V.pastaProps + "Chines_Banco_Pedra.png", new Vector2(-46.4f, 18.5f), pai, 5, true);
         V.ColocarSprite(V.pastaProps + "Chines_Mesa_Pedra.png", new Vector2(-27f, 19.5f), pai, 5, true);
         V.ColocarSprite(V.pastaProps + "Chines_Caixote_Aberto.png", new Vector2(-25f, 18.2f), pai, 5, true);

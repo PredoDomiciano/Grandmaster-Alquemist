@@ -1,0 +1,606 @@
+{
+ "salas": [
+  {
+   "nome": "Punho",
+   "largura": 20,
+   "altura": 12,
+   "mestre": [
+    10,
+    9.6
+   ],
+   "piso": "Punho_Piso",
+   "parede": [
+    "Punho_Parede_Base",
+    "Punho_Parede_Meio",
+    "Punho_Parede_Topo"
+   ],
+   "luzAmbiente": [
+    1,
+    0.78,
+    0.6
+   ],
+   "itens": [
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Ringue.png",
+     "x": 10,
+     "y": 2.1,
+     "ordem": 1,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Estrado.png",
+     "x": 10,
+     "y": 8.4,
+     "ordem": 1,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Painel.png",
+     "x": 10,
+     "y": 12.1,
+     "ordem": -1,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Faixa.png",
+     "x": 5.6,
+     "y": 12.4,
+     "ordem": -1,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Faixa.png",
+     "x": 14.4,
+     "y": 12.4,
+     "ordem": -1,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Braseiro.png",
+     "x": 5.4,
+     "y": 9.3,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       1,
+       0.66,
+       0.36
+      ],
+      "raio": 4,
+      "forca": 0.9,
+      "tremor": 0.14,
+      "dy": 1.3
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Braseiro.png",
+     "x": 14.6,
+     "y": 9.3,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       1,
+       0.66,
+       0.36
+      ],
+      "raio": 4,
+      "forca": 0.9,
+      "tremor": 0.14,
+      "dy": 1.3
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Coluna.png",
+     "x": 4.2,
+     "y": 0.7,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Coluna.png",
+     "x": 15.8,
+     "y": 0.7,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Saco_Pancada.png",
+     "x": 1.6,
+     "y": 8.6,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Saco_Pancada.png",
+     "x": 1.6,
+     "y": 4.6,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Interior Chines/Escola_Boneco_Treino.png",
+     "x": 2,
+     "y": 1,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Suporte_Armas.png",
+     "x": 18.3,
+     "y": 9.4,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Tina_Ervas.png",
+     "x": 18,
+     "y": 5.4,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0.55,
+       1,
+       0.55
+      ],
+      "raio": 2.6,
+      "forca": 0.6,
+      "tremor": 0.05,
+      "dy": 1.2
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Punho_Pesos_Pedra.png",
+     "x": 17.9,
+     "y": 1.2,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Interior Chines/Escola_Tambor.png",
+     "x": 7.3,
+     "y": 10.6,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    }
+   ]
+  },
+  {
+   "nome": "Elementos",
+   "largura": 20,
+   "altura": 12,
+   "mestre": [
+    10,
+    9.6
+   ],
+   "piso": "Elem_Piso",
+   "parede": [
+    "Elem_Parede_Base",
+    "Elem_Parede_Meio",
+    "Elem_Parede_Topo"
+   ],
+   "luzAmbiente": [
+    0.86,
+    0.92,
+    1
+   ],
+   "itens": [
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Tapete_Ciclo.png",
+     "x": 10,
+     "y": 2.6,
+     "ordem": 1,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Estrado.png",
+     "x": 10,
+     "y": 8.4,
+     "ordem": 1,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Painel_Ciclo.png",
+     "x": 10,
+     "y": 12.1,
+     "ordem": -1,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Interior Chines/Janela_Trelica.png",
+     "x": 3.4,
+     "y": 12.7,
+     "ordem": -1,
+     "luz": {
+      "cor": [
+       0.85,
+       0.92,
+       1
+      ],
+      "raio": 4,
+      "forca": 0.5,
+      "tremor": 0,
+      "dy": -1.2
+     }
+    },
+    {
+     "colisor": false,
+     "arq": "Assets/Tiles/Art/Interior Chines/Janela_Trelica.png",
+     "x": 16.6,
+     "y": 12.7,
+     "ordem": -1,
+     "luz": {
+      "cor": [
+       0.85,
+       0.92,
+       1
+      ],
+      "raio": 4,
+      "forca": 0.5,
+      "tremor": 0,
+      "dy": -1.2
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Pedestal_Madeira.png",
+     "x": 3,
+     "y": 4.6,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0.5,
+       1,
+       0.55
+      ],
+      "raio": 2.4,
+      "forca": 0.6,
+      "tremor": 0.03,
+      "dy": 2
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Pedestal_Fogo.png",
+     "x": 5.4,
+     "y": 8.9,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       1,
+       0.66,
+       0.36
+      ],
+      "raio": 4,
+      "forca": 0.9,
+      "tremor": 0.14,
+      "dy": 1.3
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Pedestal_Metal.png",
+     "x": 14.6,
+     "y": 8.9,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       1,
+       0.95,
+       0.8
+      ],
+      "raio": 2.4,
+      "forca": 0.6,
+      "tremor": 0.03,
+      "dy": 2
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Pedestal_Agua.png",
+     "x": 17,
+     "y": 4.6,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0.5,
+       0.75,
+       1
+      ],
+      "raio": 2.6,
+      "forca": 0.7,
+      "tremor": 0.05,
+      "dy": 2
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Estante.png",
+     "x": 1.6,
+     "y": 9.4,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Estante.png",
+     "x": 18.4,
+     "y": 9.4,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Coluna.png",
+     "x": 4.2,
+     "y": 0.7,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Dojos/Elem_Coluna.png",
+     "x": 15.8,
+     "y": 0.7,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       0,
+       0,
+       0
+      ],
+      "raio": 0,
+      "forca": 0,
+      "tremor": 0,
+      "dy": 0
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Interior Chines/Lanterna_Papel.png",
+     "x": 0.8,
+     "y": 1.6,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       1,
+       0.82,
+       0.55
+      ],
+      "raio": 5,
+      "forca": 0.9,
+      "tremor": 0.06,
+      "dy": 1.7
+     }
+    },
+    {
+     "colisor": true,
+     "arq": "Assets/Tiles/Art/Interior Chines/Lanterna_Papel.png",
+     "x": 19.2,
+     "y": 1.6,
+     "ordem": 5,
+     "luz": {
+      "cor": [
+       1,
+       0.82,
+       0.55
+      ],
+      "raio": 5,
+      "forca": 0.9,
+      "tremor": 0.06,
+      "dy": 1.7
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -122,7 +122,7 @@ public class DialogoNpc : MonoBehaviour
 
         d.texto = TemaUI.CriarTexto("Fala", janela, 30, TemaUI.Creme, new Vector2(1180f, 140f), new Vector2(0f, -8f));
         d.texto.alignment = TextAlignmentOptions.TopLeft;
-        d.dica = TemaUI.CriarTexto("Dica", janela, 22, TemaUI.Ouro, new Vector2(220f, 30f), new Vector2(520f, -86f));
+        d.dica = TemaUI.CriarTexto("Dica", janela, 22, TemaUI.Ouro, new Vector2(220f, 30f), new Vector2(484f, -74f));
         d.dica.alignment = TextAlignmentOptions.Right;
         return d;
     }
