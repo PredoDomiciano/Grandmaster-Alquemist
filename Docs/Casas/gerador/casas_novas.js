@@ -3,7 +3,12 @@
 // cumeeira com ornamentos, telhas em canudo com pingadeiras, faixa pintada sob o beiral, colunas vermelhas
 // com base de pedra, janelas de treliça, rodapé de tijolo cinza, plataforma de pedra com degraus e lanternas.
 // Saídas: Docs/Casas/previas/Nova_<nome>.png e Prints/previa_casas_novas.png (atuais em cima, novas embaixo).
-// NÃO grava em Assets. Rodar na raiz: node Docs/Casas/gerador/casas_novas.js
+// Rodar na raiz: node Docs/Casas/gerador/casas_novas.js           (só prévia, não mexe em Assets)
+//               node Docs/Casas/gerador/casas_novas.js --assets  (grava também por cima das casas do jogo)
+// Com --assets: grava Assets/Tiles/Art/Casas Chinesas/<nome>.png (o .meta fica, então PPU 16, Point e pivô na base
+// continuam); na primeira vez guarda a arte antiga em Docs/Casas/antigas/ (a comparação sai dela). Depois, no Unity,
+// fora do Play: Ferramentas/Casas Chinesas/Aplicar Casas Novas (refaz o colisor dos 3 prefabs; as cenas atualizam sozinhas).
+// As medidas (frente, lado, parede, telhado, porta, duplo) estão repetidas no ArteCasasChinesas.cs (CasasNovas): mudar nos dois.
 const fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..', '..', '..'), B = require(path.join(RAIZ, 'Docs/Escolas/gerador/base.js'));
 const h = (x, y, s = 0) => (B.hash(x * 7 + s * 131, y * 13 + s * 17) % 1000) / 1000;
@@ -210,9 +215,14 @@ const CASAS = [
   { nome: 'Casa_Grande', frente: 132, lado: 22, parede: 48, telhado: 26, cor: 'cinza', porta: 22, janelas: 2, placa: true, duplo: { telhado: 26 } },
   { nome: 'Casa_Pequena', frente: 66, lado: 16, parede: 40, telhado: 32, cor: 'cinza', porta: 14, janelas: 1, placa: false, meia: true, lua: true },
 ];
+const NO_JOGO = process.argv.includes('--assets');
+const pastaJogo = path.join(RAIZ, 'Assets/Tiles/Art/Casas Chinesas'), pastaAntigas = path.join(RAIZ, 'Docs/Casas/antigas');
 fs.mkdirSync(path.join(RAIZ, 'Docs/Casas/previas'), { recursive: true });
+fs.mkdirSync(pastaAntigas, { recursive: true });
 const pares = CASAS.map(o => { const d = casa(o); B.gravar(path.join(RAIZ, 'Docs/Casas/previas', 'Nova_' + o.nome + '.png'), d);
-  return { a: B.lerPNG(path.join(RAIZ, 'Assets/Tiles/Art/Casas Chinesas', o.nome + '.png')), d }; });
+  const antiga = path.join(pastaAntigas, o.nome + '.png'), atual = path.join(pastaJogo, o.nome + '.png');
+  if (NO_JOGO && !fs.existsSync(antiga)) fs.copyFileSync(atual, antiga);   // guarda a arte antiga uma vez só
+  return { a: B.lerPNG(fs.existsSync(antiga) ? antiga : atual), d, o }; });
 // folha: atuais em cima, novas embaixo, 3x, sobre grama
 {
   const K = 3, M = 8, grama = (x, y) => [(B.hash(x, y) % 9 === 0) ? 104 : 96, 128, 88];
@@ -234,4 +244,5 @@ const pares = CASAS.map(o => { const d = casa(o); B.gravar(path.join(RAIZ, 'Docs
   }
   B.gravar(path.join(RAIZ, 'Prints', 'previa_casas_novas.png'), P);
 }
-console.log('ok', pares.map(p => p.d.w + 'x' + p.d.h).join(' '));
+if (NO_JOGO) for (const p of pares) B.gravar(path.join(pastaJogo, p.o.nome + '.png'), p.d);
+console.log('ok', pares.map(p => p.d.w + 'x' + p.d.h).join(' '), NO_JOGO ? '(gravadas em Assets)' : '(só prévia)');

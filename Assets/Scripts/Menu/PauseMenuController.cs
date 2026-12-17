@@ -50,6 +50,8 @@ public class PauseMenuController : MonoBehaviour
             if (MinigameAlquimia.Aberto) return;
             // Com a mochila aberta, o Esc só fecha a mochila.
             if (InventoryInputController.FecharSeAberta()) return;
+            // Dentro das Opções da pausa nova, o Esc volta para os botões da pausa.
+            if (isPauseOpen && PausaNova.VoltarPorDentro()) return;
 
             TogglePauseMenu();
         }
@@ -60,7 +62,13 @@ public class PauseMenuController : MonoBehaviour
         isPauseOpen = !isPauseOpen;
         Aberto = isPauseOpen;
 
-        if (painelOpcoes != null)
+        // Pausa nova (pixel art de Docs/Menu, 17/12) no lugar do painel antigo do prefab, que fica desligado.
+        if (PausaNova.Disponivel)
+        {
+            if (painelOpcoes != null) painelOpcoes.SetActive(false);
+            if (isPauseOpen) PausaNova.Abrir(this); else PausaNova.Fechar();
+        }
+        else if (painelOpcoes != null)
         {
             painelOpcoes.SetActive(isPauseOpen);
             if (isPauseOpen) PorNaFrente();   // depois de ligar: com o objeto desligado o Unity ignora o overrideSorting
@@ -100,6 +108,7 @@ public class PauseMenuController : MonoBehaviour
         {
             painelOpcoes.SetActive(false);
         }
+        PausaNova.Fechar();
 
         Time.timeScale = 1f; // Retoma o jogo
 

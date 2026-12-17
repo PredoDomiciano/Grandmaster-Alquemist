@@ -185,7 +185,7 @@ public class OpcoesMenu : MonoBehaviour
     }
 
     // ---------- controles ----------
-    private const string ColunaEsquerda =
+    public const string ColunaEsquerda =
         "<b>MOVIMENTO</b>\n" +
         "W A S D<pos=260>Andar\n" +
         "Shift<pos=260>Correr (segurando)\n" +
@@ -196,7 +196,7 @@ public class OpcoesMenu : MonoBehaviour
         "I<pos=260>Mochila";
 
     // Só o essencial: os minijogos explicam os próprios controles na primeira vez que aparecem.
-    private const string ColunaDireita =
+    public const string ColunaDireita =
         "<b>CULTIVO E COMBATE</b>\n" +
         "M<pos=260>Meditar\n" +
         "Z X C V B<pos=260>Técnicas da escola\n" +

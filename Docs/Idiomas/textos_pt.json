@@ -2115,6 +2115,11 @@
   "tipo": "fixo"
  },
  {
+  "pt": "-dev",
+  "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "~Menu de Atalhos (F10)",
   "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
   "tipo": "fixo"
@@ -4020,6 +4025,96 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Tela",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Botao",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Seta",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Linha ",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Barra ",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cheia",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pino",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Moeda",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tecla",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Letra ",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Legenda ",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Foco",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lista",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lista aberta",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Moldura",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fio",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dentro",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Opcao ",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Very Low",
   "origem": "Assets/Scripts/Menu/ConfiguracoesJogo.cs",
   "tipo": "fixo"
@@ -4140,8 +4235,133 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Pino",
-  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "pt": "voltou para a tela inicial",
+  "origem": "Assets/Scripts/Menu/MenuController.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Menu Principal Novo",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Inicial",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Placa do titulo",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Grandmaster Alchemist",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Continuar",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Novo Jogo",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Opções",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Créditos",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Versao",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Confirmar",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Esc",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela do dialogo",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Começar um novo jogo?",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O jogo salvo será apagado",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "e você começará do primeiro dia.",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Novo jogo",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Devs",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Artist",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "#Grandmaster Alchemist",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pausa Nova",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pausa",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela Inicial",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sair do Jogo",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O jogo é salvo ao sair",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "saiu pelo menu de pausa",
+  "origem": "Assets/Scripts/Menu/MenuNovo.cs",
   "tipo": "fixo"
  },
  {
@@ -4215,8 +4435,68 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Tela Inicial",
-  "origem": "Assets/Scripts/Menu/OpcoesMenu.cs",
+  "pt": "Áudio",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vídeo",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Idioma",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Faixa da aba",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Padrao",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Volume geral",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Música",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sem som com a janela minimizada",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Sincronia vertical (VSync)",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qualidade",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Resolução",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tela cheia",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Coluna",
+  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
   "tipo": "fixo"
  },
  {
@@ -4445,17 +4725,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Continuar",
-  "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "NOVO JOGO",
-  "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Começar um novo jogo?",
   "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
   "tipo": "fixo"
  },
@@ -4465,8 +4735,8 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Novo jogo",
-  "origem": "Assets/Scripts/Salvamento/MenuSalvamento.cs",
+  "pt": "fechou o jogo",
+  "origem": "Assets/Scripts/Salvamento/SalvarAoSair.cs",
   "tipo": "fixo"
  },
  {
@@ -5936,11 +6206,6 @@
  },
  {
   "pt": "Comprar 5",
-  "origem": "Assets/Scripts/Vila/LojaUI.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Linha ",
   "origem": "Assets/Scripts/Vila/LojaUI.cs",
   "tipo": "fixo"
  },
@@ -7565,32 +7830,12 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Música",
-  "origem": "Assets/Prefab/Canvas.prefab",
-  "tipo": "fixo"
- },
- {
-  "pt": "Resolução",
-  "origem": "Assets/Prefab/Canvas.prefab",
-  "tipo": "fixo"
- },
- {
   "pt": "Ambient",
   "origem": "Assets/Prefab/Canvas.prefab",
   "tipo": "fixo"
  },
  {
   "pt": "CRÉDITOS",
-  "origem": "Assets/Prefab/Canvas.prefab",
-  "tipo": "fixo"
- },
- {
-  "pt": "Qualidade",
-  "origem": "Assets/Prefab/Canvas.prefab",
-  "tipo": "fixo"
- },
- {
-  "pt": "Idioma",
   "origem": "Assets/Prefab/Canvas.prefab",
   "tipo": "fixo"
  },
@@ -7606,16 +7851,6 @@
  },
  {
   "pt": "Bianca Aparecida Sansão Buzzatto - UI/UX Designer\n\nMatheus Jinguji - Artist / Pixel Artist\n",
-  "origem": "Assets/Prefab/Canvas.prefab",
-  "tipo": "fixo"
- },
- {
-  "pt": "Áudio",
-  "origem": "Assets/Prefab/Canvas.prefab",
-  "tipo": "fixo"
- },
- {
-  "pt": "Vídeo",
   "origem": "Assets/Prefab/Canvas.prefab",
   "tipo": "fixo"
  },
