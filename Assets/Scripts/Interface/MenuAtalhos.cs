@@ -14,9 +14,48 @@ using UnityEngine.UI;
 //  - dentro da masmorra: descer, ir ao próximo andar de guardião, sair;
 //  - TPs: lista de lugares para teleportar (fazenda, vila, loja, floresta,
 //    escola, pedreira, portal e andares da masmorra).
-// Vale também no jogo compilado (para a apresentação). Pausa o jogo enquanto aberto.
+// Pausa o jogo enquanto aberto.
+// Só funciona no Editor, num build de desenvolvimento ou no modo desenvolvedor
+// do .exe (ver Liberado): no jogo para os jogadores ele não abre, senão daria
+// Qi, reino e teleporte de graça.
 public class MenuAtalhos : MonoBehaviour
 {
+    // Nome do arquivo que liga o modo desenvolvedor no .exe: basta criar um
+    // arquivo com esse nome (pode ser vazio) na mesma pasta do .exe.
+    public const string ArquivoModoDev = "modo_dev.txt";
+
+    private static bool? liberado;
+
+    // O F10 está liberado? Editor, build de desenvolvimento, o .exe aberto
+    // com "-dev" (atalho do Windows) ou com o arquivo modo_dev.txt ao lado.
+    public static bool Liberado
+    {
+        get
+        {
+            if (liberado == null) liberado = CalcularLiberado();
+            return liberado.Value;
+        }
+    }
+
+    private static bool CalcularLiberado()
+    {
+        if (Application.isEditor || Debug.isDebugBuild) return true;
+        foreach (string arg in Environment.GetCommandLineArgs())
+        {
+            if (string.Equals(arg, "-dev", StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        try
+        {
+            // No .exe, dataPath é a pasta "<jogo>_Data"; o arquivo fica ao lado do .exe.
+            string pastaDoJogo = System.IO.Path.GetDirectoryName(Application.dataPath);
+            return pastaDoJogo != null && System.IO.File.Exists(System.IO.Path.Combine(pastaDoJogo, ArquivoModoDev));
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
     private const string CenaMenu = "MainMenu";
     private const string CenaMasmorra = "Masmorra";
     private static readonly Vector2 TamanhoBotao = new Vector2(470f, 78f);
@@ -31,6 +70,7 @@ public class MenuAtalhos : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Iniciar()
     {
+        if (!Liberado) return;   // jogo dos jogadores: nem cria quem ouve o F10
         var go = new GameObject("~Menu de Atalhos (F10)");
         go.AddComponent<Vigia>();
         DontDestroyOnLoad(go);
@@ -49,7 +89,7 @@ public class MenuAtalhos : MonoBehaviour
 
     public static void Abrir()
     {
-        if (aberto != null || TransicaoTela.EmAndamento) return;
+        if (!Liberado || aberto != null || TransicaoTela.EmAndamento) return;
         if (SceneManager.GetActiveScene().name == CenaMenu) return;
         if (GameObject.FindGameObjectWithTag("Player") == null) return;
         // Outras janelas que pausam o jogo vêm primeiro.

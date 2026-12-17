@@ -58,10 +58,61 @@ public static class ArteCasasChinesas
         new Config { Nome = "Escola_Marcial", Frente = 184, Corpo = 52, Beiral = 14, Dx = 20, Dy = 13, Subida = 50, Colunas = 8, Telha = "azul", Placa = true, PlacaGrande = true, LarguraPorta = 30 },
     };
 
+    // ------------------------------------------------------------------
+    // Casas novas (dez/2026): fazenda, grande e pequena têm desenho novo, feito
+    // pelo Docs/Casas/gerador/casas_novas.js (node ... --assets grava o PNG em
+    // PastaArte). Aqui ficam só as medidas dele, para o colisor do prefab e a
+    // posição da porta; mudar uma medida = mudar também no casas_novas.js.
+    // ------------------------------------------------------------------
+    private class CasaNova
+    {
+        public string Nome;
+        public int Frente, Lado, Parede, Telhado, Porta;
+        public int TelhadoDeCima;     // > 0 = casa de dois telhados (a grande)
+
+        private const int Beiral = 11;
+        public int L => Frente + Lado + Beiral * 2 + 4;
+        public int A => 7 + (TelhadoDeCima > 0 ? TelhadoDeCima + 9 : 0) + Telhado + Parede + 6 + 4;
+        public int X0 => Beiral + 2;               // começo da fachada
+        public int X1 => X0 + Frente - 1;          // fim da fachada
+        public int ParedeBaixo => 9;               // linha de baixo da parede, contada de baixo do desenho
+        public int ParedeCima => ParedeBaixo + Parede - 1;
+
+        // Meio da porta em px (o gerador usa Math.round, que arredonda .5 para cima).
+        public float MeioPorta
+        {
+            get
+            {
+                int px0 = Mathf.FloorToInt((X0 + X1) / 2f - Porta / 2f + 0.5f);
+                return px0 + Porta / 2f;
+            }
+        }
+    }
+
+    private static readonly CasaNova[] CasasNovas =
+    {
+        new CasaNova { Nome = "Casa_Fazenda", Frente = 96, Lado = 18, Parede = 46, Telhado = 40, Porta = 18 },
+        new CasaNova { Nome = "Casa_Grande", Frente = 132, Lado = 22, Parede = 48, Telhado = 26, Porta = 22, TelhadoDeCima = 26 },
+        new CasaNova { Nome = "Casa_Pequena", Frente = 66, Lado = 16, Parede = 40, Telhado = 32, Porta = 14 },
+    };
+
+    private static CasaNova Nova(string nome)
+    {
+        foreach (CasaNova n in CasasNovas)
+        {
+            if (n.Nome == nome) return n;
+        }
+        return null;
+    }
+
     // Fração da largura do desenho onde fica o meio da porta (a fachada não
     // está centralizada no desenho por causa da parede lateral).
     public static float FracaoPorta(string prefab)
     {
+        foreach (CasaNova n in CasasNovas)
+        {
+            if (prefab.EndsWith(n.Nome + ".prefab")) return n.MeioPorta / n.L;
+        }
         foreach (Config c in Casas)
         {
             if (prefab.EndsWith(c.Nome + ".prefab"))
@@ -119,9 +170,48 @@ public static class ArteCasasChinesas
         Directory.CreateDirectory(PastaPrefab);
         foreach (Config c in Casas)
         {
+            // As 3 casas novas não são mais desenhadas aqui (o desenho vem do node).
+            if (Nova(c.Nome) != null) continue;
             Criar(c);
         }
+        AplicarCasasNovas();
         AssetDatabase.SaveAssets();
+    }
+
+    // Usa os PNGs novos (gravados pelo casas_novas.js --assets): acerta a
+    // importação e refaz o prefab com o colisor nas medidas novas. As cenas
+    // usam esses prefabs, então atualizam sozinhas (sem regerar nada).
+    public static int AplicarCasasNovas()
+    {
+        Directory.CreateDirectory(PastaPrefab);
+        int feitas = 0;
+        foreach (CasaNova n in CasasNovas)
+        {
+            string png = $"{PastaArte}/{n.Nome}.png";
+            if (!File.Exists(png))
+            {
+                Debug.LogError($"[Casas Chinesas] Falta {png}. Rode na raiz do projeto: node Docs/Casas/gerador/casas_novas.js --assets");
+                continue;
+            }
+            AssetDatabase.ImportAsset(png, ImportAssetOptions.ForceUpdate);
+            Importar(png);
+
+            var textura = AssetDatabase.LoadAssetAtPath<Texture2D>(png);
+            if (textura != null && (textura.width != n.L || textura.height != n.A))
+            {
+                Debug.LogWarning($"[Casas Chinesas] {n.Nome}.png tem {textura.width}x{textura.height}, esperado {n.L}x{n.A}: " +
+                                 "as medidas do casas_novas.js e do CasasNovas (ArteCasasChinesas.cs) estão diferentes; o colisor pode ficar torto.");
+            }
+
+            float meio = n.L / 2f;
+            float esquerda = (n.X0 - 3 - meio) / 16f;
+            float direita = (n.X1 + n.Lado + 2 - meio) / 16f;
+            float baixo = (n.ParedeBaixo + 3) / 16f;                 // logo acima dos degraus
+            float cima = (n.ParedeCima + n.Lado / 2) / 16f;          // a lateral sobe 1 px a cada 2
+            SalvarPrefab(n.Nome, png, esquerda, direita, baixo, cima);
+            feitas++;
+        }
+        return feitas;
     }
 
     // ------------------------------------------------------------------
@@ -560,6 +650,13 @@ public static class ArteCasasChinesas
         Object.DestroyImmediate(tex);
 
         AssetDatabase.ImportAsset(png);
+        Importar(png);
+        return png;
+    }
+
+    // Sprite único, 16 px por unidade, Point, sem compressão, pivô no meio da base.
+    private static void Importar(string png)
+    {
         var importador = (TextureImporter)AssetImporter.GetAtPath(png);
         importador.textureType = TextureImporterType.Sprite;
         importador.spriteImportMode = SpriteImportMode.Single;
@@ -572,14 +669,24 @@ public static class ArteCasasChinesas
         config.spriteAlignment = (int)SpriteAlignment.BottomCenter;
         importador.SetTextureSettings(config);
         importador.SaveAndReimport();
-        return png;
     }
 
     // Prefab com colisão no corpo (frente + lateral), desde logo acima dos
     // degraus; a porta é um gatilho que alcança a jogadora parada ali.
     private static void CriarPrefab(Config c, string png, int x0, int x1, int y0, int y1)
     {
-        var go = new GameObject(c.Nome);
+        float meio = c.L / 2f;
+        float esquerda = (x0 - 3 - meio) / 16f;
+        float direita = (x1 + c.Dx + 2 - meio) / 16f;
+        float baixo = (y0 + 3) / 16f;   // logo acima dos degraus: a jogadora para na frente da casa
+        float cima = (y1 + c.Dy) / 16f;
+        SalvarPrefab(c.Nome, png, esquerda, direita, baixo, cima);
+    }
+
+    // Grava o prefab (mesmo caminho = mesmo GUID, então as cenas que usam a casa continuam ligadas a ele).
+    private static void SalvarPrefab(string nome, string png, float esquerda, float direita, float baixo, float cima)
+    {
+        var go = new GameObject(nome);
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(png);
         sr.sortingOrder = 5;
@@ -587,16 +694,11 @@ public static class ArteCasasChinesas
         SpriteRenderer srAntigo = antiga != null ? antiga.GetComponent<SpriteRenderer>() : null;
         if (srAntigo != null) sr.sharedMaterial = srAntigo.sharedMaterial;
 
-        float meio = c.L / 2f;
-        float esquerda = (x0 - 3 - meio) / 16f;
-        float direita = (x1 + c.Dx + 2 - meio) / 16f;
-        float baixo = (y0 + 3) / 16f;   // logo acima dos degraus: a jogadora para na frente da casa
-        float cima = (y1 + c.Dy) / 16f;
         var caixa = go.AddComponent<BoxCollider2D>();
         caixa.size = new Vector2(direita - esquerda, cima - baixo);
         caixa.offset = new Vector2((esquerda + direita) / 2f, (baixo + cima) / 2f);
 
-        PrefabUtility.SaveAsPrefabAsset(go, $"{PastaPrefab}/{c.Nome}.prefab");
+        PrefabUtility.SaveAsPrefabAsset(go, $"{PastaPrefab}/{nome}.prefab");
         Object.DestroyImmediate(go);
     }
 
@@ -623,6 +725,20 @@ public static class ArteCasasChinesas
     {
         CriarTodas();
         Debug.Log("[Casas Chinesas] Casas desenhadas em " + PastaArte);
+    }
+
+    // Só as 3 casas novas: não redesenha loja e escola nem mexe em cena nenhuma.
+    [MenuItem("Ferramentas/Casas Chinesas/Aplicar Casas Novas")]
+    public static void MenuAplicarNovas()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            EditorUtility.DisplayDialog("Casas novas", "Saia do Play antes (o Unity desfaz as mudanças ao sair).", "Ok");
+            return;
+        }
+        int feitas = AplicarCasasNovas();
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Casas Chinesas] {feitas}/{CasasNovas.Length} casas novas aplicadas (fazenda, grande, pequena). As cenas já usam os prefabs novos.");
     }
 }
 #endif

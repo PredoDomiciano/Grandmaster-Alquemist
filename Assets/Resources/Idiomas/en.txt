@@ -568,6 +568,19 @@ Muito alta	Very high
 Leve	Light
 Padrão	Standard
 Jogar	Play
+Continuar	Continue
+Novo Jogo	New Game
+Opções	Options
+Créditos	Credits
+Confirmar	Confirm
+Começar um novo jogo?	Start a new game?
+O jogo salvo será apagado	Your saved game will be erased
+e você começará do primeiro dia.	and you will start again from day one.
+Novo jogo	New game
+Pausa	Paused
+Tela Inicial	Title Screen
+Sair do Jogo	Quit Game
+O jogo é salvo ao sair	The game is saved when you quit
 W A S D<pos=260>Andar\n	W A S D<pos=260>Walk\n
 Shift<pos=260>Correr (segurando)\n	Shift<pos=260>Run (hold)\n
 \n<b>AÇÕES</b>\n	\n<b>ACTIONS</b>\n
@@ -579,7 +592,16 @@ I<pos=260>Mochila	I<pos=260>Backpack
 M<pos=260>Meditar\n	M<pos=260>Meditate\n
 Z X C V B<pos=260>Técnicas da escola\n	Z X C V B<pos=260>School techniques\n
 Esc<pos=260>Pausar / fechar janela	Esc<pos=260>Pause / close window
-Tela Inicial	Title Screen
+Áudio	Audio
+Vídeo	Video
+Idioma	Language
+Volume geral	Master volume
+Música	Music
+Sem som com a janela minimizada	Mute when the window is minimized
+Sincronia vertical (VSync)	Vertical sync (VSync)
+Qualidade	Quality
+Resolução	Resolution
+Tela cheia	Fullscreen
 Puxe o peixe!	Reel in the fish!
 Segure o <color=#ECC468>clique</color> ou <color=#ECC468>Espaço</color> para subir a rede e mantenha o peixe dentro dela.	Hold <color=#ECC468>click</color> or <color=#ECC468>Space</color> to raise the net and keep the fish inside it.
 Soltar	Release
@@ -601,11 +623,8 @@ A toxina passou do limite: tome uma Pílula Purificadora ou durma.	The toxin wen
 Falta Qi para empunhar ({0})	Not enough Qi to wield it ({0})
 Falta Qi: planta espiritual precisa de água de Qi	Not enough Qi: a spirit plant needs Qi water
 Planta espiritual: precisa de água de Qi	Spirit plant: needs Qi water
-Continuar	Continue
 NOVO JOGO	NEW GAME
-Começar um novo jogo?	Start a new game?
 O jogo salvo será apagado\ne você começará do primeiro dia.	The saved game will be erased\nand you will start from the first day.
-Novo jogo	New game
 Dia {0}	Day {0}
 Velho encapuzado	Hooded old man
 Esse brilho nos seus olhos... eu já vi antes. Há muito tempo, em alguém que também desceu aquela mina.	That glint in your eyes... I've seen it before. Long ago, in someone who also went down that mine.
@@ -1037,15 +1056,9 @@ Cultivadora	Female Cultivator
 Cabelo prateado preso alto com fita vermelha e veste carmesim de discípula. Olhos de jade, passos leves.	Silver hair tied high with a red ribbon and a crimson disciple's robe. Jade eyes, light steps.
 Cultivador	Male Cultivator
 Cabelo prateado preso alto com fita vermelha e manto carmesim bordado a ouro. Olhos verdes de quem ainda vai longe.	Silver hair tied high with a red ribbon and a crimson cloak embroidered in gold. Green eyes of someone who will still go far.
-Música	Music
-Resolução	Resolution
 CRÉDITOS	CREDITS
-Qualidade	Quality
-Idioma	Language
 Som Geral	Master Volume
 OPÇÕES	OPTIONS
-Áudio	Audio
-Vídeo	Video
 ARTE E ILUSTRAÇÃO	ART AND ILLUSTRATION
 Tela Cheia	Fullscreen
 VOCÊ DESMAIOU!	YOU PASSED OUT!

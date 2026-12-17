@@ -353,7 +353,8 @@ public static class TesteTransicoesAoVivo
         Conferir(mc != null, "botão Tela Inicial da pausa (MenuController)");
         if (mc == null) { pausa.FecharPause(); return; }
 
-        await Medir("pausa -> Tela Inicial", () => mc.VoltarParaTelaInicial(), "MainMenu", false, cenaJogo);
+        // pausa nova (MenuNovo.cs): o botão Tela Inicial dela; sem a arte nova, o do MenuController antigo
+        await Medir("pausa -> Tela Inicial", () => { if (PausaNova.Disponivel) Clicar("TelaInicial"); else mc.VoltarParaTelaInicial(); }, "MainMenu", false, cenaJogo);
         Conferir(!PauseMenuController.Aberto, "a pausa não fica marcada como aberta no menu principal");
         await Esperar(1f);
         GameObject continuar = GameObject.Find("Continuar");
@@ -381,6 +382,7 @@ public static class TesteTransicoesAoVivo
         Clicar("NOVO JOGO");
         await Esperar(0.5f);
         if (DialogoMasmorra.Aberto) Clicar("Novo jogo");   // já havia save: confirma apagar
+        if (MenuNovo.ConfirmacaoAberta) Clicar("Sim");    // o mesmo, no menu novo
         await Esperar(0.8f);
         TelaCriarPersonagem tela = UnityEngine.Object.FindAnyObjectByType<TelaCriarPersonagem>();
         Conferir(tela != null, "Novo Jogo abre a criação de personagem");

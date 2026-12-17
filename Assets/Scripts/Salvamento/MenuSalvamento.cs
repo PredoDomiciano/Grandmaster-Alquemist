@@ -9,6 +9,8 @@ using UnityEngine.UI;
 //    de apagar);
 //  - se existir save, aparece "Continuar" logo acima, que é uma cópia do
 //    botão original (mesmo visual e destaque do menu).
+// Desde 17/12 o menu principal é o MenuNovo (pixel art de Docs/Menu): ele usa o Continuar e o
+// CenaDoJogo daqui, e este remendo dos botões antigos só vale se faltarem as peças do menu novo.
 public static class MenuSalvamento
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -20,7 +22,7 @@ public static class MenuSalvamento
 
     private static void Montar(Scene cena)
     {
-        if (cena.name != "MainMenu") return;
+        if (cena.name != "MainMenu" || ArteMenu.TemArte) return;
 
         Button jogar = null;
         foreach (Button b in Object.FindObjectsByType<Button>(FindObjectsInactive.Include))
@@ -41,13 +43,7 @@ public static class MenuSalvamento
             copia.GetComponentInChildren<TextMeshProUGUI>(true).text = "CONTINUAR";
             var botao = copia.GetComponent<Button>();
             botao.onClick = new Button.ButtonClickedEvent();
-            botao.onClick.AddListener(() =>
-            {
-                Time.timeScale = 1f;
-                EstadoMundo.CarregarDoDisco();
-                AcordarEmCasa.Pedir();   // o jogo salvo continua de dentro de casa, ao lado da cama
-                TransicaoTela.TrocarCena(cenaJogo);
-            });
+            botao.onClick.AddListener(() => Continuar(cenaJogo));
             // Com save, o menu já abre (e volta de Opções/Créditos) com "Continuar" selecionado.
             SelecionarAoAbrir(copia);
         }
@@ -72,6 +68,16 @@ public static class MenuSalvamento
         });
     }
 
+    // Carrega o jogo salvo e entra nele.
+    public static void Continuar(string cenaJogo)
+    {
+        if (TransicaoTela.EmAndamento) return;
+        Time.timeScale = 1f;
+        EstadoMundo.CarregarDoDisco();
+        AcordarEmCasa.Pedir();   // o jogo salvo continua de dentro de casa, ao lado da cama
+        TransicaoTela.TrocarCena(cenaJogo);
+    }
+
     // O MenuController só põe a mancha de seleção nos botões cujo nome está
     // na lista botoesComMancha; inclui o botão novo nela.
     private static void PermitirMancha(string nomeBotao)
@@ -94,7 +100,7 @@ public static class MenuSalvamento
     }
 
     // A cena do jogo configurada no MenuController (campo nomeCenaJogo).
-    private static string CenaDoJogo()
+    public static string CenaDoJogo()
     {
         MenuController menu = Object.FindAnyObjectByType<MenuController>(FindObjectsInactive.Include);
         if (menu != null)

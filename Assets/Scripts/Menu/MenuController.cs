@@ -287,6 +287,7 @@ public class MenuController : MonoBehaviour
     public void VoltarParaTelaInicial()
     {
         Time.timeScale = 1f; // Descongela o tempo ao mudar de cena
+        SalvarAoSair.Salvar("voltou para a tela inicial");   // antes da troca, com a cena do jogo ainda aberta
         TransicaoTela.TrocarCena(nomeCenaMenuPrincipal);
     }
 
