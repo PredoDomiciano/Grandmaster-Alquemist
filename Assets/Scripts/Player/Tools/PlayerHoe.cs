@@ -19,6 +19,7 @@ public class PlayerHoe : MonoBehaviour
     // Animation Event no frame exato do impacto.
     public void UseHoeHit()
     {
+        Sons.Tocar("ferr_enxada", 0.8f); // a enxada sempre bate no chão
         if (!ResolveReferences() ||
             groundTilemap == null ||
             grassTiles == null ||

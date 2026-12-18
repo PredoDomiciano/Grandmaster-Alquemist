@@ -119,7 +119,7 @@ public static class ArteDrops
         var tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
         tex.SetPixels32(px);
         tex.Apply();
-        File.WriteAllBytes(png, tex.EncodeToPNG());
+        if (!ArteItens.Nova(png)) File.WriteAllBytes(png, tex.EncodeToPNG());
         Object.DestroyImmediate(tex);
         AssetDatabase.ImportAsset(png);
 

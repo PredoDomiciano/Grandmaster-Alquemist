@@ -700,7 +700,7 @@ public static class ArteReinos
         var tex = new Texture2D(t.L, t.A, TextureFormat.RGBA32, false);
         tex.SetPixels32(t.Px);
         tex.Apply();
-        File.WriteAllBytes(png, tex.EncodeToPNG());
+        if (!ArteItens.Nova(png)) File.WriteAllBytes(png, tex.EncodeToPNG());
         Object.DestroyImmediate(tex);
 
         AssetDatabase.ImportAsset(png);

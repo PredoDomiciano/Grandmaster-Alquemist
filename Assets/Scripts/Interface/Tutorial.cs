@@ -100,10 +100,10 @@ public class Tutorial : MonoBehaviour
         ["cultivo"] = new Licao("O cultivo despertou",
             "Aperte M para meditar. Sem se mexer, você junta Qi de cultivo; quando a barra de cultivo enche, sobe uma camada. Cada reino tem 9 camadas.",
             "Meditar demais cansa a mente e o Qi rende menos: lute, durma ou consuma um núcleo para voltar a render. Na mina o Qi é mais denso.",
-            "A barra azul é o Qi de uso, gasto pelas técnicas e pela água de Qi. Meditar também a recupera.",
+            "A barra azul é o Qi de uso, gasto pelas técnicas e pela água de Qi. Meditar também a recupera. Meditando, aperte Espaço quando o anel da respiração se fechar: cada acerto seguido rende mais Qi.",
             "O cultivo deixa o corpo mais forte, mas não ensina nenhuma técnica. Para aprender técnicas, procure uma das três escolas de artes marciais."),
         ["escolas"] = new Licao("Escolas marciais",
-            "Há três escolas: a do Corpo (barraca a leste da praça da vila), a da Espada (na Floresta) e a dos Cinco Elementos (templo entre os pinheiros, perto do acampamento de pesca).",
+            "Há três escolas: a do Corpo (na Montanha de Ferro, pela estrada ao sul da vila), a da Espada (na Floresta) e a dos Cinco Elementos (no Lago da Lua Azul, pela estrada do rio, a oeste da vila).",
             "Cada escola tem 5 técnicas, nas teclas Z X C V B, compradas com o mestre por Pedras Espirituais. As mais fortes exigem um reino mais alto.",
             "Só dá para entrar em UMA escola por jogo, e não há volta. Escolha com calma."),
         ["escola"] = new Licao("Técnicas",
@@ -378,7 +378,7 @@ public class Tutorial : MonoBehaviour
     {
         if (DialogoNpc.Aberto || DialogoMasmorra.Aberto || SeletorAndar.Aberto) return false;
         if (TransicaoTela.EmAndamento || (SceneFader.Instance != null && SceneFader.Instance.IsTransitioning)) return false;
-        if (MinigameCultivo.Aberto || MinigamePesca.Aberto || MinigameAlquimia.Aberto) return false;
+        if (MinigameCultivo.Aberto || MinigameRompimento.Aberto || MinigamePesca.Aberto || MinigameAlquimia.Aberto) return false;
         if (LojaUI.Aberta || JanelaEscola.Aberta || JanelaCaldeirao.Aberta || JanelaRompimento.Aberta || BauUI.Aberto) return false;
         if (PauseMenuController.Aberto || MenuAtalhos.Aberto) return false;
         // Com o jogo pausado por outra coisa, só a mochila (que também pausa) deixa.

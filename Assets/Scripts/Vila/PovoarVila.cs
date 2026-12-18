@@ -5,13 +5,15 @@ using UnityEngine.SceneManagement;
 // Quando a MainVillage carrega, cria os moradores (BancoNpcs) sem precisar
 // mexer na cena: cada um ganha uma casa (a porta de uma das casas da vila),
 // as ruas para andar e o mesmo material da jogadora (luz do dia e da noite).
-// Na Floresta, cria o mestre da escola. Os mestres das outras duas escolas
-// (Corpo na barraca da praça, Cinco Elementos no templo do lago) e o cenário
-// delas (Escolas/CenarioEscolas) também nascem aqui.
+// Os mestres das escolas nascem dentro dos dojos: Yun Feng na Floresta, Tie Shan
+// na Montanha de Ferro e Lan Yue no Lago da Lua Azul (cenas e dojos montados pelo
+// Editor/GeradorAreasEscolas e GeradorEscola).
 public static class PovoarVila
 {
     private const string CenaVila = "MainVillage";
     private const string CenaEscola = "Floresta";
+    private const string CenaMontanha = "MontanhaFerro";
+    private const string CenaLago = "LagoLuaAzul";
     private const string GrupoCasas = "VilaPrincipal_Gerada/Casas";
     private const float FracaoPortaCasa = 0.44f;   // a fachada fica à esquerda do desenho
 
@@ -21,7 +23,9 @@ public static class PovoarVila
         SceneManager.sceneLoaded += (cena, modo) =>
         {
             if (cena.name == CenaVila) Povoar();
-            if (cena.name == CenaEscola) CriarMestreDaEscola();
+            if (cena.name == CenaEscola) CriarMestre(BancoNpcs.MestreEspada);
+            if (cena.name == CenaMontanha) CriarMestre(BancoNpcs.MestreCorpo);
+            if (cena.name == CenaLago) CriarMestre(BancoNpcs.MestreElementos);
         };
     }
 
@@ -55,22 +59,11 @@ public static class PovoarVila
             go.AddComponent<Rigidbody2D>();
             go.AddComponent<NpcVila>().Iniciar(dados, ruas, casa, material);
         }
-
-        // Escolas do Corpo e dos Cinco Elementos: os mestres ficam sempre no posto.
-        CenarioEscolas.Montar(material);
-        foreach (DadosNpc dados in new[] { BancoNpcs.MestreCorpo, BancoNpcs.MestreElementos })
-        {
-            var go = new GameObject("NPC");
-            go.transform.SetParent(raiz, false);
-            go.AddComponent<Rigidbody2D>();
-            go.AddComponent<NpcVila>().Iniciar(dados, ruas, dados.PontoTrabalho, material);
-        }
     }
 
-    // O mestre fica sempre no salão (interior da escola, na cena Floresta).
-    private static void CriarMestreDaEscola()
+    // O mestre fica sempre no estrado, dentro do dojo da própria cena.
+    private static void CriarMestre(DadosNpc dados)
     {
-        DadosNpc dados = BancoNpcs.MestreEspada;
         var go = new GameObject("NPC");
         go.AddComponent<Rigidbody2D>();
         go.AddComponent<NpcVila>().Iniciar(dados, CaminhosVila.DaCena(), dados.PontoTrabalho, MaterialDaJogadora());

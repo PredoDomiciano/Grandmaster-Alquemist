@@ -96,6 +96,8 @@ const COSTAS = [
   '....................',
 ];
 
+// Lado: corpo com curva (18/12, Diogo e Pedro: "de frente ela tem curva e de lado parece um quadrado"):
+// costas retas até o ombro, cintura fina no cinto (linhas 22–24), busto à frente (18–20) e saia abrindo até a barra (25–28).
 const LADO = [
   '....................',
   '..AAA...............',
@@ -115,17 +117,17 @@ const LADO = [
   '.ACBAABBBBDCkkkk....',
   '.ACBA.AAOBDCpjO.....',
   '.ACBA..OYBDCYpuO....',
-  '.ADBA..OYACAYYuO....',
-  '.ADBA..OZYAYYYuO....',
-  '..ACA..OZYOZYXO.....',
-  '..ACA..OZYOZYXO.....',
-  '...A...OZYOZYXO.....',
-  '.......OnnOZYXO.....',
-  '.......OYYOuuUO.....',
-  '.......OZYYljkl.....',
-  '.......OZYYYllO.....',
-  '.......OZYYYYYXO....',
-  '.......OuuuuuUUO....',
+  '.ADBA..OYACAYYuYO...',
+  '.ADBA..OZYAYYYuXO...',
+  '..ACA..OZYOZYXOXO...',
+  '..ACA..OZYOZYXOO....',
+  '...A....OYOZYXO.....',
+  '........OnOZYXO.....',
+  '........OYOuuUO.....',
+  '.......OZYYljklO....',
+  '.......OZYYYllXO....',
+  '......OZYYYYYYYXO...',
+  '......OuuuuuuuuUO...',
   '........mpqqqwm.....',
   '........mpqqwm......',
   '........mqqwmm......',

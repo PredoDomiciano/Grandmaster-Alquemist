@@ -175,9 +175,39 @@
   "tipo": "molde"
  },
  {
+  "pt": "Faisca",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ingrediente",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Pílula {0}!",
   "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
   "tipo": "molde"
+ },
+ {
+  "pt": "Pilula",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Raios",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Estrelas",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Estrela",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
  },
  {
   "pt": "Refinada com {0}% de pureza.",
@@ -206,6 +236,31 @@
  },
  {
   "pt": "Os ingredientes se perderam.",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Explosao",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Clarao",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Painel",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Placa",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Titulo",
   "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
   "tipo": "fixo"
  },
@@ -240,11 +295,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Perigo",
-  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Marcador",
   "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
   "tipo": "fixo"
@@ -255,12 +305,37 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Caldeirao",
+  "pt": "Sala",
   "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Tempo",
+  "pt": "Fundo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Luz do fogo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mesa",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vareta",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Brasa",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Porta-incenso",
   "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
   "tipo": "fixo"
  },
@@ -270,7 +345,57 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Pureza",
+  "pt": "Tempo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Caldeirao",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fornalha",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fogo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Corpo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Metal quente",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Liquido",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Borda",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Vapor",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Faiscas",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Moldura",
   "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
   "tipo": "fixo"
  },
@@ -280,7 +405,22 @@
   "tipo": "fixo"
  },
  {
-  "pt": " Fundo",
+  "pt": "Pureza Fundo",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pureza",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Marca",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qualidade ",
   "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
   "tipo": "fixo"
  },
@@ -300,7 +440,67 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Tecla",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espaco",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Espaço",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Legenda Espaco",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "aviva a chama",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tecla 1",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Letra 1",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tecla 2",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Letra 2",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Legenda 1",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "joga o ingrediente",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Ingrediente ",
+  "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Numero",
   "origem": "Assets/Scripts/Alquimia/MinigameAlquimia.cs",
   "tipo": "fixo"
  },
@@ -357,6 +557,121 @@
  {
   "pt": "Petala",
   "origem": "Assets/Scripts/Ambiente/PetalasCaindo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ao norte da vila",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Siga a trilha das cerejeiras. Lebres e cervos vivem em paz na mata e só atacam quem os fere.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "No fim da trilha fica a Escola da Espada. A mestra Yun Feng recebe quem já sabe cultivar o Qi.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pedreira",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A leste da vila",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Muita rocha para quebrar com a picareta, e nenhum monstro por perto.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "No fundo da pedreira está o portal da mina. Lá dentro os monstros atacam: leve a espada e cuide da sua vida.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Montanha de Ferro",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ao sul da vila",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A estrada segue entre os paredões até o pátio de treino do Salão do Punho de Ferro.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ali fica a Escola do Corpo. O mestre Tie Shan ensina a lutar com os punhos, gastando estamina.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lago da Lua Azul",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A oeste da vila",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "É neste lago que nasce o rio da vila. Traga a vara: dá para pescar na margem.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O Templo do Grande Ciclo é a Escola dos Cinco Elementos. O mestre Lan Yue ensina as técnicas do cajado.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escola da Espada",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pavilhão da Espada Celeste",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Passe pelo portão e entre no pavilhão para falar com a mestra Yun Feng.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escolha com calma: quem entra em uma escola fica nela para sempre.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Portal da Mina",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "100 andares",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A mina muda a cada entrada. Há um guardião a cada 10 andares, e os monstros ficam mais fortes lá embaixo.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "A cada 5 andares você ganha um ponto de partida para voltar depois.",
+  "origem": "Assets/Scripts/Ambiente/PlacaInformativa.cs",
   "tipo": "fixo"
  },
  {
@@ -535,11 +850,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Titulo",
-  "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Texto",
   "origem": "Assets/Scripts/Cultivo/AbaAtributos.cs",
   "tipo": "fixo"
@@ -667,6 +977,71 @@
  {
   "pt": "Um tomo antigo brilha no chão.",
   "origem": "Assets/Scripts/Cultivo/AtalhoTomoApresentacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cena",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aura",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Portao",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rachadura",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ondas",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor tras",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Meridianos",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Contorno",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "No ",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dantian",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Graos",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Coluna",
+  "origem": "Assets/Scripts/Cultivo/CenaCultivo.cs",
   "tipo": "fixo"
  },
  {
@@ -960,6 +1335,21 @@
   "tipo": "molde"
  },
  {
+  "pt": "Noite",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Oferta minerio",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Oferta planta",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Crus",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
@@ -970,7 +1360,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Sem Tabela",
+  "pt": "Voltar",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
  },
@@ -985,17 +1375,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Cabeca Minerio",
-  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Minério: vida e estamina",
-  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Cabeca Planta",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
  },
@@ -1010,17 +1390,87 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Fundação Celestial: +{0}% em tudo!",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "molde"
+ },
+ {
   "pt": "Vida e estamina x{0}  ·  Qi x{1}",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "molde"
  },
  {
-  "pt": "\nFundação Celestial: +{0}% em tudo!",
+  "pt": "Opcao",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Detalhe",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílulas de avanço",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O que ela dá",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você não tem pílula de avanço deste reino.",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Refine uma no caldeirão: um minério e uma planta da mesma categoria.",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Você tem: {0}",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "molde"
  },
  {
-  "pt": "Previa",
+  "pt": "Vida e estamina x{0}",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Qi x{0}",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Dano +{0}%",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Mais uma pétala no rompimento",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pílula suprema: Fundação Celestial!",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Tomar e romper",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ganho ",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cabeca",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
  },
@@ -1030,52 +1480,32 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Lembrete 1",
+  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "A fundação fica gravada para sempre: escolha com calma.",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Opcao",
+  "pt": "Lembrete 2",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Quantidade",
+  "pt": "Os materiais só são gastos se o portão do reino se abrir.",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Sem Pilula",
+  "pt": "O portão resistiu",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Você não tem pílula de avanço deste reino.\nRefine uma no caldeirão: um minério e uma planta da mesma categoria.",
-  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Pilula",
-  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "<b>{0}</b>  ({1})\n<color=#F0E4C8>Vida e estamina x{2}  ·  Qi x{3}  ·  dano +{4}%</color>",
-  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
-  "tipo": "molde"
- },
- {
-  "pt": "Pílula suprema: Fundação Celestial!",
-  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "A fundação fica gravada para sempre.",
-  "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Tomar e romper",
+  "pt": "Parte do Qi se dispersou, mas os materiais continuam com você. Medite e tente de novo.",
   "origem": "Assets/Scripts/Cultivo/JanelaRompimento.cs",
   "tipo": "fixo"
  },
@@ -1100,24 +1530,69 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Formacao",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Onda",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Flor frente",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Qi ",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Harmonia +{0}%",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Respire com o anel",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Recuperando o Qi",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "{0} Qi por segundo",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Respiracao",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Anel",
   "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Brilho",
+  "pt": "Alvo",
   "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Faisca ",
+  "pt": "Harmonia",
   "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Falhas restantes: {0}",
-  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
-  "tipo": "molde"
+  "pt": "Rende",
+  "origem": "Assets/Scripts/Cultivo/Meditacao.cs",
+  "tipo": "fixo"
  },
  {
   "pt": "O Qi circulou por todo o corpo!",
@@ -1145,7 +1620,27 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Area",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Trilha",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rastro",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Circulação do Qi",
+  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rodape",
   "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
   "tipo": "fixo"
  },
@@ -1155,34 +1650,109 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Meridiano",
+  "pt": "Petala ",
   "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Marca",
-  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "pt": "Reino do Sangue: o coração bate em dobro.",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Giro",
-  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "pt": "Reino dos Tendões: nas ondas largas, segure até o fim.",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Dantian",
-  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "pt": "Reino dos Ossos: três golpes seguidos, como um martelo.",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "No ",
-  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "pt": "Reino dos Meridianos: todos os ritmos ao mesmo tempo.",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Erros",
-  "origem": "Assets/Scripts/Cultivo/MinigameCultivo.cs",
+  "pt": "Minigame do Rompimento",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
   "tipo": "fixo"
+ },
+ {
+  "pt": "Rompendo para a {0}",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "molde"
+ },
+ {
+  "pt": "Barra cheia",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fluxo",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Golpe",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Conselho",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Aperte <color=#ECC468>Espaço</color> (ou clique) quando a onda tocar o anel dourado.",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Recuar",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fim",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Soltou cedo",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Perfeito!",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bom!",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Errou",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O portão se abriu!",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "O portão resistiu...",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Fluxo x{0}",
+  "origem": "Assets/Scripts/Cultivo/MinigameRompimento.cs",
+  "tipo": "molde"
  },
  {
   "pt": "Teia",
@@ -1251,11 +1821,6 @@
  },
  {
   "pt": "Barra de Vida",
-  "origem": "Assets/Scripts/Enemy/InimigoBase.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Fundo",
   "origem": "Assets/Scripts/Enemy/InimigoBase.cs",
   "tipo": "fixo"
  },
@@ -1365,11 +1930,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Brasa",
-  "origem": "Assets/Scripts/Enemy/ZonaMasmorra.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Poca Toxica",
   "origem": "Assets/Scripts/Enemy/ZonaMasmorra.cs",
   "tipo": "fixo"
@@ -1390,21 +1950,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Escolas (cenario)",
-  "origem": "Assets/Scripts/Escolas/CenarioEscolas.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Templo dos Cinco Elementos",
-  "origem": "Assets/Scripts/Escolas/CenarioEscolas.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Boneco de Treino",
-  "origem": "Assets/Scripts/Escolas/CenarioEscolas.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Efeito Tecnica",
   "origem": "Assets/Scripts/Escolas/EfeitosTecnica.cs",
   "tipo": "fixo"
@@ -1421,11 +1966,6 @@
  },
  {
   "pt": "Escola do Corpo",
-  "origem": "Assets/Scripts/Escolas/Escolas.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Escola da Espada",
   "origem": "Assets/Scripts/Escolas/Escolas.cs",
   "tipo": "fixo"
  },
@@ -1625,11 +2165,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Painel",
-  "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Escola",
   "origem": "Assets/Scripts/Escolas/HudTecnicas.cs",
   "tipo": "fixo"
@@ -1776,11 +2311,6 @@
  },
  {
   "pt": "Agora você é discípulo. ",
-  "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Voltar",
   "origem": "Assets/Scripts/Escolas/JanelaEscola.cs",
   "tipo": "fixo"
  },
@@ -2045,6 +2575,16 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Bold",
+  "origem": "Assets/Scripts/Interface/ArteMinijogo.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Grao",
+  "origem": "Assets/Scripts/Interface/ArteMinijogo.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Aviso Tecla",
   "origem": "Assets/Scripts/Interface/AvisoTecla.cs",
   "tipo": "fixo"
@@ -2091,11 +2631,6 @@
  },
  {
   "pt": "Fill Area",
-  "origem": "Assets/Scripts/Interface/HudNova.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Numero",
   "origem": "Assets/Scripts/Interface/HudNova.cs",
   "tipo": "fixo"
  },
@@ -2350,12 +2885,12 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Escola de artes marciais",
+  "pt": "Dojo da Espada",
   "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Escola_Marcial|Escola",
+  "pt": "Dojo_Espada|Escola_Marcial|Escola",
   "origem": "Assets/Scripts/Interface/MenuAtalhos.cs",
   "tipo": "fixo"
  },
@@ -2451,11 +2986,6 @@
  },
  {
   "pt": "Seletor de Andar",
-  "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Area",
   "origem": "Assets/Scripts/Interface/SeletorAndar.cs",
   "tipo": "fixo"
  },
@@ -2676,6 +3206,11 @@
  },
  {
   "pt": "Nenhuma aparência encontrada (Ferramentas/Itens/Montar Skins do Personagem).",
+  "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Previa",
   "origem": "Assets/Scripts/Interface/TelaCriarPersonagem.cs",
   "tipo": "fixo"
  },
@@ -3090,7 +3625,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "A barra azul é o Qi de uso, gasto pelas técnicas e pela água de Qi. Meditar também a recupera.",
+  "pt": "A barra azul é o Qi de uso, gasto pelas técnicas e pela água de Qi. Meditar também a recupera. Meditando, aperte Espaço quando o anel da respiração se fechar: cada acerto seguido rende mais Qi.",
   "origem": "Assets/Scripts/Interface/Tutorial.cs",
   "tipo": "fixo"
  },
@@ -3105,7 +3640,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Há três escolas: a do Corpo (barraca a leste da praça da vila), a da Espada (na Floresta) e a dos Cinco Elementos (templo entre os pinheiros, perto do acampamento de pesca).",
+  "pt": "Há três escolas: a do Corpo (na Montanha de Ferro, pela estrada ao sul da vila), a da Espada (na Floresta) e a dos Cinco Elementos (no Lago da Lua Azul, pela estrada do rio, a oeste da vila).",
   "origem": "Assets/Scripts/Interface/Tutorial.cs",
   "tipo": "fixo"
  },
@@ -3421,11 +3956,6 @@
  },
  {
   "pt": "Caixa",
-  "origem": "Assets/Scripts/Interface/Tutorial.cs",
-  "tipo": "fixo"
- },
- {
-  "pt": "Placa",
   "origem": "Assets/Scripts/Interface/Tutorial.cs",
   "tipo": "fixo"
  },
@@ -4065,11 +4595,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Tecla",
-  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Letra ",
   "origem": "Assets/Scripts/Menu/ArteMenu.cs",
   "tipo": "fixo"
@@ -4095,11 +4620,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Moldura",
-  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Fio",
   "origem": "Assets/Scripts/Menu/ArteMenu.cs",
   "tipo": "fixo"
@@ -4111,6 +4631,11 @@
  },
  {
   "pt": "Opcao ",
+  "origem": "Assets/Scripts/Menu/ArteMenu.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Brilho",
   "origem": "Assets/Scripts/Menu/ArteMenu.cs",
   "tipo": "fixo"
  },
@@ -4495,11 +5020,6 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Coluna",
-  "origem": "Assets/Scripts/Menu/TelaOpcoesNova.cs",
-  "tipo": "fixo"
- },
- {
   "pt": "Minigame da Pesca",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
@@ -4510,32 +5030,57 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Segure o <color=#ECC468>clique</color> ou <color=#ECC468>Espaço</color> para subir a rede e mantenha o peixe dentro dela.",
+  "pt": "Tanque",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Canal",
+  "pt": "Peixe ao longe",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Reflexo",
+  "pt": "Algas",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Rede",
+  "pt": "Rede fundo",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
  },
  {
-  "pt": "Borda",
+  "pt": "Rede brilho",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Cabo",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
  },
  {
   "pt": "Peixe",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Rede frente",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Bolhas",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Superficie",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lotus",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
  },
@@ -4550,12 +5095,92 @@
   "tipo": "fixo"
  },
  {
+  "pt": "Retrato",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Raridade",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Mouse",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Ou",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dica 1",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Segure: a rede sobe",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dica 2",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Solte: a rede desce",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Dica 3",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Peixe na rede enche o bambu",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
   "pt": "Soltar",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
  },
  {
   "pt": "Soltar a linha",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Lendário",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Raro",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Incomum",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pescou",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Pescou!",
+  "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
+  "tipo": "fixo"
+ },
+ {
+  "pt": "Escapou",
   "origem": "Assets/Scripts/Pesca/MinigamePesca.cs",
   "tipo": "fixo"
  },
@@ -5350,7 +5975,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Hã? Gente da fazenda olhando para os meus punhos. Sou Tie Shan. Esta barraca agora é minha escola.",
+  "pt": "Hã? Gente da fazenda subindo a minha montanha. Sou Tie Shan. Este salão de pedra é a minha escola.",
   "origem": "Assets/Scripts/Vila/BancoNpcs.cs",
   "tipo": "fixo"
  },
@@ -5620,7 +6245,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Três mestres ensinam aqui: Tie Shan na praça, Yun Feng na escola da mata e Lan Yue no templo junto ao lago. Escolha um caminho; só se trilha um.",
+  "pt": "Três mestres ensinam aqui: Tie Shan na Montanha de Ferro, Yun Feng na escola da mata e Lan Yue no Lago da Lua Azul. Escolha um caminho; só se trilha um.",
   "origem": "Assets/Scripts/Vila/DicasMestre.cs",
   "tipo": "fixo"
  },
@@ -5735,7 +6360,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Treinando com aquele velho da barraca? O Tie Shan é forte como um boi... e teimoso como um também.",
+  "pt": "Treinando com aquele velho da Montanha de Ferro? O Tie Shan é forte como um boi... e teimoso como um também.",
   "origem": "Assets/Scripts/Vila/FalasContexto.cs",
   "tipo": "fixo"
  },
@@ -5840,7 +6465,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Dizem que você despertou o cultivo! Agora falta um mestre: o Tie Shan na praça, a Yun Feng na mata ou o Lan Yue no templo.",
+  "pt": "Dizem que você despertou o cultivo! Agora falta um mestre: o Tie Shan na Montanha de Ferro, a Yun Feng na mata ou o Lan Yue no Lago da Lua Azul.",
   "origem": "Assets/Scripts/Vila/FalasContexto.cs",
   "tipo": "fixo"
  },
@@ -5850,7 +6475,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Você aprendeu tudo o que esta barraca ensina. Agora é suar até o fim da vida.",
+  "pt": "Você aprendeu tudo o que este salão ensina. Agora é suar até o fim da vida.",
   "origem": "Assets/Scripts/Vila/FalasContexto.cs",
   "tipo": "fixo"
  },
@@ -5900,7 +6525,7 @@
   "tipo": "fixo"
  },
  {
-  "pt": "Já cultiva e ainda não tem escola? A barraca tem lugar. Mas aqui ninguém é carregado no colo.",
+  "pt": "Já cultiva e ainda não tem escola? O salão tem lugar. Mas aqui ninguém é carregado no colo.",
   "origem": "Assets/Scripts/Vila/FalasContexto.cs",
   "tipo": "fixo"
  },

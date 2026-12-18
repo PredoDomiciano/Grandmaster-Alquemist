@@ -47,7 +47,7 @@ public class PauseMenuController : MonoBehaviour
                 MenuAtalhos.Fechar();
                 return;
             }
-            if (MinigameAlquimia.Aberto) return;
+            if (MinigameAlquimia.Aberto || MinigamePesca.Aberto || MinigameRompimento.Aberto || MinigameCultivo.Aberto) return;
             // Com a mochila aberta, o Esc só fecha a mochila.
             if (InventoryInputController.FecharSeAberta()) return;
             // Dentro das Opções da pausa nova, o Esc volta para os botões da pausa.

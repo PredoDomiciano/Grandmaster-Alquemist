@@ -78,7 +78,7 @@ public static class FalasContexto
     private static readonly Dictionary<string, string> AlunoCorpo = new Dictionary<string, string>
     {
         ["wang_fu"] = "Ouvi dizer que você treina com o Tie Shan. Ele rachou o balcão da minha loja com um dedo. Um dedo!",
-        ["li_hua"] = "Treinando com aquele velho da barraca? O Tie Shan é forte como um boi... e teimoso como um também.",
+        ["li_hua"] = "Treinando com aquele velho da Montanha de Ferro? O Tie Shan é forte como um boi... e teimoso como um também.",
         ["zhang_wei"] = "Então agora você treina com o Tie Shan? Ele dobra ferro com as mãos nuas. Quase me tirou o emprego.",
         ["chen_bo"] = "O Tie Shan treina na beira do lago de madrugada. Espanta todos os peixes, mas ninguém tem coragem de reclamar.",
         ["mei_lin"] = "Você aprende a lutar com o Tie Shan? Ele parte pedra com a mão! Me ensina um soco?",
@@ -111,7 +111,7 @@ public static class FalasContexto
     private static readonly string[] SemEscola =
     {
         "Dá para ver no seu olhar que você já sente o Qi. Mas, sem um mestre, Qi é só fôlego. Procure uma das escolas.",
-        "Dizem que você despertou o cultivo! Agora falta um mestre: o Tie Shan na praça, a Yun Feng na mata ou o Lan Yue no templo.",
+        "Dizem que você despertou o cultivo! Agora falta um mestre: o Tie Shan na Montanha de Ferro, a Yun Feng na mata ou o Lan Yue no Lago da Lua Azul.",
         "Cultivar sem técnica é como ter uma enxada e nenhuma terra. As escolas ensinam o que fazer com esse Qi.",
     };
 
@@ -144,7 +144,7 @@ public static class FalasContexto
             {
                 opcoes.Add(minha switch
                 {
-                    EscolaMarcial.Corpo => "Você aprendeu tudo o que esta barraca ensina. Agora é suar até o fim da vida.",
+                    EscolaMarcial.Corpo => "Você aprendeu tudo o que este salão ensina. Agora é suar até o fim da vida.",
                     EscolaMarcial.Espada => "Não tenho mais técnicas para você. Daqui em diante, a própria espada ensina.",
                     _ => "A fênix já atende ao seu chamado. Poucos chegaram tão longe no ciclo.",
                 });
@@ -177,7 +177,7 @@ public static class FalasContexto
             if (Cultivo.Cultivador)
                 opcoes.Add(minha switch
                 {
-                    EscolaMarcial.Corpo => "Já cultiva e ainda não tem escola? A barraca tem lugar. Mas aqui ninguém é carregado no colo.",
+                    EscolaMarcial.Corpo => "Já cultiva e ainda não tem escola? O salão tem lugar. Mas aqui ninguém é carregado no colo.",
                     EscolaMarcial.Espada => "O Qi já corre em você. Falta a lâmina que o guie.",
                     _ => "Sinto o Qi em você, ainda sem forma. Os cinco elementos podem dar forma a ele.",
                 });

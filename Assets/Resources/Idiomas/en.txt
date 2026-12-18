@@ -37,14 +37,39 @@ Os ingredientes se perderam.	The ingredients were lost.
 Dica	Tip
 Segure <color=#ECC468>Espaço</color> para avivar a chama e mantenha o marcador na faixa dourada.	Hold <color=#ECC468>Space</color> to stoke the flame and keep the marker inside the golden band.
 Desistir	Give up
-Desistir (perde tudo)	Give up (lose everything)
+Desistir (perde tudo)	Give up (lose all)
 Temperatura	Temperature
-Perigo	Danger
 Tempo	Time
 Pureza	Purity
 Ordem da receita	Recipe order
 Passo 	Step
+Espaço	Space
+aviva a chama	feeds the flame
+joga o ingrediente	adds the ingredient
 Ingrediente 	Ingredient
+Ao norte da vila	North of the village
+Siga a trilha das cerejeiras. Lebres e cervos vivem em paz na mata e só atacam quem os fere.	Follow the cherry blossom trail. Hares and deer live in peace in the woods and only attack those who hurt them.
+No fim da trilha fica a Escola da Espada. A mestra Yun Feng recebe quem já sabe cultivar o Qi.	At the end of the trail is the School of the Sword. Master Yun Feng welcomes those who can already cultivate Qi.
+Pedreira	Quarry
+A leste da vila	East of the village
+Muita rocha para quebrar com a picareta, e nenhum monstro por perto.	Plenty of rock to break with your pickaxe, and no monsters nearby.
+No fundo da pedreira está o portal da mina. Lá dentro os monstros atacam: leve a espada e cuide da sua vida.	At the far end of the quarry is the mine portal. The monsters inside attack: bring your sword and watch your health.
+Montanha de Ferro	Iron Mountain
+Ao sul da vila	South of the village
+A estrada segue entre os paredões até o pátio de treino do Salão do Punho de Ferro.	The road runs between the cliffs up to the training yard of the Iron Fist Hall.
+Ali fica a Escola do Corpo. O mestre Tie Shan ensina a lutar com os punhos, gastando estamina.	The School of the Body is there. Master Tie Shan teaches how to fight with your fists, using stamina.
+Lago da Lua Azul	Blue Moon Lake
+A oeste da vila	West of the village
+É neste lago que nasce o rio da vila. Traga a vara: dá para pescar na margem.	The village river is born in this lake. Bring your rod: you can fish from the shore.
+O Templo do Grande Ciclo é a Escola dos Cinco Elementos. O mestre Lan Yue ensina as técnicas do cajado.	The Temple of the Great Cycle is the School of the Five Elements. Master Lan Yue teaches the staff techniques.
+Escola da Espada	School of the Sword
+Pavilhão da Espada Celeste	Celestial Sword Pavilion
+Passe pelo portão e entre no pavilhão para falar com a mestra Yun Feng.	Go through the gate and enter the pavilion to talk to Master Yun Feng.
+Escolha com calma: quem entra em uma escola fica nela para sempre.	Choose carefully: whoever joins a school stays in it forever.
+Portal da Mina	Mine Portal
+100 andares	100 floors
+A mina muda a cada entrada. Há um guardião a cada 10 andares, e os monstros ficam mais fortes lá embaixo.	The mine changes every time you enter. There is a guardian every 10 floors, and monsters get stronger further down.
+A cada 5 andares você ganha um ponto de partida para voltar depois.	Every 5 floors you earn a starting point to come back to later.
 Cerne duro demais: precisa de um machado espiritual	Heartwood too hard: it needs a spiritual axe
 Vida	Health
 Dano da espada	Sword damage
@@ -146,43 +171,63 @@ Destino	Destination
 Para a {0}	To {0}
 Crus	Raw
 Pílula	Pill
+Voltar	Back
 Os materiais de rompimento ainda não foram criados (menu Ferramentas/Cultivo/Criar Rompimentos).	The breakthrough materials have not been created yet (menu Ferramentas/Cultivo/Criar Rompimentos).
 Romper (fundação baixa)	Break through (low foundation)
 Minério: vida e estamina	Ore: health and stamina
 Planta: Qi	Plant: Qi
 Escolha um minério e uma planta.	Choose an ore and a plant.
+Fundação Celestial: +{0}% em tudo!	Celestial Foundation: +{0}% to everything!
 Vida e estamina x{0}  ·  Qi x{1}	Health and stamina x{0}  ·  Qi x{1}
-\nFundação Celestial: +{0}% em tudo!	\nCelestial Foundation: +{0}% to everything!
+Pílulas de avanço	Breakthrough pills
+O que ela dá	What it gives
+Você não tem pílula de avanço deste reino.	You have no breakthrough pill for this realm.
+Refine uma no caldeirão: um minério e uma planta da mesma categoria.	Refine one in the cauldron: an ore and a plant of the same grade.
+Você tem: {0}	You have: {0}
+Vida e estamina x{0}	Health and stamina x{0}
+Dano +{0}%	Damage +{0}%
+Mais uma pétala no rompimento	One more petal at the gate
+Pílula suprema: Fundação Celestial!	Supreme pill: Celestial Foundation!
+Tomar e romper	Take it and break through
 Aviso	Warning
 A fundação fica gravada para sempre: escolha com calma.	The foundation is recorded forever: choose carefully.
-Quantidade	Amount
-Você não tem pílula de avanço deste reino.\nRefine uma no caldeirão: um minério e uma planta da mesma categoria.	You don't have an advancement pill for this realm.\nRefine one in the cauldron: an ore and a plant of the same category.
-<b>{0}</b>  ({1})\n<color=#F0E4C8>Vida e estamina x{2}  ·  Qi x{3}  ·  dano +{4}%</color>	<b>{0}</b>  ({1})\n<color=#F0E4C8>Health and stamina x{2}  ·  Qi x{3}  ·  damage +{4}%</color>
-Pílula suprema: Fundação Celestial!	Supreme pill: Celestial Foundation!
-A fundação fica gravada para sempre.	The foundation is recorded forever.
-Tomar e romper	Take it and break through
+Os materiais só são gastos se o portão do reino se abrir.	The materials are only spent if the realm gate opens.
+O portão resistiu	The gate held
+Parte do Qi se dispersou, mas os materiais continuam com você. Medite e tente de novo.	Some of the Qi scattered, but you still have the materials. Meditate and try again.
 Procure um Tomo de Cultivo com os inimigos da masmorra.	Look for a Cultivation Tome among the dungeon enemies.
 Meditação	Meditation
 Você está no auge. Medite para recuperar o Qi.	You are at the peak. Meditate to recover Qi.
-Falhas restantes: {0}	Misses left: {0}
+Harmonia +{0}%	Harmony +{0}%
+Respire com o anel	Breathe with the ring
+Recuperando o Qi	Recovering Qi
+{0} Qi por segundo	{0} Qi per second
 O Qi circulou por todo o corpo!	The Qi flowed through the whole body!
 O Qi se dispersou...	The Qi scattered...
 O Qi se dispersou	The Qi scattered
 O tomo continua com você. Respire e tente de novo.	You still have the tome. Breathe and try again.
 Circulação do Qi	Qi Circulation
 Aperte <color=#ECC468>Espaço</color> (ou clique) quando o Qi passar pela marca dourada.	Press <color=#ECC468>Space</color> (or click) when the Qi passes the golden mark.
-Meridiano	Meridian
-Erros	Misses
+Reino do Sangue: o coração bate em dobro.	Blood Realm: the heart beats twice.
+Reino dos Tendões: nas ondas largas, segure até o fim.	Tendon Realm: hold through the wide waves.
+Reino dos Ossos: três golpes seguidos, como um martelo.	Bone Realm: three quick strikes, like a hammer.
+Reino dos Meridianos: todos os ritmos ao mesmo tempo.	Meridian Realm: every rhythm at once.
+Rompendo para a {0}	Breaking through to {0}
+Aperte <color=#ECC468>Espaço</color> (ou clique) quando a onda tocar o anel dourado.	Press <color=#ECC468>Space</color> (or click) when the wave touches the golden ring.
+Recuar	Retreat
+Soltou cedo	Too early
+Perfeito!	Perfect!
+Bom!	Good!
+Errou	Missed
+O portão se abriu!	The gate opened!
+O portão resistiu...	The gate held...
+Fluxo x{0}	Flow x{0}
  (filhote)	 (cub)
 O corpo forjado resiste: soma só metade da toxina.	The forged body resists: it takes only half the toxin.
 Respirar aqui soma toxina (atrapalha a meditação).	Breathing here adds toxin (it hinders meditation).
 Ar tóxico	Toxic air
 Faixas de Punho	Fist Wraps
 Cajado dos Cinco Elementos	Five Elements Staff
-Templo dos Cinco Elementos	Temple of the Five Elements
-Boneco de Treino	Training Dummy
 Escola do Corpo	School of the Body
-Escola da Espada	School of the Sword
 Escola dos Cinco Elementos	School of the Five Elements
 Sem escola	No school
 Punhos e pernas, sem arma. As técnicas gastam estamina, não Qi. +20% de estamina.	Fists and legs, no weapon. Techniques spend stamina, not Qi. +20% stamina.
@@ -241,7 +286,6 @@ Ganhou o Cajado dos Cinco Elementos.	You got the Five Elements Staff.
 A espada de sempre basta.	Your usual sword is enough.
 Agora você é discípula. 	You are now a disciple.
 Agora você é discípulo. 	Now you are a disciple.
-Voltar	Back
 Você já segue a {0}. Um discípulo não serve a dois mestres.	You already follow the {0}. A disciple does not serve two masters.
 Pedras	Stones
 Pedras Espirituais: {0}     ·     {1}	Spirit Stones: {0}     ·     {1}
@@ -317,7 +361,7 @@ Fazenda (casa)	Farm (house)
 Vila (praça)	Village (square)
 Loja do Wang Fu	Wang Fu's Shop
 Floresta (entrada)	Forest (entrance)
-Escola de artes marciais	Martial arts school
+Dojo da Espada	Sword Dojo
 Pedreira (entrada)	Quarry (entrance)
 Portal da masmorra	Dungeon portal
 Masmorra: andar 1	Dungeon: floor 1
@@ -424,10 +468,10 @@ A cada acerto a bolinha fica mais rápida e a marca, menor.	With each hit the ba
 O cultivo despertou	Cultivation has awakened
 Aperte M para meditar. Sem se mexer, você junta Qi de cultivo; quando a barra de cultivo enche, sobe uma camada. Cada reino tem 9 camadas.	Press M to meditate. Without moving, you gather cultivation Qi; when the cultivation bar fills up, you rise one layer. Each realm has 9 layers.
 Meditar demais cansa a mente e o Qi rende menos: lute, durma ou consuma um núcleo para voltar a render. Na mina o Qi é mais denso.	Meditating too much tires the mind and the Qi yields less: fight, sleep or consume a core to make it yield again. In the mine the Qi is denser.
-A barra azul é o Qi de uso, gasto pelas técnicas e pela água de Qi. Meditar também a recupera.	The blue bar is usable Qi, spent by techniques and by Qi water. Meditating also restores it.
+A barra azul é o Qi de uso, gasto pelas técnicas e pela água de Qi. Meditar também a recupera. Meditando, aperte Espaço quando o anel da respiração se fechar: cada acerto seguido rende mais Qi.	The blue bar is your usable Qi, spent by techniques and Qi water. Meditating also restores it. While meditating, press Space when the breathing ring closes: each hit in a row yields more Qi.
 O cultivo deixa o corpo mais forte, mas não ensina nenhuma técnica. Para aprender técnicas, procure uma das três escolas de artes marciais.	Cultivation makes the body stronger, but it does not teach any technique. To learn techniques, look for one of the three martial arts schools.
 Escolas marciais	Martial schools
-Há três escolas: a do Corpo (barraca a leste da praça da vila), a da Espada (na Floresta) e a dos Cinco Elementos (templo entre os pinheiros, perto do acampamento de pesca).	There are three schools: the Body school (stall east of the village square), the Sword school (in the Forest) and the Five Elements school (temple among the pines, near the fishing camp).
+Há três escolas: a do Corpo (na Montanha de Ferro, pela estrada ao sul da vila), a da Espada (na Floresta) e a dos Cinco Elementos (no Lago da Lua Azul, pela estrada do rio, a oeste da vila).	There are three schools: the Body school (on Iron Mountain, down the road south of the village), the Sword school (in the Forest) and the Five Elements school (at Blue Moon Lake, along the river road west of the village).
 Cada escola tem 5 técnicas, nas teclas Z X C V B, compradas com o mestre por Pedras Espirituais. As mais fortes exigem um reino mais alto.	Each school has 5 techniques, on the Z X C V B keys, bought from the master with Spirit Stones. The strongest ones require a higher realm.
 Só dá para entrar em UMA escola por jogo, e não há volta. Escolha com calma.	You can only join ONE school per game, and there is no going back. Choose carefully.
 Técnicas	Techniques
@@ -603,9 +647,15 @@ Qualidade	Quality
 Resolução	Resolution
 Tela cheia	Fullscreen
 Puxe o peixe!	Reel in the fish!
-Segure o <color=#ECC468>clique</color> ou <color=#ECC468>Espaço</color> para subir a rede e mantenha o peixe dentro dela.	Hold <color=#ECC468>click</color> or <color=#ECC468>Space</color> to raise the net and keep the fish inside it.
+Segure: a rede sobe	Hold: the net goes up
+Solte: a rede desce	Release: the net goes down
+Peixe na rede enche o bambu	Fish in the net fills the bamboo
 Soltar	Release
 Soltar a linha	Release the line
+Lendário	Legendary
+Raro	Rare
+Incomum	Uncommon
+Pescou!	Caught!
 Você recolheu a linha.	You reeled in the line.
 Fique de frente para a água para lançar a linha.	Face the water to cast the line.
 Cansada demais	Too tired
@@ -733,7 +783,7 @@ Vi a seita descer a mina com o Grande Alquimista. Os outros voltaram. Ele, nem m
 Existe uma técnica que não ensino a ninguém: a que corta selos. Reze para nunca precisar dela.	There is a technique I teach no one: the one that cuts seals. Pray you never need it.
 Foi espadachim da guarda da Seita do Caldeirão Celeste. Ficou na escola esperando alguém capaz de herdar a técnica que corta o selo da montanha, e teme que esse dia chegue.	She was a swordswoman of the Celestial Cauldron Sect's guard. She stayed at the school waiting for someone able to inherit the technique that cuts the mountain's seal, and fears that day will come.
 Mestre do Punho	Fist Master
-Hã? Gente da fazenda olhando para os meus punhos. Sou Tie Shan. Esta barraca agora é minha escola.	Huh? Farm folk staring at my fists. I'm Tie Shan. This stall is my school now.
+Hã? Gente da fazenda subindo a minha montanha. Sou Tie Shan. Este salão de pedra é a minha escola.	Huh? Farm folk climbing my mountain. I'm Tie Shan. This stone hall is my school.
 Espada quebra, cajado racha. O corpo, se for bem forjado, só fica mais duro.	A sword breaks, a staff cracks. The body, if well forged, only gets harder.
 Na Escola do Corpo não se gasta Qi para bater: gasta-se fôlego. Quem treina comigo aguenta mais.	In the School of the Body you don't spend Qi to strike: you spend breath. Whoever trains with me lasts longer.
 Se quiser aprender, já sabe onde me achar.	If you want to learn, you know where to find me.
@@ -784,7 +834,7 @@ Seus tendões já aguentam o peso do minério espiritual. Forje machado e picare
 Ossos forjados resistem ao veneno do pântano. Mesmo assim, não deixe a toxina passar do limite: a Pílula Purificadora limpa o corpo.	Forged bones resist the swamp's poison. Even so, don't let the toxin pass the limit: the Purifying Pill cleanses the body.
 Com os meridianos abertos, o Qi corre por fora do corpo. Um canalizador de jade rega a lavoura sozinho todas as manhãs.	With the meridians open, Qi runs outside the body. A jade channeler waters the crops by itself every morning.
 Uma mente cansada não absorve nada. Lute, durma, ou consuma o núcleo de uma fera.	A tired mind absorbs nothing. Fight, sleep, or consume a beast's core.
-Três mestres ensinam aqui: Tie Shan na praça, Yun Feng na escola da mata e Lan Yue no templo junto ao lago. Escolha um caminho; só se trilha um.	Three masters teach here: Tie Shan in the square, Yun Feng at the forest school and Lan Yue at the temple by the lake. Choose a path; only one can be walked.
+Três mestres ensinam aqui: Tie Shan na Montanha de Ferro, Yun Feng na escola da mata e Lan Yue no Lago da Lua Azul. Escolha um caminho; só se trilha um.	Three masters teach here: Tie Shan on Iron Mountain, Yun Feng at the forest school and Lan Yue at Blue Moon Lake. Choose a path; only one can be walked.
 Os núcleos das feras são Qi condensado. Meditar é a raiz; a caça é o adubo.	Beast cores are condensed Qi. Meditation is the root; hunting is the fertilizer.
 Venda o que achar na mina ao Wang Fu, na loja ao norte da praça. Pedras Espirituais abrem muitas portas.	Sell what you find in the mine to Wang Fu, at the shop north of the square. Spirit Stones open many doors.
 A meditação rende mais nas profundezas. O Qi da montanha é mais denso lá embaixo.	Meditation yields more in the depths. The mountain's Qi is denser down below.
@@ -807,7 +857,7 @@ A chuva não para a lâmina. Cada gota é um alvo: treine o olho para vê-las ca
 Chuva? Melhor ainda. Treinar molhado ensina o corpo a não escorregar.	Rain? Even better. Training wet teaches the body not to slip.
 A água desce do céu para visitar o lago. Hoje o elemento da água está forte: sinta.	The water comes down from the sky to visit the lake. Today the water element is strong: feel it.
 Ouvi dizer que você treina com o Tie Shan. Ele rachou o balcão da minha loja com um dedo. Um dedo!	I hear you train with Tie Shan. He cracked my shop counter with one finger. One finger!
-Treinando com aquele velho da barraca? O Tie Shan é forte como um boi... e teimoso como um também.	Training with that old man from the stall? Tie Shan is as strong as an ox... and just as stubborn.
+Treinando com aquele velho da Montanha de Ferro? O Tie Shan é forte como um boi... e teimoso como um também.	Training with that old man from Iron Mountain? Tie Shan is as strong as an ox... and just as stubborn.
 Então agora você treina com o Tie Shan? Ele dobra ferro com as mãos nuas. Quase me tirou o emprego.	So now you train with Tie Shan? He bends iron with his bare hands. He nearly put me out of work.
 O Tie Shan treina na beira do lago de madrugada. Espanta todos os peixes, mas ninguém tem coragem de reclamar.	Tie Shan trains on the lakeshore before dawn. He scares off all the fish, but nobody dares to complain.
 Você aprende a lutar com o Tie Shan? Ele parte pedra com a mão! Me ensina um soco?	You're learning to fight with Tie Shan? He breaks rocks with his hand! Will you teach me a punch?
@@ -828,9 +878,9 @@ O Lan Yue fez uma flor nascer na minha mão! Você já sabe fazer isso? Faz pra 
 O ciclo dos cinco elementos está nos clássicos mais antigos. E poucos na história o dominaram como o Lan Yue.	The cycle of the five elements is in the oldest classics. And few in history have mastered it like Lan Yue.
 O Lan Yue fez chover no meu campo na seca do ano passado. Que mestre forte, esse seu!	Lan Yue made it rain on my field during last year's drought. What a strong master you have!
 Dá para ver no seu olhar que você já sente o Qi. Mas, sem um mestre, Qi é só fôlego. Procure uma das escolas.	I can see in your eyes that you already feel the Qi. But without a master, Qi is just breath. Look for one of the schools.
-Dizem que você despertou o cultivo! Agora falta um mestre: o Tie Shan na praça, a Yun Feng na mata ou o Lan Yue no templo.	They say your cultivation has awakened! Now you need a master: Tie Shan in the square, Yun Feng in the forest or Lan Yue at the temple.
+Dizem que você despertou o cultivo! Agora falta um mestre: o Tie Shan na Montanha de Ferro, a Yun Feng na mata ou o Lan Yue no Lago da Lua Azul.	They say your cultivation has awakened! Now you need a master: Tie Shan on Iron Mountain, Yun Feng in the forest or Lan Yue at Blue Moon Lake.
 Cultivar sem técnica é como ter uma enxada e nenhuma terra. As escolas ensinam o que fazer com esse Qi.	Cultivating without a technique is like having a hoe and no land. The schools teach you what to do with that Qi.
-Você aprendeu tudo o que esta barraca ensina. Agora é suar até o fim da vida.	You've learned everything this stall teaches. Now it's sweat until the end of your life.
+Você aprendeu tudo o que este salão ensina. Agora é suar até o fim da vida.	You've learned everything this hall teaches. Now it's sweat until the end of your life.
 Não tenho mais técnicas para você. Daqui em diante, a própria espada ensina.	I have no more techniques for you. From now on, the sword itself will teach you.
 A fênix já atende ao seu chamado. Poucos chegaram tão longe no ciclo.	The phoenix already answers your call. Few have come this far in the cycle.
 Entrou na escola e ainda não aprendeu nem um soco? Fale comigo e escolha a primeira técnica.	You joined the school and haven't learned a single punch yet? Talk to me and pick your first technique.
@@ -840,7 +890,7 @@ Já sente os punhos mais pesados? É o corpo aprendendo. Continue batendo.	Do yo
 Sua lâmina está mais firme. Ainda torta, mas firme.	Your blade is steadier. Still crooked, but steady.
 Os elementos já respondem ao seu cajado. Lembre-se da ordem: terra, metal, água, madeira e fogo.	The elements already answer your staff. Remember the order: earth, metal, water, wood and fire.
 As técnicas mais fortes esperam um reino mais alto. Medite, desça a mina e volte.	The strongest techniques await a higher realm. Meditate, go down the mine and come back.
-Já cultiva e ainda não tem escola? A barraca tem lugar. Mas aqui ninguém é carregado no colo.	Already cultivating and still without a school? The stall has room. But nobody gets carried around here.
+Já cultiva e ainda não tem escola? O salão tem lugar. Mas aqui ninguém é carregado no colo.	Already cultivating and still without a school? The hall has room. But nobody gets carried around here.
 O Qi já corre em você. Falta a lâmina que o guie.	The Qi already flows in you. What's missing is the blade to guide it.
 Sinto o Qi em você, ainda sem forma. Os cinco elementos podem dar forma a ele.	I feel the Qi in you, still without form. The five elements can give it shape.
 A Yun Feng pegou você, hein? Boa escolha. Mas, quando a espada quebrar, lembre-se de que o punho continua aí.	Yun Feng got you, huh? Good choice. But when the sword breaks, remember your fists are still there.
@@ -1109,3 +1159,8 @@ Diogo Carvalho Teodoro - Level Designer e UI Programmer	Diogo Carvalho Teodoro -
 {0} Perfeita	Perfect {0}
 {0} Mutante	Mutant {0}
 Pergaminho: {0}	Scroll: {0}
+ou	or
+Escapou...	It got away...
+Inferior	Inferior
+Superior	Superior
+Perfeita	Perfect

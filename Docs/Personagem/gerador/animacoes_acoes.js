@@ -375,14 +375,62 @@ for (const s of ['Axe', 'Hoe', 'Pick']) for (const [v, arq] of [['frente', 'Down
 for (const [v, arq] of [['frente', 'Down'], ['lado', 'Right'], ['costas', 'Up']]) guiada('Watering', `Watering/MCF Watering ${arq}.png`, `MCM Watering ${arq}`, 3, v, 38, 30);
 for (const [v, arq, oy] of [['frente', 'down', 31], ['lado', 'right', 30], ['costas', 'up', 31]]) guiada('Attack', `Attack/MCF attack ${arq}.png`, `MCM attack ${arq}`, 6, v, 38, oy);
 
-// ---- Poses de pesca: os quadros do machado dele sem a ferramenta (as dela saem do machado dela do mesmo jeito,
-// Editor/ArtePescaPersonagem.cs). Mesmos nomes e pivôs de Resources/Pesca/Poses; a mão continua onde a dela
-// segurava o cabo, então a vara da Pescaria sai do lugar certo. Lado_5 dela = Lado_3 com o olho aberto; o dele
-// já tem o olho aberto, então é o próprio Lado_3.
-const POSES = [];
-for (const [v, arq, nome] of [['lado', 'Right', 'Lado'], ['frente', 'Down', 'Baixo'], ['costas', 'Up', 'Cima']])
-  for (let i = 0; i < 5; i++) POSES.push({ nome: `${nome}_${i}`, g: quadroGuiado(quadroDela(`Axe/MCF Axe ${arq}.png`, 96, 96, i), v, 38, 30, { semFerramenta: true }) });
-POSES.push({ nome: 'Lado_5', g: POSES.find(p => p.nome === 'Lado_3').g });
+// ---- Poses de pesca (18/12): desenhadas de propósito pela lista de pesca_poses.js (a mesma da feminina):
+// cotovelo dobrado e mãos juntas no cabo; de costas só aparece o braço até o cotovelo. Mesmos nomes e pivôs de
+// Resources/Pesca/Poses; maos.json diz à Pescaria de onde sai a vara. Antes eram o machado sem a ferramenta.
+const PP = require('./pesca_poses.js'), POSES = [], MAOS_DESENHO = {};
+// Esperando/puxando desenhados à mão a partir do braço parado dele (linhas inteiras da grade 32x40):
+// de frente as mangas dobram para dentro e as mãos se juntam na frente do manto; de costas os braços
+// dobram para a frente e as mãos somem atrás do corpo; de lado é o braço BR_FRENTE (mão à frente do quadril).
+const PESCA_FRENTE = {
+  23: '.........uWVVuyYYyuVVvu.........',
+  24: '.........uVWVVuYVuVVVvu.........',
+  25: '..........uVWVuYYuVVvu..........',
+  26: '...........uyYa77gyyu...........',
+  27: '...........uvVaggkVvu...........',
+  28: '...........uyyyaayyyu...........',
+};
+const PESCA_COSTAS = {
+  24: '.........uVVuVVooVVuVVu.........',
+  25: '..........uVuVVVVVVuVu..........',
+  26: '...........uvVVVVVVvu...........',
+  27: '...........uvVVVVVVvu...........',
+  28: '...........uyyyyyyyyu...........',
+};
+const comLinhas = (g, L) => { for (const [y, s] of Object.entries(L)) g[OY + +y] = [...s]; return g; };
+{
+  const ox = 38, oy = 30, c = ([x, y]) => [ox + x, oy + y];
+  // braço do ombro S até o cotovelo e a mão (ou só até o cotovelo, semMao)
+  const bracoPesca = (g, S, b, longe, semMao) => {
+    const [cx, cy] = c(b[0]);
+    if (b.length < 2 || semMao) { manga(g, S[0], S[1], cx, cy, longe, { punho: false, encurta: false }); return; }
+    const [hx, hy] = c(b[1]);
+    manga(g, S[0], S[1], cx, cy, longe, { punho: false, encurta: false }); manga(g, cx, cy, hx, hy, longe); maoSimples(g, hx, hy);
+  };
+  for (const [v, lista] of Object.entries(PP.POSES)) lista.forEach((p, i) => {
+    const g = grade(96, 96), nome = `${PP.NOMES[v]}_${i}`;
+    if (PP.DESENHADAS.includes(nome)) {
+      if (i === 0) { noLugar(g, segurando(v).slice(10), ox, oy); MAOS_DESENHO[nome] = { lado: [7.5, 5.5], frente: [15.5, 5.5], costas: [16.5, 5] }[v]; }
+      else if (v === 'lado') { noLugar(g, corpoLado({ braco: BR_FRENTE, inclina: p.inclina || 0, fechados: !!p.fechados }), ox, oy); MAOS_DESENHO[nome] = [13 + (p.inclina || 0), 26]; }
+      else if (v === 'frente') { noLugar(g, comLinhas(corpoFC(false, { bracos: true, fechados: !!p.fechados }), PESCA_FRENTE), ox, oy); MAOS_DESENHO[nome] = [10, 27]; }
+      else { noLugar(g, comLinhas(corpoFC(true, { bracos: true }), PESCA_COSTAS), ox, oy); MAOS_DESENHO[nome] = [10, 24]; }
+      POSES.push({ nome, g });
+      return;
+    }
+    if (v === 'lado') {
+      bracoPesca(g, [ox + 8, oy + 20.5], p.t, true);
+      noLugar(g, corpoLado({ inclina: p.inclina || 0, fechados: !!p.fechados }), ox, oy);
+      bracoPesca(g, [ox + 10, oy + 20.5], p.f, false);
+    } else {
+      const costas = v === 'costas';
+      noLugar(g, corpoFC(costas, { fechados: !!p.fechados }), ox, oy);
+      if (costas && !p.sobre) { bracoPesca(g, c([5.5, 21]), p.e, true, p.semMao); bracoPesca(g, c([14.5, 21]), p.d, false, p.semMao);
+        const tc = grade(32, 40); cabecaPorCima(tc, {}); noLugar(g, tc, ox, oy); }
+      else { bracoPesca(g, c([5.5, 21]), p.e, false, p.semMao); bracoPesca(g, c([14.5, 21]), p.d, false, p.semMao); }
+    }
+    POSES.push({ nome: `${PP.NOMES[v]}_${i}`, g });
+  });
+}
 
 // Esquerda = espelho da direita (as dela também são).
 for (const a of ANIM.slice()) {
@@ -433,6 +481,7 @@ for (const a of ANIM) { const f = montarFolha(a); B.gravar(path.join(pastaDocs, 
   const dela = path.join(RAIZ, 'Assets', 'Resources', 'Pesca', 'Poses'), dele = path.join(RAIZ, 'Assets', 'Resources', 'Pesca', 'PosesMasc');
   fs.mkdirSync(dele, { recursive: true });
   if (!fs.existsSync(dele + '.meta')) fs.writeFileSync(dele + '.meta', fs.readFileSync(dela + '.meta', 'utf8').replace(/^guid: .*$/m, 'guid: ' + novoGuid()));
+  fs.writeFileSync(path.join(dele, 'maos.json'), PP.maosJson(MAOS_DESENHO));
   for (const p of POSES) {
     const f = { w: 96, h: 96, p: new Array(96 * 96).fill(null) };
     pixels(p.g).forEach((l, y) => l.forEach((c, x) => { if (c) f.p[y * 96 + x] = [...c, 255]; }));

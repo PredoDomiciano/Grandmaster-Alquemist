@@ -63,6 +63,7 @@ public static class GeradorEscola
         ArteEscola.CriarTudo();
         ArteSalaoEscola.CriarTudo();
         ArteArvoreRosa.CriarTudo();
+        ArteDojos.CriarPrefabs();
 
         if (!GeradorInteriores.AbrirCena(CenaVila))
         {
@@ -70,10 +71,13 @@ public static class GeradorEscola
         }
         List<TileBase> grama = TilesDeGrama();
         MontarVila();
+        GeradorAreasEscolas.MontarSaidasDaVila();
         GeradorInteriores.SalvarCena();
 
         MontarFloresta(grama);
-        Debug.Log("[Escola] Loja, floresta e escola montadas.");
+        GeradorAreasEscolas.MontarCenas(grama);
+        foreach (string cena in new[] { "MainVillage", "Floresta", "LagoLuaAzul" }) CarinhoNasCenas.Aplicar(cena);
+        Debug.Log("[Escola] Loja, floresta, escola e as áreas do Punho e dos Elementos montadas.");
     }
 
     // Refaz as ligações entre os mapas: fazenda só com a vila, pela direita;
@@ -172,7 +176,6 @@ public static class GeradorEscola
 
         G.ColocarPoste(new Vector2(66f, 17.3f), saida);
         G.ColocarPoste(new Vector2(66f, 11.3f), saida);
-        G.ColocarPrefab(ArteNaturezaChinesa.Placa, new Vector2(62f, 17.4f), saida);
         Saida(saida, "Saida para a Pedreira", new Vector2(70.5f, 14.5f), new Vector2(1.4f, 5f), "Mines");
     }
 
@@ -190,7 +193,7 @@ public static class GeradorEscola
     }
 
     // Tira da área do prédio as árvores, pedras e flores que a vila espalhou.
-    private static void LimparVila(Rect area)
+    internal static void LimparVila(Rect area)
     {
         GameObject vila = GameObject.Find(G.nomeGrupo);
         if (vila == null) return;
@@ -335,8 +338,8 @@ public static class GeradorEscola
             Origem = new Vector2Int(300, 300),
             Largura = 20,
             Altura = 12,
-            PortaExterna = new Vector2(CentroX, YEscola + 0.4f),
-            ChegadaExterna = new Vector2(CentroX, YEscola - 1.4f),
+            PortaExterna = ArteDojos.PortaFora(ArteDojos.Espada, PeDojoEspada()),
+            ChegadaExterna = ArteDojos.ChegadaFora(ArteDojos.Espada, PeDojoEspada()),
             Mobiliar = MobiliarSalao,
         });
         List<Vector2> tocas = PlantarMata(raiz);
@@ -360,7 +363,7 @@ public static class GeradorEscola
     }
 
     // As células de grama mais comuns da vila (as de borda são raras).
-    private static List<TileBase> TilesDeGrama()
+    internal static List<TileBase> TilesDeGrama()
     {
         var conta = new Dictionary<TileBase, int>();
         Tilemap vila = G.BuscarTilemap("Tilemap_Grass");
@@ -438,7 +441,7 @@ public static class GeradorEscola
         Caixa(grupo, "Norte", new Vector2(Largura / 2f, YMuroNorte + 1.2f), new Vector2(Largura + 6f, 1.6f));
     }
 
-    private static void Caixa(Transform pai, string nome, Vector2 centro, Vector2 tamanho)
+    internal static void Caixa(Transform pai, string nome, Vector2 centro, Vector2 tamanho)
     {
         var go = new GameObject(nome);
         go.transform.SetParent(pai, false);
@@ -545,12 +548,9 @@ public static class GeradorEscola
 
         G.ColocarSprite(ArteEscola.Arquivo("Portico"), new Vector2(CentroX, YMuroSul - 0.2f), escola, 5, false);
 
-        // Prédio da escola, de frente para o pátio.
-        string prefab = ArteCasasChinesas.EscolaMarcial;
-        Vector2 tamanho = G.TamanhoPrefab(prefab);
-        float esquerda = CentroX - tamanho.x * ArteCasasChinesas.FracaoPorta(prefab);
-        G.ColocarCasa(prefab, esquerda, YEscola, escola);
-        Placa("ESCOLA", new Vector2(CentroX, YEscola + 3.3f), 5f, escola);
+        // Dojo da Espada (Pavilhão da Espada Celeste, Editor/ArteDojos), de frente para o pátio.
+        GameObject dojo = G.ColocarPrefab(ArteDojos.Espada, PeDojoEspada(), escola);
+        if (dojo != null) dojo.name = "Dojo_Espada";
 
         // Pátio de treino.
         foreach (Vector2 p in new[] { new Vector2(18.5f, 89f), new Vector2(21.5f, 92f), new Vector2(18.5f, 94f) })
@@ -584,7 +584,14 @@ public static class GeradorEscola
         PlantarJardim(escola);
     }
 
-    private static Sprite[] Quadros(System.Func<int, string> caminho, int n)
+    // Meio da base do dojo da Espada, com a porta alinhada ao caminho do pátio (x = CentroX).
+    private static Vector2 PeDojoEspada()
+    {
+        float largura = G.TamanhoPrefab(ArteDojos.Espada).x;
+        return new Vector2(CentroX - (ArteDojos.FracaoPorta(ArteDojos.Espada) - 0.5f) * largura, YEscola);
+    }
+
+    internal static Sprite[] Quadros(System.Func<int, string> caminho, int n)
     {
         var quadros = new Sprite[n];
         for (int i = 0; i < n; i++) quadros[i] = G.PrimeiroSprite(caminho(i));

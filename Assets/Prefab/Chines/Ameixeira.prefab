@@ -110,6 +110,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TreeObject
   durability: 5
   dropItemPrefab: {fileID: 3372771521378777012, guid: 0b3353552e3791c41a2da76fffeffd32, type: 3}
+  minimoDrops: 7
+  maximoDrops: 10
   grausBalanco: 1.5
   lascasPorGolpe: 6
   folhasPorGolpe: 3

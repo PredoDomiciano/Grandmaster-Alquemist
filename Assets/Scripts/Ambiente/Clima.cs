@@ -17,7 +17,7 @@ public class Clima : MonoBehaviour
 {
     public const int ChancePorCento = 25;
     private const int MaxGotas = 170, MaxRespingos = 48;
-    private static readonly string[] CenasAoArLivre = { "MainFarm", "MainVillage", "Floresta", "Mines" };
+    private static readonly string[] CenasAoArLivre = { "MainFarm", "MainVillage", "Floresta", "Mines", "MontanhaFerro", "LagoLuaAzul" };
 
     private static Clima instancia;
 

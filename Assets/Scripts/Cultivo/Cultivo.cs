@@ -269,6 +269,15 @@ public static class Cultivo
         OnMudou?.Invoke(true);
     }
 
+    // O portão do reino não cedeu (MinigameRompimento): parte do Qi da barreira se dispersa.
+    public static void PerderQi(float fracao)
+    {
+        if (!Cultivador || NoMaximo || fracao <= 0f) return;
+        Qi = Mathf.Max(0f, Qi - QiNecessario * fracao);
+        avisouBarreira = false;
+        OnMudou?.Invoke(false);
+    }
+
     // Romper para o próximo reino com o que a jogadora ofereceu (categorias
     // 0 = baixo ... 3 = supremo; poderPilula = 0 quando foi cru). A escolha
     // fica gravada na Fundação para sempre.

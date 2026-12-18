@@ -110,7 +110,7 @@ const ehBraco = (x, y) => !!FAIXA[y] && (x < FAIXA[y][0] || x > FAIXA[y][1]);
 const ehCabeca = (x, y, ch) => y <= 15 || (y <= 24 && 'ABCD'.includes(ch));   // cabeça + cabelo que desce pelas costas/ombros
 // De lado, o braço (linhas 20–26, colunas 10–14) cobre o tronco; este é o tronco por baixo dele.
 const LADO_SEM_BRACO = LADO.map((s, y) => {
-  const novo = { 20: 'OZYYYYXO', 21: 'OZYYYYXO', 22: 'OZYYYYXO', 23: 'OnneennO', 24: 'OYYYYYXO', 25: 'OZYYYYXO', 26: 'OZYYYYXO' }[y];
+  const novo = { 20: 'OZYYYYYYXO', 21: 'OZYYYYYXO', 22: '.OYYYYXO', 23: '.OnneenO', 24: '.OYYYYXO', 25: 'OZYYYYYXO', 26: 'OZYYYYYXO' }[y];
   return novo ? s.slice(0, 7) + novo + '.'.repeat(20 - 7 - novo.length) : s;
 });
 const ehRabo = (x, y, ch) => x <= 4 && y >= 5 && y <= 24 && 'ABCD'.includes(ch);
@@ -274,6 +274,15 @@ function rastro({ cx, cy, r0, r1, a0, a1 }) {
 //       e/d (frente/costas) ou f/t (lado, braço de cá e de lá): número = braço do modelo deslocado (+ desce),
 //         [dx, dy] = deslocado nas duas direções, lista de pontos = braço desenhado (ombro, cotovelo, mão), null = escondido;
 //       ferr (ferramenta), atras (ferramenta atrás da cabeça), rastro, regador: {mao, graus, agua, atras} }
+// Braço caído que balança v px (frente/costas). A manga continua presa no ombro: descendo, a linha de cima dela se
+// repete até o ombro; e a coluna entre o braço e a cintura é fechada com o contorno (senão abria um buraco ali e o
+// braço parecia solto do corpo, visto pelo Diogo em 17/12).
+function balancar(peca, v, dy) {
+  const r = mover(peca, 0, dy + v), xs = [...peca.keys()].map(k => xy(k)[0]), dentro = Math.min(...xs) < 10 ? 6 : 13;
+  for (const [k, ch] of peca) { const [x, y] = xy(k); if (y === 22) for (let n = 0; n < v; n++) r.set(K_(x, y + n + dy), ch); }
+  for (const y of [23, 24]) if (!r.has(K_(dentro, y + dy))) r.set(K_(dentro, y + dy), 'O');
+  return r;
+}
 function quadro(vista, o = {}) {
   const P = PECAS[vista], lado = vista === 'lado', dy = o.dy || 0;
   let cabeca = P.cabeca;
@@ -302,7 +311,7 @@ function quadro(vista, o = {}) {
   // (braços erguidos, como a jogadora segurando algo); 'escondidas' = mãos também atrás da cabeça.
   const umBraco = (v, peca, escuro) => {
     if (v === null) return null;
-    if (v === undefined || typeof v === 'number') return { manga: mover(peca, 0, dy + (v || 0)) };
+    if (v === undefined || typeof v === 'number') return { manga: lado || !v ? mover(peca, 0, dy + (v || 0)) : balancar(peca, v, dy) };
     if (v.p) return { manga: deTexto(v.p, null, v.x + inc, v.y + dy) };             // braço em peça desenhada (corrida)
     if (typeof v[0] === 'number') return { manga: mover(peca, v[0], dy + v[1]) };
     return braco(desloca(v), escuro);
@@ -310,6 +319,7 @@ function quadro(vista, o = {}) {
   const bracos = lado ? [Array.isArray(o.t) ? braco(desloca(o.t), true) : null, umBraco(o.f, P.bracoE, false)]
     : [umBraco(o.e, P.bracoE, vista === 'costas'), umBraco(o.d, P.bracoD, false)];
   let mangas = juntar(...bracos.map(b => b && b.manga)), maos = juntar(...bracos.map(b => b && b.mao));
+  if (o.semMaos) maos = new Map();   // costas: o antebraço e a mão ficam escondidos na frente do corpo
   let troncoF = o.baixo ? new Map([...tronco].filter(([k]) => xy(k)[1] - dy < 24)) : tronco;
   if (!lado && o.dx) {   // o corpo pende para o lado; a barra do manto não acompanha
     mangas = mover(mangas, o.dx, 0); maos = mover(maos, o.dx, 0); cabeca = mover(cabeca, o.dx, 0);
@@ -713,7 +723,7 @@ function gif(w, h, quadros, paleta, centesimos) {
 // Células: as de 20 px de largura viram 32x40 (andar, parado, dano) e 32x50 (segurando item), com o corpo
 // no mesmo centro; queda 56x46 e ferramentas 96x96 ficam do tamanho dela.
 // Saídas: Assets/Sprites/MCFemPrata/<pasta>/MCFP ....png (o .meta copia o dela e só é criado na 1ª vez)
-//         Assets/Resources/Pesca/PosesFemPrata/<Lado|Baixo|Cima>_N.png (poses de pesca = machado sem a ferramenta)
+//         Assets/Resources/Pesca/PosesFemPrata/<Lado|Baixo|Cima>_N.png + maos.json (poses de pesca, pesca_poses.js)
 // =====================================================================
 {
   const FEM_SPR2 = path.join(RAIZ, 'Assets', 'Sprites', 'MCFem'), DEST = path.join(RAIZ, 'Assets', 'Sprites', 'MCFemPrata');
@@ -768,15 +778,41 @@ function gif(w, h, quadros, paleta, centesimos) {
   }
   for (const it of lista) if (it.espelho) { const d = grades[it.espelho]; gravar(it.arq, d.gs.map(g => g.map(l => l.slice().reverse())), d.cel); }
 
-  // poses de pesca: os quadros do machado sem a ferramenta (mesmos nomes e pivôs de Resources/Pesca/Poses)
+  // poses de pesca: desenhadas de propósito (pesca_poses.js, 18/12), mesmos nomes e pivôs de Resources/Pesca/Poses;
+  // maos.json diz à Pescaria de onde sai a vara em cada pose.
   const POSES = path.join(RAIZ, 'Assets', 'Resources', 'Pesca', 'Poses'), POSES_F = path.join(RAIZ, 'Assets', 'Resources', 'Pesca', 'PosesFemPrata');
   fs.mkdirSync(POSES_F, { recursive: true });
   if (!fs.existsSync(POSES_F + '.meta')) fs.writeFileSync(POSES_F + '.meta', fs.readFileSync(POSES + '.meta', 'utf8').replace(/^guid: .*$/m, 'guid: ' + novoGuid()));
   const cel96 = { w: 96, h: 96, ox: 38, oy: 30 };
-  const poses = [];
-  for (const [v, arq, nome] of [['lado', 'Right', 'Lado'], ['frente', 'Down', 'Baixo'], ['costas', 'Up', 'Cima']])
-    for (let i = 0; i < 5; i++) poses.push([nome + '_' + i, celula(quadroGuiado('Axe/MCF Axe ' + arq + '.png', i, v, 38, 30, true), cel96, nome + i)]);
-  poses.push(['Lado_5', poses.find(p => p[0] === 'Lado_3')[1]]);
+  const PP = require('./pesca_poses.js'), poses = [], maosDesenho = {};
+  // Desenhadas à mão (PP.DESENHADAS), no estilo do braço parado dela: de lado o braço vai 1–2 px para a frente
+  // e a mão fica à frente do quadril; de frente as mangas dobram e as mãos se juntam na frente do manto; de costas
+  // os braços dobram para a frente e as mãos somem; armando = os braços erguidos do "segurando item".
+  const BRACO_PESCA = { x: 10, y: 20, p: ['OZYXO..', 'OZYXO..', 'OZYXO..', '.OZYXO.', '.OZYXO.', '..OuuUO', '..ljkl.', '...ll..'] };
+  const LINHAS = {
+    frente: { 22: '...OZYOYYYYYYOYXO...', 23: '...OZYYOneenOYYXO...', 24: '...OYZYYOYYOYYYXO...', 25: '....OYZYYOOYYYXO....',
+      26: '.....OUulkklUuO.....', 27: '.....OXYljjlYXO.....', 28: '.....OuuullUUUO.....' },
+    costas: { 24: '...OYYXOYAAYOYXXO...', 25: '....OXOZYYYYXOXO....', 26: '.....OZYYYYYYXO.....', 27: '.....OZYYYYYYXO.....' },
+  };
+  const comLinhas = (m, L) => { const r = new Map([...m].filter(([k]) => !L[xy(k)[1]]));
+    for (const [y, s] of Object.entries(L)) [...s].forEach((ch, x) => { if (ch !== '.') r.set(K_(x, +y), ch); }); return r; };
+  for (const [v, lista] of Object.entries(PP.POSES)) lista.forEach((p, i) => {
+    const nome = PP.NOMES[v] + '_' + i;
+    if (PP.DESENHADAS.includes(nome)) {
+      let c;
+      if (i === 0) { c = quadro(v, ERGUIDOS[v]); maosDesenho[nome] = v === 'lado' ? ERGUIDOS.lado.f[2] : ERGUIDOS[v].d[2]; }
+      else if (v === 'lado') { const inc = p.inclina || 0;
+        c = quadro(v, { f: BRACO_PESCA, t: null, inclina: inc, rabo: p.rabo, olhos: p.fechados ? 'fechados' : undefined }); maosDesenho[nome] = [13.5 + inc, 26.5]; }
+      else { c = comLinhas(quadro(v, { olhos: p.fechados ? 'fechados' : undefined }), LINHAS[v]); maosDesenho[nome] = v === 'frente' ? [10, 27] : [10, 24]; }
+      poses.push([nome, celula(c, cel96, nome)]);
+      return;
+    }
+    const o = { olhos: p.fechados ? 'fechados' : undefined };
+    if (v === 'lado') Object.assign(o, { f: [OMBRO.f, ...p.f], t: [OMBRO.t, ...p.t], inclina: p.inclina || 0, rabo: p.rabo });
+    else Object.assign(o, { e: [OMBRO.e, ...p.e], d: [OMBRO.d, ...p.d], maos: p.sobre ? 'sobre' : undefined, semMaos: p.semMao });
+    poses.push([PP.NOMES[v] + '_' + i, celula(quadro(v, o), cel96, PP.NOMES[v] + i)]);
+  });
+  fs.writeFileSync(path.join(POSES_F, 'maos.json'), PP.maosJson(maosDesenho));
   for (const [nome, g] of poses) {
     if (!fs.existsSync(path.join(POSES, nome + '.png'))) continue;
     const folha = { w: 96, h: 96, p: new Array(96 * 96).fill(null) };

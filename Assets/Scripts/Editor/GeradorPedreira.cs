@@ -95,6 +95,7 @@ public static class GeradorPedreira
 
         EditorSceneManager.MarkSceneDirty(cena);
         EditorSceneManager.SaveScene(cena);
+        CarinhoNasCenas.Aplicar("Mines");
         Debug.Log("[Pedreira] Pedreira gerada e cena Mines salva.");
     }
 

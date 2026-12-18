@@ -1,62 +1,13 @@
 using UnityEngine;
 
-// Cenário das escolas na vila, criado ao carregar a MainVillage (PovoarVila),
-// sem mexer na cena:
-//  - Templo dos Cinco Elementos (Lan Yue), na beira do lago;
-//  - boneco de treino de madeira ao lado da barraca do Tie Shan (Corpo).
-// Desenhos em pixel art feitos em memória (16 px por unidade, vista 3/4, luz
-// de cima/esquerda, contorno na cor escura de cada parte). Desenhar() também é
-// usado pela prévia (Editor/PreviaEscolas.cs).
+// Desenhos antigos do cenário das escolas na vila (templo dos Cinco Elementos e
+// boneco de treino de madeira), feitos em memória. Desde 17/12 eles não vão mais
+// para a vila: os mestres ficam nos dojos novos (Editor/ArteDojos e
+// GeradorAreasEscolas). Os desenhos ficam aqui só para a prévia antiga
+// (Editor/PreviaEscolas.cs).
 public static class CenarioEscolas
 {
     private const int PPU = 16;
-
-    public static void Montar(Material material)
-    {
-        var raiz = new GameObject("Escolas (cenario)").transform;
-
-        // Templo: tira as árvores e moitas que nasceram no terreno dele.
-        Vector2 templo = BancoNpcs.TemploElementos;
-        LimparTerreno(new Rect(templo.x - 3.8f, templo.y - 1.2f, 7.6f, 7.4f));
-        GameObject t = Peca("Templo dos Cinco Elementos", raiz, templo, Templo, material);
-        var parede = t.AddComponent<BoxCollider2D>();
-        parede.size = new Vector2(5.4f, 1.3f);
-        parede.offset = new Vector2(0f, 1.45f);
-
-        // Boneco de treino ao lado da barraca do Corpo.
-        Vector2 boneco = BancoNpcs.BarracaCorpo + new Vector2(2.1f, 0.2f);
-        LimparTerreno(new Rect(boneco.x - 0.6f, boneco.y - 0.3f, 1.2f, 1.2f));
-        GameObject b = Peca("Boneco de Treino", raiz, boneco, Boneco, material);
-        var pe = b.AddComponent<BoxCollider2D>();
-        pe.size = new Vector2(0.6f, 0.35f);
-        pe.offset = new Vector2(0f, 0.18f);
-
-        OrdenarPelaBase.Ajustar(raiz.gameObject);
-    }
-
-    private static GameObject Peca(string nome, Transform pai, Vector2 pos, Sprite sprite, Material material)
-    {
-        var go = new GameObject(nome);
-        go.transform.SetParent(pai, false);
-        go.transform.position = pos;
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = sprite;
-        sr.sortingOrder = 5;
-        if (material != null) sr.sharedMaterial = material;
-        return go;
-    }
-
-    // Some com a natureza (árvores, moitas, pedras soltas) cuja base cai no terreno.
-    private static void LimparTerreno(Rect area)
-    {
-        GameObject vila = GameObject.Find("VilaPrincipal_Gerada/Natureza");
-        if (vila == null) return;
-        foreach (Transform filho in vila.GetComponentsInChildren<Transform>(true))
-        {
-            if (filho.parent != vila.transform) continue;
-            if (area.Contains((Vector2)filho.position)) filho.gameObject.SetActive(false);
-        }
-    }
 
     // ------------------------------------------------------------------
     // Desenhos
