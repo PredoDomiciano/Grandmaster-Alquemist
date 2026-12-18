@@ -91,6 +91,7 @@ public class TreeObject : MonoBehaviour
         float altura = desenho.bounds.size.y;
 
         // Range: inclina um pouco para o lado contrário antes de ceder.
+        Sons.Tocar("arvore_range", 0.7f, 0.04f);   // rangido + vento das folhas, dura a queda toda
         for (float t = 0f; t < 0.2f; t += Time.deltaTime)
         {
             Inclinar(arvore, lado, -grausAntesDeCair * Mathf.Sin(t / 0.2f * Mathf.PI));
@@ -105,6 +106,7 @@ public class TreeObject : MonoBehaviour
             yield return null;
         }
 
+        Sons.Tocar("arvore_tomba", 0.9f, 0.04f);   // bateu no chão
         Vector3 direcao = new Vector3(lado, 0f, 0f);
         for (float k = 0.25f; k <= 1f; k += 0.25f)
         {

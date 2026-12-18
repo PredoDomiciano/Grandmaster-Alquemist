@@ -29,6 +29,7 @@ public static class TesteMinijogosAoVivo
         if (rodando || !Application.isPlaying || !File.Exists(Gatilho)) return;
         string teste = File.ReadAllText(Gatilho).Trim().ToLowerInvariant();
         File.Delete(Gatilho);
+        if (teste == "sair") { EditorApplication.isPlaying = false; return; }   // sai do Play (o arquivo de comandos só funciona fora dele)
         rodando = true;
         ok = falhas = 0;
         bool fundoAntes = Application.runInBackground, tutorialAntes = Tutorial.Ligado;
@@ -42,7 +43,8 @@ public static class TesteMinijogosAoVivo
             float espera = Time.realtimeSinceStartup + 2.5f;   // o tutorial da fazenda pode abrir ao entrar no Play
             while (Time.realtimeSinceStartup < espera || Tutorial.IdAberto != null) { if (Tutorial.IdAberto != null) Tutorial.AvancarTeste(); await Awaitable.NextFrameAsync(); }
             if (teste.Contains("ingles")) Idioma.Atual = Idioma.Ingles;
-            if (teste.Contains("pesca")) await Pesca();
+            if (teste.Contains("pescaver")) await PescaVer();
+            else if (teste.Contains("pesca")) await Pesca();
             if (teste.Contains("alquimia")) await Alquimia();
             if (teste.Contains("rompimento")) await Rompimento();
             if (teste.Contains("tomo")) await Tomo();
@@ -58,6 +60,117 @@ public static class TesteMinijogosAoVivo
         Application.runInBackground = fundoAntes;
         Log($"== fim de {teste}: {ok} ok, {falhas} falhas ==");
         rodando = false;
+    }
+
+    // pescaver (18/12): a jogadora pescando de verdade na MainFarm, nas 3 aparências e 4 direções; fotos
+    // ampliadas de cada fase (armando, arremesso, esperando, mordida) em Prints/pescaver_<skin>_<dir>_<fase>.png.
+    private static async Awaitable PescaVer()
+    {
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "MainFarm")
+        {
+            TransicaoTela.TrocarCena("MainFarm");
+            await Esperar(1.2f);
+            for (int i = 0; i < 100 && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "MainFarm"; i++) await Esperar(0.2f);
+            await Esperar(2f);
+        }
+        Player p = UnityEngine.Object.FindAnyObjectByType<Player>();
+        var inv = p.GetComponent<InventoryManager>();
+        var vara = Resources.Load<ItemFerramenta>("Ferramentas/VaraPesca");
+        int slot = 8;
+        InventorySlot antes = inv.slots[slot];
+        inv.slots[slot] = new InventorySlot(vara, 1);
+        int selAntes = inv.SelectedIndex;
+        inv.SelectSlot(slot);
+        string skinAntes = EstadoMundo.Atual.skin;
+        var agua = new System.Collections.Generic.List<UnityEngine.Tilemaps.Tilemap>();
+        foreach (var tm in UnityEngine.Object.FindObjectsByType<UnityEngine.Tilemaps.Tilemap>()) if (tm.name.Contains("Water") && !tm.name.Contains("Ponte")) agua.Add(tm);
+        bool Agua(Vector3 w) { foreach (var tm in agua) if (tm.HasTile(tm.WorldToCell(w))) return true; return false; }
+        Vector3 inicio = p.transform.position;
+        // Só lugares onde a câmera alcança: dentro do limite da câmera (Confiner) com meia tela de folga.
+        // Antes o teste achava água fora do mapa jogável e a câmera ficava presa na borda.
+        Bounds limite = new Bounds(inicio, Vector3.one * 9999f);
+        foreach (var conf in UnityEngine.Object.FindObjectsByType<Unity.Cinemachine.CinemachineConfiner2D>())
+            if (conf.isActiveAndEnabled && conf.BoundingShape2D != null) { limite = conf.BoundingShape2D.bounds; break; }
+        float meiaAltura = Camera.main.orthographicSize, meiaLargura = meiaAltura * Camera.main.aspect;
+        limite.Expand(new Vector3(-2f * meiaLargura, -2f * meiaAltura, 0f));
+        Log($"  limite da câmera para a jogadora: {limite.min} a {limite.max} (tela {2f * meiaLargura:0.0} x {2f * meiaAltura:0.0})");
+        try
+        {
+            foreach (string skin in new[] { SkinJogador.Classica, SkinJogador.Feminina, SkinJogador.Masculino })
+            {
+                EstadoMundo.Atual.skin = skin;
+                AparenciaJogador.Vestir();
+                foreach (var (dir, nome) in new[] { (Vector2.right, "dir"), (Vector2.left, "esq"), (Vector2.down, "baixo"), (Vector2.up, "cima") })
+                {
+                    // ponto de terra com água 2 a 3 unidades à frente dos pés, o mais perto de onde ela estava
+                    Vector3 melhor = Vector3.zero; float dist = float.MaxValue;
+                    foreach (var tm in agua) foreach (var c in tm.cellBounds.allPositionsWithin)
+                    {
+                        if (!tm.HasTile(c)) continue;
+                        Vector3 w = tm.GetCellCenterWorld(c);
+                        Vector3 pes = w - (Vector3)(dir * 2.5f);
+                        if (Agua(pes) || Agua(pes + (Vector3)dir) || Agua(pes - (Vector3)dir) || !Agua(pes + (Vector3)(dir * 2f))) continue;
+                        if (Ocupado(pes)) continue;
+                        Vector3 meio = pes + new Vector3(0f, 1.05f, 0f); meio.z = limite.center.z;
+                        if (!limite.Contains(meio)) continue;
+                        float d = (pes - inicio).sqrMagnitude;
+                        if (d < dist) { dist = d; melhor = pes; }
+                    }
+                    if (dist == float.MaxValue) { Falha($"{nome}: sem lugar de pesca"); continue; }
+                    PortaInterior.LevarPara(p, melhor + new Vector3(0f, 1.05f, 0f), null);   // câmera vai junto, sem deslizar
+                    p.Olhar(dir);
+                    await Esperar(0.8f);
+                    var pesc = p.GetComponent<Pescaria>() ?? p.gameObject.AddComponent<Pescaria>();
+                    pesc.Usar(vara);
+                    float t0 = Time.realtimeSinceStartup;
+                    foreach (var (ate, fase) in new[] { (0.1f, "1armando"), (0.27f, "2arremesso"), (0.5f, "3boia"), (1.4f, "4esperando") })
+                    {
+                        while (Time.realtimeSinceStartup - t0 < ate) await Awaitable.NextFrameAsync();
+                        await FotoPerto(p.transform.position + (Vector3)(dir * 1.2f), $"pescaver_{skin}_{nome}_{fase}");
+                    }
+                    pesc.GetType().GetField("esperaMordida", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(pesc, 0f);
+                    await Esperar(0.25f);
+                    await FotoPerto(p.transform.position + (Vector3)(dir * 1.2f), $"pescaver_{skin}_{nome}_5mordida");
+                    pesc.GetType().GetMethod("Recolher", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(pesc, new object[] { null });
+                    Conferir(true, $"{skin} {nome}: fotos");
+                }
+            }
+        }
+        finally
+        {
+            EstadoMundo.Atual.skin = skinAntes;
+            AparenciaJogador.Vestir();
+            inv.slots[slot] = antes;
+            inv.SelectSlot(selAntes);
+            PortaInterior.LevarPara(p, inicio, null);   // volta com a câmera junto
+        }
+    }
+
+    // Tem algo sólido nos pés? (ignora gatilhos, como o limite da câmera, que cobre o mapa inteiro)
+    private static bool Ocupado(Vector3 pes)
+    {
+        foreach (Collider2D c in Physics2D.OverlapCircleAll(pes, 0.3f)) if (!c.isTrigger) return true;
+        return false;
+    }
+
+    private static async Awaitable Esperar(float s) { float fim = Time.realtimeSinceStartup + s; while (Time.realtimeSinceStartup < fim) await Awaitable.NextFrameAsync(); }
+
+    // foto de 7x5 unidades em volta de um ponto, ampliada 4x pixel a pixel
+    private static async Awaitable FotoPerto(Vector3 centro, string nome)
+    {
+        while (Tutorial.IdAberto != null) { Tutorial.AvancarTeste(); await Awaitable.NextFrameAsync(); }   // nenhuma lição por cima da foto
+        await Awaitable.EndOfFrameAsync();
+        Texture2D tela = ScreenCapture.CaptureScreenshotAsTexture();
+        Camera cam = Camera.main;
+        float ppu = tela.height / (2f * cam.orthographicSize);
+        Vector3 s = cam.WorldToScreenPoint(centro);
+        int w = Mathf.RoundToInt(7f * ppu), h = Mathf.RoundToInt(5f * ppu);
+        int x0 = Mathf.Clamp(Mathf.RoundToInt(s.x - w / 2f), 0, tela.width - w), y0 = Mathf.Clamp(Mathf.RoundToInt(s.y - h / 2f), 0, tela.height - h);
+        var recorte = new Texture2D(w, h, TextureFormat.RGB24, false);
+        recorte.SetPixels(tela.GetPixels(x0, y0, w, h));
+        recorte.Apply();
+        File.WriteAllBytes(Path.Combine("Prints", nome + ".png"), recorte.EncodeToPNG());
+        UnityEngine.Object.Destroy(tela); UnityEngine.Object.Destroy(recorte);
     }
 
     private static async Awaitable Pesca()

@@ -38,6 +38,9 @@ public class PlayerAxe : MonoBehaviour
                 tree.TakeHit(FerramentaNaMao.Dano(this, TipoFerramenta.Machado));
             }
         }
+
+        // som só quando acerta uma árvore (machado no ar não faz "toc")
+        if (damagedTrees.Count > 0) Sons.Tocar("ferr_machado", 0.8f);
     }
 
     private bool ResolveReferences()

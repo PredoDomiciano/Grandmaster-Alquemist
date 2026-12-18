@@ -19,6 +19,7 @@ public class PlayerWateringCan : MonoBehaviour
     // Animation Event no frame exato do impacto.
     public void UseWateringCanHit()
     {
+        Sons.Tocar("ferr_regador", 0.6f);
         if (!ResolveReferences() ||
             groundTilemap == null ||
             dirtTiles == null ||

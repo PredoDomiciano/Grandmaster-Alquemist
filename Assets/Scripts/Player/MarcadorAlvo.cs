@@ -41,7 +41,9 @@ public class MarcadorAlvo : MonoBehaviour
             fazenda = FindAnyObjectByType<FarmManager>();
             proximaBusca = Time.unscaledTime + 1f;
         }
-        if (area == null || fazenda == null || fazenda.GroundTilemap == null)
+        // Com a vara de pesca na mão o quadrado não serve para nada (e ficava na frente da pescaria).
+        bool comVara = inventario != null && inventario.SelectedItem is ItemFerramenta vara && vara.tipo == TipoFerramenta.Pesca;
+        if (area == null || fazenda == null || fazenda.GroundTilemap == null || comVara)
         {
             marcador.enabled = false;
             return;

@@ -10,7 +10,7 @@ using UnityEngine.Tilemaps;
 //     da jogadora, a boia afunda e a ponta da vara enverga;
 //  3. clicar logo (menos de 1 s) fisga e abre o MinigamePesca; demorar deixa
 //     o peixe escapar. Clicar antes da mordida recolhe a linha.
-// A vara e a linha são desenhadas com LineRenderer (vara de bambu com cabo de
+// A vara e a linha são desenhadas em pixel art pela VaraPixel (vara de bambu com cabo de
 // laca, linha com curva quando frouxa e reta quando o peixe puxa). Virada para
 // cima, a vara fica atrás do corpo.
 // Água = tiles do Tilemap "Water" (fazenda, vila) ou o desenho de um lago
@@ -27,7 +27,6 @@ public class Pescaria : MonoBehaviour
     private const float EsperaMinima = 4f, EsperaMaxima = 10f;
     private const float AlturaPes = -1.05f;         // do pivô da jogadora até os pés
     private const float ComprimentoVara = 1.25f;
-    private const int PontosLinha = 10;
 
     private Estado estado = Estado.Parada;
     private Player jogadora;
@@ -36,7 +35,7 @@ public class Pescaria : MonoBehaviour
     private InventoryManager inventario;
 
     private GameObject boia, exclamacao;
-    private LineRenderer vara, contornoVara, linha;
+    private VaraPixel vara;   // vara e linha em pixel art
     private Vector3 pontoAgua;
     private Vector2 direcao;          // direção cardinal para onde ela olha
     private float timer;
@@ -47,10 +46,10 @@ public class Pescaria : MonoBehaviour
     private Animator animador;
     private SpriteRenderer corpo;
     private PosesPesca poses;
+    private PosesPesca.Maos maosSkin;   // feminina/masculino: poses próprias, com a mão em outro lugar
     private int quadro;
 
     private static Sprite spriteBoia, spriteExclamacao;
-    private static Material materialLinha;
 
     public bool Pescando => estado != Estado.Parada;
 
@@ -97,6 +96,7 @@ public class Pescaria : MonoBehaviour
 
         // A jogadora passa a fazer as poses de pesca (o Animator volta ao recolher).
         poses = PosesPesca.Carregar();
+        maosSkin = PosesPesca.MaosDaSkin(SkinJogador.PastaPoses(EstadoMundo.Atual != null ? EstadoMundo.Atual.skin : null));
         if (poses != null && animador != null) animador.enabled = false;
 
         CriarVisual();
@@ -185,9 +185,11 @@ public class Pescaria : MonoBehaviour
         AplicarPose();
         Vector3 ponta = PontaDaVara(giro, envergar, posBoia);
         if (boiaNaVara) posBoia = ponta + Vector3.down * 0.25f;
+        vara.Comecar(Mao());
+        DesenharLinha(ponta, posBoia + Vector3.up * 0.08f, frouxa);   // a linha primeiro: a vara fica por cima
         DesenharVara(giro, envergar, posBoia);
+        vara.Aplicar();
         boia.transform.position = posBoia;
-        DesenharLinha(ponta, posBoia + Vector3.up * 0.08f, frouxa);
     }
 
     private void Fisgar()
@@ -216,10 +218,8 @@ public class Pescaria : MonoBehaviour
     {
         estado = Estado.Parada;
         if (vara != null) Destroy(vara.gameObject);
-        if (contornoVara != null) Destroy(contornoVara.gameObject);
         if (boia != null) Destroy(boia);
         if (exclamacao != null) Destroy(exclamacao);
-        if (linha != null) Destroy(linha.gameObject);
         if (animador != null) animador.enabled = true;
         jogadora?.EndAction();
         if (!string.IsNullOrEmpty(aviso)) AvisoTela.Mostrar("Pesca", aviso, TemaUI.CremeApagado, 2.2f);
@@ -300,6 +300,12 @@ public class Pescaria : MonoBehaviour
             if (estado == Estado.Mordida) return 3;
             return poses.lado != null && poses.lado.Length > 5 ? 5 : 3;
         }
+        // Feminina/masculino: de frente e de costas também há arremesso (2) e puxando (3).
+        if (maosSkin != null)
+        {
+            if (estado == Estado.Lancando && timer < SoltaBoia + 0.1f) return 2;
+            if (estado == Estado.Mordida) return 3;
+        }
         return 4;
     }
 
@@ -318,7 +324,8 @@ public class Pescaria : MonoBehaviour
     {
         if (poses != null)
         {
-            Vector2[] maos = direcao.x != 0f ? poses.maoLado : direcao.y < 0f ? poses.maoBaixo : poses.maoCima;
+            Vector2[] maos = maosSkin != null ? (direcao.x != 0f ? maosSkin.lado : direcao.y < 0f ? maosSkin.baixo : maosSkin.cima)
+                : direcao.x != 0f ? poses.maoLado : direcao.y < 0f ? poses.maoBaixo : poses.maoCima;
             if (maos != null && quadro < maos.Length)
             {
                 Vector2 m = maos[quadro];
@@ -337,7 +344,9 @@ public class Pescaria : MonoBehaviour
     {
         if (direcao.x != 0f) return new Vector2(direcao.x * Mathf.Cos(50f * Mathf.Deg2Rad), Mathf.Sin(50f * Mathf.Deg2Rad));
         if (direcao.y < 0f) return new Vector2(0.45f, -0.6f).normalized;   // de frente: a vara aponta para baixo, na frente dela
-        return new Vector2(0.25f, 1f).normalized;                          // de costas: para cima, atrás da cabeça
+        // de costas: para cima, atrás da cabeça; nas poses novas as mãos ficam na barriga, então a vara sai
+        // inclinada por cima do ombro direito (reta para cima ela sumia atrás do cabelo)
+        return maosSkin != null ? new Vector2(0.6f, 0.8f) : new Vector2(0.25f, 1f).normalized;
     }
 
     // Ponta da vara, girada para trás (+) ou para a frente (-) e puxada para a boia.
@@ -361,28 +370,14 @@ public class Pescaria : MonoBehaviour
         Vector3 mao = Mao();
         Vector3 reta = mao + (Vector3)(Girar(DirecaoDescanso(), giro * Lado * FatorGiro) * ComprimentoVara);
         Vector3 ponta = PontaDaVara(giro, envergar, alvo);
-        int n = vara.positionCount;
-        for (int i = 0; i < n; i++)
-        {
-            float u = i / (n - 1f);
-            // Curva quadrática: começa na direção da vara reta e termina na ponta envergada.
-            Vector3 meio = Vector3.Lerp(mao, reta, 0.6f);
-            Vector3 a = Vector3.Lerp(mao, meio, u), b = Vector3.Lerp(meio, ponta, u);
-            vara.SetPosition(i, Vector3.Lerp(a, b, u));
-            contornoVara.SetPosition(i, Vector3.Lerp(a, b, u));
-        }
+        // Curva quadrática: começa na direção da vara reta e termina na ponta envergada.
+        vara.Vara(mao, Vector3.Lerp(mao, reta, 0.6f), ponta);
     }
 
     // Linha da ponta até a boia, caindo no meio quando frouxa.
     private void DesenharLinha(Vector3 ponta, Vector3 fim, float frouxa)
     {
-        Vector3 meio = (ponta + fim) * 0.5f + Vector3.down * frouxa;
-        for (int i = 0; i < PontosLinha; i++)
-        {
-            float u = i / (PontosLinha - 1f);
-            Vector3 a = Vector3.Lerp(ponta, meio, u), b = Vector3.Lerp(meio, fim, u);
-            linha.SetPosition(i, Vector3.Lerp(a, b, u));
-        }
+        vara.Linha(ponta, (ponta + fim) * 0.5f + Vector3.down * frouxa, fim);
     }
 
     private void CriarVisual()
@@ -390,24 +385,7 @@ public class Pescaria : MonoBehaviour
         // Virada para cima, a vara e a linha ficam atrás do corpo.
         int ordem = direcao.y > 0f ? 4 : 7;
 
-        // Contorno escuro por baixo (a vara fina sumia contra a água).
-        contornoVara = NovaLinha("Vara de Pesca (contorno)", 6, 0.2f, 0.1f, ordem - 1);
-        contornoVara.startColor = contornoVara.endColor = new Color32(52, 34, 20, 255);
-        vara = NovaLinha("Vara de Pesca", 6, 0.12f, 0.045f, ordem);
-        var cores = new Gradient();
-        cores.SetKeys(
-            new[]
-            {
-                new GradientColorKey(new Color32(170, 40, 34, 255), 0f),     // cabo de laca
-                new GradientColorKey(new Color32(170, 40, 34, 255), 0.22f),
-                new GradientColorKey(new Color32(150, 118, 52, 255), 0.25f), // bambu
-                new GradientColorKey(new Color32(196, 166, 84, 255), 1f),
-            },
-            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
-        vara.colorGradient = cores;
-
-        linha = NovaLinha("Linha de Pesca", PontosLinha, 0.025f, 0.02f, ordem);
-        linha.startColor = linha.endColor = new Color(0.95f, 0.93f, 0.86f, 0.85f);
+        vara = VaraPixel.Criar(ordem);
 
         boia = new GameObject("Boia");
         var srBoia = boia.AddComponent<SpriteRenderer>();
@@ -419,21 +397,6 @@ public class Pescaria : MonoBehaviour
         srEx.sprite = SpriteExclamacao;
         srEx.sortingOrder = 100;
         exclamacao.SetActive(false);
-    }
-
-    private static LineRenderer NovaLinha(string nome, int pontos, float larguraInicio, float larguraFim, int ordem)
-    {
-        var go = new GameObject(nome);
-        var l = go.AddComponent<LineRenderer>();
-        l.positionCount = pontos;
-        l.startWidth = larguraInicio;
-        l.endWidth = larguraFim;
-        if (materialLinha == null) materialLinha = new Material(Shader.Find("Sprites/Default"));
-        l.sharedMaterial = materialLinha;
-        l.sortingOrder = ordem;
-        l.useWorldSpace = true;
-        l.numCapVertices = 2;
-        return l;
     }
 
     // Boia vermelha e branca (8x8).

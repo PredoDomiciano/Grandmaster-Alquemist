@@ -38,6 +38,8 @@ public class PlayerPickaxe : MonoBehaviour
                 stone.TakeHit(FerramentaNaMao.Dano(this, TipoFerramenta.Picareta));
             }
         }
+
+        if (damagedStones.Count > 0) Sons.Tocar("ferr_picareta", 0.75f);
     }
 
     private bool ResolveReferences()

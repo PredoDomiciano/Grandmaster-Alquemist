@@ -74,6 +74,7 @@ public static class TesteEscolasAoVivo
                 case "save": Save(); break;
                 case "mapa": await Mapa(); break;
                 case "estradas": await Estradas(); break;
+                case "sons": await SonsJogo(); break;
                 default: Log("teste desconhecido: " + teste); break;
             }
         }
@@ -440,6 +441,40 @@ public static class TesteEscolasAoVivo
 
     // Ponte da fazenda (corrimões seguram a jogadora) e as saídas novas da vila, ida e volta.
     // As placas com texto: a tecla E acende perto, a caixa abre, o texto cabe, e em inglês também.
+    // Sons (18/12): música de cada cena, ambiente da caverna, efeitos carregando e passos andando de verdade.
+    private static async Awaitable SonsJogo()
+    {
+        if (SceneManager.GetActiveScene().name == "MainMenu")
+        {
+            await Esperar(1.6f);
+            Conferir(Sons.MusicaAtual == "musica_menu", $"MainMenu: música '{Sons.MusicaAtual}'");
+        }
+        foreach (string id in new[] { "ferr_machado", "ferr_picareta", "ferr_enxada", "ferr_regador", "passo_pedra", "passo_madeira", "passo_terra", "passo_grama", "passo_caverna" })
+            Conferir(Sons.Variacoes(id) >= 3, $"efeito {id}: {Sons.Variacoes(id)} variações");
+        foreach (var (cena, musica, amb) in new[] { ("MainFarm", "musica_jogo", ""), ("MainVillage", "musica_jogo", ""), ("Floresta", "musica_jogo", ""), ("Mines", "musica_jogo", ""), ("Masmorra", "", "cav_ambiente") })
+        {
+            await IrPara(cena);
+            await Esperar(1.6f);   // termina a troca de música
+            Conferir(Sons.MusicaAtual == musica && Sons.AmbienteAtual == amb, $"{cena}: música '{Sons.MusicaAtual}', ambiente '{Sons.AmbienteAtual}'");
+            Player p = UnityEngine.Object.FindAnyObjectByType<Player>();
+            PassosJogador passos = p != null ? p.GetComponent<PassosJogador>() : null;
+            Conferir(passos != null, $"{cena}: jogadora tem os passos");
+            if (passos == null) continue;
+            foreach (var (tecla, nome) in new[] { (UnityEngine.InputSystem.Key.D, "direita"), (UnityEngine.InputSystem.Key.A, "esquerda") })
+            {
+                int antes = Sons.Tocados;
+                UnityEngine.InputSystem.InputSystem.QueueStateEvent(UnityEngine.InputSystem.Keyboard.current, new UnityEngine.InputSystem.LowLevel.KeyboardState(tecla));
+                await Esperar(1.2f);
+                UnityEngine.InputSystem.InputSystem.QueueStateEvent(UnityEngine.InputSystem.Keyboard.current, new UnityEngine.InputSystem.LowLevel.KeyboardState());
+                await Esperar(0.3f);
+                int n = Sons.Tocados - antes;
+                Conferir(n >= 3 && n <= 6 && Sons.UltimoTocado.StartsWith("passo_"), $"{cena}: andando para a {nome} tocou {n} passos ({Sons.UltimoTocado}, chão {passos.Chao()})");
+            }
+        }
+        // não volta para o MainMenu: trocar de cena direto para o menu (sem a pausa "Tela Inicial") deixa a HUD do jogo por cima do menu
+        // a música do menu é conferida ao dar Play na MainMenu: no começo do teste já tem que estar tocando
+    }
+
     private static async Awaitable Placas()
     {
         string idioma = Idioma.Atual;
